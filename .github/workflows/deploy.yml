@@ -1,0 +1,86 @@
+# Deploy web lên máy chủ qua SSH mỗi khi nhánh phát hành có commit mới (hoặc bấm tay).
+# CHƯA điền secrets thì workflow chỉ build rồi dừng, không lỗi — xem docs/DEPLOY.md.
+name: Deploy
+
+on:
+  push:
+    branches: [feat/release_16102026]
+  workflow_dispatch:
+
+# Không cho hai lần deploy chạy chồng nhau; lần sau chờ lần trước xong.
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build và deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: production
+    env:
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.behayhoc.com' }}
+      NEXT_TELEMETRY_DISABLED: 1
+      SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+      APP_DIR: ${{ vars.DEPLOY_APP_DIR || '/var/www/behayhoc-web' }}
+      PM2_NAME: ${{ vars.DEPLOY_PM2_NAME || 'behayhoc-web' }}
+      APP_PORT: ${{ vars.DEPLOY_APP_PORT || '3000' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run kiem:kieu
+
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build
+        run: npm run build
+
+      - name: Đóng gói
+        run: |
+          # Gửi cả mã nguồn (trừ node_modules/.git/cache): trang nào đọc file lúc chạy (vd lib/de-sach/anh) vẫn có.
+          tar --exclude=./node_modules --exclude=./.git --exclude=./.next/cache -czf /tmp/goi.tgz .
+
+      - name: Chưa cấu hình máy chủ?
+        id: cau-hinh
+        run: |
+          if [ -z "$SSH_HOST" ]; then
+            echo "::notice::Chưa có secret DEPLOY_SSH_HOST — đã build xong nhưng bỏ qua bước deploy. Xem docs/DEPLOY.md."
+            echo "co=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "co=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Chuẩn bị SSH
+        if: steps.cau-hinh.outputs.co == '1'
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KNOWN_HOSTS" ]; then printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+          printf 'Host may-chu\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' \
+            "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
+
+      - name: Gửi lên và chạy
+        if: steps.cau-hinh.outputs.co == '1'
+        run: |
+          MA="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          scp /tmp/goi.tgz "may-chu:/tmp/$PM2_NAME-$MA.tgz"
+          ssh may-chu "bash -s" -- "$APP_DIR" "$PM2_NAME" "$APP_PORT" "/" "$MA" "npm start" < scripts/deploy/tren-may-chu.sh

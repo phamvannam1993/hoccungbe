@@ -1,0 +1,55 @@
+# Kiểm tra tự động mỗi PR và mỗi lần đẩy lên nhánh phát hành.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [feat/release_16102026]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Địa chỉ API công khai, gắn vào bản build (biến NEXT_PUBLIC_*). Đặt ở Settings → Variables.
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.behayhoc.com' }}
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Kiểu dữ liệu (tsc)
+        run: npm run kiem:kieu
+
+      - name: Kiểm nội dung (toán, tư duy, IPA, đánh vần, luyện viết)
+        run: |
+          npm run kiem:toan
+          npm run kiem:tu-duy
+          npm run kiem:ipa
+          npm run kiem:danh-van
+          npm run kiem:viet
+          npm run --if-present kiem:gia-dinh
+
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build
+        run: npm run build

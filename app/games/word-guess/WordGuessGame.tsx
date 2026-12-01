@@ -248,8 +248,14 @@ export default function WordGuessGame() {
 
       {/* Hình */}
       <div className="mx-auto mt-4 grid aspect-square w-full max-w-[260px] place-items-center overflow-hidden rounded-3xl border-4 border-[#FFE5F1] bg-white p-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={q.item.image} alt={done ? q.item.word : 'Hình cần đoán'} className="max-h-full max-w-full object-contain" draggable={false} />
+        {q.item.emoji ? (
+          <span role="img" aria-label={done ? q.item.word : 'Hình cần đoán'} className="select-none text-[150px] leading-none">
+            {q.item.emoji}
+          </span>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={q.item.image} alt={done ? q.item.word : 'Hình cần đoán'} className="max-h-full max-w-full object-contain" draggable={false} />
+        )}
       </div>
       <p className="mt-2 text-center text-xs font-bold uppercase tracking-widest text-slate-400">{q.item.topic} · {q.syllables.length} tiếng</p>
 

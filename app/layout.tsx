@@ -219,8 +219,12 @@ export default function RootLayout({
     <html lang="vi" className={`${nunito.variable} ${baloo2.variable} ${quicksand.variable} ${andika.variable}`}>
       <head>
         {/* Bắt sớm sự kiện cài app của Chrome/Android: nó thường bắn TRƯỚC khi React chạy xong,
-            nếu chỉ nghe trong PWARegister thì hay bị lỡ → nút "Cài App" không cài thẳng được. */}
-        <script
+            nếu chỉ nghe trong PWARegister thì hay bị lỡ → nút "Cài App" không cài thẳng được.
+            Dùng next/script beforeInteractive: thẻ <script> thường trong component làm React báo lỗi
+            "Encountered a script tag" (React không chạy script khi render ở trình duyệt). */}
+        <Script
+          id="bhh-bat-cai-app"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html:
               "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bhhInstall=e;window.dispatchEvent(new Event('bhh:install-ready'))});window.addEventListener('appinstalled',function(){window.__bhhInstall=null})",

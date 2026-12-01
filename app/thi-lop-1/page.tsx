@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { NHOM_DE, THI_LOP_1 } from './de';
 import PackUpsell from '../components/upsell/PackUpsell';
+import DanhSachDeSach from './sach/DanhSachDeSach';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
 
@@ -53,6 +54,8 @@ export default function ThiLop1Page() {
           <PackUpsell slug="de-tieng-viet-hk1-lop-1" spot="thi-lop-1-hub" title="In 23 đề kiểm tra học kì 1 Tiếng Việt, kèm đáp án" />
           <PackUpsell slug="de-tieng-viet-cuoi-ki-1-lop-1" spot="thi-lop-1-hub" title="In 20 đề kiểm tra cuối kì 1 Tiếng Việt, kèm đáp án" />
         </div>
+
+        <DanhSachDeSach />
 
         {NHOM_DE.map((nhom) => (
           <section key={nhom.key} className="mb-8">

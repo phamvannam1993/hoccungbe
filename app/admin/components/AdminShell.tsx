@@ -48,6 +48,7 @@ const navItems = [
   { href: '/admin/ma-kich-hoat', label: '🔑 Mã kích hoạt IQ', icon: CreditCard },
   { href: '/admin/audio-tu-vung', label: '🔊 Giọng đọc từ vựng', icon: Music },
   { href: '/admin/audio-iq', label: '🔊 Giọng đọc toán IQ', icon: Music },
+  { href: '/admin/de-sach', label: '🔒 Đề sách TV1 cuối kì 1', icon: FileText },
   { href: '/admin/quizzes', label: 'Câu hỏi', icon: HelpCircle },
   { href: '/admin/games', label: 'Trò chơi (Quiz)', icon: Gamepad2 },
   { href: '/admin/mini-games', label: 'Mini Game', icon: Gamepad2 },

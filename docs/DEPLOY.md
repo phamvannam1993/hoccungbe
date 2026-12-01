@@ -11,7 +11,11 @@ Chưa điền secrets thì `Deploy` chỉ build rồi dừng (có ghi chú), kh�
 
 ## Cài một lần trên máy chủ
 
-1. Máy chủ cần `node` 22, `npm`, `pm2`, `curl`, `tar`.
+1. Máy chủ cần `node` 22, `npm`, `pm2`, `curl`, `tar`. Cho pm2 tự bật lại khi máy chủ khởi động lại (chạy một lần):
+   ```bash
+   pm2 startup        # in ra một lệnh sudo — chạy đúng lệnh đó
+   ```
+   Mỗi lần deploy, script đã `pm2 save` nên danh sách tiến trình luôn được nhớ.
 2. Tạo thư mục và đưa file môi trường thật vào (file này **không** đi qua GitHub):
    ```bash
    sudo mkdir -p /var/www/behayhoc-web/shared && sudo chown $USER /var/www/behayhoc-web -R

@@ -5,9 +5,12 @@ export type Kind = 'n' | 'c' | 's' | 'd' | 't' | 'w' | 'g' | 'mc' | 'eq' | 'matc
 export type Blank = { id: string; kind: Kind; box: boolean; ans: string[]; opts?: string[]; bai: number; any?: boolean };
 export type Seg = string | { b: string };
 export type Tpl = Seg[];
-export type Item = { text?: string; img?: string };
-/** Tranh ghép: `n` hình đơn `icon` (public/thi-lop-1/i-{icon}.webp), `gach` hình cuối bị gạch chéo. */
+/** Ô nối: chữ, ảnh (`img`) hoặc hình emoji (`emoji`, vd. '🐟' — vẽ bằng SVG, in ra vẫn rõ). */
+export type Item = { text?: string; img?: string; emoji?: string };
+/** Tranh ghép: `n` hình emoji `icon` (vd. '🍎'), `gach` hình cuối bị gạch chéo. */
 export type Nhom = { icon: string; n: number; gach?: number };
+/** Hình học tự vẽ (SVG): tròn, vuông, tam giác, chữ nhật; khối lập phương, khối hộp chữ nhật. */
+export type HinhKind = 'tron' | 'vuong' | 'tamgiac' | 'chunhat' | 'lapphuong' | 'hop';
 
 /* Khối soạn (chữ thô) */
 export type RawBlock =
@@ -22,14 +25,16 @@ export type RawBlock =
   | { t: 'eq'; items: { img?: string; imgs?: string[]; nhom?: Nhom[]; ans: string[] | 'any' }[] }
   | { t: 'match'; top: Item[]; bottom: Item[]; pairs: (number | number[])[]; layout?: 'rows' | 'cols'; topShape?: string; bottomShape?: string }
   | { t: 'pyramid'; rows: string[][] }
-  | { t: 'cards'; items: { img: string; word: string }[]; cols: number; numbered?: boolean }
+  | { t: 'cards'; items: { img?: string; emoji?: string; word: string }[]; cols: number; numbered?: boolean }
   | { t: 'row'; cols: RawBlock[][]; widths?: string[] }
   /** Gạch chân: bấm các từ trong `cau`; đúng khi chọn đủ và chỉ các từ thuộc các cụm trong `dung`. */
   | { t: 'gach'; cau: string; dung: string[] }
   | { t: 'img'; src: string; w?: number }
   /** Phần viết tự do (tập chép, viết câu): ô li để viết tay, không chấm trên máy. `mau`: chữ mẫu. */
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
-  | { t: 'nhom'; nhom: Nhom[] };
+  | { t: 'nhom'; nhom: Nhom[] }
+  /** Đếm hình: vẽ rời từng hình — đúng `n` hình mỗi loại, xếp lẫn theo `seed`; `w` bề rộng tối đa (px). */
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number };
 
 export type RawBai = { title: string; diem?: number; blocks: RawBlock[] };
 export type Kieu = 'giua-ki' | 'on-tap' | 'ct-gh' | 'ct' | 'tv-phieu' | 'tv-hk1';
@@ -60,13 +65,14 @@ export type Block =
   | { t: 'eq'; items: { img?: string; imgs?: string[]; nhom?: Nhom[]; b: string }[] }
   | { t: 'match'; top: Item[]; bottom: Item[]; b: string[]; layout: 'rows' | 'cols'; topShape?: string; bottomShape?: string }
   | { t: 'pyramid'; rows: Tpl[][] }
-  | { t: 'cards'; items: { img: string; word: Tpl }[]; cols: number; numbered?: boolean }
+  | { t: 'cards'; items: { img?: string; emoji?: string; word: Tpl }[]; cols: number; numbered?: boolean }
   | { t: 'row'; cols: Block[][]; widths?: string[] }
   | { t: 'gach'; tu: string[]; b: string }
   | { t: 'img'; src: string; w?: number }
   /** Phần viết tự do (tập chép, viết câu): ô li để viết tay, không chấm trên máy. `mau`: chữ mẫu. */
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
-  | { t: 'nhom'; nhom: Nhom[] };
+  | { t: 'nhom'; nhom: Nhom[] }
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number };
 
 export type Bai = { title: string; diem: number; blocks: Block[] };
 export type Phieu = Omit<RawPhieu, 'bai'> & { bai: Bai[]; blanks: Record<string, Blank>; soO: number };
@@ -156,7 +162,7 @@ export function compile(raw: RawPhieu): Phieu {
       case 'pyramid':
         return { t: 'pyramid', rows: r.rows.map((row) => row.map(tpl)) };
       case 'cards':
-        return { ...r, items: r.items.map((i) => ({ img: i.img, word: tpl(i.word) })) };
+        return { ...r, items: r.items.map((i) => ({ img: i.img, emoji: i.emoji, word: tpl(i.word) })) };
       case 'row':
         return { t: 'row', widths: r.widths, cols: r.cols.map((c) => c.map(block)) };
       case 'gach': {
@@ -179,6 +185,7 @@ export function compile(raw: RawPhieu): Phieu {
       }
       case 'img':
       case 'nhom':
+      case 'hinh':
       case 'viet':
         return r;
     }

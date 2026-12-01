@@ -92,7 +92,7 @@ export const PACKS: Pack[] = [
     bullets: [
       '30 đề Kiểm tra giữa kì 1 môn Toán (Đề 1 → Đề 30)',
       'Đủ dạng bài: đếm hình, so sánh, tách – gộp, tính, viết phép tính theo tranh',
-      'Trình bày y như đề giấy: tranh, ô điểm, chỗ ghi tên',
+      'Trình bày như đề kiểm tra thật: hình minh hoạ, ô điểm, chỗ ghi tên',
       'Phần đáp án ở cuối bộ, in bao nhiêu lần cũng được trong 12 tháng',
     ],
     grade: 1,
@@ -111,26 +111,26 @@ export const PACKS: Pack[] = [
     bullets: [
       '10 phiếu Ôn tập học kì 1 môn Toán: tính, tìm số, điền dấu, viết phép tính theo tranh',
       '4 phiếu Tiếng Việt: chính tả g/gh, x/s, ua/ưa, ch/tr và phiếu ôn giữa kì',
-      'Trình bày y như phiếu giấy, có tranh minh hoạ',
+      'Trình bày rõ ràng, có hình minh hoạ',
       'Phần đáp án ở cuối bộ, in bao nhiêu lần cũng được trong 12 tháng',
     ],
     grade: 1,
     subjects: ['toan', 'tieng-viet'],
   },
   {
-    // Bản in 20 đề Kiểm tra cuối kì 1 Tiếng Việt lớp 1 (Qbooks) của khu /thi-lop-1
+    // Bản in 20 đề Kiểm tra cuối kì 1 Tiếng Việt lớp 1 của khu /thi-lop-1 (nội dung tự soạn từ 2026-12-01)
     slug: 'de-tieng-viet-cuoi-ki-1-lop-1',
     codePrefix: 'DLTVCK1L1',
     kind: 'thi-lop-1',
     title: 'Bộ 20 đề kiểm tra cuối kì 1 Tiếng Việt lớp 1',
-    subtitle: '20 đề kiểm tra cuối kì 1 môn Tiếng Việt lớp 1: đọc thành tiếng, chính tả, đọc hiểu, bài tập — in A4 có tranh, kèm đáp án',
+    subtitle: '20 đề kiểm tra cuối kì 1 môn Tiếng Việt lớp 1: đọc thành tiếng, chính tả, đọc hiểu, nối câu, chọn tiếng viết đúng — in A4, kèm đáp án',
     price: 29000,
     oldPrice: 199000,
     emoji: '🏁',
     bullets: [
       '20 đề Kiểm tra cuối kì 1 môn Tiếng Việt (Đề 1 → Đề 20)',
-      'Đủ phần: đọc thành tiếng, chính tả, đọc hiểu, điền âm – vần, nối, xếp câu',
-      'Có tranh minh hoạ, ô li để bé viết chính tả',
+      'Đủ phần: đọc thành tiếng, chính tả, đọc hiểu, nối câu, chọn tiếng viết đúng / chọn từ điền',
+      'Có ô li để bé viết chính tả',
       'Phần đáp án ở cuối bộ, in bao nhiêu lần cũng được trong 12 tháng',
     ],
     grade: 1,

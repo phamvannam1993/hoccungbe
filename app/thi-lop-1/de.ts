@@ -4,6 +4,7 @@ import { DE_TOAN_THEM } from './de-toan-them';
 import { DE_TV } from './de-tv';
 import { DE_TV_CK1_A } from './de-tv-ck1-a';
 import { DE_TV_CK1_B } from './de-tv-ck1-b';
+import { DE_TV_CK1_LUYEN } from './de-tv-ck1-luyen';
 import { DE_TV_HK1 } from './de-tv-hk1';
 import { compile, type Phieu } from './kieu';
 
@@ -11,7 +12,7 @@ import { compile, type Phieu } from './kieu';
 const soDe = (slug: string) => Number(/giua-ki-1-de-(\d+)$/.exec(slug)?.[1] ?? 999);
 export const THI_LOP_1: Phieu[] = [...DE_TOAN, ...DE_TOAN_THEM]
   .sort((a, b) => soDe(a.slug) - soDe(b.slug))
-  .concat(DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B)
+  .concat(DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B, DE_TV_CK1_LUYEN)
   .map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_1.find((e) => e.slug === slug) ?? null;
@@ -21,9 +22,11 @@ export const giuaKi = (p: Phieu) => /^toan-giua-ki-1-de-\d+$/.test(p.slug);
 /** Bộ đề Tiếng Việt riêng (gói in riêng) — không lẫn vào phiếu ôn tập / chính tả. */
 const tvHk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-hk1-');
 const tvCk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-cuoi-ki-1-');
+/** Bộ đề luyện cuối kì 1 tự soạn — miễn phí, không thuộc gói in nào. */
+const tvLuyen = (p: Phieu) => p.slug.startsWith('tieng-viet-luyen-cuoi-ki-1-');
 export const TO_THEO_GOI: Record<string, Phieu[]> = {
   'thi-giua-ki-1-lop-1': THI_LOP_1.filter(giuaKi),
-  'on-thi-hoc-ki-1-lop-1': THI_LOP_1.filter((p) => !giuaKi(p) && !tvHk1(p) && !tvCk1(p)),
+  'on-thi-hoc-ki-1-lop-1': THI_LOP_1.filter((p) => !giuaKi(p) && !tvHk1(p) && !tvCk1(p) && !tvLuyen(p)),
   'de-tieng-viet-hk1-lop-1': THI_LOP_1.filter(tvHk1),
   'de-tieng-viet-cuoi-ki-1-lop-1': THI_LOP_1.filter(tvCk1),
 };
@@ -47,21 +50,28 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     key: 'tieng-viet-hk1',
     title: 'Tiếng Việt – Kiểm tra học kì 1 (23 đề)',
     icon: '📝',
-    desc: 'Đọc hiểu, điền âm – vần, nối câu, viết từ theo tranh; phần đọc thành tiếng và chính tả để người lớn chấm.',
+    desc: 'Đọc các từ và đoạn văn, đọc hiểu (khoanh ý đúng, nối câu), điền âm – vần theo tranh, nối từ với tranh, chọn tiếng viết đúng; phần đọc thành tiếng và tập chép để người lớn chấm.',
     items: THI_LOP_1.filter((e) => e.slug.startsWith('tieng-viet-hk1-')),
   },
   {
     key: 'tieng-viet-cuoi-ki-1',
     title: 'Tiếng Việt – Kiểm tra cuối kì 1 (20 đề)',
     icon: '🏁',
-    desc: 'Đọc hiểu đoạn văn, điền c/k, g/gh, ng/ngh và vần, nối từ với tranh, sắp xếp từ thành câu; phần đọc thành tiếng và chính tả để người lớn chấm.',
+    desc: 'Đọc thành tiếng, viết chính tả, đọc hiểu đoạn văn, nối câu, chọn tiếng viết đúng hoặc chọn từ điền chỗ trống; phần đọc thành tiếng và chính tả để người lớn chấm.',
     items: THI_LOP_1.filter(tvCk1),
+  },
+  {
+    key: 'tieng-viet-luyen-cuoi-ki-1',
+    title: 'Tiếng Việt – Đề luyện cuối kì 1 (12 đề mới)',
+    icon: '✏️',
+    desc: 'Bài đọc, đọc hiểu, nối câu và chọn tiếng viết đúng hoàn toàn mới để bé luyện thêm trước kì thi; phần đọc thành tiếng và chính tả để người lớn chấm.',
+    items: THI_LOP_1.filter(tvLuyen),
   },
   {
     key: 'tieng-viet',
     title: 'Tiếng Việt – Chính tả & Ôn giữa kì 1',
     icon: '📖',
-    desc: 'Phân biệt g/gh, x/s, ua/ưa, ch/tr, nối từ với tranh và đọc hiểu.',
-    items: THI_LOP_1.filter((e) => e.mon === 'tieng-viet' && !tvHk1(e) && !tvCk1(e)),
+    desc: 'Phân biệt g/gh, ng/ngh, c/k theo tranh, điền âm – vần, chọn tiếng viết đúng và phiếu ôn giữa kì 1.',
+    items: THI_LOP_1.filter((e) => e.mon === 'tieng-viet' && !tvHk1(e) && !tvCk1(e) && !tvLuyen(e)),
   },
 ];

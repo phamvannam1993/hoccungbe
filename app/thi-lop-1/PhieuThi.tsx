@@ -1,15 +1,15 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
-// Tờ đề /thi-lop-1 vẽ lại đúng như bản giấy (TOÁN - TV 1_1.pdf): đầu đề, ô Điểm, "I. Trắc nghiệm",
+// Tờ đề /thi-lop-1 trình bày theo kiểu tờ đề giấy lớp 1: đầu đề, ô Điểm, "I. Trắc nghiệm",
 // bảng tính, hàng ô, sơ đồ tách – gộp, nối bằng đường kẻ, ô viết phép tính dưới tranh…
 // Bé điền thẳng vào tờ đề; Nộp bài → tô xanh/đỏ từng ô, hiện đáp án đúng và điểm trong ô "Điểm".
 
 import { createContext, useCallback, useContext, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { dungO, type Bai, type Blank, type Block, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
+import { dungO, type Bai, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
-const IMG = (n: string) => (n.startsWith('/') ? `${n}.webp` : `/thi-lop-1/${n}.webp`);
+const IMG = (n: string) => (n.startsWith('data:') ? n : n.startsWith('/') ? `${n}.webp` : `/thi-lop-1/${n}.webp`);
 
 type Ctx = {
   blanks: Record<string, Blank>;
@@ -128,7 +128,17 @@ function T({ tpl, bare }: { tpl: Tpl; bare?: boolean }) {
 /** Ô chỉ có một chỗ trống (để vẽ khung ngoài) */
 const chiMotO = (t: Tpl) => t.length === 1 && typeof t[0] !== 'string';
 
-/* ─────────── Tranh ghép từ hình đơn ─────────── */
+/* ─────────── Tranh ghép từ hình emoji ─────────── */
+
+/** Một hình emoji co giãn theo ô (SVG text: tự co khi ô hẹp, in ra vẫn đủ màu). */
+function Emoji({ e, gach }: { e: string; gach?: boolean }) {
+  return (
+    <svg viewBox="0 0 10 10" className="h-full w-full" aria-hidden>
+      <text x="5" y="5.4" fontSize="7.6" textAnchor="middle" dominantBaseline="middle">{e}</text>
+      {gach ? <path d="M1 1L9 9M9 1L1 9" stroke="#222" strokeWidth="0.7" /> : null}
+    </svg>
+  );
+}
 
 /** n hình xếp như trên giấy: ≤4 một hàng, nhiều hơn chia hai hàng (5 → 3 + 2, 8 → 4 + 4). */
 function HinhDon({ g, size = '2.4em' }: { g: Nhom; size?: string }) {
@@ -136,18 +146,86 @@ function HinhDon({ g, size = '2.4em' }: { g: Nhom; size?: string }) {
   return (
     // Mỗi hình tối đa `size`, ô hẹp thì tự co để không tràn khung
     <div className="grid w-full justify-center justify-items-center gap-1" style={{ gridTemplateColumns: `repeat(${perRow}, minmax(0, ${size}))` }}>
-      {Array.from({ length: g.n }, (_, i) => {
-        const gach = g.gach && i >= g.n - g.gach;
-        return (
-          <span key={i} className="relative aspect-square w-full">
-            <img src={IMG(`i-${gach && g.icon === 'tao' ? 'taox' : g.icon}`)} alt="" className="h-full w-full object-contain" />
-            {gach && g.icon !== 'tao' ? (
-              <svg viewBox="0 0 10 10" className="absolute inset-0 h-full w-full"><path d="M1 1L9 9M9 1L1 9" stroke="#222" strokeWidth="0.7" /></svg>
-            ) : null}
-          </span>
-        );
-      })}
+      {Array.from({ length: g.n }, (_, i) => (
+        <span key={i} className="relative aspect-square w-full">
+          <Emoji e={g.icon} gach={!!g.gach && i >= g.n - g.gach} />
+        </span>
+      ))}
     </div>
+  );
+}
+
+/* ─────────── Hình học tự vẽ ─────────── */
+
+const MAU_HINH: Record<HinhKind, string> = { tron: '#fde68a', vuong: '#bfdbfe', tamgiac: '#fecaca', chunhat: '#bbf7d0', lapphuong: '#ddd6fe', hop: '#fed7aa' };
+
+/** Một hình trong ô 50×50, biến thể `v` (0…2) đổi cỡ / hướng cho đỡ đơn điệu nhưng không lẫn loại. */
+function VeHinh({ kind, v, x, y }: { kind: HinhKind; v: number; x: number; y: number }) {
+  const f = MAU_HINH[kind];
+  const st = { fill: f, stroke: '#333', strokeWidth: 1.6, strokeLinejoin: 'round' as const };
+  const cx = x + 25;
+  const cy = y + 25;
+  switch (kind) {
+    case 'tron': {
+      const r = [17, 14, 19][v];
+      return <circle cx={cx} cy={cy} r={r} {...st} />;
+    }
+    case 'vuong': {
+      const a = [32, 26, 36][v];
+      return <rect x={cx - a / 2} y={cy - a / 2} width={a} height={a} {...st} />;
+    }
+    case 'chunhat': {
+      const [w, h] = [[42, 22], [24, 40], [38, 18]][v];
+      return <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} {...st} />;
+    }
+    case 'tamgiac': {
+      const pts = [
+        [[cx, cy - 18], [cx + 19, cy + 15], [cx - 19, cy + 15]],
+        [[cx - 18, cy - 15], [cx + 18, cy - 15], [cx, cy + 17]],
+        [[cx - 16, cy - 17], [cx - 16, cy + 16], [cx + 18, cy + 16]],
+      ][v];
+      return <polygon points={pts.map((p) => p.join(',')).join(' ')} {...st} />;
+    }
+    case 'lapphuong':
+    case 'hop': {
+      // Mặt trước + mặt trên + mặt bên (nhìn chéo)
+      const [w, h, d] = kind === 'lapphuong' ? [26, 26, 10] : [[36, 18, 9], [20, 34, 8], [34, 22, 9]][v];
+      const x0 = cx - (w + d) / 2;
+      const y0 = cy - (h - d) / 2;
+      return (
+        <g {...st}>
+          <polygon points={`${x0},${y0} ${x0 + d},${y0 - d} ${x0 + w + d},${y0 - d} ${x0 + w},${y0}`} fill="#fff" />
+          <polygon points={`${x0 + w},${y0} ${x0 + w + d},${y0 - d} ${x0 + w + d},${y0 + h - d} ${x0 + w},${y0 + h}`} fill="#e5e7eb" />
+          <rect x={x0} y={y0} width={w} height={h} />
+        </g>
+      );
+    }
+  }
+}
+
+/** Danh sách hình đã xáo theo `seed` (hàm thuần, ngoài component để không đổi biến trong lúc render) */
+function xaoHinh(b: Extract<Block, { t: 'hinh' }>) {
+  const ds = b.items.flatMap((it) => Array.from({ length: it.n }, () => it.kind));
+  let a = (b.seed ?? 7) >>> 0;
+  const r = () => ((a = (Math.imul(a, 1103515245) + 12345) >>> 0) >>> 8) / 16777216;
+  for (let i = ds.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [ds[i], ds[j]] = [ds[j], ds[i]];
+  }
+  return ds.map((k) => ({ k, v: Math.floor(r() * 3) }));
+}
+
+/** Đếm hình: đúng `n` hình mỗi loại, vẽ rời nhau trên lưới, thứ tự xáo theo `seed` (cố định khi tải lại). */
+function HinhVe({ b }: { b: Extract<Block, { t: 'hinh' }> }) {
+  const ds = xaoHinh(b);
+  const cot = ds.length <= 4 ? ds.length : Math.min(6, Math.ceil(ds.length / 2));
+  const hang = Math.ceil(ds.length / cot);
+  return (
+    <svg viewBox={`0 0 ${cot * 50} ${hang * 50}`} className="mx-auto block py-1" style={{ width: '100%', maxWidth: `${b.w ?? cot * 42}px` }} role="img" aria-label="Hình để đếm">
+      {ds.map(({ k, v }, i) => (
+        <VeHinh key={i} kind={k} v={v} x={(i % cot) * 50} y={Math.floor(i / cot) * 50} />
+      ))}
+    </svg>
   );
 }
 
@@ -459,6 +537,12 @@ function Eq({ b }: { b: Extract<Block, { t: 'eq' }> }) {
 
 function ItemView({ it, shape }: { it: Item; shape?: string }) {
   if (it.img) return <img src={IMG(it.img)} alt="" className="h-16 w-20 object-contain sm:h-20 sm:w-24" />;
+  if (it.emoji)
+    return (
+      <span className="block h-16 w-20 sm:h-20 sm:w-24" role="img" aria-label={it.text ?? ''}>
+        <Emoji e={it.emoji} />
+      </span>
+    );
   const st: Record<string, CSSProperties> = {
     box: { border: '1.5px solid #333', borderRadius: 8, padding: '0.25em 0.8em', background: '#fff' },
     worm: { border: '2px solid #65a30d', borderRadius: 999, padding: '0.2em 0.7em', background: '#ecfccb' },
@@ -469,7 +553,13 @@ function ItemView({ it, shape }: { it: Item; shape?: string }) {
     fish: { borderRadius: '1em 40% 40% 1em', padding: '0.25em 0.9em', background: '#fde68a', border: '2px solid #d97706' },
     word: { border: '1.5px solid #333', borderRadius: 999, padding: '0.2em 1.1em', background: '#fff' },
   };
-  return <span style={st[shape ?? 'box'] ?? st.box} className="whitespace-nowrap font-semibold">{it.text}</span>;
+  // ô tròn / quả táo chứa 1 chữ, 1 số: giữ 1 dòng; ô chữ khác tự xuống dòng khi câu dài (trước 2026-12-01 bị tràn khỏi tờ đề)
+  const motDong = shape === 'circle' || shape === 'apple';
+  return (
+    <span style={st[shape ?? 'box'] ?? st.box} className={motDong ? 'whitespace-nowrap font-semibold' : 'inline-block max-w-full text-center font-semibold leading-snug [overflow-wrap:anywhere]'}>
+      {it.text}
+    </span>
+  );
 }
 
 /**
@@ -481,6 +571,7 @@ function Match({ b }: { b: Extract<Block, { t: 'match' }> }) {
   const { ans, set, nop, blanks, mode } = useC();
   const [chon, setChon] = useState<number | null>(null);
   const cot = b.layout === 'cols';
+  const dai = [...b.top, ...b.bottom].some((it) => (it.text?.length ?? 0) > 18);
   const nT = b.top.length;
   const nB = b.bottom.length;
   const tam = (i: number, n: number) => ((i + 0.5) / n) * 100;
@@ -534,14 +625,14 @@ function Match({ b }: { b: Extract<Block, { t: 'match' }> }) {
     <div className="py-1">
       {!nop && mode === 'lam' ? <p className="mb-2 text-xs italic text-slate-500">Bấm một ô rồi bấm ô cần nối với nó.</p> : null}
       {cot ? (
-        // Hai cột cùng chiều cao, mỗi cột chia đều theo số ô
-        <div className="mx-auto grid max-w-md grid-cols-[1fr_4rem_1fr] sm:grid-cols-[1fr_7rem_1fr]">
-          <div className="grid" style={{ gridTemplateRows: `repeat(${nT}, minmax(4.5rem, 1fr))` }}>
-            {b.top.map((it, i) => <div key={i} className="flex items-center justify-end">{o(it, i, true, b.topShape)}</div>)}
+        // Hai cột cùng chiều cao, mỗi cột chia đều theo số ô; có câu dài thì khung rộng hơn, cột được co (min-w-0) để chữ xuống dòng
+        <div className={`mx-auto grid ${dai ? 'max-w-2xl' : 'max-w-md'} grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_6rem_minmax(0,1fr)]`}>
+          <div className="grid min-w-0" style={{ gridTemplateRows: `repeat(${nT}, minmax(4.5rem, 1fr))` }}>
+            {b.top.map((it, i) => <div key={i} className="flex min-w-0 items-center justify-end">{o(it, i, true, b.topShape)}</div>)}
           </div>
           {svg}
-          <div className="grid" style={{ gridTemplateRows: `repeat(${nB}, 1fr)` }}>
-            {b.bottom.map((it, i) => <div key={i} className="flex items-center justify-start">{o(it, i, false, b.bottomShape)}</div>)}
+          <div className="grid min-w-0" style={{ gridTemplateRows: `repeat(${nB}, 1fr)` }}>
+            {b.bottom.map((it, i) => <div key={i} className="flex min-w-0 items-center justify-start">{o(it, i, false, b.bottomShape)}</div>)}
           </div>
         </div>
       ) : (
@@ -580,7 +671,13 @@ function Cards({ b }: { b: Extract<Block, { t: 'cards' }> }) {
     <div className="grid gap-2 py-1 sm:gap-3" style={{ gridTemplateColumns: b.cols > 4 ? 'repeat(auto-fill, minmax(5.4rem, 1fr))' : `repeat(${b.cols}, minmax(0, 1fr))` }}>
       {b.items.map((it, i) => (
         <div key={i} className={`flex flex-col items-center ${b.numbered ? 'rounded-xl border border-slate-200 bg-white p-1 shadow-sm' : ''}`}>
-          <img src={IMG(it.img)} alt="" className="aspect-square w-full object-contain" />
+          {it.img ? (
+            <img src={IMG(it.img)} alt="" className="aspect-square w-full object-contain" />
+          ) : it.emoji ? (
+            <span className="block aspect-square w-full max-w-[6rem]">
+              <Emoji e={it.emoji} />
+            </span>
+          ) : null}
           <div className="whitespace-nowrap pt-1 text-center text-[0.95em] leading-snug">
             <T tpl={it.word} />
           </div>
@@ -622,6 +719,8 @@ function BlockView({ b }: { b: Block }) {
       return <Cards b={b} />;
     case 'gach':
       return <Gach b={b} />;
+    case 'hinh':
+      return <HinhVe b={b} />;
     case 'nhom':
       return (
         <div className="flex justify-center py-1">

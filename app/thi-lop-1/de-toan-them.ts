@@ -1,13 +1,14 @@
-// 22 đề Kiểm tra giữa kì 1 – Toán lớp 1 soạn thêm cho đủ Đề 1 → Đề 30, theo đúng 4 mẫu trình bày của bộ
-// đề giấy (Đề 1/4/23 · Đề 13/28 · Đề 19/21 · Đề 10). Số liệu sinh theo số đề (cố định, tải lại không đổi),
-// chỉ trong phạm vi 10 của học kì 1; đáp án tính bằng giai.ts. Tranh ghép từ hình đơn cắt ở bản scan.
+// 22 đề Kiểm tra giữa kì 1 – Toán lớp 1 tự soạn cho đủ Đề 1 → Đề 30, theo 4 mẫu trình bày quen thuộc của đề
+// giữa kì lớp 1. Nội dung tự sinh: số liệu sinh theo số đề (cố định, tải lại không đổi), chỉ trong phạm vi 10
+// của học kì 1; đáp án tính bằng giai.ts. Tranh là emoji tự ghép (không dùng ảnh cắt từ tài liệu nào).
+// Các hàm sinh ở đây cũng được de-toan.ts dùng lại.
 
 import { calc, chuoi, cmp, dau, day, dot, ds, hoPhepTinh, ineq, kq, o, tachGop } from './giai';
 import type { Nhom, RawBai, RawBlock, RawPhieu } from './kieu';
 
 /* ─────────── Ngẫu nhiên có hạt giống ─────────── */
 
-function rngOf(seed: number) {
+export function rngOf(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -17,10 +18,10 @@ function rngOf(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-type R = () => number;
-const int = (r: R, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
-const pick = <T,>(r: R, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
-const tron = <T,>(r: R, xs: readonly T[]) => {
+export type R = () => number;
+export const int = (r: R, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
+export const pick = <T,>(r: R, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
+export const tron = <T,>(r: R, xs: readonly T[]) => {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));
@@ -28,14 +29,14 @@ const tron = <T,>(r: R, xs: readonly T[]) => {
   }
   return a;
 };
-const khacNhau = (r: R, k: number, lo: number, hi: number) => tron(r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)).slice(0, k);
+export const khacNhau = (r: R, k: number, lo: number, hi: number) => tron(r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)).slice(0, k);
 
 /* ─────────── Mẩu bài dùng chung ─────────── */
 
-const xep = (nums: number[], giam = false) => [...nums].sort((a, b) => (giam ? b - a : a - b)).map(dot).join(', ');
+export const xep = (nums: number[], giam = false) => [...nums].sort((a, b) => (giam ? b - a : a - b)).map(dot).join(', ');
 
 /** Phép cộng/trừ ngẫu nhiên trong phạm vi 10: "a + b" hoặc "a - b". */
-function bieuThuc(r: R, cong = r() < 0.5) {
+export function bieuThuc(r: R, cong = r() < 0.5) {
   if (cong) {
     const a = int(r, 0, 9);
     return `${a} + ${int(r, 0, 10 - a)}`;
@@ -43,7 +44,7 @@ function bieuThuc(r: R, cong = r() < 0.5) {
   const a = int(r, 1, 10);
   return `${a} - ${int(r, 0, a)}`;
 }
-function haiPhep(r: R) {
+export function haiPhep(r: R) {
   for (;;) {
     const s = `${bieuThuc(r)} ${pick(r, ['+', '-'])} ${int(r, 0, 5)}`;
     try {
@@ -55,7 +56,7 @@ function haiPhep(r: R) {
 }
 
 /** Dãy 5 ô cách đều như Bài 3 Đề 1: "0 _ _ 3 _" / "_ 6 _ _ 9". */
-function day5(r: R) {
+export function day5(r: R) {
   const tang = r() < 0.5;
   const dau0 = tang ? int(r, 0, 6) : int(r, 4, 10);
   const vals = Array.from({ length: 5 }, (_, i) => (tang ? dau0 + i : dau0 - i));
@@ -64,7 +65,7 @@ function day5(r: R) {
 }
 
 /** Dãy 10 ô như Bài 7 Đề 13: 1 → 10 hoặc 10 → 1, giữ lại 4 số. */
-function day10(r: R) {
+export function day10(r: R) {
   const tang = r() < 0.5;
   const vals = Array.from({ length: 10 }, (_, i) => (tang ? i + 1 : 10 - i));
   const giu = pick(r, [[0, 3, 6, 9], [0, 2, 5, 8], [1, 4, 7, 9]]);
@@ -72,7 +73,7 @@ function day10(r: R) {
 }
 
 /** Tách – gộp: số trên 4–10, một ô cần điền (trên hoặc một nhánh). */
-function tg(r: R) {
+export function tg(r: R) {
   const top = int(r, 4, 10);
   const a = int(r, 1, top - 1);
   const kieu = int(r, 0, 2);
@@ -81,16 +82,17 @@ function tg(r: R) {
 
 const TEN = ['An', 'Bình', 'Lan', 'Mai', 'Nam', 'Hoa', 'Minh', 'Linh'];
 const DO_VAT: { ten: string; icon: string }[] = [
-  { ten: 'quả táo', icon: 'tao' },
-  { ten: 'quả lê', icon: 'lev' },
-  { ten: 'quả chuối', icon: 'chuoi' },
-  { ten: 'cái bánh', icon: 'banh1' },
-  { ten: 'quả dâu', icon: 'dau' },
+  { ten: 'quả táo', icon: '🍎' },
+  { ten: 'quả lê', icon: '🍐' },
+  { ten: 'quả chuối', icon: '🍌' },
+  { ten: 'cái bánh', icon: '🍰' },
+  { ten: 'quả dâu', icon: '🍓' },
 ];
-const MAU_DEM = ['dau', 'catim', 'cachua', 'le', 'banh1', 'banh2', 'banh3', 'banh4', 'chuoi', 'tao', 'lev', 'hoa'];
+/** Hình emoji để đếm / viết phép tính theo tranh (12 hình — đổi số lượng sẽ đổi số liệu các đề). */
+export const MAU_DEM = ['🍓', '🐟', '🐤', '🍐', '🍰', '⭐', '🎈', '🚗', '🍌', '🍎', '✏️', '🌸'];
 
 /** Bài toán có lời văn kèm tranh (Bài 6 Đề 1 / Đề 10). */
-function loiVan(r: R): RawBlock[] {
+export function loiVan(r: R): RawBlock[] {
   const [ten, ten2] = tron(r, TEN);
   const dv = pick(r, DO_VAT);
   if (r() < 0.5) {
@@ -118,7 +120,7 @@ function loiVan(r: R): RawBlock[] {
 }
 
 /** Bài viết phép tính theo tranh: hai nhóm cộng, hoặc một hàng có hình bị gạch (trừ). */
-function eqTranh(r: R, icon: string) {
+export function eqTranh(r: R, icon: string) {
   if (r() < 0.6) {
     const a = int(r, 1, 6);
     const b = int(r, 1, 10 - a);
@@ -130,20 +132,20 @@ function eqTranh(r: R, icon: string) {
 }
 
 /** "Số nào lớn/bé nhất?" — 4 số khác nhau. */
-function mcCucTri(r: R, q: string, lon: boolean): RawBlock {
+export function mcCucTri(r: R, q: string, lon: boolean): RawBlock {
   const opts = khacNhau(r, 4, 0, 10);
   const ans = lon ? Math.max(...opts) : Math.min(...opts);
   return { t: 'mc', q, opts: opts.map(String), ans: String(ans) };
 }
 
 /** Câu trắc nghiệm có đúng một lựa chọn đúng: đáp án + 3 nhiễu khác nhau. */
-function mcSo(r: R, ans: number, lo = 0, hi = 10, nhieu?: number[]) {
+export function mcSo(r: R, ans: number, lo = 0, hi = 10, nhieu?: number[]) {
   const pool = (nhieu ?? Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)).filter((x) => x !== ans);
   const opts = tron(r, [ans, ...tron(r, pool).slice(0, 3)]);
   return { opts: opts.map(String), ans: String(ans) };
 }
 
-const dauSoSanh = (a: number, b: number) => (a === b ? '=' : a < b ? '<' : '>');
+export const dauSoSanh = (a: number, b: number) => (a === b ? '=' : a < b ? '<' : '>');
 
 /* ─────────── 4 mẫu đề ─────────── */
 
@@ -275,12 +277,12 @@ function mauC(n: number, r: R): RawPhieu {
     const b = cong ? int(r, 1, 10 - a) : int(r, 1, a - 1);
     return `${a} ? ${b} = ${cong ? a + b : a - b}`;
   });
-  const [i1, i2] = tron(r, MAU_DEM.filter((i) => i !== 'hoa')).slice(0, 2);
+  const [i1, i2] = tron(r, MAU_DEM.filter((i) => i !== '🌸')).slice(0, 2);
   return {
     ...meta(n, { 0: 'I. Trắc nghiệm', 4: 'II. Tự luận' }),
     description: 'Đếm hình, tính giá trị biểu thức, so sánh, đúng – sai, điền dấu + / − và viết phép tính theo tranh.',
     bai: [
-      { title: 'Bài 1: Đếm và điền số tương ứng vào ô trống', blocks: [{ t: 'pics', framed: true, items: hoa.map((k) => ({ nhom: { icon: 'hoa', n: k }, cell: o(k) })) }] },
+      { title: 'Bài 1: Đếm và điền số tương ứng vào ô trống', blocks: [{ t: 'pics', framed: true, items: hoa.map((k) => ({ nhom: { icon: '🌸', n: k }, cell: o(k) })) }] },
       { title: `Bài 2: Kết quả của phép tính ${bt} = ........ là:`, blocks: [{ t: 'mc', ...mcSo(r, v, Math.max(0, v - 4), Math.min(10, v + 4)) }] },
       { title: `Bài 3: Điền dấu thích hợp vào chỗ trống: ${x} .............. ${y}`, blocks: [{ t: 'mc', opts: ['>', '<', '='], ans: dauSoSanh(kq(x), kq(y)), cols: 3 }] },
       truoc && so > 0

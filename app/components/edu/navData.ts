@@ -147,7 +147,11 @@ export const NAV_MENU: NavItem[] = [
 // Menu tài khoản: việc của bé + góc phụ huynh (trước đây chiếm chỗ trên thanh menu).
 export const ACCOUNT_LINKS = [
   { href: '/hoc-hom-nay', label: 'Học hôm nay', emoji: '📅' },
+  { href: '/lang-cua-be', label: 'Làng của bé', emoji: '🏡' },
   { href: '/bo-suu-tap', label: 'Bộ sưu tập', emoji: '⭐' },
+  { href: '/cham-doc', label: 'Đọc to cho Hổ Con chấm', emoji: '🎤' },
+  { href: '/gia-su', label: 'Gia sư Hổ Con', emoji: '🐯' },
+  { href: '/on-thi', label: 'Ôn thi theo vòng', emoji: '🏁' },
   { href: '/on-tap-cau-sai', label: 'Ôn câu sai', emoji: '🔁' },
   { href: '/ho-so-be', label: 'Hồ sơ bé', emoji: '👶' },
   { href: '/chung-nhan', label: 'Chứng nhận', emoji: '🏆' },
@@ -155,6 +159,8 @@ export const ACCOUNT_LINKS = [
 
 /** Góc phụ huynh — menu tài khoản, trang Menu điện thoại và chân trang. */
 export const PARENT_LINKS = [
+  { href: '/gia-dinh', label: 'Gia đình (giờ học, giao bài, quà)', emoji: '👨‍👩‍👧' },
+  { href: '/choi-cung-con', label: '5 phút chơi cùng con', emoji: '🧩' },
   { href: '/bao-cao', label: 'Báo cáo tuần', emoji: '📊' },
   { href: '/dashboard', label: 'Bảng theo dõi', emoji: '📋' },
   { href: '/tien-do', label: 'Tiến độ học tập', emoji: '📈' },

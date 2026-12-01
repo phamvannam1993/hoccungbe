@@ -3,6 +3,9 @@ const VERSION = 'bhh-v2';
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 const OFFLINE_URL = '/offline';
+// Dữ liệu bài học từ máy chủ API (khác origin) — giữ để "Tải bài tuần" học được khi mất mạng.
+const API_CACHE = 'api-bai-hoc';
+const API_LUU = /\/api\/(lessons|quizzes|courses)(\/|\?|$)/;
 
 const PRECACHE = [OFFLINE_URL, '/manifest.webmanifest', '/icon-192x192.png', '/icon-512x512.png'];
 
@@ -20,7 +23,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== STATIC_CACHE && k !== PAGE_CACHE)
+            .filter((k) => k !== STATIC_CACHE && k !== PAGE_CACHE && k !== API_CACHE)
             .map((k) => caches.delete(k)),
         ),
       )
@@ -33,6 +36,21 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  // API bài học/câu hỏi: network-first, mất mạng thì dùng bản đã lưu.
+  if (API_LUU.test(url.pathname + url.search)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(API_CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.open(API_CACHE).then((c) => c.match(req)).then((r) => r || Response.error())),
+    );
+    return;
+  }
   // Chỉ xử lý cùng origin; bỏ qua API (behayhoc.com/api…) để luôn lấy dữ liệu mới.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;

@@ -55,6 +55,7 @@ function write(store: Record<string, Record<string, string[]>>) {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(KEY, JSON.stringify(store));
+    window.dispatchEvent(new CustomEvent('bhh:stars'));
   } catch {
     /* ignore */
   }
@@ -84,4 +85,15 @@ export function claimQuest(childId: number, quest: Quest, s: WeekStats): number 
   write(store);
   addStars(childId, quest.reward);
   return quest.reward;
+}
+
+/** Mọi tuần đã nhận của bé (để đồng bộ máy chủ). */
+export function getAllClaimed(childId: number): Record<string, string[]> {
+  return read()[String(childId)] || {};
+}
+
+export function setAllClaimed(childId: number, claimed: Record<string, string[]>) {
+  const store = read();
+  store[String(childId)] = claimed;
+  write(store);
 }

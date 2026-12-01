@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { listChildren, childStats, childStreak, childHistory, childMastery, dailyPlan, getPlacementLocal, getCurrentChildId, gradeLabel, lessonHref, type Child, type Stats, type Streak, type HistoryItem, type Mastery, type PlanTask, type PlanKind, type PlacementResult } from '../lib/childData';
 import KidIcon, { ChildAvatar } from '../components/edu/KidIcon';
+import TuanTrenLop from '../components/gia-dinh/TuanTrenLop';
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 function ymd(d: Date) {
@@ -81,6 +82,7 @@ export default function HocHomNayClient() {
   const now = new Date();
   const todayStr = ymd(now);
   const todayHistory = history.filter((h) => ymd(new Date(h.createdAt)) === todayStr);
+  const daLamHomNay = useMemo(() => new Set(history.filter((h) => ymd(new Date(h.createdAt)) === ymd(new Date())).map((h) => h.lessonId)), [history]);
   const distinctSubjects = new Set(history.map((h) => h.courseType ?? 'other')).size;
   const curStreak = streak?.currentStreak ?? 0;
 
@@ -140,6 +142,8 @@ export default function HocHomNayClient() {
           </div>
         ) : (
           <>
+            {child && <TuanTrenLop child={child} daLamHomNay={daLamHomNay} />}
+
             {/* KPI — 4 thẻ riêng */}
             <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 lg:grid-cols-4 sm:gap-3">
               <Kpi icon="01_book_blue_circle" color="#2563eb" value={`${distinctSubjects}`} label="khóa học đang học" />

@@ -7,6 +7,7 @@ import BottomNav from './edu/BottomNav';
 import MobileMenu from './edu/MobileMenu';
 import Mascot from './edu/Mascot';
 import FloatingActions from './FloatingActions';
+import GiaDinhNen from './gia-dinh/GiaDinhNen';
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -55,6 +56,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <MobileMenu open={menuOpen} onClose={closeMenu} />
       {!isQuizPlay && <Mascot />}
       {!isQuizPlay && <FloatingActions />}
+      <GiaDinhNen />
     </>
   );
 }

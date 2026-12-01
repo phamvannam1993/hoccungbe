@@ -89,3 +89,9 @@ export function unlock(childId: number, item: Collectible): 'ok' | 'owned' | 'po
   write(store);
   return 'ok';
 }
+
+export function setOwned(childId: number, ids: string[]) {
+  const store = read();
+  store[String(childId)] = ids;
+  write(store);
+}

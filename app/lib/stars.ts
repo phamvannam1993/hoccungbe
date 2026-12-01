@@ -101,3 +101,10 @@ export function spendStars(childId: number, amount: number): boolean {
   write(store);
   return true;
 }
+
+/** Ghi đè trạng thái ví của một bé (dùng khi gộp với máy chủ — xem dongBoVi.ts). */
+export function setStarState(childId: number, s: StarState) {
+  const store = read();
+  store[String(childId)] = { balance: Math.max(0, s.balance), earned: s.earned, awarded: s.awarded };
+  write(store);
+}

@@ -920,6 +920,8 @@ export default function LessonDetailPage({
       {/* ── Video Banner ── */}
       {(() => {
         const embedUrl = lesson.videoUrl ? getYouTubeEmbedUrl(lesson.videoUrl) : null;
+        // 643/646 bài chưa có video: ô "Chưa có video bài giảng" chiếm nửa màn hình đầu → ẩn hẳn.
+        if (!embedUrl) return null;
         return (
           <>
             <div

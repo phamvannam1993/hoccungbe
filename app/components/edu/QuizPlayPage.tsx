@@ -259,6 +259,22 @@ const DIFF_COLOR: Record<string, string> = {
   hard: '#C4892A',
 };
 
+/**
+ * So đáp án ô điền: không phân biệt hoa/thường, gộp khoảng trắng, bỏ khoảng trắng giữa các chữ số
+ * ("2 000" = "2000", "Hà  Nội" = "hà nội"). Trước đây so chuỗi y hệt nên gõ "2000" bị chấm sai.
+ */
+function khopDien(nhap: unknown, dung: unknown): boolean {
+  const chuan = (x: unknown) =>
+    String(x ?? '')
+      .normalize('NFC')
+      .toLowerCase()
+      .replace(/[\s\u00a0\u202f]+/g, ' ')
+      .trim()
+      .replace(/(\d) (?=\d)/g, '$1');
+  const a = chuan(nhap);
+  return a !== '' && a === chuan(dung);
+}
+
 const DIFF_LABEL: Record<string, string> = {
   easy: 'Bài tập cơ bản',
   medium: 'Bài tập trung bình',
@@ -955,7 +971,7 @@ const FillBlank = memo(function FillBlank({ questionText, blanks, answers, check
                   const key = match ? match[1] : null;
                   const val = key ? (answers[key] ?? '') : '';
                   const correct = key ? correctMap[key] : '';
-                  const isOk = checked && key ? val.trim() === String(correct) : null;
+                  const isOk = checked && key ? khopDien(val, correct) : null;
                   const isActive = !checked && key && activeKey === key;
                   const txt = part.trim();
                   const cx = isReverse ? (totalW - EW - (i + 1) * W) : (EW + i * W);
@@ -1054,7 +1070,7 @@ const FillBlank = memo(function FillBlank({ questionText, blanks, answers, check
           {blanks.map((blank, idx) => {
             const val = answers[blank.key] ?? '';
             const correct = correctMap[blank.key];
-            const isOk = checked ? val.trim() === String(correct) : null;
+            const isOk = checked ? khopDien(val, correct) : null;
             return (
               <div key={blank.key} className="flex items-center gap-2">
                 <span className="text-sm text-gray-500">Ô {idx + 1}:</span>
@@ -1142,7 +1158,7 @@ const TableFill = memo(function TableFill({ options, answers, checked, correctMa
                     const cellKey = cell.slice(1);
                     const val = answers[cellKey] ?? '';
                     const correct = correctMap[cellKey];
-                    const isOk = checked ? val.trim() === String(correct) : null;
+                    const isOk = checked ? khopDien(val, correct) : null;
                     const isActive = !checked && activeKey === cellKey;
                     return (
                       <td key={ci} className="border-2 border-gray-300 p-1 text-center">
@@ -1858,7 +1874,7 @@ function Counting({ options, answers, checked, correctMap, correctKey, onChange 
             const count = Number(group.pair ?? 1);
             const val = answers[group.key] ?? '';
             const correct = correctMap[group.key];
-            const isOk = checked ? val.trim() === String(correct) : null;
+            const isOk = checked ? khopDien(val, correct) : null;
             const iconSize = count > 8 ? 'text-2xl' : count > 5 ? 'text-3xl' : 'text-4xl';
             return (
               <div key={group.key} className="flex flex-col items-center gap-2">
@@ -1913,7 +1929,7 @@ function Counting({ options, answers, checked, correctMap, correctKey, onChange 
 
   // Single-group mode: tap each icon to count, then enter total
   const inputVal = answers['total'] ?? '';
-  const isOk = checked ? (correctKey !== null && correctKey !== '' && inputVal.trim() === String(correctKey)) : null;
+  const isOk = checked ? (correctKey !== null && correctKey !== '' && khopDien(inputVal, correctKey)) : null;
 
   const toggleTap = (idx: number) => {
     if (checked) return;
@@ -2065,6 +2081,29 @@ export default function QuizPlayPage({
   const [soundOn, setSoundOn] = useState(true);
   // Đồng hồ đếm ngược: mỗi câu 1 phút; hết giờ tự động nộp bài.
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
+  // Đồng hồ đếm ngược: lớp 1–2 mặc định TẮT (dễ thành áp lực với trẻ nhỏ), lớp 3–5 bật.
+  // Bé/bố mẹ bật tắt được; máy nhớ lựa chọn ('bhh_dem_nguoc' = '1' | '0').
+  const [demNguocChon, setDemNguocChon] = useState<boolean | null>(null);
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem('bhh_dem_nguoc');
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (v === '1' || v === '0') setDemNguocChon(v === '1');
+    } catch {
+      /* bỏ qua */
+    }
+  }, []);
+  const lopBai = Number(/lớp\s*(\d)/i.exec(lesson?.course?.title ?? '')?.[1] ?? 0);
+  const demNguoc = demNguocChon ?? !(lopBai >= 1 && lopBai <= 2);
+  const doiDemNguoc = () => {
+    const moi = !demNguoc;
+    setDemNguocChon(moi);
+    try {
+      localStorage.setItem('bhh_dem_nguoc', moi ? '1' : '0');
+    } catch {
+      /* bỏ qua */
+    }
+  };
 
   // ─── Answer state for all types ───────────────────────────────────────────
   const [singleSel, setSingleSel] = useState<Record<number, string>>({});
@@ -2229,19 +2268,19 @@ export default function QuizPlayPage({
 
   // Đếm ngược mỗi giây khi đang làm bài (chưa nộp).
   useEffect(() => {
-    if (timeLeft == null || summary) return;
+    if (timeLeft == null || summary || !demNguoc) return;
     const id = setInterval(() => {
       setTimeLeft((v) => (v == null ? v : Math.max(0, v - 1)));
     }, 1000);
     return () => clearInterval(id);
-  }, [timeLeft == null, summary]);
+  }, [timeLeft == null, summary, demNguoc]);
 
   // Hết giờ → tự động nộp bài.
   useEffect(() => {
-    if (timeLeft === 0 && !summary && !attemptSubmittedRef.current) {
+    if (demNguoc && timeLeft === 0 && !summary && !attemptSubmittedRef.current) {
       submitAttempt();
     }
-  }, [timeLeft, summary, submitAttempt]);
+  }, [timeLeft, summary, submitAttempt, demNguoc]);
 
   // Fetch the current exercise (uses cache when available)
   useEffect(() => {
@@ -2435,11 +2474,11 @@ export default function QuizPlayPage({
         return options.every((o) => (matchMap[q.id] ?? {})[o.key] === correctMatchMap[o.key]);
       case 'fill_blank': {
         const ans = fillBlankAns[q.id] ?? {};
-        return Object.entries(correctMatchMap).every(([k, v]) => ans[k]?.trim() === String(v));
+        return Object.entries(correctMatchMap).every(([k, v]) => khopDien(ans[k], v));
       }
       case 'table_fill': {
         const ans = tableFillAns[q.id] ?? {};
-        return Object.entries(correctMatchMap).every(([k, v]) => ans[k]?.trim() === String(v));
+        return Object.entries(correctMatchMap).every(([k, v]) => khopDien(ans[k], v));
       }
       case 'number_line': {
         const sel = numberLineSel[q.id] ?? [];
@@ -2495,7 +2534,7 @@ export default function QuizPlayPage({
       case 'counting': {
         const ans = countingAns[q.id] ?? {};
         if (correctKey !== null && correctKey !== '') return !!(ans['total']?.trim()) && ans['total']?.trim() === correctKey;
-        return Object.entries(correctMatchMap).every(([k, v]) => ans[k]?.trim() === String(v));
+        return Object.entries(correctMatchMap).every(([k, v]) => khopDien(ans[k], v));
       }
       default:
         return false;
@@ -2626,7 +2665,7 @@ export default function QuizPlayPage({
       case 'matching': return opts2.every((o) => (matchMap[qz.id] ?? {})[o.key] === cm[o.key]);
       case 'fill_blank': case 'table_fill': case 'coloring': {
         const ans = qz.questionType === 'fill_blank' ? (fillBlankAns[qz.id] ?? {}) : qz.questionType === 'table_fill' ? (tableFillAns[qz.id] ?? {}) : (coloringMap[qz.id] ?? {});
-        return Object.entries(cm).every(([k, v]) => ans[k]?.trim() === String(v));
+        return Object.entries(cm).every(([k, v]) => khopDien(ans[k], v));
       }
       case 'number_line': {
         const sel = numberLineSel[qz.id] ?? [];
@@ -2654,7 +2693,7 @@ export default function QuizPlayPage({
         const ans = countingAns[qz.id] ?? {};
         const ck = typeof qz.correctAnswerJson === 'string' && qz.correctAnswerJson !== '' ? qz.correctAnswerJson : null;
         if (ck !== null) return !!(ans['total']?.trim()) && ans['total']?.trim() === ck;
-        return Object.entries(cm).every(([k, v]) => ans[k]?.trim() === String(v));
+        return Object.entries(cm).every(([k, v]) => khopDien(ans[k], v));
       }
       default: return false;
     }
@@ -2926,7 +2965,7 @@ export default function QuizPlayPage({
                             }
                             const bval = (fillBlankAns[q.id] ?? {})[bk] ?? '';
                             const correct2 = correctMatchMap[bk];
-                            const isOk2 = isChecked ? bval.trim() === String(correct2) : null;
+                            const isOk2 = isChecked ? khopDien(bval, correct2) : null;
                             const isActive2 = !isChecked && activeBlankKey?.qid === q.id && activeBlankKey.bkey === bk;
                             return (
                               <tr key={bk}>
@@ -2986,7 +3025,7 @@ export default function QuizPlayPage({
                         const bk = bm[1];
                         const bval = (fillBlankAns[q.id] ?? {})[bk] ?? '';
                         const correct2 = correctMatchMap[bk];
-                        const isOk2 = isChecked ? bval.trim() === String(correct2) : null;
+                        const isOk2 = isChecked ? khopDien(bval, correct2) : null;
                         const isActive2 = !isChecked && activeBlankKey?.qid === q.id && activeBlankKey.bkey === bk;
                         // Duplicate key: show as inline value badge instead of another input
                         if (renderedKeys2.has(bk)) {
@@ -3408,9 +3447,15 @@ export default function QuizPlayPage({
         {/* Right sidebar */}
         <div className="hidden md:flex flex-col w-36 gap-0 shrink-0 bg-white overflow-hidden shadow-md border-4 border-yellow-300" style={{ borderRadius: 24, boxShadow: '0 8px 24px rgba(255,217,61,0.3)' }}>
           {/* Countdown timer */}
-          {timeLeft != null && (
+          {!demNguoc && (
+            <button type="button" onClick={doiDemNguoc} className="border-b-2 border-yellow-100 px-2 py-3 text-center text-xs font-bold text-slate-500 hover:text-teal-700">
+              ⏱️ Không tính giờ
+              <span className="mt-0.5 block text-[10px] underline">Bật đồng hồ</span>
+            </button>
+          )}
+          {demNguoc && timeLeft != null && (
             <>
-              <div className="text-white text-center text-xs font-black py-2 kid-display" style={{ background: 'linear-gradient(135deg, #4ECDC4, #45b7aa)' }}>Thời gian còn lại</div>
+              <button type="button" onClick={doiDemNguoc} className="text-white text-center text-xs font-black py-2 kid-display" style={{ background: 'linear-gradient(135deg, #4ECDC4, #45b7aa)' }} title="Tắt đồng hồ">Thời gian còn lại ✕</button>
               <div className="flex items-center justify-center gap-1.5 py-3 border-b-2 border-yellow-100">
                 {/* eslint-disable-next-line @next/next/no-img-element -- icon tĩnh trong /public */}
                 <img src="/icons/icon_dong_ho_dem_nguoc.webp" alt="" className={`h-11 w-11 shrink-0 object-contain ${timeLeft <= 60 ? 'animate-pulse' : ''}`} draggable={false} />
@@ -3461,12 +3506,14 @@ export default function QuizPlayPage({
       {/* ── Thanh thời gian / câu hỏi / điểm / âm thanh — nằm DƯỚI thẻ câu hỏi (mobile) ── */}
       <div className="md:hidden mx-3 grid grid-cols-4 overflow-hidden rounded-2xl border border-slate-200 bg-white text-center shadow-sm">
         <div className="border-r border-slate-100 bg-teal-50/40 px-1 py-2">
-          <div className="text-[10px] font-black text-teal-600">Thời gian còn lại</div>
-          <div className={`mt-0.5 flex items-center justify-center gap-0.5 text-base font-black tabular-nums ${timeLeft != null && timeLeft <= 60 ? 'text-red-500 animate-pulse' : 'text-sky-600'}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- icon tĩnh trong /public */}
-            <img src="/icons/icon_dong_ho_dem_nguoc.webp" alt="" className="h-5 w-5 object-contain" draggable={false} />
-            {timeLeft != null ? fmtClock(timeLeft) : '--:--'}
-          </div>
+          <button type="button" onClick={doiDemNguoc} className="w-full" aria-label={demNguoc ? 'Tắt đồng hồ đếm ngược' : 'Bật đồng hồ đếm ngược'}>
+            <div className="text-[10px] font-black text-teal-600">{demNguoc ? 'Thời gian còn lại' : 'Không tính giờ'}</div>
+            <div className={`mt-0.5 flex items-center justify-center gap-0.5 text-base font-black tabular-nums ${demNguoc && timeLeft != null && timeLeft <= 60 ? 'text-red-500 animate-pulse' : 'text-sky-600'}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- icon tĩnh trong /public */}
+              <img src="/icons/icon_dong_ho_dem_nguoc.webp" alt="" className="h-5 w-5 object-contain" draggable={false} />
+              {demNguoc ? (timeLeft != null ? fmtClock(timeLeft) : '--:--') : <span className="text-[11px] underline">Bật</span>}
+            </div>
+          </button>
         </div>
         <div className="border-r border-slate-100 bg-sky-50/40 px-1 py-2">
           <div className="text-[10px] font-black text-sky-600">Câu hỏi số</div>

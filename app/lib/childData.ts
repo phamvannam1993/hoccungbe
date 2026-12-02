@@ -26,6 +26,7 @@ export type RecordInput = {
   exerciseNumber: number;
   difficultyLevel?: string;
   answers: AnswerInput[];
+  timeSpentSec?: number;
   // Thông tin phụ cho chế độ khách (để hiển thị & tính mastery theo môn).
   courseSlug?: string;
   courseTitle?: string;
@@ -209,6 +210,7 @@ export async function recordAttempt(dto: RecordInput) {
         exerciseNumber: dto.exerciseNumber,
         difficultyLevel: dto.difficultyLevel,
         answers: dto.answers,
+        timeSpentSec: dto.timeSpentSec,
       }),
     });
   }

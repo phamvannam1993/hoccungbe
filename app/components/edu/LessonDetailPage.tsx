@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '../../lib/api';
 import LessonQuizList from './LessonQuizList';
+import TheCoDay from '../gia-dinh/TheCoDay';
+import { inferSubject } from '../../lib/childData';
 
 // Chèn <meta name="robots" content="noindex,follow"> vào <head> khi mount, gỡ khi unmount.
 // Dùng cho trạng thái "không tìm thấy" ở client (HTTP 200) để Google không lập chỉ mục soft-404.
@@ -912,6 +914,8 @@ export default function LessonDetailPage({
           <p className="mt-2 text-sm text-gray-500">{lesson.detail.knowledge.summary}</p>
         )}
       </div>
+
+      <TheCoDay tenBai={lesson.title} mon={lesson.course ? inferSubject(lesson.course.slug, lesson.course.title) : null} />
 
       {/* ── Video Banner ── */}
       {(() => {

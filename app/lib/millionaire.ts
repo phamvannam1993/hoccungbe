@@ -50,8 +50,9 @@ export const MODES: { key: GameMode; label: string; desc: string; emoji: string 
   { key: 'boss', label: 'Thử thách Boss', desc: '10 câu khó liên tiếp', emoji: '👹' },
 ];
 
-export function getSession(grade: number, mode: GameMode) {
-  return apiFetch<GameSession>(`/millionaire/session?grade=${grade}&mode=${mode}`);
+/** `bai` = id các bài trên lớp tuần này → câu hỏi theo kỹ năng của các bài đó (thiếu thì bù câu chung). */
+export function getSession(grade: number, mode: GameMode, bai: number[] = []) {
+  return apiFetch<GameSession>(`/millionaire/session?grade=${grade}&mode=${mode}${bai.length ? `&bai=${bai.join(',')}` : ''}`);
 }
 
 export function checkAnswer(questionId: number, selectedIndex: number | null) {

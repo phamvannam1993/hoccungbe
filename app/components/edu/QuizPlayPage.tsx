@@ -2048,6 +2048,8 @@ export default function QuizPlayPage({
   // Ghi kết quả đúng/sai từng câu để lưu về server (POST /attempts) khi xong bài.
   const attemptResultsRef = useRef<Record<number, boolean>>({});
   const attemptSubmittedRef = useRef(false);
+  // Mốc bắt đầu bài tập — để ghi thời gian làm bài (trước đây không gửi, mọi lượt đều 0 giây).
+  const batDauRef = useRef(0);
   // Màn tổng kết sau khi bấm "Nộp bài".
   const [summary, setSummary] = useState<{
     correct: number;
@@ -2200,6 +2202,8 @@ export default function QuizPlayPage({
           exerciseNumber,
           difficultyLevel: exercise.difficultyLevel,
           answers,
+          // Tối đa 1 giờ: quá nữa là máy để treo, không phải thời gian học.
+          timeSpentSec: batDauRef.current ? Math.min(3600, Math.round((Date.now() - batDauRef.current) / 1000)) : undefined,
           courseSlug: lesson?.course?.slug,
           courseTitle: lesson?.course?.title,
           lessonSlug: lesson?.slug,
@@ -2248,6 +2252,7 @@ export default function QuizPlayPage({
     setShuffledOpts({});
     attemptResultsRef.current = {};
     attemptSubmittedRef.current = false;
+    batDauRef.current = Date.now();
     setSummary(null);
     setSubmitting(false);
 
@@ -2733,14 +2738,45 @@ export default function QuizPlayPage({
 
             <div className="mt-6 flex flex-col gap-2">
               {(() => {
+                // Tự nâng / hạ độ khó: 68% lượt đạt 100 điểm (02/12/2026) — bài dễ quá thì chán.
+                // Đúng hết → mời lên mức khó hơn; dưới 50 → gợi ý ôn mức dễ hơn trước, không chê.
                 const nextEx = allExercises.find((e) => e.exerciseNumber === exerciseNumber + 1);
-                return nextEx ? (
-                  <button onClick={() => navigateToExercise(nextEx.exerciseNumber)}
-                    className="kid-btn-3d text-base"
-                    style={{ background: 'linear-gradient(135deg, #6BCB77, #16a34a)', boxShadow: '0 6px 0 #047857, 0 8px 16px rgba(107,203,119,0.4)' }}>
-                    🚀 Bài tiếp theo
-                  </button>
-                ) : null;
+                const prevEx = allExercises.find((e) => e.exerciseNumber === exerciseNumber - 1);
+                const hon = summary.scorePct === 100 && nextEx;
+                const de = summary.scorePct < 50 && prevEx;
+                return (
+                  <>
+                    {hon && (
+                      <p className="rounded-xl bg-violet-50 px-3 py-2 text-sm font-bold text-violet-800">
+                        Con đúng hết rồi! Mức này dễ với con — thử {DIFF_LABEL[nextEx.difficultyLevel]?.toLowerCase() ?? 'mức khó hơn'} nhé.
+                      </p>
+                    )}
+                    {summary.scorePct === 100 && !nextEx && (
+                      <p className="rounded-xl bg-violet-50 px-3 py-2 text-sm font-bold text-violet-800">
+                        Con đã chinh phục mức cao nhất của bài này! 🏆
+                      </p>
+                    )}
+                    {de && (
+                      <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">
+                        Bài này hơi khó — ôn {DIFF_LABEL[prevEx.difficultyLevel]?.toLowerCase() ?? 'mức dễ hơn'} trước rồi quay lại nhé.
+                      </p>
+                    )}
+                    {de && (
+                      <button onClick={() => navigateToExercise(prevEx.exerciseNumber)}
+                        className="kid-btn-3d text-base"
+                        style={{ background: 'linear-gradient(135deg, #FFD166, #f59e0b)', boxShadow: '0 6px 0 #b45309, 0 8px 16px rgba(245,158,11,0.35)' }}>
+                        ⬇️ Ôn mức dễ hơn
+                      </button>
+                    )}
+                    {nextEx && (
+                      <button onClick={() => navigateToExercise(nextEx.exerciseNumber)}
+                        className="kid-btn-3d text-base"
+                        style={{ background: 'linear-gradient(135deg, #6BCB77, #16a34a)', boxShadow: '0 6px 0 #047857, 0 8px 16px rgba(107,203,119,0.4)' }}>
+                        {hon ? '⬆️ Lên mức khó hơn' : '🚀 Bài tiếp theo'}
+                      </button>
+                    )}
+                  </>
+                );
               })()}
               <button onClick={() => window.location.reload()}
                 className="rounded-full bg-slate-100 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200">

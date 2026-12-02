@@ -152,6 +152,7 @@ export const ACCOUNT_LINKS = [
   { href: '/cham-doc', label: 'Đọc to cho Hổ Con chấm', emoji: '🎤' },
   { href: '/gia-su', label: 'Gia sư Hổ Con', emoji: '🐯' },
   { href: '/on-thi', label: 'Ôn thi theo vòng', emoji: '🏁' },
+  { href: '/tap-trung', label: 'Phiên tập trung 10 phút', emoji: '🧘' },
   { href: '/on-tap-cau-sai', label: 'Ôn câu sai', emoji: '🔁' },
   { href: '/ho-so-be', label: 'Hồ sơ bé', emoji: '👶' },
   { href: '/chung-nhan', label: 'Chứng nhận', emoji: '🏆' },
@@ -161,6 +162,7 @@ export const ACCOUNT_LINKS = [
 export const PARENT_LINKS = [
   { href: '/gia-dinh', label: 'Gia đình (giờ học, giao bài, quà)', emoji: '👨‍👩‍👧' },
   { href: '/choi-cung-con', label: '5 phút chơi cùng con', emoji: '🧩' },
+  { href: '/so-chu-viet', label: 'So chữ viết với ô li', emoji: '✍️' },
   { href: '/bao-cao', label: 'Báo cáo tuần', emoji: '📊' },
   { href: '/dashboard', label: 'Bảng theo dõi', emoji: '📋' },
   { href: '/tien-do', label: 'Tiến độ học tập', emoji: '📈' },

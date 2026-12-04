@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { speakText } from '../../components/edu/utils/speech';
-import { VAT } from '../../lib/vuonMam';
+import { VAT } from '../../lib/vuonMamKho';
 import { ChamTienDo, HinhVM, NutLoa } from './chung';
 
 const SO = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười', 'mười một', 'mười hai'];

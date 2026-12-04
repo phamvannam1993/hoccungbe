@@ -57,7 +57,9 @@ export const GOC: { ma: MaGoc; ten: string; anh: string; mau: 'pink' | 'purple' 
 
 /** Hình trong Vườn Mầm lấy từ ẢNH SẴN CÓ của app (kho ảnh admin — xem app/lib/vuonMamKho.ts), không vẽ icon mới.
  *  Thứ kho không có: màu (ô màu), hình học (SVG), gương mặt cảm xúc (emoji tạm, chờ admin tải ảnh). */
-export { VAT, type Vat, type NhomVat } from './vuonMamKho';
+// Xuất lại cho nơi khác dùng: tách giá trị và kiểu — webpack không nhận `export { X, type Y } from` (lỗi "VAT is not exported").
+export { VAT };
+export type { Vat, NhomVat } from './vuonMamKho';
 
 /** Ô màu (không có ảnh màu trong kho). */
 export const MAU: Record<string, { ten: string; hex: string }> = {

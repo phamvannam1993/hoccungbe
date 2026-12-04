@@ -1,8 +1,8 @@
 'use client';
 
 import { isImageUrl, useVocabImages } from '../../components/edu/utils/vocabImages';
-import { CAM_XUC, MAU, VAT } from '../../lib/vuonMam';
-import { tenAmVan } from '../../lib/vuonMamKho';
+import { CAM_XUC, MAU } from '../../lib/vuonMam';
+import { tenAmVan, VAT } from '../../lib/vuonMamKho';
 
 // Mảnh giao diện dùng chung cho các dạng bài Vườn Mầm. Ô chạm ≥ 72px, không chữ phải đọc.
 

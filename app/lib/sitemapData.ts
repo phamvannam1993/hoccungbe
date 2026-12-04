@@ -168,6 +168,8 @@ const STATIC_PATHS: [string, string][] = [
   ['/gia-su', '2026-12-01'],
   ['/on-thi', '2026-12-01'],
   ['/choi-cung-con', '2026-12-01'],
+  ['/tap-trung', '2026-12-02'],
+  ['/so-chu-viet', '2026-12-02'],
   ['/trieu-phu-nhi', '2026-09-06'],
   ['/vong-tron-am', '2026-09-06'],
   ['/noi-am-van', '2026-09-06'],

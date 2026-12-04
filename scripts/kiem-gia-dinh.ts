@@ -101,3 +101,30 @@ import { CAU_MOI_VONG, CUOC_THI, deTheoDang, deVong, SO_VONG, type CuocThi } fro
   if (sai) { console.error(`✗ Ôn thi: ${sai} lỗi`); process.exit(1); }
   console.log('✓ Ôn thi: 3 môn × 5 lớp × 10 vòng đủ câu, đáp án hợp lệ, đề cố định');
 }
+
+/* ── Thẻ "Cô dạy thế này" ── */
+import { theCoDay } from '../app/lib/coDay';
+{
+  const ca: [string, string, string | null][] = [
+    ['Bài 20: Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số', 'math', 'Cộng có nhớ / qua 10'],
+    ['Bài 11: Phép trừ (qua 10) trong phạm vi 20', 'math', 'Trừ có nhớ / qua 10'],
+    ['Bài 5: Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100', 'math', 'Cộng, trừ cơ bản'],
+    ['Bài 9: Bảng nhân 6, bảng chia 6', 'math', 'Bảng nhân, bảng chia'],
+    ['Bài 34: Xem giờ đúng trên đồng hồ', 'math', 'Xem giờ, xem lịch'],
+    ['Bài 6: Luyện tập chung', 'math', null],
+    ['Bài 27: Thực hành gấp, cắt, ghép, xếp hình. Vẽ đoạn thẳng', 'math', 'Hình học'],
+    ['Bài 26: Đơn vị đo độ dài', 'math', 'Đo lường, đơn vị'],
+    ['Bài 7: Đo góc, đơn vị đo góc', 'math', 'Hình học'],
+    ['Bài 1: Chữ B b', 'language', 'Âm, vần lớp 1'],
+    ['Bài 31: Vần an, ân, ăn', 'language', 'Âm, vần lớp 1'],
+    ['Bài 28: Luyện tập chính tả', 'language', 'Chính tả'],
+    ['Bài 9: Cô giáo lớp em', 'language', 'Tập đọc và viết'],
+    ['Bài 3: How Are You?', 'english', 'Tiếng Anh tiểu học'],
+  ];
+  const sai = ca.filter(([t, m, k]) => (theCoDay(t, m)?.chuDe ?? null) !== k);
+  if (sai.length) {
+    sai.forEach(([t, m, k]) => console.error(`✗ Thẻ cô dạy: "${t}" (${m}) ra "${theCoDay(t, m)?.chuDe}", cần "${k}"`));
+    process.exit(1);
+  }
+  console.log(`✓ Thẻ "Cô dạy thế này": ${ca.length} bài mẫu khớp đúng chủ đề`);
+}

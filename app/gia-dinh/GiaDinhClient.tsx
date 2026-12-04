@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import CongBoMe from '../components/gia-dinh/CongBoMe';
+import NhacTrenMay from '../components/gia-dinh/NhacTrenMay';
+import TienBoCuaCon from '../components/gia-dinh/TienBoCuaCon';
 import { getCurrentChildId, gradeLabel, isGuest, listChildren, setCurrentChildId, type Child } from '../lib/childData';
 import {
   baiCuaTuan,
@@ -231,6 +233,7 @@ export default function GiaDinhClient() {
             <Dong ten="Báo cáo tối qua email + thông báo" phu={khach ? 'Cần đăng nhập để nhận báo cáo' : 'Gửi khoảng 20:30 những ngày con có học'}>
               <CongTac bat={cd.baoCaoToi && !khach} nhan="Báo cáo tối" tat={khach} onDoi={(v) => void sua({ baoCaoToi: v })} />
             </Dong>
+            <NhacTrenMay />
             {!khach && (
               <div className="flex flex-wrap items-center gap-3 py-2">
                 <Link href={`/bao-cao/toi?be=${be.id}`} className="text-sm font-extrabold text-violet-700 underline">
@@ -276,6 +279,8 @@ export default function GiaDinhClient() {
               ))}
             </div>
           </The>
+
+          <TienBoCuaCon childId={be.id} ten={ten} />
 
           <GiaoBai ten={ten} cd={cd} bai={bai} tuan={tuan} onLuu={(baiGiao) => void sua({ baiGiao })} />
 

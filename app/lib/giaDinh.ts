@@ -187,6 +187,7 @@ export type BaoCaoToi = {
   cauSai: string[];
   doc: { ten: string; diem: number }[];
   choiCung: boolean;
+  tapTrung?: { phut: number; roiMan: number; phien: number } | null;
 };
 
 export const xemBaoCaoToi = (childId: number, ngay?: string) =>
@@ -249,8 +250,83 @@ export async function baiTheoLop(lop: string): Promise<{ toan: BaiTrenLop[]; tv:
   }
 }
 
-/** Bài đúng tuần: chia đều danh sách bài của khoá cho 35 tuần. */
-export function baiCuaTuan<T>(ds: T[], tuan: number): T | undefined {
+const BAI_CHUNG = /luyện tập chung|^(bài\s*\d+[.:]\s*)?ôn tập/i;
+
+/**
+ * Bài đúng tuần: chia đều danh sách bài của khoá cho 35 tuần. Rơi vào bài "Luyện tập chung / Ôn tập"
+ * (không có chủ đề riêng) thì lấy bài có chủ đề gần nhất, ưu tiên bài ngay trước (vừa học trên lớp).
+ */
+export function baiCuaTuan<T extends { title?: string }>(ds: T[], tuan: number): T | undefined {
   if (!ds.length) return undefined;
-  return ds[Math.min(ds.length - 1, Math.floor(((tuan - 1) / 35) * ds.length))];
+  const i = Math.min(ds.length - 1, Math.floor(((tuan - 1) / 35) * ds.length));
+  for (let d = 0; d < ds.length; d++) {
+    for (const k of [i - d, i + d]) {
+      const b = ds[k];
+      if (b && !BAI_CHUNG.test(b.title ?? '')) return b;
+    }
+  }
+  return ds[i];
+}
+
+/* ── Phiên tập trung ───────────────────────────────────────────────── */
+
+export type PhienTapTrung = { giay: number; roiMan: number; vong: number; schulteGiay?: number | null; nghePhanTram?: number | null; batDau: number };
+const KEY_TT = (id: number) => `bhh_tt_${id}`;
+
+function ttTrenMay(childId: number): PhienTapTrung[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_TT(childId)) || '[]') as PhienTapTrung[];
+  } catch {
+    return [];
+  }
+}
+
+/** Lưu phiên (máy + máy chủ nếu đăng nhập). Trả về số sao vừa nhận (+2 khi đủ 10 phút, 1 lần/ngày). */
+export async function ghiTapTrung(childId: number, p: PhienTapTrung): Promise<number> {
+  try {
+    localStorage.setItem(KEY_TT(childId), JSON.stringify([p, ...ttTrenMay(childId)].slice(0, 60)));
+  } catch {
+    /* bỏ qua */
+  }
+  if (p.giay < 30) return 0;
+  if (isGuest()) {
+    const khoa = `bhh_tt_sao_${childId}_${ngayHomNay()}`;
+    if (p.giay >= 540 && !localStorage.getItem(khoa)) {
+      localStorage.setItem(khoa, '1');
+      addStars(childId, 2);
+      return 2;
+    }
+    return 0;
+  }
+  const truoc = getStarState(childId).earned;
+  const r = await apiFetch<{ vi: { earned: number } }>(`/gia-dinh/con/${childId}/tap-trung`, { method: 'POST', body: JSON.stringify(p) });
+  const them = Math.max(0, r.vi.earned - truoc);
+  if (them) addStars(childId, them);
+  return them;
+}
+
+export async function lichSuTapTrung(childId: number): Promise<PhienTapTrung[]> {
+  if (isGuest()) return ttTrenMay(childId);
+  try {
+    const r = await apiFetch<Array<{ ma: string; chiTiet: Omit<PhienTapTrung, 'batDau'> }>>(`/gia-dinh/con/${childId}/tap-trung`);
+    return r.map((x) => ({ ...x.chiTiet, batDau: Number(x.ma) }));
+  } catch {
+    return ttTrenMay(childId);
+  }
+}
+
+/* ── Bằng chứng tiến bộ ────────────────────────────────────────────── */
+
+type SoKy = { dungPct: number | null; bai: number; kho: number };
+export type TienBo = {
+  mon: { mon: string; nay: SoKy; truoc: SoKy }[];
+  baiTienBo: { ten: string; dau: number; tot: number; lan: number }[];
+  tapTrung: { phutNay: number | null; phutTruoc: number | null; roiNay: number | null; roiTruoc: number | null };
+};
+export const xemTienBo = (childId: number) => apiFetch<TienBo>(`/gia-dinh/con/${childId}/tien-bo`);
+
+/** Tạo link kết quả hôm nay để gửi cô (hạn 7 ngày). Trả về đường dẫn đầy đủ. */
+export async function taoLinkGuiCo(childId: number): Promise<string> {
+  const r = await apiFetch<{ token: string }>(`/gia-dinh/con/${childId}/gui-co`, { method: 'POST' });
+  return `${window.location.origin}/ket-qua/${r.token}`;
 }

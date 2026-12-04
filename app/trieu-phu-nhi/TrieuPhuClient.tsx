@@ -81,6 +81,15 @@ export default function TrieuPhuClient() {
   const [coins, setCoinState] = useState(0);
   const [name, setName] = useState('Bé ẩn danh');
   const [child, setChild] = useState<Child | null>(null);
+  // ?bai=1,2&lop=2 — chơi theo bài trên lớp tuần này (mở từ "Tuần này trên lớp").
+  const [baiTuan, setBaiTuan] = useState<number[]>([]);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const ids = (q.get('bai') ?? '').split(',').map(Number).filter((x) => x > 0).slice(0, 10);
+    const l = Number(q.get('lop'));
+    if (ids.length) setBaiTuan(ids);
+    if (l >= 1 && l <= 5) setGrade(l);
+  }, []);
 
   const [session, setSession] = useState<GameSession | null>(null);
   const [queue, setQueue] = useState<GameQuestion[]>([]);
@@ -155,7 +164,7 @@ export default function TrieuPhuClient() {
     setError(null);
     setMode(m);
     try {
-      const s = await getSession(grade, m);
+      const s = await getSession(grade, m, baiTuan);
       if (!s.questions.length) {
         setError('Lớp này chưa có câu hỏi. Bé thử chọn lớp khác nhé!');
         return;
@@ -401,7 +410,7 @@ export default function TrieuPhuClient() {
             <GameButton variant="blue" onClick={() => setScreen('grade')}>🎓 Chọn lớp học</GameButton>
             <GameButton variant="ghost" onClick={openBoard}>🏆 Bảng xếp hạng</GameButton>
           </div>
-          <p className="mt-4 text-xs font-bold text-white/50">Đang chơi ở Lớp {grade}</p>
+          <p className="mt-4 text-xs font-bold text-white/50">Đang chơi ở Lớp {grade}{baiTuan.length ? ' · câu hỏi theo bài trên lớp tuần này' : ''}</p>
         </div>
       </Stage>
     );

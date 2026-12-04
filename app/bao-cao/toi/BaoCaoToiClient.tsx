@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getCurrentChildId, isGuest } from '../../lib/childData';
 import { xemBaoCaoToi, type BaoCaoToi } from '../../lib/giaDinh';
+import NutGuiCo from '../../components/gia-dinh/NutGuiCo';
 
 function viecToiNay(bc: BaoCaoToi): string {
   if (bc.canOn) return `Hỏi con 1 câu trong bài "${bc.canOn}" lúc ăn tối — đừng nói đáp án, để con tự nghĩ.`;
@@ -15,6 +16,7 @@ function viecToiNay(bc: BaoCaoToi): string {
 export default function BaoCaoToiClient() {
   const [bc, setBc] = useState<BaoCaoToi | null>(null);
   const [loi, setLoi] = useState('');
+  const [beId, setBeId] = useState(0);
 
   useEffect(() => {
     if (isGuest()) {
@@ -28,6 +30,7 @@ export default function BaoCaoToiClient() {
       setLoi('Chưa chọn bé.');
       return;
     }
+    setBeId(be);
     void xemBaoCaoToi(be, ngay)
       .then(setBc)
       .catch((e: Error) => setLoi(e.message));
@@ -77,6 +80,7 @@ export default function BaoCaoToiClient() {
             <li key={x.ten}>Đọc &quot;{x.ten}&quot;: {x.diem}/100</li>
           ))}
           {bc.choiCung && <li>Đã chơi cùng bố mẹ hôm nay.</li>}
+          {bc.tapTrung && <li>Tập trung {bc.tapTrung.phut} phút ({bc.tapTrung.phien} phiên), rời màn hình {bc.tapTrung.roiMan} lần.</li>}
         </ul>
       )}
       {bc.cauSai.length > 0 && (
@@ -92,6 +96,7 @@ export default function BaoCaoToiClient() {
       <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[15px] leading-relaxed">
         <b>Việc bố mẹ làm tối nay:</b> {viecToiNay(bc)}
       </section>
+      {bc.soBai > 0 && beId > 0 && <NutGuiCo childId={beId} ten={bc.ten} />}
       <div className="flex flex-wrap gap-2">
         <Link href="/choi-cung-con" className="rounded-xl bg-orange-700 px-4 py-2.5 font-bold text-white">
           5 phút chơi cùng con

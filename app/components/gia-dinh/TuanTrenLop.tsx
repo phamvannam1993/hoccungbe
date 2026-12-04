@@ -82,6 +82,15 @@ export default function TuanTrenLop({ child, daLamHomNay }: { child: Child; daLa
           );
         })}
       </ul>
+      {(toan || tv) && (
+        <Link
+          href={`/trieu-phu-nhi?lop=${lop}&bai=${[toan?.id, tv?.id].filter(Boolean).join(',')}`}
+          className="flex items-center justify-between gap-3 rounded-2xl bg-amber-50 px-4 py-3 font-extrabold text-amber-900 ring-1 ring-amber-200"
+        >
+          <span>🏆 Chơi Triệu phú nhí với bài tuần này</span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
       {sapToi.length > 0 && (
         <div className="grid grid-cols-2 gap-2">
           {sapToi.map((s) => (

@@ -10,10 +10,10 @@ import { ChamTienDo, HinhVM, NutLoa } from './chung';
 
 const SO = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười', 'mười một', 'mười hai'];
 
-export function DemVaoGio({ vat, cacSo, onXong }: { vat: string; cacSo: number[]; onXong: () => void }) {
-  const tenVat = VAT[vat]?.ten ?? vat;
+export function DemVaoGio({ luot: cacLuot, onXong }: { luot: { vat: string; so: number }[]; onXong: () => void }) {
   const [luot, setLuot] = useState(0);
-  const can = cacSo[luot];
+  const { vat, so: can } = cacLuot[luot];
+  const tenVat = VAT[vat]?.ten ?? vat;
   const tong = Math.min(can + 2, 12);
   const [trongGio, setTrongGio] = useState(0);
   const [xongLuot, setXongLuot] = useState(false);
@@ -25,7 +25,7 @@ export function DemVaoGio({ vat, cacSo, onXong }: { vat: string; cacSo: number[]
   }, [luot, yeuCau]);
 
   const sangLuotSau = () => {
-    if (luot + 1 < cacSo.length) {
+    if (luot + 1 < cacLuot.length) {
       setTrongGio(0);
       setXongLuot(false);
       setLuot(luot + 1);
@@ -91,7 +91,7 @@ export function DemVaoGio({ vat, cacSo, onXong }: { vat: string; cacSo: number[]
       <p className="kid-display text-center text-6xl font-black" style={{ color: xongLuot ? 'var(--hue-green)' : 'var(--ink)' }} aria-live="polite">
         {trongGio}
       </p>
-      <ChamTienDo tong={cacSo.length} hienTai={luot} />
+      <ChamTienDo tong={cacLuot.length} hienTai={luot} />
     </div>
   );
 }

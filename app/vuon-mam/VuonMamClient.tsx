@@ -8,7 +8,7 @@ import { speakText, unlockAudio } from '../components/edu/utils/speech';
 import { BAI, GOC, LIEN_KET, LINH_VAT, LOP_MN, tenLopMN, troHomNay, type LopMN, type MaGoc } from '../lib/vuonMam';
 import { hetGio, ngayCua, phutHomNay } from '../lib/vuonMamTienDo';
 import { useBeVuonMam } from './_tro/useBeVuonMam';
-import { HinhVM } from './_tro/chung';
+import { CoChuMau, HinhVM } from './_tro/chung';
 
 const MAU_NEN: Record<string, string> = {
   pink: 'var(--hue-pink-soft)', purple: 'var(--hue-purple-soft)', sky: 'var(--hue-sky-soft)',
@@ -94,7 +94,7 @@ export default function VuonMamClient() {
                       <HinhVM x={b.anh} className="h-14 w-14" />
                       {xong && <HinhVM x="/icons/05_nut_dau_tich.png" className="absolute bottom-0 right-0 h-8 w-8" alt="Đã xong" />}
                     </span>
-                    <span className="kid-display text-sm font-black text-slate-700 sm:text-base">{k + 1}. {b.ten}</span>
+                    <span className="kid-display text-sm font-black text-slate-700 sm:text-base">{k + 1}. <CoChuMau text={b.ten} /></span>
                   </Link>
                 </li>
               );
@@ -126,7 +126,7 @@ export default function VuonMamClient() {
               <Link key={b.ma} href={`/vuon-mam/choi?bai=${b.ma}`} onClick={() => unlockAudio()} className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-slate-50 p-3 hover:bg-slate-100">
                 <HinhVM x={b.anh} className="h-12 w-12 flex-none" />
                 <span className="min-w-0">
-                  <span className="kid-display block text-lg font-black text-slate-800">{b.ten}</span>
+                  <span className="kid-display block text-lg font-black text-slate-800"><CoChuMau text={b.ten} /></span>
                   <span className="text-xs font-bold text-slate-500">{tienDo.xong[b.ma] ? `Đã chơi ${tienDo.xong[b.ma]} lần` : 'Chưa chơi'}</span>
                 </span>
               </Link>

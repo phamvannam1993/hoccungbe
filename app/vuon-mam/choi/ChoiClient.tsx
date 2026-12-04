@@ -7,13 +7,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { speakText, stopSpeaking } from '../../components/edu/utils/speech';
-import { baiTheoMa, troHomNay, type Bai } from '../../lib/vuonMam';
+import { baiTheoMa, cauCuaBai, luotDem, troHomNay, type Bai, type CauNghe } from '../../lib/vuonMam';
 import { congGiay, docTienDo, ghiXongBai, hetGio, ngayCua } from '../../lib/vuonMamTienDo';
 import { DemVaoGio } from '../_tro/DemVaoGio';
 import { NgheCham } from '../_tro/NgheCham';
 import { ToTheoMau } from '../_tro/ToTheoMau';
 import { useBeVuonMam } from '../_tro/useBeVuonMam';
-import { HinhVM } from '../_tro/chung';
+import { CoChuMau, HinhVM } from '../_tro/chung';
 
 const NHIP = 15; // giây
 
@@ -21,12 +21,18 @@ export default function ChoiClient() {
   const { childId, lop, tienDo, sanSang } = useBeVuonMam();
   const router = useRouter();
   const [bai, setBai] = useState<Bai | null | undefined>(undefined);
+  // Đề của lần chơi này (bốc / sinh ngẫu nhiên) — tạo MỘT lần khi mở bài, không tạo lại mỗi lần vẽ.
+  const [de, setDe] = useState<{ cau?: CauNghe[]; dem?: { vat: string; so: number }[] }>({});
+  const moBai = (b: Bai | null) => {
+    setBai(b);
+    setDe(b?.loai === 'nghe-cham' ? { cau: cauCuaBai(b) } : b?.loai === 'dem' ? { dem: luotDem(b) } : {});
+  };
   const [xong, setXong] = useState<{ sticker: string | null } | null>(null);
   const [luot, setLuot] = useState(0);
 
   useEffect(() => {
     const ma = new URLSearchParams(window.location.search).get('bai') ?? '';
-    queueMicrotask(() => setBai(baiTheoMa(ma) ?? null));
+    queueMicrotask(() => moBai(baiTheoMa(ma) ?? null));
   }, []);
 
   useEffect(() => {
@@ -75,14 +81,14 @@ export default function ChoiClient() {
               type="button"
               onClick={() => {
                 router.replace(`/vuon-mam/choi?bai=${tiep.ma}`);
-                setBai(tiep);
+                moBai(tiep);
                 setXong(null);
                 setLuot((n) => n + 1);
               }}
               className="kid-display inline-flex min-h-[56px] items-center gap-2 rounded-full px-6 text-lg font-black text-white"
               style={{ background: 'var(--brand-grad)' }}
             >
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-white"><HinhVM x={tiep.anh} className="h-7 w-7" /></span> Trò tiếp: {tiep.ten}
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-white"><HinhVM x={tiep.anh} className="h-7 w-7" /></span> Trò tiếp: <CoChuMau text={tiep.ten} />
             </button>
           )}
           <Link href="/vuon-mam" className="kid-display inline-flex min-h-[56px] items-center rounded-full border-2 border-slate-200 bg-white px-6 text-lg font-black text-slate-700">Về Vườn Mầm</Link>
@@ -106,13 +112,13 @@ export default function ChoiClient() {
         </Link>
         <p className="kid-display flex items-center gap-2 text-xl font-black text-slate-700">
           <HinhVM x={bai.anh} className="h-10 w-10" />
-          {bai.ten}
+          <CoChuMau text={bai.ten} />
         </p>
         <span className="w-14" aria-hidden />
       </div>
       <div key={`${bai.ma}-${luot}`} className="rounded-[28px] bg-white/80 p-4 sm:p-6">
-        {bai.loai === 'nghe-cham' && <NgheCham cau={bai.cau} onXong={xongBai} />}
-        {bai.loai === 'dem' && <DemVaoGio vat={bai.vat} cacSo={bai.cacSo} onXong={xongBai} />}
+        {bai.loai === 'nghe-cham' && de.cau && <NgheCham cau={de.cau} onXong={xongBai} />}
+        {bai.loai === 'dem' && de.dem && <DemVaoGio luot={de.dem} onXong={xongBai} />}
         {bai.loai === 'to' && <ToTheoMau mau={bai.mau} onXong={xongBai} />}
       </div>
     </div>

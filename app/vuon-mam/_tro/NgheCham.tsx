@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { speakText } from '../../components/edu/utils/speech';
 import { tenLuaChon, type CauNghe } from '../../lib/vuonMam';
-import { ChamTienDo, HinhVM, NutLoa } from './chung';
+import { ChamTienDo, CoChuMau, HinhVM, NutLoa } from './chung';
 
 export function NgheCham({ cau, onXong }: { cau: CauNghe[]; onXong: () => void }) {
   const [i, setI] = useState(0);
@@ -41,8 +41,15 @@ export function NgheCham({ cau, onXong }: { cau: CauNghe[]; onXong: () => void }
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <NutLoa onClick={() => speakText(c.hoi)} />
-        <p className="kid-display rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 text-xl font-black text-slate-800 sm:text-2xl">{c.hoi}</p>
+        <p className="kid-display rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 text-xl font-black text-slate-800 sm:text-2xl"><CoChuMau text={c.hoi} /></p>
       </div>
+      {c.hinhHoi && (
+        <div className="flex flex-wrap justify-center gap-2 rounded-[28px] bg-white/70 p-3" aria-label={c.hinhHoi.so > 1 ? `${c.hinhHoi.so} hình` : 'Hình câu hỏi'}>
+          {Array.from({ length: c.hinhHoi.so }, (_, k) => (
+            <HinhVM key={k} x={c.hinhHoi!.x} className={c.hinhHoi!.so > 1 ? 'h-14 w-14 sm:h-16 sm:w-16' : 'h-28 w-28'} />
+          ))}
+        </div>
+      )}
       <div className="grid grid-cols-3 gap-3 sm:gap-5" role="group" aria-label="Chọn hình">
         {c.chon.map((x) => {
           const laDung = dung === x;
@@ -66,7 +73,7 @@ export function NgheCham({ cau, onXong }: { cau: CauNghe[]; onXong: () => void }
         })}
       </div>
       <p className="kid-display min-h-[2rem] text-center text-lg font-black text-green-700" aria-live="polite">
-        {dung ? (c.khen ?? 'Đúng rồi! Giỏi quá!') : sai ? 'Con nghe lại nhé!' : ''}
+        {dung ? <CoChuMau text={c.khen ?? 'Đúng rồi! Giỏi quá!'} /> : sai ? 'Con nghe lại nhé!' : ''}
       </p>
       <ChamTienDo tong={cau.length} hienTai={i} />
     </div>

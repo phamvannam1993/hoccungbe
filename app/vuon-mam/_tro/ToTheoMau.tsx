@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { speakText } from '../../components/edu/utils/speech';
 import { NET_CO_BAN } from '../../lib/luyenViet';
 import type { MauTo } from '../../lib/vuonMam';
-import { ChamTienDo, NutLoa } from './chung';
+import { ChamTienDo, CoChuMau, NutLoa } from './chung';
 
 const KT = 600; // cạnh canvas (điểm ảnh bên trong)
 const BUT = 46; // độ dày nét bút của bé
@@ -146,7 +146,7 @@ export function ToTheoMau({ mau, onXong }: { mau: MauTo[]; onXong: () => void })
       <div className="flex items-center gap-3">
         <NutLoa onClick={() => speakText(loi)} />
         <p className="kid-display rounded-3xl border-2 border-slate-200 bg-white px-4 py-3 text-xl font-black text-slate-800 sm:text-2xl">
-          Tô {m.ten}
+          <CoChuMau text={`Tô ${m.ten}`} />
         </p>
       </div>
       <div className={`relative mx-auto aspect-square w-full max-w-[420px] rounded-[32px] border-4 border-dashed bg-white ${xong ? 'vm-nay border-green-400' : 'border-amber-200'}`}>

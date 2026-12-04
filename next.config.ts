@@ -32,6 +32,11 @@ const GAME_MAP: Record<string, string> = {
 const VI_TO_EN = Object.fromEntries(Object.entries(GAME_MAP).map(([en, vi]) => [vi, en]));
 
 const nextConfig: NextConfig = {
+
+   experimental: {
+    cpus: 1,
+    workerThreads: false,
+  },
   // Bỏ bước kiểm kiểu TRONG lúc build trên máy chủ.
   //
   // Vì sao: bước "Running TypeScript" của Next chạy thêm một tiến trình tsc

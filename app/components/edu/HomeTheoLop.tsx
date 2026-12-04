@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ItemCard } from '../catalog/CatalogCards';
 import HomNayCuaBe from './HomNayCuaBe';
+import VuonMamTrangChu from './VuonMamTrangChu';
 import { ALL_GRADES, GRADE_AGE, KIND_META, PALETTE, SUBJECT_META, gradeHref, gradeName, type CatalogItem } from '../../lib/catalog';
 import { setLopCuaBe, useLopCuaBe } from '../../lib/lopCuaBe';
 
@@ -81,6 +82,11 @@ export default function HomeTheoLop({ data }: { data: HomeTheoLopData }) {
         </p>
       </section>
 
+      {/* Mẫu giáo: bé 3–6 tuổi học ở Vườn Mầm (nghe, chạm, tô) — thay "Hôm nay / 3 môn / Sắp thi" vốn theo sách lớp 1–5. */}
+      {lop === 0 ? (
+        <VuonMamTrangChu />
+      ) : (
+      <>
       {/* 2. Hôm nay của bé */}
       <HomNayCuaBe />
 
@@ -111,9 +117,7 @@ export default function HomeTheoLop({ data }: { data: HomeTheoLopData }) {
             <p className="text-sm text-slate-600">
               {block.exam
                 ? `${block.exam.total} đề ${lower} có chấm điểm: ${block.exam.toan} đề Toán${block.exam.tiengViet ? `, ${block.exam.tiengViet} đề Tiếng Việt` : ''}.`
-                : lop === 0
-                  ? 'Mẫu giáo chưa có đề thi — cho bé chơi đố vui và tập viết là đủ.'
-                  : 'Đề giữa kì, cuối kì lớp 1–5, làm trên máy và chấm ngay.'}
+                : 'Đề giữa kì, cuối kì lớp 1–5, làm trên máy và chấm ngay.'}
             </p>
           </div>
           {block.exam && (
@@ -139,6 +143,8 @@ export default function HomeTheoLop({ data }: { data: HomeTheoLopData }) {
           </ul>
         )}
       </section>
+      </>
+      )}
 
       {/* 5. Trò chơi hợp lớp */}
       <section className="rounded-[28px] border-2 bg-white p-4 sm:p-5" style={{ borderColor: KIND_META['tro-choi'].palette.border }} aria-labelledby="choi-h">

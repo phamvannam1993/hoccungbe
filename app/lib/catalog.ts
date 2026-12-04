@@ -5,7 +5,7 @@
 // File này cố ý NHẸ (không kéo dữ liệu bài học) vì menu đầu trang là client component. Phần cần dữ liệu
 // nặng (trò chơi từ gamesData, gói tài liệu, bộ tập viết) ghép thêm ở catalogFull.ts, chỉ dùng phía máy chủ.
 //
-// Lớp: 0 = mẫu giáo (4–5 tuổi), 1…5 = lớp 1…5. `uncertain: true` = trang không ghi rõ lớp, lớp ở đây là
+// Lớp: 0 = mẫu giáo (3–6 tuổi: Mầm, Chồi, Lá — xem app/lib/vuonMam.ts), 1…5 = lớp 1…5. `uncertain: true` = trang không ghi rõ lớp, lớp ở đây là
 // ước lượng theo nội dung (vd. tiếng Anh dùng chung nhiều lứa) — đợt sau nên rà lại với người soạn bài.
 
 import { CONG_CU_TOAN } from './congCuToan';
@@ -93,7 +93,7 @@ export function gradeFromKey(k: string | null | undefined): Grade | null {
   const m = k.match(/^(?:lop-)?([1-5])$/);
   return m ? (Number(m[1]) as Grade) : null;
 }
-export const GRADE_AGE: Record<Grade, string> = { 0: '4–5 tuổi', 1: '6 tuổi', 2: '7 tuổi', 3: '8 tuổi', 4: '9 tuổi', 5: '10 tuổi' };
+export const GRADE_AGE: Record<Grade, string> = { 0: '3–6 tuổi', 1: '6 tuổi', 2: '7 tuổi', 3: '8 tuổi', 4: '9 tuổi', 5: '10 tuổi' };
 
 /** "Hợp lớp 1–3", "Hợp mẫu giáo – lớp 1", "Hợp lớp 2". */
 export function gradeRangeLabel(grades: Grade[]): string {

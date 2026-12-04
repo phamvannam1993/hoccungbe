@@ -370,3 +370,10 @@ input, select, optgroup, textarea {
   .toan-vao, .toan-phao-manh, .toan-sao-nay { animation: none; }
   .toan-phao-manh { display: none; }
 }
+
+/* Vườn Mầm (app/vuon-mam): chạm đúng nảy nhẹ, chạm sai lắc nhẹ — không dấu ✗ đỏ. */
+@keyframes vm-nay { 30% { transform: scale(1.06); } 60% { transform: scale(0.97); } }
+@keyframes vm-lac { 20% { transform: translateX(-8px); } 60% { transform: translateX(8px); } }
+.vm-nay { animation: vm-nay 0.45s ease; }
+.vm-lac { animation: vm-lac 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .vm-nay, .vm-lac { animation: none; } }

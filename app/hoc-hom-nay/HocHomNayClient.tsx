@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { listChildren, childStats, childStreak, childHistory, childMastery, dailyPlan, getPlacementLocal, getCurrentChildId, gradeLabel, lessonHref, type Child, type Stats, type Streak, type HistoryItem, type Mastery, type PlanTask, type PlanKind, type PlacementResult } from '../lib/childData';
 import KidIcon, { ChildAvatar } from '../components/edu/KidIcon';
 import TuanTrenLop from '../components/gia-dinh/TuanTrenLop';
+import { laLopMN } from '../lib/vuonMam';
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 function ymd(d: Date) {
@@ -142,6 +143,17 @@ export default function HocHomNayClient() {
           </div>
         ) : (
           <>
+            {/* Bé mẫu giáo (Mầm / Chồi / Lá): bài theo sách lớp 1–5 chưa hợp — mời sang Vườn Mầm. */}
+            {laLopMN(child?.currentLevel) && (
+              <Link href="/vuon-mam" className="mb-3 flex items-center gap-3 rounded-[22px] bg-emerald-50 p-4 ring-1 ring-emerald-100">
+                {/* eslint-disable-next-line @next/next/no-img-element -- linh vật hổ con (ảnh tĩnh sẵn có) */}
+                <img src="/icons/khao_sat/15_tiger_mascot.webp" alt="" className="h-12 w-12 flex-none object-contain" />
+                <span className="min-w-0">
+                  <span className="block text-base font-black text-emerald-800">Vào Vườn Mầm của bé</span>
+                  <span className="text-sm font-semibold text-emerald-700">3 trò hôm nay: nghe và chạm, đếm vào giỏ, tô nét — đọc to, bé không cần biết chữ.</span>
+                </span>
+              </Link>
+            )}
             {child && <TuanTrenLop child={child} daLamHomNay={daLamHomNay} />}
 
             {/* KPI — 4 thẻ riêng */}

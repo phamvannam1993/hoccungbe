@@ -68,7 +68,10 @@ const HISTORY_KEY = 'bhh_local_history';
 
 // ── Lớp học (quản lý nội dung theo lớp) ──
 export const GRADES = ['1', '2', '3', '4', '5']; // các lớp có thể có nội dung; tab tự ẩn lớp chưa có khóa
+// Lớp mẫu giáo của Vườn Mầm (app/lib/vuonMam.ts) lưu chuỗi 'mam' | 'choi' | 'la' cùng cột với lớp 1–5.
+const TEN_LOP_MN: Record<string, string> = { mam: 'Lớp Mầm', choi: 'Lớp Chồi', la: 'Lớp Lá' };
 export function gradeLabel(g?: string | null): string {
+  if (g && TEN_LOP_MN[g]) return TEN_LOP_MN[g];
   return g ? `Lớp ${g}` : 'Chưa chọn lớp';
 }
 // Suy ra lớp từ slug khóa học ("toan-hoc-lop-1" → "1").

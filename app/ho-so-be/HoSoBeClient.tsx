@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { listChildren, createChild, updateChild, deleteChild, childStats, childStreak, isGuest, setCurrentChildId, getPlacementLocal, lessonOptions, GRADES, gradeLabel, type Child, type Stats, type Streak, type ChildPrefs } from '../lib/childData';
 import KidIcon, { type IconName, ChildAvatar, ALL_AVATARS } from '../components/edu/KidIcon';
+import { LOP_MN, laLopMN, lopTheoNgaySinh, tenLopMN } from '../lib/vuonMam';
 import { Pencil, Trash2 } from 'lucide-react';
 
 function fmtDate(d?: string) {
@@ -81,6 +82,8 @@ export default function HoSoBeClient() {
   // Nạp danh sách bài Toán/Tiếng Việt theo lớp cho dropdown "bài đang học".
   useEffect(() => {
     let alive = true;
+    // Bé mẫu giáo (Vườn Mầm) không có bài theo sách → không gọi API.
+    if (laLopMN(form.currentLevel)) { setLessonOpts({ math: [], viet: [] }); return () => { alive = false; }; }
     lessonOptions(form.currentLevel).then((o) => { if (alive) setLessonOpts(o); }).catch(() => {});
     return () => { alive = false; };
   }, [form.currentLevel]);
@@ -251,9 +254,22 @@ export default function HoSoBeClient() {
                 <label className="block text-sm font-semibold text-slate-600">Lớp <span className="text-rose-500">*</span>
                   <div className={field}><span className="text-slate-400">🎒</span>
                     <select value={form.currentLevel} onChange={(e) => setForm((f) => ({ ...f, currentLevel: e.target.value }))} className={inputCls}>
-                      {GRADES.map((g) => <option key={g} value={g}>{gradeLabel(g)}</option>)}
+                      <optgroup label="Mẫu giáo (Vườn Mầm)">
+                        {LOP_MN.map((l) => <option key={l.ma} value={l.ma}>{l.ten} · {l.tuoi}</option>)}
+                      </optgroup>
+                      <optgroup label="Tiểu học">
+                        {GRADES.map((g) => <option key={g} value={g}>{gradeLabel(g)}</option>)}
+                      </optgroup>
                     </select>
                   </div>
+                  {(() => {
+                    const goiY = lopTheoNgaySinh(form.birthDate);
+                    return goiY && goiY !== form.currentLevel ? (
+                      <button type="button" onClick={() => setForm((f) => ({ ...f, currentLevel: goiY }))} className="mt-1 text-xs font-bold text-violet-600 underline">
+                        Theo ngày sinh, bé hợp {tenLopMN(goiY)} — chọn lớp này
+                      </button>
+                    ) : null;
+                  })()}
                 </label>
                 <label className="block text-sm font-semibold text-slate-600 sm:col-span-2">Ngày sinh
                   <div className={field}><span className="text-slate-400">📅</span>
@@ -301,6 +317,11 @@ export default function HoSoBeClient() {
                 <span className="grid h-7 w-7 place-items-center rounded-lg bg-violet-100 text-sm font-black text-violet-600">2</span> Thiết lập cá nhân hóa
               </h2>
 
+              {laLopMN(form.currentLevel) ? (
+                <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+                  Bé mẫu giáo học ở <Link href="/vuon-mam" className="font-black underline">Vườn Mầm</Link>: nghe, chạm và tô theo lớp {tenLopMN(form.currentLevel)} — không cần chọn bộ sách hay bài trên lớp.
+                </p>
+              ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4">
                 <label className="block text-sm font-semibold text-slate-600">Bộ sách đang sử dụng
                   <div className={field}><span className="text-slate-400">📚</span>
@@ -339,6 +360,7 @@ export default function HoSoBeClient() {
                   </div>
                 </label>
               </div>
+              )}
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="text-sm font-semibold text-slate-600">Mục tiêu học mỗi ngày

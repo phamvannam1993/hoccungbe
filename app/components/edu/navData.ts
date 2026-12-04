@@ -42,7 +42,11 @@ export const NAV_MENU: NavItem[] = [
     groups: [
       {
         title: 'Chọn lớp — mọi thứ của lớp ở một trang',
-        links: ALL_GRADES.map((g) => ({ href: gradeHref(g), label: gradeName(g), emoji: g === 0 ? '🧸' : ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'][g - 1], desc: GRADE_AGE[g] })),
+        links: [
+          ...ALL_GRADES.map((g) => ({ href: gradeHref(g), label: gradeName(g), emoji: g === 0 ? '🧸' : ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'][g - 1], desc: GRADE_AGE[g] })),
+          // Vườn Mầm (app/vuon-mam): bé 3–6 tuổi học bằng nghe, chạm, tô — không cần biết chữ.
+          { href: '/vuon-mam', label: 'Vườn Mầm', emoji: '🌱', desc: 'Mầm · Chồi · Lá (3–6 tuổi)' },
+        ],
       },
     ],
   },

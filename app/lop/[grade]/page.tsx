@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ grade: st
   if (g == null) return { title: 'Không tìm thấy', robots: { index: false, follow: false } };
   const title =
     g === 0
-      ? 'Học mẫu giáo 4–5 tuổi: chữ cái, đếm số, tiếng Anh và trò chơi'
+      ? 'Học mẫu giáo 3–6 tuổi: Vườn Mầm, chữ cái, đếm số, tiếng Anh và trò chơi'
       : `Học lớp ${g}: Toán, Tiếng Việt, Tiếng Anh – bài học, đề thi, phiếu in`;
   const description =
     g === 0
@@ -112,6 +112,17 @@ export default async function Page({ params }: { params: Promise<{ grade: string
       </header>
 
       <div className="mt-5 grid gap-5">
+        {g === 0 && (
+          <Link href="/vuon-mam" className="flex flex-col items-start gap-4 rounded-[28px] p-5 sm:flex-row sm:items-center sm:p-6" style={{ background: 'linear-gradient(135deg,#eaf6ff 0%,#eefbf2 100%)' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- linh vật hổ con (ảnh tĩnh sẵn có) */}
+            <img src="/icons/khao_sat/15_tiger_mascot.webp" alt="" className="h-16 w-16 flex-none object-contain" />
+            <span className="w-full min-w-0 sm:flex-1">
+              <span className="kid-display block text-2xl font-black text-slate-900">Vườn Mầm — lớp Mầm, Chồi, Lá</span>
+              <span className="mt-1 block text-sm font-semibold leading-6 text-slate-600">Mỗi ngày 3 trò ngắn: nghe và chạm hình, đếm vào giỏ, tô nét và chữ cái. Câu hỏi được đọc to, bé không cần biết chữ. Có sổ sticker và góc bố mẹ.</span>
+            </span>
+            <span className="kid-display rounded-full bg-white px-4 py-2 text-base font-black text-slate-800">Vào vườn →</span>
+          </Link>
+        )}
         {courses.length > 0 && (
           <Section emoji="📚" title={`Khóa học theo sách lớp ${g}`} palette={PALETTE.pink} desc="Học theo từng bài trên lớp, có bài tập và phiếu in.">
             <div className="grid gap-3 sm:grid-cols-3">

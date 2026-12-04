@@ -37,7 +37,7 @@ function congCuChoLop(g: number) {
 
 const NHOM: Nhom[] = [
   {
-    ma: 'mau-giao', nhan: '4–5 tuổi', phu: 'Mẫu giáo', emoji: '🧸', mau: '#f472b6',
+    ma: 'mau-giao', nhan: '3–6 tuổi', phu: 'Mẫu giáo', emoji: '🧸', mau: '#f472b6',
     viec: [
       { href: '/bang-chu-cai', emoji: '🔤', ten: 'Bảng chữ cái', mo: 'Nhận mặt 29 chữ' },
       { href: '/vong-tron-am', emoji: '🎡', ten: 'Vòng tròn âm vần', mo: 'Tập đánh vần' },

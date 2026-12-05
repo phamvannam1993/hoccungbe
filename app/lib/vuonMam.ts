@@ -45,14 +45,16 @@ export const LINH_VUC: { ma: LinhVuc; ten: string }[] = [
   { ma: 'tham-my', ten: 'Thẩm mỹ' },
 ];
 
-export type MaGoc = 'chu-cai' | 'con-so' | 'kham-pha' | 'ke-chuyen' | 'dong-dao' | 'be-ngoan';
+export type MaGoc = 'chu-cai' | 'con-so' | 'kham-pha' | 'tri-tue' | 'ke-chuyen' | 'dong-dao' | 'be-ngoan' | 'cung-bo-me';
 export const GOC: { ma: MaGoc; ten: string; anh: string; mau: 'pink' | 'purple' | 'sky' | 'orange' | 'amber' | 'green' }[] = [
   { ma: 'chu-cai', ten: 'Chữ cái', anh: '/icons/01_the_chu_cai_ABC.png', mau: 'pink' },
   { ma: 'con-so', ten: 'Con số', anh: '/icons/02_the_so_dem_123.png', mau: 'purple' },
   { ma: 'kham-pha', ten: 'Khám phá', anh: '/icons/03_the_be_lam_thi_nghiem.png', mau: 'sky' },
+  { ma: 'tri-tue', ten: 'Trí tuệ', anh: '/icons/03_huy_hieu_muc_tieu.png', mau: 'purple' },
   { ma: 'ke-chuyen', ten: 'Kể chuyện', anh: '/icons/06_ho_con_doc_sach.png', mau: 'orange' },
-  { ma: 'dong-dao', ten: 'Đồng dao', anh: 'trong', mau: 'amber' },
+  { ma: 'dong-dao', ten: 'Nghệ thuật', anh: 'trong', mau: 'amber' },
   { ma: 'be-ngoan', ten: 'Bé ngoan', anh: '/icons/09_huy_chuong.png', mau: 'green' },
+  { ma: 'cung-bo-me', ten: 'Cùng bố mẹ', anh: '/icons/khao_sat/09_heart_notice.webp', mau: 'pink' },
 ];
 
 /** Hình trong Vườn Mầm lấy từ ẢNH SẴN CÓ của app (kho ảnh admin — xem app/lib/vuonMamKho.ts), không vẽ icon mới.
@@ -89,7 +91,15 @@ export const CAM_XUC: Record<string, { ten: string; anh: string; emoji: string }
 /** Một lựa chọn: id trong VAT · "kho:<khoá ảnh>" · "mau:<id>" · "hinh:<id>" · "cx:<id>" · "so:<n>" (chữ số) ·
  *  "co:<phần trăm>:<id VAT>" (cùng hình, cỡ khác nhau) · chữ cái (khi `chu`).
  *  `hinhHoi`: hình hiện phía trên các lựa chọn (vd "Có mấy con mèo?" → 4 con mèo). */
-export type CauNghe = { hoi: string; dung: string; chon: string[]; khen?: string; chu?: boolean; hinhHoi?: { x: string; so: number } };
+export type CauNghe = {
+  hoi: string; dung: string; chon: string[]; khen?: string; chu?: boolean;
+  /** Hình phía trên lựa chọn; `bong` = phủ đen thành cái bóng (trò "Bóng của con gì?"). */
+  hinhHoi?: { x: string; so: number; bong?: boolean };
+  /** Dãy hình theo quy luật, ô cuối là chỗ trống (trò "Tiếp theo là gì?"). */
+  day?: string[];
+  /** Từ tiếng Anh đọc trước câu hỏi (Tiếng Anh mầm). */
+  noiEn?: string;
+};
 /** Tô: 'net' dùng nét cơ bản của Luyện viết chữ (NET_CO_BAN.ma), 'chu' tô một chữ cái. */
 export type MauTo = { kieu: 'net'; ma: string; ten: string } | { kieu: 'chu'; chu: string; ten: string };
 
@@ -103,7 +113,29 @@ export type Bai =
   | (BaiChung & { loai: 'nghe-cham'; cau?: CauNghe[]; sinh?: (r: Rng) => CauNghe; soCau?: number })
   /** Mỗi lượt bốc ngẫu nhiên một vật trong `vat` và một số từ 1 tới `toiDa`. */
   | (BaiChung & { loai: 'dem'; vat: string[]; toiDa: number })
-  | (BaiChung & { loai: 'to'; mau: MauTo[] });
+  | (BaiChung & { loai: 'to'; mau: MauTo[] })
+  /** Lật thẻ trí nhớ: `soCap` cặp hình lấy từ `kho`. */
+  | (BaiChung & { loai: 'lat-the'; kho: string[]; soCap: number })
+  /** Việc nào trước, việc nào sau: mỗi lượt một dãy, bé chạm theo đúng thứ tự. */
+  | (BaiChung & { loai: 'sap-xep'; day: { hoi: string; buoc: { x: string; ten: string }[] }[] })
+  /** Đưa con vật về nhà: mỗi con một lượt, chạm đúng "nhà" theo nhóm. */
+  | (BaiChung & { loai: 've-nha'; nha: { nhom: NhomVat; ten: string; anh: string }[] })
+  /** Đi chợ giúp mẹ: mua đủ `soMon` món, mỗi món 1…`toiDa` cái. */
+  | (BaiChung & { loai: 'di-cho'; kho: string[]; soMon: number; toiDa: number })
+  /** Ghép tranh: ảnh tĩnh cắt thành `manh` mảnh (4 = 2×2, 6 = 3×2, 9 = 3×3), chạm 2 mảnh để đổi chỗ. */
+  | (BaiChung & { loai: 'ghep'; tranh: string[]; manh: 4 | 6 | 9 })
+  /** Tìm điểm khác: hai bảng `o` hình, bảng phải khác `soKhac` ô. */
+  | (BaiChung & { loai: 'khac'; kho: string[]; o: 6 | 9; soKhac: number })
+  /** Mê cung ngón tay: lưới `co`×`co`, dẫn `vat` tới `dich`. */
+  | (BaiChung & { loai: 'me-cung'; co: number; vat: string[]; dich: string[] })
+  /** Tô màu tranh nét (app/lib/vuonMamTranh.ts). */
+  | (BaiChung & { loai: 'to-mau'; tranh: string[] })
+  /** Gõ trống theo đồng dao (app/lib/dongDao.ts, `slug`). */
+  | (BaiChung & { loai: 'go-trong'; dongDao: string[] })
+  /** Bé nói tên hình (nhận giọng nói của trình duyệt — useNoi). */
+  | (BaiChung & { loai: 'noi'; kho: string[] })
+  /** Truyện bé chọn (app/lib/vuonMamTruyen.ts). */
+  | (BaiChung & { loai: 'truyen'; truyen: string });
 
 /** Tên đọc to của một lựa chọn. */
 export function tenLuaChon(x: string): string {
@@ -223,7 +255,7 @@ export const sinhMauVat = (r: Rng): CauNghe => {
 const TAT_CA: LopMN[] = ['mam', 'choi', 'la'];
 const ga = (...ids: string[]) => ids;
 
-export const BAI: Bai[] = [
+const BAI_GOC: Bai[] = [
   // ── Khám phá ───────────────────────────────────────────────────────────────────────────────────────
   { ma: 'con-vat-nuoi', ten: 'Con vật nuôi', anh: 'meo', goc: 'kham-pha', lop: TAT_CA, linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhTim(theoNhom('nuoi')) },
   { ma: 'thu-rung', ten: 'Thú trong rừng', anh: 'su-tu', goc: 'kham-pha', lop: ['choi', 'la'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhTim(theoNhom('rung', 'bo-sat')) },
@@ -458,6 +490,131 @@ export const BAI: Bai[] = [
   },
 ];
 
+// ── Bộ sinh câu cho các trò mới (đợt 2) ─────────────────────────────────────────────────────────────
+/** "Tiếp theo là gì?": dãy hình theo quy luật (AB, ABB, AAB, ABC), ô cuối trống. Đáp án đổi chỗ theo độ dài dãy. */
+export const sinhQuyLuat = (cacKieu: ('AB' | 'ABB' | 'AAB' | 'ABC')[]) => (r: Rng): CauNghe => {
+  const kieu = bocMot(cacKieu, r);
+  const kho = theoNhom('qua', 'nuoi', 'xe');
+  const [A, B, C] = tron(kho, r);
+  const mau = { AB: [A, B], ABB: [A, B, B], AAB: [A, A, B], ABC: [A, B, C] }[kieu];
+  const them = Math.floor(r() * mau.length);
+  const dai = mau.length * 2 + them;
+  const day = Array.from({ length: dai }, (_, k) => mau[k % mau.length]);
+  const dung = mau[dai % mau.length];
+  const khac = bocKhac([...new Set([...mau, bocMot(kho.filter((x) => !mau.includes(x)), r)])], [dung], 2, r);
+  return { hoi: bocMot(['Tiếp theo là hình nào?', 'Hình nào vào ô trống?', 'Bé tìm hình tiếp theo nào!'], r), dung, chon: tron([dung, ...khac], r), day: [...day, '?'], khen: `Đúng rồi! Tiếp theo là ${VAT[dung].ten}.` };
+};
+
+/** "Bóng của con gì?": ảnh kho phủ đen thành cái bóng, bé chọn hình khớp dáng. */
+export const sinhBong = (kho: string[]) => (r: Rng): CauNghe => {
+  const x = bocMot(kho, r);
+  const loai = /^(con|cá|chim|gà|vịt|gấu|khỉ|rùa|hải)/.test(VAT[x].ten) ? 'con gì' : 'cái gì';
+  return { hoi: `Bóng này là của ${loai}?`, dung: x, chon: tron([x, ...bocKhac(kho, [x], 2, r)], r), hinhHoi: { x, so: 1, bong: true }, khen: `Đúng rồi! Đây là ${VAT[x].ten}.` };
+};
+
+/** Tiếng Anh mầm: kho ảnh vốn đặt khoá theo từ tiếng Anh ("dong-vat:cat") → đọc từ, bé chọn hình. */
+const TU_ANH = Object.keys(VAT).filter((k) => !VAT[k].anh.startsWith('am-van:') && VAT[k].nhom.some((n) => ['nuoi', 'rung', 'xe', 'do-choi', 'co-the', 'bay'].includes(n)) && !VAT[k].anh.split(':')[1].includes(' '));
+export const sinhTiengAnh = (r: Rng): CauNghe => {
+  const x = bocMot(TU_ANH, r);
+  const en = VAT[x].anh.split(':')[1];
+  const En = hoa(en);
+  const cung = TU_ANH.filter((k) => VAT[k].nhom.some((n) => VAT[x].nhom.includes(n)));
+  return { hoi: `"${En}" là hình nào?`, dung: x, chon: tron([x, ...bocKhac(cung.length >= 3 ? cung : TU_ANH, [x], 2, r)], r), noiEn: en, khen: `Đúng rồi! ${En} là ${VAT[x].ten}.` };
+};
+
+const SAP_XEP_NGAY = [
+  { hoi: 'Một ngày của bé: việc nào trước?', buoc: [{ x: 'bau-troi', ten: 'buổi sáng thức dậy' }, { x: 'rang', ten: 'đánh răng' }, { x: 'com', ten: 'ăn cơm' }, { x: 'khan', ten: 'tắm' }, { x: 'giuong', ten: 'đi ngủ' }] },
+  { hoi: 'Bé lớn lên thế nào?', buoc: [{ x: 'em-be', ten: 'em bé' }, { x: 'be', ten: 'bé đi học' }, { x: 'me', ten: 'lớn lên như mẹ' }, { x: 'ba', ten: 'già như bà' }] },
+  { hoi: 'Tắm xong rồi làm gì?', buoc: [{ x: 'khan', ten: 'lau khô người' }, { x: 'do-ngu', ten: 'mặc đồ ngủ' }, { x: 'giuong', ten: 'đi ngủ' }] },
+];
+const SAP_XEP_LON_LEN = [
+  { hoi: 'Cây lớn lên thế nào?', buoc: [{ x: 'hat', ten: 'hạt giống' }, { x: 'gia', ten: 'nảy mầm' }, { x: 'cay', ten: 'thành cây' }] },
+  { hoi: 'Con ếch lớn lên thế nào?', buoc: [{ x: 'nong-noc', ten: 'nòng nọc' }, { x: 'ech', ten: 'con ếch' }] },
+  { hoi: 'Mẹ nấu cơm thế nào?', buoc: [{ x: 'gao', ten: 'vo gạo' }, { x: 'noi', ten: 'nấu trong nồi' }, { x: 'com', ten: 'bát cơm thơm' }] },
+  { hoi: 'Con gà lớn lên thế nào?', buoc: [{ x: 'ga-con', ten: 'gà con' }, { x: 'ga-mai', ten: 'gà mái' }] },
+  { hoi: 'Quả lớn lên thế nào?', buoc: [{ x: 'hat', ten: 'hạt giống' }, { x: 'cay', ten: 'cây lớn' }, { x: 'cam', ten: 'ra quả' }] },
+];
+
+const NHA_CON_VAT: { nhom: NhomVat; ten: string; anh: string }[] = [
+  { nhom: 'nuoi', ten: 'Trang trại', anh: 'trang-trai' },
+  { nhom: 'nuoc', ten: 'Dưới nước', anh: 'bien' },
+  { nhom: 'bay', ten: 'Bầu trời', anh: 'bau-troi' },
+  { nhom: 'rung', ten: 'Trong rừng', anh: 'rung' },
+];
+/** Ảnh tĩnh cho trò Ghép tranh — luôn có sẵn, không phụ thuộc kho ảnh. */
+const TRANH_GHEP = ['su_tu_con', 'gau_truc', 'meo_con', 'ky_lan', 'cun_con', 'chim_canh_cut', 'tho_trang', 'khung_long', 'cao_nho', 'rong_nho'].map((t) => `/assets/icons/${t}.jpg`);
+const KHO_LAT = theoNhom('nuoi', 'qua', 'xe');
+const DE_DOC = theoNhom('nuoi', 'qua', 'do-nha', 'do-choi', 'xe').filter((k) => VAT[k].ten.split(' ').length <= 3);
+const CON_VAT_DANG_RO = theoNhom('nuoi', 'rung', 'bay', 'nuoc').filter((k) => !['meo-con', 'cun-con', 'ga-mai', 'ga-con', 'vit-con', 'lon-con', 'be-con', 'ngua-con', 'ca-vang', 'chim-se', 'chim-ruoi'].includes(k));
+
+const BAI_MOI: Bai[] = [
+  // Trí tuệ
+  { ma: 'lat-the-mam', ten: 'Lật thẻ (2 cặp)', anh: 'meo', goc: 'tri-tue', lop: ['mam'], linhVuc: 'nhan-thuc', loai: 'lat-the', kho: KHO_LAT, soCap: 2 },
+  { ma: 'lat-the', ten: 'Lật thẻ trí nhớ', anh: 'cho', goc: 'tri-tue', lop: ['choi'], linhVuc: 'nhan-thuc', loai: 'lat-the', kho: KHO_LAT, soCap: 4 },
+  { ma: 'lat-the-la', ten: 'Lật thẻ (6 cặp)', anh: 'tho', goc: 'tri-tue', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'lat-the', kho: KHO_LAT, soCap: 6 },
+  { ma: 'quy-luat', ten: 'Tiếp theo là gì?', anh: 'cam', goc: 'tri-tue', lop: ['choi'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhQuyLuat(['AB']) },
+  { ma: 'quy-luat-la', ten: 'Quy luật khó hơn', anh: 'chuoi', goc: 'tri-tue', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhQuyLuat(['AB', 'ABB', 'AAB', 'ABC']) },
+  { ma: 'bong-con-vat', ten: 'Bóng của con gì?', anh: 'gau', goc: 'tri-tue', lop: ['choi', 'la'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhBong(CON_VAT_DANG_RO) },
+  { ma: 'bong-xe', ten: 'Bóng của cái gì?', anh: 'may-bay', goc: 'tri-tue', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhBong(theoNhom('xe')) },
+  { ma: 'sap-xep-ngay', ten: 'Việc nào trước, việc nào sau?', anh: 'giuong', goc: 'tri-tue', lop: ['choi', 'la'], linhVuc: 'nhan-thuc', loai: 'sap-xep', day: SAP_XEP_NGAY },
+  { ma: 'sap-xep-cay', ten: 'Lớn lên thế nào?', anh: 'cay', goc: 'tri-tue', lop: ['choi', 'la'], linhVuc: 'nhan-thuc', loai: 'sap-xep', day: SAP_XEP_LON_LEN },
+  { ma: 'khac', ten: 'Tìm điểm khác', anh: '/icons/03_huy_hieu_muc_tieu.png', goc: 'tri-tue', lop: ['choi'], linhVuc: 'nhan-thuc', loai: 'khac', kho: KHO_LAT, o: 6, soKhac: 2 },
+  { ma: 'khac-la', ten: 'Tìm 3 điểm khác', anh: '/icons/03_huy_hieu_muc_tieu.png', goc: 'tri-tue', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'khac', kho: KHO_LAT, o: 9, soKhac: 3 },
+  { ma: 'ghep-tranh', ten: 'Ghép tranh 4 mảnh', anh: '/assets/icons/tho_trang.jpg', goc: 'tri-tue', lop: ['mam'], linhVuc: 'the-chat', loai: 'ghep', tranh: TRANH_GHEP, manh: 4 },
+  { ma: 'ghep-tranh-6', ten: 'Ghép tranh 6 mảnh', anh: '/assets/icons/gau_truc.jpg', goc: 'tri-tue', lop: ['choi'], linhVuc: 'the-chat', loai: 'ghep', tranh: TRANH_GHEP, manh: 6 },
+  { ma: 'ghep-tranh-9', ten: 'Ghép tranh 9 mảnh', anh: '/assets/icons/su_tu_con.jpg', goc: 'tri-tue', lop: ['la'], linhVuc: 'the-chat', loai: 'ghep', tranh: TRANH_GHEP, manh: 9 },
+  { ma: 'me-cung-mam', ten: 'Mê cung nhỏ', anh: 'tho', goc: 'tri-tue', lop: ['mam'], linhVuc: 'the-chat', loai: 'me-cung', co: 3, vat: ['tho', 'meo', 'cho'], dich: ['cu-cai', 'ca', 'nha'] },
+  { ma: 'me-cung', ten: 'Mê cung ngón tay', anh: 'chuot', goc: 'tri-tue', lop: ['choi'], linhVuc: 'the-chat', loai: 'me-cung', co: 4, vat: ['tho', 'meo', 'gau-truc', 'khi'], dich: ['cu-cai', 'ca', 'mang', 'chuoi'] },
+  { ma: 'me-cung-la', ten: 'Mê cung lớn', anh: 'khi', goc: 'tri-tue', lop: ['la'], linhVuc: 'the-chat', loai: 'me-cung', co: 5, vat: ['tho', 'meo', 'gau-truc', 'khi', 'chim-canh-cut'], dich: ['cu-cai', 'ca', 'mang', 'chuoi', 'ca'] },
+  // Khám phá
+  { ma: 've-nha-mam', ten: 'Con vật sống ở đâu?', anh: 'trang-trai', goc: 'kham-pha', lop: ['mam'], linhVuc: 'nhan-thuc', loai: 've-nha', nha: NHA_CON_VAT.slice(0, 2) },
+  { ma: 've-nha', ten: 'Đưa con vật về nhà', anh: 'trang-trai', goc: 'kham-pha', lop: ['choi', 'la'], linhVuc: 'nhan-thuc', loai: 've-nha', nha: NHA_CON_VAT },
+  { ma: 'tieng-anh', ten: 'Tiếng Anh mầm', anh: '/icons/01_the_chu_cai_ABC.png', goc: 'kham-pha', lop: ['choi', 'la'], linhVuc: 'ngon-ngu', loai: 'nghe-cham', sinh: sinhTiengAnh },
+  { ma: 'be-noi', ten: 'Bé nói tên hình', anh: '/icons/khao_sat/11_chat_info.webp', goc: 'kham-pha', lop: TAT_CA, linhVuc: 'ngon-ngu', loai: 'noi', kho: DE_DOC },
+  {
+    ma: 'thoi-tiet', ten: 'Thời tiết và quần áo', anh: 'dam-may', goc: 'be-ngoan', lop: TAT_CA, linhVuc: 'tinh-cam', loai: 'nghe-cham',
+    cau: [
+      { hoi: 'Trời mưa, ra ngoài bé mặc gì?', dung: 'ao-mua', chon: ['ao-mua', 'do-boi', 'vay'], hinhHoi: { x: 'dam-may', so: 1 }, khen: 'Đúng rồi! Trời mưa mặc áo mưa.' },
+      { hoi: 'Trời rét, bé mặc gì cho ấm?', dung: 'ao-len', chon: ['do-boi', 'ao-len', 'dep'], khen: 'Đúng rồi! Trời rét mặc áo len.' },
+      { hoi: 'Trời nắng nóng, đi biển bé mặc gì?', dung: 'do-boi', chon: ['ao-khoac', 'do-boi', 'ao-len'], hinhHoi: { x: 'bai-cat', so: 1 }, khen: 'Đúng rồi! Mặc đồ bơi đi biển.' },
+      { hoi: 'Trời có gió lạnh, bé khoác gì?', dung: 'ao-khoac', chon: ['ao-khoac', 'vay', 'dep'], khen: 'Đúng rồi! Khoác áo khoác.' },
+      { hoi: 'Trời nắng, ở nhà đi chân gì cho mát?', dung: 'dep', chon: ['dep', 'ao-len', 'chan'], khen: 'Đúng rồi! Đi dép cho mát.' },
+      { hoi: 'Trời nóng, bật cái gì cho mát?', dung: 'quat', chon: ['den', 'quat', 'ti-vi'], hinhHoi: { x: 'bau-troi', so: 1 }, khen: 'Đúng rồi! Bật quạt.' },
+      { hoi: 'Tối đi ngủ trời lạnh, bé đắp gì?', dung: 'chan', chon: ['chan', 'khan', 'goi'], khen: 'Đúng rồi! Đắp chăn.' },
+      { hoi: 'Trời nhiều mây đen sắp mưa, bé chơi ở đâu?', dung: 'nha', chon: ['nha', 'bien', 'cong-vien'], hinhHoi: { x: 'dam-may', so: 1 }, khen: 'Đúng rồi! Vào nhà chơi cho khỏi ướt.' },
+    ],
+  },
+  { ma: 'di-cho', ten: 'Đi chợ giúp mẹ', anh: 'ro', goc: 'con-so', lop: ['choi'], linhVuc: 'nhan-thuc', loai: 'di-cho', kho: theoNhom('qua', 'rau'), soMon: 2, toiDa: 2 },
+  { ma: 'di-cho-la', ten: 'Đi chợ (3 món)', anh: 'ro', goc: 'con-so', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'di-cho', kho: theoNhom('qua', 'rau'), soMon: 3, toiDa: 3 },
+  // Nghệ thuật
+  { ma: 'to-mau', ten: 'Tô màu tranh', anh: '/icons/hom-nay/14_pencil_green.webp', goc: 'dong-dao', lop: TAT_CA, linhVuc: 'tham-my', loai: 'to-mau', tranh: ['ca', 'nha', 'hoa', 'bong-bay', 'o-to', 'mat-troi'] },
+  { ma: 'go-trong', ten: 'Gõ trống theo đồng dao', anh: 'trong', goc: 'dong-dao', lop: TAT_CA, linhVuc: 'tham-my', loai: 'go-trong', dongDao: ['dung-dang-dung-de', 'nu-na-nu-nong', 'keo-cua-lua-xe', 'chi-chi-chanh-chanh'] },
+  // Kể chuyện
+  { ma: 'truyen-di-lac', ten: 'Hổ Con đi lạc', anh: LINH_VAT, goc: 'ke-chuyen', lop: TAT_CA, linhVuc: 'tinh-cam', loai: 'truyen', truyen: 'di-lac' },
+  { ma: 'truyen-chia-do', ten: 'Hổ Con chia đồ chơi', anh: LINH_VAT, goc: 'ke-chuyen', lop: TAT_CA, linhVuc: 'tinh-cam', loai: 'truyen', truyen: 'chia-do' },
+  { ma: 'truyen-danh-rang', ten: 'Hổ Con đánh răng', anh: LINH_VAT, goc: 'ke-chuyen', lop: TAT_CA, linhVuc: 'tinh-cam', loai: 'truyen', truyen: 'danh-rang' },
+];
+
+export const BAI: Bai[] = [...BAI_GOC, ...BAI_MOI];
+
+// ── Chủ đề theo tháng của năm học mầm non ────────────────────────────────────────────────────────────
+/** Lịch chủ đề thường gặp ở trường mầm non; 3 trò hôm nay ưu tiên bài của chủ đề tháng. Bố mẹ đổi được ở Góc bố mẹ. */
+export type ChuDe = { ma: string; ten: string; thang: number[]; bai: string[] };
+export const CHU_DE: ChuDe[] = [
+  { ma: 'truong', ten: 'Trường mầm non', thang: [9], bai: ['do-dung', 'net-thang', 'nhan-so-5', 'lat-the-mam', 'lat-the', 'ghep-tranh', 'ghep-tranh-6', 'tim-chu-cai', 'co-may-5'] },
+  { ma: 'ban-than', ten: 'Bản thân', thang: [10], bai: ['co-the', 'cam-xuc', 've-sinh', 'be-noi', 'sap-xep-ngay', 'to-mau', 'dem-5', 'dem-10'] },
+  { ma: 'gia-dinh', ten: 'Gia đình', thang: [11], bai: ['gia-dinh', 'do-dung', 'sap-xep-ngay', 'truyen-chia-do', 'di-cho', 'di-cho-la', 'co-may-5', 'co-may-10', 'net-cong'] },
+  { ma: 'nghe', ten: 'Nghề nghiệp', thang: [12], bai: ['nghe-nghiep', 'ai-lam-gi', 'noi-chon', 'bong-xe', 'truyen-di-lac', 'dem-10', 'dem-5', 'me-cung', 'net-thang', 'net-cong'] },
+  { ma: 'tet', ten: 'Tết và mùa xuân', thang: [1], bai: ['qua-ngon', 'di-cho', 'di-cho-la', 'go-trong', 'to-mau', 'mau-sac', 'co-may-10', 'co-may-5'] },
+  { ma: 'thuc-vat', ten: 'Thế giới thực vật', thang: [2], bai: ['qua-ngon', 'rau-cu', 'qua-hay-rau', 'sap-xep-cay', 'mau-cua-vat', 'dem-5', 'dem-10', 'to-mau'] },
+  { ma: 'dong-vat', ten: 'Thế giới động vật', thang: [3], bai: ['con-vat-nuoi', 'thu-rung', 'duoi-nuoc', 'biet-bay', 've-nha', 've-nha-mam', 'bong-con-vat', 'tieng-keu', 'an-gi', 'me-cung-mam', 'me-cung', 'me-cung-la', 'dem-5', 'dem-10'] },
+  { ma: 'giao-thong', ten: 'Giao thông', thang: [4], bai: ['giao-thong', 'xe-lam-gi', 'an-toan', 'bong-xe', 'khac', 'khac-la', 'tieng-anh', 'dem-10', 'dem-5', 'net-thang'] },
+  { ma: 'tu-nhien', ten: 'Nước và thời tiết', thang: [5], bai: ['thien-nhien', 'thoi-tiet', 'duoi-nuoc', 'to-mau', 'go-trong', 'dem-5', 'dem-10'] },
+  { ma: 'he', ten: 'Mùa hè vui chơi', thang: [6, 7, 8], bai: ['thoi-tiet', 'lat-the', 'lat-the-la', 'quy-luat', 'quy-luat-la', 'tieng-anh', 'go-trong', 'ghep-tranh-9', 'dem-5', 'dem-10'] },
+];
+export const chuDeTheoThang = (ngay = new Date()) => CHU_DE.find((c) => c.thang.includes(ngay.getMonth() + 1)) ?? CHU_DE[0];
+export const chuDeTheoMa = (ma: string | null | undefined) => CHU_DE.find((c) => c.ma === ma);
+
 /** Số câu mỗi lần chơi một bài nghe-chạm. */
 export const SO_CAU = 5;
 /** Câu của một lần chơi: câu viết tay → bốc ngẫu nhiên SO_CAU câu; bộ sinh → sinh SO_CAU câu khác đáp án. Lựa chọn luôn đảo chỗ. */
@@ -493,24 +650,37 @@ export const LIEN_KET: LienKet[] = [
   { href: '/bang-chu-cai', ten: 'Bảng chữ cái', anh: '/icons/01_the_chu_cai_ABC.png', goc: 'chu-cai', lop: ['la'], moTa: '29 chữ cái, bấm nghe đọc.' },
   { href: '/luyen-viet-chu-dep', ten: 'Phiếu tập viết in được', anh: '/icons/hom-nay/14_pencil_green.webp', goc: 'chu-cai', lop: ['choi', 'la'], moTa: 'In vở ô li nét cơ bản cho bé tô ở nhà.' },
   { href: '/xem-dong-ho', ten: 'Xem đồng hồ', anh: '/icons/07_nut_dong_ho.png', goc: 'con-so', lop: ['la'], moTa: 'Làm quen giờ đúng.' },
+  // Cùng bố mẹ (đợt 2): việc làm cùng con, ít màn hình.
+  { href: '/vuon-mam/thoi-quen', ten: 'Thẻ thói quen bé ngoan', anh: '/icons/05_nut_dau_tich.png', goc: 'cung-bo-me', lop: TAT_CA, moTa: 'Bố mẹ tick việc tốt mỗi tối, đủ tuần được sticker.' },
+  { href: '/vuon-mam/phieu-in', ten: 'Phiếu in theo chủ đề', anh: '/icons/hom-nay/16_clipboard_check_orange.webp', goc: 'cung-bo-me', lop: TAT_CA, moTa: 'In 2 trang A4 cho bé làm cuối tuần.' },
+  { href: '/vuon-mam/choi?bai=tieng-keu&hai=1', ten: 'Đố nhau: con gì kêu thế?', anh: 'ga-trong', goc: 'cung-bo-me', lop: TAT_CA, moTa: 'Bé và bố mẹ thay lượt trả lời.' },
+  { href: '/vuon-mam/choi?bai=ai-lam-gi&hai=1', ten: 'Đố nhau: ai làm gì?', anh: 'bac-si', goc: 'cung-bo-me', lop: ['choi', 'la'], moTa: 'Bé đố bố mẹ về nghề nghiệp.' },
+  { href: '/vuon-mam/choi?bai=co-the&hai=1', ten: 'Đố nhau: cơ thể bé', anh: 'khuon-mat', goc: 'cung-bo-me', lop: TAT_CA, moTa: 'Thay lượt chỉ mắt, tai, mũi…' },
+  { href: '/choi-cung-con', ten: 'Chơi cùng con tối nay', anh: '/icons/khao_sat/09_heart_notice.webp', goc: 'cung-bo-me', lop: TAT_CA, moTa: 'Trò 5 phút không cần màn hình.' },
   { href: '/kham-pha', ten: 'Đố vui khám phá', anh: '/icons/03_the_be_lam_thi_nghiem.png', goc: 'kham-pha', lop: ['choi', 'la'], moTa: 'Động vật, cơ thể, vũ trụ.' },
 ];
 
 export const baiTheoMa = (ma: string) => BAI.find((b) => b.ma === ma);
 export const baiCuaLop = (lop: LopMN) => BAI.filter((b) => b.lop.includes(lop));
 
-/** 3 trò hôm nay: một nghe-chạm, một đếm, một tô (thiếu dạng nào thì lấy thêm nghe-chạm), đổi theo ngày, cố định trong ngày. */
-export function troHomNay(lop: LopMN, ngay = new Date()): Bai[] {
+/** 3 trò hôm nay theo 3 ô — tìm hiểu (nghe-chạm, nói, truyện, trí tuệ), con số, tay và nghệ thuật (tô, tô màu, gõ trống,
+ *  mê cung, ghép tranh). Mỗi ô ưu tiên bài thuộc chủ đề đang học (`chuDe`, mặc định theo tháng), đổi theo ngày, cố định trong ngày. */
+export function troHomNay(lop: LopMN, ngay = new Date(), chuDe?: string | null): Bai[] {
   const so = ngay.getFullYear() * 400 + ngay.getMonth() * 31 + ngay.getDate();
   const ds = baiCuaLop(lop);
-  const lay = (loai: Bai['loai'], bo: string[] = []) => {
-    const x = ds.filter((b) => b.loai === loai && !bo.includes(b.ma));
-    return x.length ? x[so % x.length] : null;
-  };
+  const cd = chuDeTheoMa(chuDe) ?? chuDeTheoThang(ngay);
+  const tay: Bai['loai'][] = ['to', 'to-mau', 'go-trong', 'me-cung', 'ghep'];
+  const O: ((b: Bai) => boolean)[] = [
+    (b) => b.goc !== 'con-so' && !tay.includes(b.loai) && b.loai !== 'dem' && b.loai !== 'di-cho',
+    (b) => b.goc === 'con-so' || b.loai === 'dem' || b.loai === 'di-cho',
+    (b) => tay.includes(b.loai),
+  ];
   const kq: Bai[] = [];
-  for (const loai of ['nghe-cham', 'dem', 'to'] as const) {
-    const b = lay(loai, kq.map((x) => x.ma)) ?? lay('nghe-cham', kq.map((x) => x.ma));
-    if (b) kq.push(b);
+  for (const hop of O) {
+    const con = ds.filter((b) => hop(b) && !kq.includes(b));
+    const theoChuDe = con.filter((b) => cd.bai.includes(b.ma));
+    const nguon = theoChuDe.length ? theoChuDe : con;
+    if (nguon.length) kq.push(nguon[so % nguon.length]);
   }
   return kq;
 }

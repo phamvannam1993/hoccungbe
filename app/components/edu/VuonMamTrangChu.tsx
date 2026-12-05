@@ -24,7 +24,7 @@ export default function VuonMamTrangChu() {
         <div className="min-w-0 sm:flex-1">
           <h2 id="vuon-mam-h" className="kid-display text-2xl font-black text-slate-900 sm:text-3xl">Vườn Mầm cho bé 3–6 tuổi</h2>
           <p className="mt-1 max-w-2xl text-sm font-semibold leading-6 text-slate-600">
-            Mỗi ngày 3 trò ngắn: nghe và chạm hình, đếm vào giỏ, tô nét và chữ cái. Câu hỏi được đọc to — bé không cần biết chữ.
+            Mỗi ngày 3 trò ngắn theo chủ đề tháng: nghe và chạm hình, đếm, lật thẻ, mê cung, tô màu, gõ trống theo đồng dao… Câu hỏi được đọc to — bé không cần biết chữ.
           </p>
         </div>
         <Link href="/vuon-mam" className="kid-display col-span-2 justify-self-start rounded-full px-5 py-2.5 text-base font-black text-white shadow-[0_4px_0_#7c3aed33] sm:shrink-0" style={{ background: 'var(--brand-grad)' }}>
@@ -44,12 +44,12 @@ export default function VuonMamTrangChu() {
         ))}
       </div>
 
-      <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Các góc chơi của Vườn Mầm">
+      <ul className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-8" aria-label="Các góc chơi của Vườn Mầm">
         {GOC.map((g) => (
           <li key={g.ma}>
             <Link href="/vuon-mam" className="flex min-h-[84px] flex-col items-center justify-center gap-1 rounded-3xl p-2" style={{ background: MAU_NEN[g.mau] }}>
               <HinhVM x={g.anh} className="h-10 w-10" />
-              <span className="kid-display text-sm font-black text-slate-700">{g.ten}</span>
+              <span className="kid-display text-center text-xs font-black leading-tight text-slate-700 sm:text-sm">{g.ten}</span>
             </Link>
           </li>
         ))}

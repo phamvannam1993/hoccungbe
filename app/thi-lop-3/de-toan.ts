@@ -349,10 +349,10 @@ export const DE_HK3: RawPhieu[] = [
     B('Câu 9. Điền số thích hợp vào dấu *: (1 điểm)', [ln(['[[N:2]]25 × 3 = 6[[N:7]][[N:5]]'])], 1),
   ]),
   hk(14, 'Chia, chu vi hình vuông, đổi km – hm – dam, đếm tứ giác, số dư, tìm x có dư, một phần mấy, tìm số.', [
-    T('Câu 1. Kết quả của phép tính 657 : 9 là: (1 điểm)', ['73', '13', '63', '53'], '73', undefined),
-    T('Câu 2. Một hình vuông có độ dài một cạnh là 35cm. Chu vi của hình vuông đó là: (1 điểm)', ['70cm', '140dm', '70dm', '140cm'], '140cm'),
+    T('Câu 1. Kết quả của phép tính 657 : 9 là: (0,5 điểm)', ['73', '13', '63', '53'], '73', undefined),
+    T('Câu 2. Một hình vuông có độ dài một cạnh là 35cm. Chu vi của hình vuông đó là: (0,5 điểm)', ['70cm', '140dm', '70dm', '140cm'], '140cm'),
     T('Câu 3. 4km 3hm = …..dam. Số thích hợp điền vào chỗ chấm là: (0,5 điểm)', ['43', '403', '430', '34'], '430'),
-    T('Câu 4. Hình vẽ sau có …. hình tứ giác. (1 điểm)', ['2', '3', '4', '5'], '5', ['hk-29-13', 220]),
+    T('Câu 4. Hình vẽ sau có …. hình tứ giác. (0,5 điểm)', ['2', '3', '4', '5'], '5', ['hk-29-13', 220]),
     T('Câu 5. Phép chia 563 : 5 có số dư là:', ['1', '2', '3', '4'], '3'),
     T('Câu 6. 231 : x = 51 – 48. Giá trị của x là:', ['639', '693', '77', '58'], '77'),
   ], [

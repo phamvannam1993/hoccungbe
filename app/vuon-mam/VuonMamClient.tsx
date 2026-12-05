@@ -1,11 +1,11 @@
 'use client';
 
-// Vườn của bé — trang chính Vườn Mầm: đường 3 trò hôm nay + 6 góc chơi. Chưa biết lớp thì hiện màn chọn Mầm / Chồi / Lá.
+// Vườn của bé — trang chính Vườn Mầm: chủ đề đang học + đường 3 trò hôm nay + 8 góc chơi. Chưa biết lớp thì hiện màn chọn Mầm / Chồi / Lá.
 
 import Link from 'next/link';
 import { useState } from 'react';
 import { speakText, unlockAudio } from '../components/edu/utils/speech';
-import { BAI, GOC, LIEN_KET, LINH_VAT, LOP_MN, tenLopMN, troHomNay, type LopMN, type MaGoc } from '../lib/vuonMam';
+import { BAI, chuDeTheoMa, chuDeTheoThang, GOC, LIEN_KET, LINH_VAT, LOP_MN, tenLopMN, troHomNay, type LopMN, type MaGoc } from '../lib/vuonMam';
 import { hetGio, ngayCua, phutHomNay } from '../lib/vuonMamTienDo';
 import { useBeVuonMam } from './_tro/useBeVuonMam';
 import { CoChuMau, HinhVM } from './_tro/chung';
@@ -51,7 +51,8 @@ export default function VuonMamClient() {
   if (!sanSang || !tienDo) return <div className="h-64 animate-pulse rounded-[28px] bg-white/70" aria-label="Đang tải Vườn Mầm" />;
   if (!lop || doiLop) return <ChonLop goiY={lop} onChon={(l) => { chonLop(l); setDoiLop(false); }} />;
 
-  const homNay = troHomNay(lop);
+  const chuDe = chuDeTheoMa(tienDo.chuDe) ?? chuDeTheoThang();
+  const homNay = troHomNay(lop, new Date(), tienDo.chuDe);
   const daXongHomNay = new Set(tienDo.nhatKy.filter((x) => x.ngay === ngayCua()).map((x) => x.ma));
   const tiep = homNay.find((b) => !daXongHomNay.has(b.ma));
   const ten = child?.nickname || child?.fullName?.split(' ').pop() || 'bé';
@@ -68,7 +69,10 @@ export default function VuonMamClient() {
             <HinhVM x={LINH_VAT} className="h-16 w-16 flex-none" />
             <span className="kid-display rounded-3xl border-2 border-slate-200 bg-white px-4 py-2 text-lg font-black text-slate-800 sm:text-xl">{loiChao}</span>
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/vuon-mam/bo-me#chu-de" className="kid-display rounded-full bg-amber-100 px-3 py-1.5 text-sm font-black text-amber-800" title="Bố mẹ đổi chủ đề ở Góc bố mẹ">
+              Chủ đề: {chuDe.ten}
+            </Link>
             <span className="kid-display rounded-full bg-white px-3 py-1.5 text-sm font-black text-slate-600">{tenLopMN(lop)}</span>
             <button type="button" onClick={() => setDoiLop(true)} className="text-sm font-bold text-slate-500 underline">Đổi lớp</button>
           </div>
@@ -104,18 +108,18 @@ export default function VuonMamClient() {
       </section>
 
       <section aria-label="Các góc chơi">
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3">
           {GOC.map((g) => (
             <button
               key={g.ma}
               type="button"
               onClick={() => { unlockAudio(); speakText(`Góc ${g.ten}`); setGoc(goc === g.ma ? null : g.ma); }}
               aria-pressed={goc === g.ma}
-              className={`flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-3xl border-4 p-2 ${goc === g.ma ? 'border-slate-700' : 'border-transparent'}`}
+              className={`flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-3xl border-4 p-1.5 ${goc === g.ma ? 'border-slate-700' : 'border-transparent'}`}
               style={{ background: MAU_NEN[g.mau] }}
             >
-              <HinhVM x={g.anh} className="h-12 w-12" />
-              <span className="kid-display text-sm font-black text-slate-700">{g.ten}</span>
+              <HinhVM x={g.anh} className="h-11 w-11 sm:h-12 sm:w-12" />
+              <span className="kid-display text-center text-xs font-black leading-tight text-slate-700 sm:text-sm">{g.ten}</span>
             </button>
           ))}
         </div>

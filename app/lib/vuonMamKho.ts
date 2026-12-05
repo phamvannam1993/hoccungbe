@@ -262,6 +262,16 @@ export const VAT: Record<string, Vat> = {
   'bai-co': v('bãi cỏ', 'thien-nhien:grass', '🌿', 'thien-nhien'),
   'bai-cat': v('bãi cát', 'thien-nhien:beach', '🏖️', 'thien-nhien'),
   song: v('dòng sông', 'thien-nhien:river', '🏞️', 'thien-nhien'),
+  'dam-may': v('đám mây', 'am-van:đám-mây', '☁️', 'thien-nhien'),
+  // ── Dùng cho trò "Việc nào trước, việc nào sau?" ──
+  hat: v('hạt giống', 'am-van:hạt', '🌰'),
+  cay: v('cái cây', 'am-van:cây', '🌳'),
+  gao: v('hạt gạo', 'am-van:gạo', '🍚'),
+  com: v('bát cơm', 'am-van:cơm', '🍚'),
+  'nong-noc': v('nòng nọc', 'dong-vat:tadpole', '🐸'),
+  be: v('bé', 'am-van:bé', '🧒', 'gia-dinh'),
+  xoi: v('đĩa xôi', 'am-van:xôi', '🍙'),
+  nem: v('chả nem', 'am-van:nem', '🥟'),
 };
 
 /** Chữ cái có hình bắt đầu bằng chữ đó (âm đầu một chữ cái, ảnh "am-van:"). Chữ ghép (ch, th, tr, kh…) không đưa vào. */

@@ -377,3 +377,6 @@ input, select, optgroup, textarea {
 .vm-nay { animation: vm-nay 0.45s ease; }
 .vm-lac { animation: vm-lac 0.4s ease; }
 @media (prefers-reduced-motion: reduce) { .vm-nay, .vm-lac { animation: none; } }
+/* Vườn Mầm "Bóng của con gì?": phủ đen ảnh thành cái bóng; trả lời đúng thì hiện màu. */
+.vm-bong img, .vm-bong span { filter: brightness(0); opacity: 0.88; transition: filter 0.3s; }
+@media (prefers-reduced-motion: reduce) { .vm-bong img, .vm-bong span { transition: none; } }

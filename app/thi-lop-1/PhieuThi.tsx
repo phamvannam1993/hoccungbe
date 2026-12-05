@@ -6,7 +6,7 @@
 // Bé điền thẳng vào tờ đề; Nộp bài → tô xanh/đỏ từng ô, hiện đáp án đúng và điểm trong ô "Điểm".
 
 import { createContext, useCallback, useContext, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { dungO, type Bai, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
+import { chamPhieu, nhomLietKe, type Bai, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
 const IMG = (n: string) => (n.startsWith('data:') ? n : n.startsWith('/') ? `${n}.webp` : `/thi-lop-1/${n}.webp`);
@@ -16,6 +16,10 @@ type Ctx = {
   ans: Record<string, string>;
   set: (id: string, v: string) => void;
   nop: boolean;
+  /** id ô → đúng/sai sau khi nộp */
+  dung: Record<string, boolean>;
+  /** đáp án gợi ý riêng cho ô sai trong nhóm liệt kê */
+  goiY: Record<string, string>;
   kieu: Phieu['kieu'];
   /** 'lam' làm bài · 'in' bản in trống · 'dap-an' bản in có sẵn đáp án */
   mode: Mode;
@@ -30,12 +34,12 @@ const DO = '#dc2626';
 /* ─────────── Ô trống ─────────── */
 
 function O({ id, bare, style }: { id: string; bare?: boolean; style?: CSSProperties }) {
-  const { blanks, ans, set, nop, mode } = useC();
+  const { blanks, ans, set, nop, mode, dung, goiY } = useC();
   const b = blanks[id];
   const v = ans[id] ?? '';
-  const ok = nop ? dungO(b, v) : null;
+  const ok = nop ? dung[id] : null;
   const mau = ok === null ? undefined : ok ? XANH : DO;
-  const sai = nop && !ok && mode === 'lam' ? <sup className="ml-0.5 text-[0.65em] font-bold" style={{ color: DO }}>{b.ans[0]}</sup> : null;
+  const sai = nop && !ok && mode === 'lam' ? <sup className="ml-0.5 text-[0.65em] font-bold" style={{ color: DO }}>{goiY[id] ?? b.ans[0]}</sup> : null;
 
   const khung: CSSProperties = bare
     ? { width: '100%', height: '100%', border: 'none', background: 'transparent' }
@@ -487,10 +491,10 @@ function Cols({ b }: { b: Extract<Block, { t: 'cols' }> }) {
 }
 
 function EqBoxes({ id }: { id: string }) {
-  const { blanks, ans, set, nop, mode } = useC();
+  const { blanks, ans, set, nop, mode, dung } = useC();
   const b = blanks[id];
   const v: string[] = ans[id] ? JSON.parse(ans[id]) : ['', '', '', ''];
-  const ok = nop ? dungO(b, ans[id]) : null;
+  const ok = nop ? dung[id] : null;
   const mau = ok === null ? '#1d4ed8' : ok ? XANH : DO;
   const put = (i: number, x: string) => {
     const n = [...v];
@@ -568,7 +572,7 @@ function ItemView({ it, shape }: { it: Item; shape?: string }) {
  * in ra (tờ co 180mm, zoom) hay chưa chạy JS vẫn nối đúng ô.
  */
 function Match({ b }: { b: Extract<Block, { t: 'match' }> }) {
-  const { ans, set, nop, blanks, mode } = useC();
+  const { ans, set, nop, mode, dung } = useC();
   const [chon, setChon] = useState<number | null>(null);
   const cot = b.layout === 'cols';
   const dai = [...b.top, ...b.bottom].some((it) => (it.text?.length ?? 0) > 18);
@@ -579,7 +583,7 @@ function Match({ b }: { b: Extract<Block, { t: 'match' }> }) {
   const lines = b.b.flatMap((id, i) => {
     const v = ans[id];
     if (v === undefined || v === '') return [];
-    const c = nop ? (dungO(blanks[id], v) ? XANH : DO) : '#2563eb';
+    const c = nop ? (dung[id] ? XANH : DO) : '#2563eb';
     return [{ a: tam(i, nT), z: tam(Number(v), nB), c }];
   });
 
@@ -766,7 +770,7 @@ function BlockView({ b }: { b: Block }) {
 
 /* ─────────── Khung theo kiểu tờ đề ─────────── */
 
-const fmt = (x: number) => (Math.round(x * 10) / 10).toLocaleString('vi-VN');
+const fmt = (x: number) => (Math.round(x * 100) / 100).toLocaleString('vi-VN');
 
 function DiemBox({ diem, max }: { diem: number | null; max: number }) {
   return (
@@ -832,6 +836,8 @@ function dapAnMau(phieu: Phieu): Record<string, string> {
       if (m) out[b.id] = JSON.stringify([m[1], m[2], m[3], m[4]]);
     }
   }
+  // Ô liệt kê ("các số lẻ: __, __, __") → mỗi ô một đáp án khác nhau, không in "3, 3, 3"
+  for (const ids of nhomLietKe(phieu.blanks)) ids.forEach((id, k) => (out[id] = phieu.blanks[id].ans[k]));
   return out;
 }
 
@@ -840,21 +846,12 @@ export default function PhieuThi({ phieu, mode = 'lam' }: { phieu: Phieu; mode?:
   const [nop, setNop] = useState(mode === 'dap-an');
   const set = useCallback((id: string, v: string) => setAns((a) => ({ ...a, [id]: v })), []);
 
-  const ketQua = useMemo(() => {
-    // Làm tròn: quy đề 13 điểm về thang 10 cộng lại ra 10.000000000000002
-    const max = Math.round(phieu.bai.reduce((s, b) => s + b.diem, 0) * 100) / 100;
-    const theoBai = phieu.bai.map(() => ({ dung: 0, tong: 0 }));
-    for (const b of Object.values(phieu.blanks)) {
-      theoBai[b.bai].tong++;
-      if (dungO(b, ans[b.id])) theoBai[b.bai].dung++;
-    }
-    const diem = phieu.bai.reduce((s, b, i) => s + (theoBai[i].tong ? (b.diem * theoBai[i].dung) / theoBai[i].tong : 0), 0);
-    const daLam = Object.values(phieu.blanks).filter((b) => (ans[b.id] ?? '') !== '').length;
-    return { diem, max, daLam, dung: theoBai.reduce((s, x) => s + x.dung, 0) };
-  }, [ans, phieu]);
+  const ketQua = useMemo(() => chamPhieu(phieu, ans), [ans, phieu]);
+  const daLam = Object.values(phieu.blanks).filter((b) => (ans[b.id] ?? '') !== '').length;
 
-  const ctx: Ctx = { blanks: phieu.blanks, ans, set: mode === 'lam' ? set : () => {}, nop, kieu: phieu.kieu, mode };
-  const diemHien = nop && mode === 'lam' ? Math.round(ketQua.diem * 2) / 2 : null;
+  const ctx: Ctx = { blanks: phieu.blanks, ans, set: mode === 'lam' ? set : () => {}, nop, dung: ketQua.dung, goiY: ketQua.goiY, kieu: phieu.kieu, mode };
+  // Làm tròn 0,25 như chấm bài trên lớp; đúng hết thì luôn bằng điểm tối đa
+  const diemHien = nop && mode === 'lam' ? Math.round(ketQua.diem * 4) / 4 : null;
   const coDauBam = Object.values(phieu.blanks).some((b) => ['c', 's', 'd', 't', 'g'].includes(b.kind));
 
   const noiDung = (
@@ -992,6 +989,20 @@ export default function PhieuThi({ phieu, mode = 'lam' }: { phieu: Phieu; mode?:
               Bé được {fmt(diemHien ?? 0)} / {fmt(ketQua.max)} điểm {diemHien !== null && diemHien >= ketQua.max * 0.8 ? '🎉' : '💪'}
             </p>
             <p className="text-sm text-emerald-800">Ô xanh là đúng, ô đỏ là sai — số nhỏ màu đỏ bên cạnh là đáp án đúng.</p>
+            {mode === 'lam' ? (
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5 text-xs font-bold" aria-label="Điểm từng bài">
+                {ketQua.theoBai.map((t, i) =>
+                  t.tong ? (
+                    <span key={i} className={`rounded-full px-2 py-0.5 ${t.dung === t.tong ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}`}>
+                      Bài {i + 1}: {fmt(t.dat)}/{fmt(t.diem)}
+                    </span>
+                  ) : null,
+                )}
+              </div>
+            ) : null}
+            {ketQua.ngoai > 0 ? (
+              <p className="mt-1 text-xs text-emerald-800">Phần đọc / viết ({fmt(ketQua.ngoai)} điểm) bố mẹ nghe bé đọc, xem bé viết rồi chấm thêm.</p>
+            ) : null}
           </div>
         ) : null}
         {giay}
@@ -1011,7 +1022,7 @@ export default function PhieuThi({ phieu, mode = 'lam' }: { phieu: Phieu; mode?:
             ) : (
               <>
                 <span className="text-sm font-bold text-slate-600">
-                  Đã làm {ketQua.daLam}/{phieu.soO} ô
+                  Đã làm {daLam}/{phieu.soO} ô
                 </span>
                 <button
                   type="button"

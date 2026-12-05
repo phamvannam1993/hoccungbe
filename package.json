@@ -14,7 +14,8 @@
     "kiem:danh-van": "tsc --target es2020 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-danh-van.ts && node .tmp-kiem/scripts/kiem-danh-van.js",
     "kiem:viet": "node scripts/kiem-luyen-viet.cjs",
     "kiem:gia-dinh": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-gia-dinh.ts && node .tmp-kiem/scripts/kiem-gia-dinh.js",
-    "kiem:vuon-mam": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-vuon-mam.ts && node .tmp-kiem/scripts/kiem-vuon-mam.js"
+    "kiem:vuon-mam": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-vuon-mam.ts && node .tmp-kiem/scripts/kiem-vuon-mam.js",
+    "kiem:thi": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --resolveJsonModule --outDir .tmp-kiem scripts/kiem-thi-lop-1.ts && node .tmp-kiem/scripts/kiem-thi-lop-1.js > /dev/null"
   },
   "dependencies": {
     "@tiptap/extension-image": "^3.23.6",

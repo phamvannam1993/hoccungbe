@@ -7,9 +7,21 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { speakText, stopSpeaking } from '../../components/edu/utils/speech';
-import { baiTheoMa, cauCuaBai, luotDem, troHomNay, type Bai, type CauNghe } from '../../lib/vuonMam';
+import { baiTheoMa, troHomNay, type Bai } from '../../lib/vuonMam';
+import { taoDe, type De } from '../../lib/vuonMamDe';
 import { congGiay, docTienDo, ghiXongBai, hetGio, ngayCua } from '../../lib/vuonMamTienDo';
+import { BeNoi } from '../_tro/BeNoi';
 import { DemVaoGio } from '../_tro/DemVaoGio';
+import { DiCho } from '../_tro/DiCho';
+import { GhepTranh } from '../_tro/GhepTranh';
+import { GoTrong } from '../_tro/GoTrong';
+import { LatThe } from '../_tro/LatThe';
+import { MeCung } from '../_tro/MeCung';
+import { SapXep } from '../_tro/SapXep';
+import { TimDiemKhac } from '../_tro/TimDiemKhac';
+import { ToMau } from '../_tro/ToMau';
+import { TruyenChon } from '../_tro/TruyenChon';
+import { VeNha } from '../_tro/VeNha';
 import { NgheCham } from '../_tro/NgheCham';
 import { ToTheoMau } from '../_tro/ToTheoMau';
 import { useBeVuonMam } from '../_tro/useBeVuonMam';
@@ -22,17 +34,23 @@ export default function ChoiClient() {
   const router = useRouter();
   const [bai, setBai] = useState<Bai | null | undefined>(undefined);
   // Đề của lần chơi này (bốc / sinh ngẫu nhiên) — tạo MỘT lần khi mở bài, không tạo lại mỗi lần vẽ.
-  const [de, setDe] = useState<{ cau?: CauNghe[]; dem?: { vat: string; so: number }[] }>({});
+  const [de, setDe] = useState<De | null>(null);
+  // ?hai=1: chế độ hai người (bé và bố mẹ thay lượt) — chỉ cho bài nghe-chạm
+  const [haiNguoi, setHaiNguoi] = useState(false);
   const moBai = (b: Bai | null) => {
     setBai(b);
-    setDe(b?.loai === 'nghe-cham' ? { cau: cauCuaBai(b) } : b?.loai === 'dem' ? { dem: luotDem(b) } : {});
+    setDe(b ? taoDe(b) : null);
   };
   const [xong, setXong] = useState<{ sticker: string | null } | null>(null);
   const [luot, setLuot] = useState(0);
 
   useEffect(() => {
-    const ma = new URLSearchParams(window.location.search).get('bai') ?? '';
-    queueMicrotask(() => moBai(baiTheoMa(ma) ?? null));
+    const q = new URLSearchParams(window.location.search);
+    const ma = q.get('bai') ?? '';
+    queueMicrotask(() => {
+      setHaiNguoi(q.get('hai') === '1');
+      moBai(baiTheoMa(ma) ?? null);
+    });
   }, []);
 
   useEffect(() => {
@@ -82,6 +100,7 @@ export default function ChoiClient() {
               onClick={() => {
                 router.replace(`/vuon-mam/choi?bai=${tiep.ma}`);
                 moBai(tiep);
+                setHaiNguoi(false);
                 setXong(null);
                 setLuot((n) => n + 1);
               }}
@@ -117,9 +136,20 @@ export default function ChoiClient() {
         <span className="w-14" aria-hidden />
       </div>
       <div key={`${bai.ma}-${luot}`} className="rounded-[28px] bg-white/80 p-4 sm:p-6">
-        {bai.loai === 'nghe-cham' && de.cau && <NgheCham cau={de.cau} onXong={xongBai} />}
-        {bai.loai === 'dem' && de.dem && <DemVaoGio luot={de.dem} onXong={xongBai} />}
-        {bai.loai === 'to' && <ToTheoMau mau={bai.mau} onXong={xongBai} />}
+        {de?.loai === 'nghe-cham' && <NgheCham cau={de.cau} onXong={xongBai} haiNguoi={haiNguoi} />}
+        {de?.loai === 'dem' && <DemVaoGio luot={de.luot} onXong={xongBai} />}
+        {de?.loai === 'to' && bai.loai === 'to' && <ToTheoMau mau={bai.mau} onXong={xongBai} />}
+        {de?.loai === 'lat-the' && <LatThe the={de.the} onXong={xongBai} />}
+        {de?.loai === 'sap-xep' && <SapXep luot={de.luot} onXong={xongBai} />}
+        {de?.loai === 've-nha' && <VeNha nha={de.nha} con={de.con} onXong={xongBai} />}
+        {de?.loai === 'di-cho' && <DiCho luot={de.luot} onXong={xongBai} />}
+        {de?.loai === 'ghep' && <GhepTranh luot={de.luot} manh={de.manh} onXong={xongBai} />}
+        {de?.loai === 'khac' && <TimDiemKhac luot={de.luot} onXong={xongBai} />}
+        {de?.loai === 'me-cung' && <MeCung luot={de.luot} onXong={xongBai} />}
+        {de?.loai === 'to-mau' && <ToMau tranh={de.tranh} onXong={xongBai} />}
+        {de?.loai === 'go-trong' && <GoTrong bai={de.bai} onXong={xongBai} />}
+        {de?.loai === 'noi' && <BeNoi hinh={de.hinh} onXong={xongBai} />}
+        {de?.loai === 'truyen' && <TruyenChon truyen={de.truyen} onXong={xongBai} />}
       </div>
     </div>
   );

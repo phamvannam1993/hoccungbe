@@ -5,8 +5,8 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { BAI, LINH_VUC, LOP_MN, tenLopMN } from '../../lib/vuonMam';
-import { datGioiHan, phutHomNay, thongKeTuan } from '../../lib/vuonMamTienDo';
+import { BAI, CHU_DE, chuDeTheoThang, LINH_VUC, LOP_MN, tenLopMN } from '../../lib/vuonMam';
+import { datChuDe, datGioiHan, phutHomNay, thongKeTuan } from '../../lib/vuonMamTienDo';
 import { useBeVuonMam } from '../_tro/useBeVuonMam';
 
 const GIU_MS = 3000;
@@ -81,7 +81,34 @@ export default function BoMeClient() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs font-semibold text-slate-400">Thẩm mỹ (hát, đồng dao, tô màu) hiện học ở các trang Đồng dao, Bài hát — chưa tính vào bảng này.</p>
+      </section>
+
+      <section id="chu-de" className="rounded-[24px] bg-white p-5">
+        <h2 className="kid-display text-lg font-black text-slate-800">Chủ đề đang học</h2>
+        <p className="text-sm font-bold text-slate-500">
+          3 trò hôm nay ưu tiên bài theo chủ đề. Mặc định theo tháng như lịch trường mầm non ({chuDeTheoThang().ten}); bố mẹ chọn khác nếu lớp bé học chủ đề khác.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Chủ đề">
+          <button
+            type="button"
+            aria-pressed={!tienDo.chuDe}
+            onClick={() => datChuDe(childId, null)}
+            className={`min-h-[44px] rounded-full border-2 px-4 text-sm font-black ${!tienDo.chuDe ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-700'}`}
+          >
+            Theo tháng
+          </button>
+          {CHU_DE.map((c) => (
+            <button
+              key={c.ma}
+              type="button"
+              aria-pressed={tienDo.chuDe === c.ma}
+              onClick={() => datChuDe(childId, c.ma)}
+              className={`min-h-[44px] rounded-full border-2 px-4 text-sm font-black ${tienDo.chuDe === c.ma ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-700'}`}
+            >
+              {c.ten}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="rounded-[24px] bg-white p-5">
@@ -123,7 +150,15 @@ export default function BoMeClient() {
           <span className="kid-display block text-lg font-black text-slate-800">Chơi cùng con tối nay</span>
           <span className="text-sm font-bold text-slate-500">Trò 5 phút bố mẹ chơi với con, không cần màn hình.</span>
         </Link>
-        <Link href="/luyen-viet-chu-dep" className="rounded-[24px] p-4" style={{ background: 'var(--hue-amber-soft)' }}>
+        <Link href="/vuon-mam/thoi-quen" className="rounded-[24px] p-4" style={{ background: 'var(--hue-sky-soft)' }}>
+          <span className="kid-display block text-lg font-black text-slate-800">Thẻ thói quen bé ngoan</span>
+          <span className="text-sm font-bold text-slate-500">Mỗi tối tick việc tốt; đủ 5 ngày trong tuần được quà.</span>
+        </Link>
+        <Link href="/vuon-mam/phieu-in" className="rounded-[24px] p-4" style={{ background: 'var(--hue-amber-soft)' }}>
+          <span className="kid-display block text-lg font-black text-slate-800">Phiếu in theo chủ đề</span>
+          <span className="text-sm font-bold text-slate-500">2 trang A4 theo chủ đề đang học cho bé làm cuối tuần.</span>
+        </Link>
+        <Link href="/luyen-viet-chu-dep" className="rounded-[24px] p-4" style={{ background: 'var(--hue-pink-soft)' }}>
           <span className="kid-display block text-lg font-black text-slate-800">In phiếu tập tô</span>
           <span className="text-sm font-bold text-slate-500">Vở ô li nét cơ bản, chữ cái cho bé tô ở nhà.</span>
         </Link>

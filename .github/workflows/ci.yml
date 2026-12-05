@@ -45,6 +45,7 @@ jobs:
           npm run kiem:viet
           npm run --if-present kiem:gia-dinh
           npm run --if-present kiem:vuon-mam
+          npm run --if-present kiem:thi
 
       - uses: actions/cache@v4
         with:

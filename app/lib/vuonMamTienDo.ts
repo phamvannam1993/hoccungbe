@@ -25,6 +25,12 @@ export type TienDo = {
   giay: Record<string, number>;
   gioiHanPhut: number | null;
   lop?: string;
+  /** Chủ đề bố mẹ chọn tay (mã trong CHU_DE); trống = theo tháng. */
+  chuDe?: string | null;
+  /** Thẻ thói quen: ngày → mã các việc bé đã làm. */
+  thoiQuen?: Record<string, string[]>;
+  /** Tuần (ngày thứ Hai) đã nhận sticker thưởng thói quen. */
+  tuanThuong?: string[];
 };
 
 const RONG: TienDo = { xong: {}, nhatKy: [], sticker: [], giay: {}, gioiHanPhut: null };
@@ -81,6 +87,36 @@ export function congGiay(childId: number, giay: number) {
 }
 
 export const phutHomNay = (t: TienDo) => Math.floor((t.giay[ngayCua()] ?? 0) / 60);
+
+export function datChuDe(childId: number, chuDe: string | null) {
+  const t = docTienDo(childId);
+  t.chuDe = chuDe;
+  ghi(childId, t);
+}
+
+/** Bật / tắt một việc tốt trong ngày. Đủ mọi việc trong ngày → +1 sao (một lần mỗi ngày). */
+export function datThoiQuen(childId: number, ngay: string, viec: string, co: boolean, tongViec: number): { duNgay: boolean } {
+  const t = docTienDo(childId);
+  const ds = new Set(t.thoiQuen?.[ngay] ?? []);
+  const truoc = ds.size;
+  if (co) ds.add(viec); else ds.delete(viec);
+  t.thoiQuen = { ...(t.thoiQuen ?? {}), [ngay]: [...ds] };
+  ghi(childId, t);
+  const duNgay = ds.size === tongViec && truoc < tongViec;
+  if (duNgay && childId) addStars(childId, 1);
+  return { duNgay };
+}
+
+/** Sticker thưởng tuần (thẻ thói quen): mỗi tuần một lần, trả sticker mới hoặc null nếu đã nhận / hết sticker. */
+export function nhanThuongTuan(childId: number, tuan: string): string | null {
+  const t = docTienDo(childId);
+  if (t.tuanThuong?.includes(tuan)) return null;
+  const moi = STICKER.find((x) => !t.sticker.includes(x)) ?? null;
+  t.tuanThuong = [...(t.tuanThuong ?? []), tuan];
+  if (moi) t.sticker = [...t.sticker, moi];
+  ghi(childId, t);
+  return moi;
+}
 
 export function datGioiHan(childId: number, phut: number | null) {
   const t = docTienDo(childId);

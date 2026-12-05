@@ -2,7 +2,8 @@
 // gom mọi ô vào `blanks` (id → loại, đáp án, bài) để PhieuThi chấm điểm. Module thường (không 'use client').
 
 export type Kind = 'n' | 'c' | 's' | 'd' | 't' | 'w' | 'g' | 'mc' | 'eq' | 'match';
-export type Blank = { id: string; kind: Kind; box: boolean; ans: string[]; opts?: string[]; bai: number; any?: boolean };
+/** `dong`: số thứ tự dòng chữ chứa ô (các ô cùng một dòng mẫu [[…]]). */
+export type Blank = { id: string; kind: Kind; box: boolean; ans: string[]; opts?: string[]; bai: number; any?: boolean; dong?: number };
 export type Seg = string | { b: string };
 export type Tpl = Seg[];
 /** Ô nối: chữ, ảnh (`img`) hoặc hình emoji (`emoji`, vd. '🐟' — vẽ bằng SVG, in ra vẫn rõ). */
@@ -74,7 +75,8 @@ export type Block =
   | { t: 'nhom'; nhom: Nhom[] }
   | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number };
 
-export type Bai = { title: string; diem: number; blocks: Block[] };
+/** `coO`: bài có ô máy chấm (bài đọc / viết tay thì không — bố mẹ chấm). */
+export type Bai = { title: string; diem: number; blocks: Block[]; coO: boolean };
 export type Phieu = Omit<RawPhieu, 'bai'> & { bai: Bai[]; blanks: Record<string, Blank>; soO: number };
 
 const OPTS: Record<string, string[]> = { c: ['>', '<', '='], s: ['+', '−'], d: ['Đ', 'S'] };
@@ -83,6 +85,7 @@ export function compile(raw: RawPhieu): Phieu {
   const blanks: Record<string, Blank> = {};
   let n = 0;
   let bai = 0;
+  let dong = 0;
   const add = (b: Omit<Blank, 'id' | 'bai'>) => {
     const id = `o${++n}`;
     blanks[id] = { ...b, id, bai };
@@ -91,6 +94,7 @@ export function compile(raw: RawPhieu): Phieu {
 
   const tpl = (s: string): Tpl => {
     const out: Tpl = [];
+    dong++;
     let last = 0;
     for (const m of s.matchAll(/\[\[(\w):([^\]]*)\]\]/g)) {
       if (m.index! > last) out.push(s.slice(last, m.index));
@@ -105,7 +109,7 @@ export function compile(raw: RawPhieu): Phieu {
         opts = o.includes('|') ? o.split('|') : o.split(',');
       }
       if (k === 's') ans = ans.map((a) => (a === '-' ? '−' : a));
-      out.push({ b: add({ kind: k, box, ans, opts }) });
+      out.push({ b: add({ kind: k, box, ans, opts, dong }) });
       last = m.index! + m[0].length;
     }
     if (last < s.length) out.push(s.slice(last));
@@ -191,18 +195,98 @@ export function compile(raw: RawPhieu): Phieu {
     }
   };
 
-  // Bài không ghi điểm → chia đều phần còn lại của thang 10
-  const daCo = raw.bai.reduce((s, b) => s + (b.diem ?? 0), 0);
-  const chuaCo = raw.bai.filter((b) => b.diem === undefined).length;
+  // Điểm mỗi bài: `diem` khai báo → số in trên tiêu đề "(x điểm)" → chia đều phần còn lại của thang 10
+  // (đề TV khai `diem: 0` cho phần đọc / viết tay nhưng đề in "(4 điểm)" → lấy số in; máy không chấm, bố mẹ chấm)
+  const ghi = raw.bai.map((b) => (b.diem ? b.diem : (diemGhi(b.title) ?? b.diem)));
+  const daCo = ghi.reduce<number>((s, d) => s + (d ?? 0), 0);
+  const chuaCo = ghi.filter((d) => d === undefined).length;
   const moi = chuaCo ? Math.max(0, 10 - daCo) / chuaCo : 0;
+  let diem = ghi.map((d) => d ?? moi);
 
-  // Vài đề giấy ghi điểm từng bài cộng lại quá 10 (vd. Đề 1: 13) → giữ chữ trên đề, chấm quy về thang 10
-  const heSo = daCo > 10 ? 10 / daCo : 1;
+  // Vài đề giấy cộng các bài quá 10 (vd. 13) → quy về 10, làm tròn 0,25 và GHI LẠI số trên tiêu đề
+  // để điểm bé thấy trên đề đúng bằng điểm máy chấm (trước đây đề ghi 3 điểm mà máy chấm 2,31).
+  const tong = diem.reduce((s, d) => s + d, 0);
+  const quyDoi = tong > 10 + 1e-9;
+  if (quyDoi) {
+    diem = diem.map((d) => Math.round(((d * 10) / tong) * 4) / 4);
+    const du = 10 - diem.reduce((s, d) => s + d, 0);
+    const lon = diem.indexOf(Math.max(...diem));
+    diem[lon] = Math.round((diem[lon] + du) * 4) / 4;
+  }
+
   const bais: Bai[] = raw.bai.map((b, i) => {
     bai = i;
-    return { title: b.title, diem: (b.diem ?? moi) * heSo, blocks: b.blocks.map(block) };
+    const blocks = b.blocks.map(block);
+    const title = quyDoi ? b.title.replace(DIEM_RE, `(${soVN(diem[i])} điểm)`) : b.title;
+    return { title, diem: diem[i], blocks, coO: Object.values(blanks).some((x) => x.bai === i) };
   });
   return { ...raw, bai: bais, blanks, soO: n };
+}
+
+const DIEM_RE = /\(\s*([\d]+(?:[,.]\d+)?)\s*điểm\s*\)/iu;
+/** Số điểm in trên tiêu đề bài, vd. "Bài 1: (3 điểm) …" → 3. */
+export function diemGhi(title: string): number | undefined {
+  const m = DIEM_RE.exec(title.normalize('NFC'));
+  return m ? Number(m[1].replace(',', '.')) : undefined;
+}
+const soVN = (x: number) => String(x).replace('.', ',');
+
+/**
+ * Nhóm "ô liệt kê": trên CÙNG MỘT DÒNG, ≥2 ô cùng một bộ đáp án khác nhau (vd. "Các số lẻ là: __, __, __" mỗi ô nhận 1|3|7).
+ * Mỗi giá trị chỉ được tính một lần — ghi "3, 3, 3" thì chỉ đúng một ô.
+ */
+export function nhomLietKe(blanks: Record<string, Blank>): string[][] {
+  const g = new Map<string, string[]>();
+  for (const b of Object.values(blanks)) {
+    // Cùng bộ đáp án theo đúng thứ tự (cặp giao hoán "3|5" / "5|3" là hai ô riêng), các đáp án khác nhau
+    if ((b.kind !== 'n' && b.kind !== 'w') || b.ans.length < 2 || new Set(b.ans).size < b.ans.length) continue;
+    if (b.dong === undefined) continue;
+    const k = `${b.dong}|${b.kind}|${b.ans.join('|')}`;
+    g.set(k, [...(g.get(k) ?? []), b.id]);
+  }
+  return [...g.values()].filter((ids) => ids.length >= 2 && ids.length <= blanks[ids[0]].ans.length);
+}
+
+export type KetQua = {
+  /** id ô → đúng/sai (đã tính luật ô liệt kê không trùng) */
+  dung: Record<string, boolean>;
+  /** Đáp án gợi ý cho ô sai trong nhóm liệt kê: giá trị còn thiếu (không gợi ý lại số bé đã ghi đúng) */
+  goiY: Record<string, string>;
+  theoBai: { diem: number; dat: number; dung: number; tong: number }[];
+  diem: number;
+  /** Tổng điểm máy chấm được (bỏ bài không có ô: đọc, viết… bố mẹ chấm) */
+  max: number;
+  /** Điểm các bài máy không chấm */
+  ngoai: number;
+};
+
+export function chamPhieu(p: Pick<Phieu, 'bai' | 'blanks'>, ans: Record<string, string>): KetQua {
+  const dung: Record<string, boolean> = {};
+  const goiY: Record<string, string> = {};
+  for (const b of Object.values(p.blanks)) dung[b.id] = dungO(b, ans[b.id]);
+  for (const ids of nhomLietKe(p.blanks)) {
+    const da = new Set<string>();
+    const khoa = (x: string) => chuan(x).replace(/,/g, '');
+    for (const id of ids) {
+      if (!dung[id]) continue;
+      const k = khoa(ans[id]);
+      if (da.has(k)) dung[id] = false;
+      else da.add(k);
+    }
+    const conLai = p.blanks[ids[0]].ans.filter((a) => !da.has(khoa(a)));
+    for (const id of ids) if (!dung[id]) goiY[id] = conLai.shift() ?? '';
+  }
+  const theoBai = p.bai.map((b) => ({ diem: b.coO ? b.diem : 0, dat: 0, dung: 0, tong: 0 }));
+  for (const b of Object.values(p.blanks)) {
+    theoBai[b.bai].tong++;
+    if (dung[b.id]) theoBai[b.bai].dung++;
+  }
+  for (const t of theoBai) t.dat = t.tong ? (t.diem * t.dung) / t.tong : 0;
+  const tron = (x: number) => Math.round(x * 1000) / 1000;
+  const diem = tron(theoBai.reduce((s, t) => s + t.dat, 0));
+  const max = tron(theoBai.reduce((s, t) => s + t.diem, 0));
+  const ngoai = tron(p.bai.reduce((s, b) => s + (b.coO ? 0 : b.diem), 0));
+  return { dung, goiY, theoBai, diem, max, ngoai };
 }
 
 /** Chuẩn hoá câu trả lời số/chữ để so. */

@@ -2,7 +2,7 @@
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { NET_CO_BAN } from '../app/lib/luyenViet';
-import { BAI, CAM_XUC, CHU_DE, GOC, HINH, LIEN_KET, LINH_VAT, LOP_MN, MAU, VAT, baiTheoMa, cauCuaBai, lopTheoNgaySinh, luotDem, troHomNay, type Rng } from '../app/lib/vuonMam';
+import { BAI, CAM_XUC, CHU_DE, SO_CAU, GOC, HINH, LIEN_KET, LINH_VAT, LOP_MN, MAU, VAT, baiTheoMa, cauCuaBai, lopTheoNgaySinh, luotDem, troHomNay, type Rng } from '../app/lib/vuonMam';
 import { DONG_DAO } from '../app/lib/dongDao';
 import { diDuoc, taoDe } from '../app/lib/vuonMamDe';
 import { TRANH } from '../app/lib/vuonMamTranh';
@@ -60,7 +60,7 @@ for (const b of BAI) {
     const khac = new Set<string>();
     for (let lan = 0; lan < 300; lan++) {
       const de = cauCuaBai(b, hat(lan * 7919 + b.ma.length));
-      kiem(de.length === 5, `${b.ma}: một lần chơi phải có 5 câu (có ${de.length})`);
+      kiem(de.length === SO_CAU, `${b.ma}: một lần chơi phải có ${SO_CAU} câu (có ${de.length})`);
       for (const c of de) {
         khac.add(c.hoi + '|' + c.dung);
         kiem(c.hoi.trim().length > 0, `${b.ma}: câu hỏi trống`);
@@ -137,6 +137,9 @@ for (const b of BAI) {
   for (let lan = 0; lan < 200; lan++) {
     const de = taoDe(b, hat(lan * 104729 + b.ma.length));
     const sai = (m: string) => kiem(false, `${b.ma} lần ${lan}: ${m}`);
+    // Mỗi lần chơi đúng 10 lượt (trừ trò một hoạt động: lật thẻ, tô, tô màu, truyện)
+    const soLuot = de.loai === 'nghe-cham' ? de.cau.length : 'luot' in de ? de.luot.length : de.loai === 've-nha' ? de.con.length : de.loai === 'noi' ? de.hinh.length : de.loai === 'go-trong' ? de.bai.cau.length : SO_CAU;
+    if (soLuot !== SO_CAU) sai(`có ${soLuot} lượt, cần ${SO_CAU}`);
     switch (de.loai) {
       case 'lat-the': {
         const dem = new Map<string, number>();

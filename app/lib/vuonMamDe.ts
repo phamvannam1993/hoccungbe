@@ -3,11 +3,12 @@
 // Kiểm bằng scripts/kiem-vuon-mam.ts (sinh nhiều đề với hàm ngẫu nhiên có hạt).
 
 import { DONG_DAO } from './dongDao';
-import { VAT, cauCuaBai, luotDem, tron, type Bai, type CauNghe, type Rng } from './vuonMam';
+import { SO_CAU, VAT, cauCuaBai, luotDem, tron, type Bai, type CauNghe, type Rng } from './vuonMam';
 import { TRANH } from './vuonMamTranh';
 
 const bocMot = <T,>(xs: readonly T[], r: Rng): T => xs[Math.floor(r() * xs.length)];
-const SO_LUOT = 3;
+/** Mỗi lần chơi 10 lượt — như số câu nghe-chạm. */
+const SO_LUOT = SO_CAU;
 
 export type O = { phai: boolean; duoi: boolean }; // tường bên phải / bên dưới của một ô mê cung
 export type MeCung = { co: number; o: O[]; vat: string; dich: string };
@@ -82,8 +83,8 @@ export function taoDe(bai: Bai, r: Rng = Math.random): De {
     case 'sap-xep':
       return { loai: 'sap-xep', luot: tron(bai.day, r).slice(0, SO_LUOT).map((d) => ({ ...d, thuTu: xaoKhac(d.buoc.length, r) })) };
     case 've-nha': {
-      const con = bai.nha.flatMap((n) => tron(Object.keys(VAT).filter((k) => VAT[k].nhom.includes(n.nhom) && !bai.nha.some((m) => m !== n && VAT[k].nhom.includes(m.nhom))), r).slice(0, Math.ceil(6 / bai.nha.length)));
-      return { loai: 've-nha', nha: bai.nha, con: tron(con, r).slice(0, 6) };
+      const con = bai.nha.flatMap((n) => tron(Object.keys(VAT).filter((k) => VAT[k].nhom.includes(n.nhom) && !bai.nha.some((m) => m !== n && VAT[k].nhom.includes(m.nhom))), r).slice(0, Math.ceil(SO_LUOT / bai.nha.length)));
+      return { loai: 've-nha', nha: bai.nha, con: tron(con, r).slice(0, SO_LUOT) };
     }
     case 'di-cho':
       return {
@@ -94,11 +95,11 @@ export function taoDe(bai: Bai, r: Rng = Math.random): De {
         }),
       };
     case 'ghep':
-      return { loai: 'ghep', manh: bai.manh, luot: tron(bai.tranh, r).slice(0, 2).map((tranh) => ({ tranh, thuTu: xaoKhac(bai.manh, r) })) };
+      return { loai: 'ghep', manh: bai.manh, luot: tron(bai.tranh, r).slice(0, SO_LUOT).map((tranh) => ({ tranh, thuTu: xaoKhac(bai.manh, r) })) };
     case 'khac':
       return {
         loai: 'khac',
-        luot: Array.from({ length: 2 }, () => {
+        luot: Array.from({ length: SO_LUOT }, () => {
           const trai = tron(bai.kho, r).slice(0, bai.o);
           const khac = tron(Array.from({ length: bai.o }, (_, k) => k), r).slice(0, bai.soKhac).sort((a, b) => a - b);
           const thay = tron(bai.kho.filter((k) => !trai.includes(k)), r);
@@ -110,9 +111,11 @@ export function taoDe(bai: Bai, r: Rng = Math.random): De {
     case 'to-mau': return { loai: 'to-mau', tranh: bai.tranh.filter((t) => TRANH.some((x) => x.ma === t)) };
     case 'go-trong': {
       const b = DONG_DAO.find((d) => d.slug === bocMot(bai.dongDao, r)) ?? DONG_DAO[0];
-      return { loai: 'go-trong', bai: { ten: b.title, cau: b.lines.slice(0, 4).map((l) => l.replace(/[,.!?;:]+$/u, '')) } };
+      // Bài ngắn hơn 10 câu thì hát lại từ đầu cho đủ 10 câu
+      const dong = b.lines.map((l) => l.replace(/[,.!?;:]+$/u, ''));
+      return { loai: 'go-trong', bai: { ten: b.title, cau: Array.from({ length: SO_LUOT }, (_, k) => dong[k % dong.length]) } };
     }
-    case 'noi': return { loai: 'noi', hinh: tron(bai.kho, r).slice(0, 5) };
+    case 'noi': return { loai: 'noi', hinh: tron(bai.kho, r).slice(0, SO_LUOT) };
     case 'truyen': return { loai: 'truyen', truyen: bai.truyen };
   }
 }

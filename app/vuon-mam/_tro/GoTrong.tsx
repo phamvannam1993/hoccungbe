@@ -1,7 +1,7 @@
 'use client';
 
 // Gõ trống theo đồng dao: mỗi câu đọc mẫu một lần, rồi bé gõ trống — mỗi tiếng một cái, tiếng đang gõ sáng lên.
-// Tiếng trống tạo bằng Web Audio (không cần file âm thanh). Gõ hết 4 câu → xong bài.
+// Tiếng trống tạo bằng Web Audio (không cần file âm thanh). Gõ hết 10 câu (bài ngắn thì hát lại từ đầu) → xong bài.
 
 import { useEffect, useRef, useState } from 'react';
 import { speakText } from '../../components/edu/utils/speech';

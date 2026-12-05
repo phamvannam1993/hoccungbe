@@ -287,6 +287,10 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Con bò ăn gì?', dung: 'bai-co', chon: ['bai-co', 'ca', 'bup-be'], khen: 'Đúng rồi! Bò ăn cỏ.' },
       { hoi: 'Gấu trúc thích ăn gì?', dung: 'mang', chon: ['ca', 'mang', 'cam'], khen: 'Đúng rồi! Gấu trúc ăn măng tre.' },
       { hoi: 'Chim cánh cụt thích ăn gì?', dung: 'ca', chon: ['chuoi', 'bai-co', 'ca'], khen: 'Đúng rồi! Chim cánh cụt ăn cá.' },
+      { hoi: 'Con gà thích ăn gì?', dung: 'gao', chon: ['gao', 'ca', 'bup-be'], khen: 'Đúng rồi! Gà thích mổ thóc gạo.' },
+      { hoi: 'Con ngựa ăn gì?', dung: 'bai-co', chon: ['ca', 'bai-co', 'keo'], khen: 'Đúng rồi! Ngựa ăn cỏ.' },
+      { hoi: 'Hải cẩu thích ăn gì?', dung: 'ca', chon: ['cam', 'bap-cai', 'ca'], khen: 'Đúng rồi! Hải cẩu thích ăn cá.' },
+      { hoi: 'Con gấu thích bắt gì dưới suối để ăn?', dung: 'ca', chon: ['ca', 'xe-dap', 'goi'], khen: 'Đúng rồi! Gấu bắt cá dưới suối.' },
     ],
   },
   { ma: 'qua-ngon', ten: 'Quả ngon', anh: 'cam', goc: 'kham-pha', lop: TAT_CA, linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhTim(theoNhom('qua')) },
@@ -363,6 +367,7 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Bé nếm vị ngọt bằng gì?', dung: 'luoi', chon: ['luoi', 'mat', 'dau-goi'], khen: 'Đúng rồi! Bé nếm bằng lưỡi.' },
       { hoi: 'Bé chải gì mỗi sáng?', dung: 'toc', chon: ['mieng', 'toc', 'ngon-chan'], khen: 'Đúng rồi! Bé chải tóc.' },
       { hoi: 'Bé bế em búp bê bằng gì?', dung: 'canh-tay', chon: ['canh-tay', 'tai', 'luoi'], khen: 'Đúng rồi! Bé bế bằng tay.' },
+      { hoi: 'Bé quỳ xuống thì chạm đất bằng gì?', dung: 'dau-goi', chon: ['tai', 'dau-goi', 'mui'], khen: 'Đúng rồi! Bé quỳ bằng đầu gối.' },
     ],
   },
   {
@@ -374,6 +379,10 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Ông ở đâu nhỉ?', dung: 'ong', chon: ['nguoi-bo', 'ong', 'em-be'] },
       { hoi: 'Em bé ở đâu nhỉ?', dung: 'em-be', chon: ['em-be', 'ba', 'me'] },
       { hoi: 'Hai bạn giống hệt nhau ở đâu?', dung: 'sinh-doi', chon: ['me', 'sinh-doi', 'ong'], khen: 'Đúng rồi! Hai bạn sinh đôi.' },
+      { hoi: 'Ai sinh ra bé?', dung: 'me', chon: ['em-be', 'ong', 'me'], khen: 'Đúng rồi! Mẹ sinh ra bé.' },
+      { hoi: 'Ai nhỏ nhất nhà, còn phải bế?', dung: 'em-be', chon: ['ba', 'em-be', 'nguoi-bo'], khen: 'Đúng rồi! Em bé nhỏ nhất.' },
+      { hoi: 'Bé đâu rồi? Chạm vào bé nào!', dung: 'be', chon: ['be', 'ong', 'ba'], khen: 'Đúng rồi! Bé đây!' },
+      { hoi: 'Ai là bố của bố bé?', dung: 'ong', chon: ['em-be', 'ong', 'me'], khen: 'Đúng rồi! Bố của bố là ông nội.' },
     ],
   },
   { ma: 'thien-nhien', ten: 'Thiên nhiên', anh: 'nui', goc: 'kham-pha', lop: ['la'], linhVuc: 'nhan-thuc', loai: 'nghe-cham', sinh: sinhTim(theoNhom('thien-nhien')) },
@@ -398,6 +407,8 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Hình nào có 3 cạnh?', dung: 'hinh:tam-giac', chon: ['hinh:vuong', 'hinh:tam-giac', 'hinh:tron'], khen: 'Đúng rồi! Hình tam giác có 3 cạnh.' },
       { hoi: 'Hình nào không có góc nào?', dung: 'hinh:tron', chon: ['hinh:tron', 'hinh:chu-nhat', 'hinh:tam-giac'], khen: 'Đúng rồi! Hình tròn tròn xoe, không có góc.' },
       { hoi: 'Hình nào có 4 cạnh dài bằng nhau?', dung: 'hinh:vuong', chon: ['hinh:chu-nhat', 'hinh:vuong', 'hinh:tam-giac'], khen: 'Đúng rồi! Hình vuông.' },
+      { hoi: 'Mái nhà nhọn có hình gì?', dung: 'hinh:tam-giac', chon: ['hinh:tron', 'hinh:chu-nhat', 'hinh:tam-giac'], hinhHoi: { x: 'nha', so: 1 }, khen: 'Đúng rồi! Mái nhà hình tam giác.' },
+      { hoi: 'Quả bóng có hình gì?', dung: 'hinh:tron', chon: ['hinh:vuong', 'hinh:tron', 'hinh:tam-giac'], hinhHoi: { x: 'bong-bay', so: 1 }, khen: 'Đúng rồi! Quả bóng tròn.' },
     ],
   },
 
@@ -440,6 +451,8 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Bạn nào đang buồn ngủ?', dung: 'cx:ngu', chon: ['cx:ngu', 'cx:gian', 'cx:vui'], khen: 'Đúng rồi. Buồn ngủ thì đi ngủ thôi.' },
       { hoi: 'Được bố mẹ tặng quà, bé thấy thế nào?', dung: 'cx:vui', chon: ['cx:gian', 'cx:vui', 'cx:so'], khen: 'Đúng rồi! Bé rất vui.' },
       { hoi: 'Làm vỡ đồ chơi, bạn thấy thế nào?', dung: 'cx:buon', chon: ['cx:vui', 'cx:ngac-nhien', 'cx:buon'] },
+      { hoi: 'Bạn bị ngã đau, bạn thấy thế nào?', dung: 'cx:buon', chon: ['cx:buon', 'cx:vui', 'cx:ngu'], khen: 'Đúng rồi. Mình đỡ bạn dậy nhé.' },
+      { hoi: 'Bị bạn giật mất đồ chơi, bạn thấy thế nào?', dung: 'cx:gian', chon: ['cx:ngu', 'cx:gian', 'cx:vui'], khen: 'Đúng rồi. Lúc giận, mình nói: Cho mình chơi với nhé!' },
     ],
   },
   {
@@ -486,6 +499,7 @@ const BAI_GOC: Bai[] = [
       { hoi: 'Nhà có cháy, gọi ai đến giúp?', dung: 'cuu-hoa', chon: ['dau-bep', 'cuu-hoa', 'ca-si'], khen: 'Đúng rồi! Gọi lính cứu hoả, số 114.' },
       { hoi: 'Con vật nào nguy hiểm, bé không được lại gần?', dung: 'ca-sau', chon: ['ca-sau', 'tho', 'ga-con'], khen: 'Đúng rồi! Cá sấu rất nguy hiểm.' },
       { hoi: 'Đi xe máy, bé phải đội gì? Chạm vào người lớn để nhờ đội giúp nhé.', dung: 'me', chon: ['me', 'bi', 'keo'], khen: 'Đúng rồi! Nhờ mẹ đội mũ bảo hiểm cho bé.' },
+      { hoi: 'Ra biển chơi, bé luôn đi cùng ai?', dung: 'me', chon: ['ca-map', 'me', 'khi'], hinhHoi: { x: 'bien', so: 1 }, khen: 'Đúng rồi! Gần nước luôn đi cùng bố mẹ.' },
     ],
   },
 ];
@@ -526,6 +540,14 @@ const SAP_XEP_NGAY = [
   { hoi: 'Một ngày của bé: việc nào trước?', buoc: [{ x: 'bau-troi', ten: 'buổi sáng thức dậy' }, { x: 'rang', ten: 'đánh răng' }, { x: 'com', ten: 'ăn cơm' }, { x: 'khan', ten: 'tắm' }, { x: 'giuong', ten: 'đi ngủ' }] },
   { hoi: 'Bé lớn lên thế nào?', buoc: [{ x: 'em-be', ten: 'em bé' }, { x: 'be', ten: 'bé đi học' }, { x: 'me', ten: 'lớn lên như mẹ' }, { x: 'ba', ten: 'già như bà' }] },
   { hoi: 'Tắm xong rồi làm gì?', buoc: [{ x: 'khan', ten: 'lau khô người' }, { x: 'do-ngu', ten: 'mặc đồ ngủ' }, { x: 'giuong', ten: 'đi ngủ' }] },
+  { hoi: 'Buổi sáng đi học thế nào?', buoc: [{ x: 'giuong', ten: 'thức dậy' }, { x: 'com', ten: 'ăn sáng' }, { x: 'truong', ten: 'đến trường' }] },
+  { hoi: 'Đi chợ cùng mẹ thế nào?', buoc: [{ x: 'cai-cho', ten: 'ra chợ' }, { x: 'ro', ten: 'mua rau quả' }, { x: 'nha', ten: 'về nhà' }] },
+  { hoi: 'Đi tắm biển thế nào?', buoc: [{ x: 'do-boi', ten: 'mặc đồ bơi' }, { x: 'bien', ten: 'tắm biển' }, { x: 'khan', ten: 'lau khô người' }] },
+  { hoi: 'Trời sắp mưa thì sao?', buoc: [{ x: 'dam-may', ten: 'mây đen kéo đến' }, { x: 'ao-mua', ten: 'mặc áo mưa' }, { x: 'nha', ten: 'về nhà' }] },
+  { hoi: 'Bữa cơm của bé thế nào?', buoc: [{ x: 'ban', ten: 'ngồi vào bàn' }, { x: 'com', ten: 'ăn cơm' }, { x: 'bat', ten: 'cất bát' }] },
+  { hoi: 'Bé đi ngủ thế nào?', buoc: [{ x: 'rang', ten: 'đánh răng' }, { x: 'do-ngu', ten: 'mặc đồ ngủ' }, { x: 'giuong', ten: 'lên giường' }] },
+  { hoi: 'Đi máy bay thế nào?', buoc: [{ x: 'san-bay', ten: 'đến sân bay' }, { x: 'may-bay', ten: 'lên máy bay' }, { x: 'bau-troi', ten: 'bay trên trời' }] },
+  { hoi: 'Bé thả diều thế nào?', buoc: [{ x: 'bai-co', ten: 'ra bãi cỏ' }, { x: 'dieu', ten: 'thả diều' }, { x: 'bau-troi', ten: 'diều bay cao' }] },
 ];
 const SAP_XEP_LON_LEN = [
   { hoi: 'Cây lớn lên thế nào?', buoc: [{ x: 'hat', ten: 'hạt giống' }, { x: 'gia', ten: 'nảy mầm' }, { x: 'cay', ten: 'thành cây' }] },
@@ -533,6 +555,11 @@ const SAP_XEP_LON_LEN = [
   { hoi: 'Mẹ nấu cơm thế nào?', buoc: [{ x: 'gao', ten: 'vo gạo' }, { x: 'noi', ten: 'nấu trong nồi' }, { x: 'com', ten: 'bát cơm thơm' }] },
   { hoi: 'Con gà lớn lên thế nào?', buoc: [{ x: 'ga-con', ten: 'gà con' }, { x: 'ga-mai', ten: 'gà mái' }] },
   { hoi: 'Quả lớn lên thế nào?', buoc: [{ x: 'hat', ten: 'hạt giống' }, { x: 'cay', ten: 'cây lớn' }, { x: 'cam', ten: 'ra quả' }] },
+  { hoi: 'Con vịt lớn lên thế nào?', buoc: [{ x: 'vit-con', ten: 'vịt con' }, { x: 'vit', ten: 'vịt lớn' }] },
+  { hoi: 'Con bò lớn lên thế nào?', buoc: [{ x: 'be-con', ten: 'con bê' }, { x: 'bo', ten: 'con bò' }] },
+  { hoi: 'Con mèo lớn lên thế nào?', buoc: [{ x: 'meo-con', ten: 'mèo con' }, { x: 'meo', ten: 'mèo lớn' }] },
+  { hoi: 'Con chó lớn lên thế nào?', buoc: [{ x: 'cun-con', ten: 'cún con' }, { x: 'cho', ten: 'chó lớn' }] },
+  { hoi: 'Con ngựa lớn lên thế nào?', buoc: [{ x: 'ngua-con', ten: 'ngựa con' }, { x: 'ngua', ten: 'ngựa lớn' }] },
 ];
 
 const NHA_CON_VAT: { nhom: NhomVat; ten: string; anh: string }[] = [
@@ -582,6 +609,8 @@ const BAI_MOI: Bai[] = [
       { hoi: 'Trời nóng, bật cái gì cho mát?', dung: 'quat', chon: ['den', 'quat', 'ti-vi'], hinhHoi: { x: 'bau-troi', so: 1 }, khen: 'Đúng rồi! Bật quạt.' },
       { hoi: 'Tối đi ngủ trời lạnh, bé đắp gì?', dung: 'chan', chon: ['chan', 'khan', 'goi'], khen: 'Đúng rồi! Đắp chăn.' },
       { hoi: 'Trời nhiều mây đen sắp mưa, bé chơi ở đâu?', dung: 'nha', chon: ['nha', 'bien', 'cong-vien'], hinhHoi: { x: 'dam-may', so: 1 }, khen: 'Đúng rồi! Vào nhà chơi cho khỏi ướt.' },
+      { hoi: 'Trời nắng đẹp, cả nhà đi chơi ở đâu?', dung: 'cong-vien', chon: ['tu-lanh', 'cong-vien', 'giuong'], khen: 'Đúng rồi! Ra công viên chơi.' },
+      { hoi: 'Mùa hè nóng nực, bé đi bơi ở đâu?', dung: 'be-boi', chon: ['thu-vien', 'benh-vien', 'be-boi'], khen: 'Đúng rồi! Đi bơi ở bể bơi.' },
     ],
   },
   { ma: 'di-cho', ten: 'Đi chợ giúp mẹ', anh: 'ro', goc: 'con-so', lop: ['choi'], linhVuc: 'nhan-thuc', loai: 'di-cho', kho: theoNhom('qua', 'rau'), soMon: 2, toiDa: 2 },
@@ -615,8 +644,8 @@ export const CHU_DE: ChuDe[] = [
 export const chuDeTheoThang = (ngay = new Date()) => CHU_DE.find((c) => c.thang.includes(ngay.getMonth() + 1)) ?? CHU_DE[0];
 export const chuDeTheoMa = (ma: string | null | undefined) => CHU_DE.find((c) => c.ma === ma);
 
-/** Số câu mỗi lần chơi một bài nghe-chạm. */
-export const SO_CAU = 5;
+/** Số câu / lượt mỗi lần chơi một bài (nghe-chạm, đếm, và các trò nhiều lượt ở vuonMamDe). */
+export const SO_CAU = 10;
 /** Câu của một lần chơi: câu viết tay → bốc ngẫu nhiên SO_CAU câu; bộ sinh → sinh SO_CAU câu khác đáp án. Lựa chọn luôn đảo chỗ. */
 export function cauCuaBai(bai: Extract<Bai, { loai: 'nghe-cham' }>, r: Rng = Math.random): CauNghe[] {
   const n = bai.soCau ?? SO_CAU;
@@ -625,6 +654,12 @@ export function cauCuaBai(bai: Extract<Bai, { loai: 'nghe-cham' }>, r: Rng = Mat
   for (let thu = 0; kq.length < n && thu < n * 20; thu++) {
     const c = bai.sinh!(r);
     if (!kq.some((x) => x.dung === c.dung && x.hoi === c.hoi)) kq.push(c);
+  }
+  // Bộ sinh ít câu khác nhau (bài 2–3 chữ cái) → cho lặp câu để đủ n, chỉ tránh hai câu giống hệt liền nhau
+  for (let thu = 0; kq.length < n && thu < n * 50; thu++) {
+    const c = bai.sinh!(r);
+    const truoc = kq[kq.length - 1];
+    if (!truoc || truoc.dung !== c.dung || truoc.hoi !== c.hoi || thu > n * 40) kq.push(c);
   }
   return kq;
 }

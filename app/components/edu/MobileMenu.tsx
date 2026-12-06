@@ -242,6 +242,10 @@ function HoTro({ onClose }: { onClose: () => void }) {
         <span className={`${chip} bg-violet-50 text-violet-600`}><BookOpen size={18} /></span>
         <span className={txt}>Hướng dẫn</span>
       </Link>
+      <a href={CONTACT.zaloGroup} target="_blank" rel="noopener noreferrer" className={row}>
+        <span className={`${chip} bg-blue-600 text-[11px] font-black text-white`}>Zalo</span>
+        <span className={txt}>Nhóm Zalo phụ huynh</span>
+      </a>
       <a href={zaloLink()} target="_blank" rel="noopener noreferrer" className={row}>
         <span className={`${chip} bg-blue-600 text-[11px] font-black text-white`}>Zalo</span>
         <span className={txt}>Chat Zalo</span>

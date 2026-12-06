@@ -452,6 +452,10 @@ export default function HowItWorksPage() {
           <a href={zaloLink()} target="_blank" rel="noopener noreferrer" className="font-bold text-[#1e5aa8] underline">
             {CONTACT.zaloDisplay}
           </a>{' '}
+          , vào{' '}
+          <a href={CONTACT.zaloGroup} target="_blank" rel="noopener noreferrer" className="font-bold text-[#1e5aa8] underline">
+            nhóm Zalo phụ huynh
+          </a>{' '}
           hoặc{' '}
           <Link href={CONTACT.supportPath} className="font-bold text-[#1e5aa8] underline">
             gửi form liên hệ

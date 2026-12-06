@@ -17,7 +17,7 @@ const iconChip = 'grid h-9 w-9 shrink-0 place-items-center rounded-full';
 const label = 'hidden text-[14px] font-bold sm:inline';
 
 /**
- * Cụm nút nổi góc phải: Ủng hộ · Cài App · Hướng dẫn · Liên hệ (mở bảng Zalo / Messenger / Fanpage / Form).
+ * Cụm nút nổi góc phải: Ủng hộ · Cài App · Hướng dẫn · Nhóm Zalo · Liên hệ (mở bảng nhóm Zalo / Zalo / Messenger / Fanpage / Form).
  * Điện thoại (<768px): ẨN hẳn — cụm nút che thẻ nội dung và thanh tab dưới; các việc này đã chuyển vào trang
  * Menu "Tôi" (MobileMenu → khối "Hỗ trợ & liên hệ"). Máy tính bảng: chỉ biểu tượng tròn, trên thanh tab.
  */
@@ -49,6 +49,7 @@ export default function FloatingActions() {
           aria-label="Liên hệ Bé Hay Học"
           className="mb-1 w-[290px] rounded-[26px] border border-slate-100 bg-white p-2.5 shadow-2xl"
         >
+          <ContactRow href={CONTACT.zaloGroup} external icon={<ZaloIcon />} iconBg="bg-blue-50" title="Nhóm Zalo phụ huynh" sub="Tham gia nhóm Bé Hay Học" />
           <ContactRow href={zaloLink()} external icon={<ZaloIcon />} iconBg="bg-blue-50" title="Chat qua Zalo" sub={CONTACT.zaloDisplay} />
           <ContactRow href={CONTACT.messenger} external icon={<MessengerIcon />} iconBg="bg-sky-50" title="Chat Messenger" sub="Inbox trực tiếp Admin" />
           <ContactRow href={CONTACT.facebookPage} external icon={<FacebookIcon />} iconBg="bg-indigo-50" title="Fanpage Facebook" sub="Bé Hay Học" />
@@ -98,6 +99,14 @@ export default function FloatingActions() {
         </span>
         <span className={label}>Hướng dẫn</span>
       </Link>
+
+      {/* Nhóm Zalo phụ huynh: mở thẳng link nhóm (tab mới) */}
+      <a href={CONTACT.zaloGroup} target="_blank" rel="noopener noreferrer" className={pill} aria-label="Nhóm Zalo phụ huynh">
+        <span className={`${iconChip} bg-[#0068ff] text-[10px] font-black text-white`} aria-hidden>
+          Zalo
+        </span>
+        <span className={label}>Nhóm Zalo</span>
+      </a>
 
       <button
         type="button"

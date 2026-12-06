@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { CONTACT } from '../../lib/contact';
 
 const faqs = [
   { q: 'Bé mấy tuổi thì phù hợp để bắt đầu?', a: 'Bé Hay Học phù hợp với trẻ từ 3–10 tuổi. Mỗi khóa học được thiết kế riêng theo độ tuổi và trình độ.' },
@@ -11,8 +12,9 @@ const faqs = [
   { q: 'Tôi quên mật khẩu thì làm thế nào?', a: 'Nhấn "Quên mật khẩu" ở trang đăng nhập, hệ thống sẽ gửi link đặt lại qua email của bạn.' },
 ];
 
-// Chỉ hiển thị kênh liên hệ CÓ THẬT. (Zalo/hotline sẽ thêm lại khi có tài khoản/số thật.)
+// Chỉ hiển thị kênh liên hệ CÓ THẬT.
 const channels = [
+  { icon: '💬', label: 'Nhóm Zalo phụ huynh', desc: 'Hỏi đáp, chia sẻ cùng bố mẹ khác', color: '#2563eb', bg: '#eff6ff', href: CONTACT.zaloGroup },
   { icon: '📧', label: 'Email hỗ trợ', desc: 'behayhoc@gmail.com', color: '#6366f1', bg: '#f5f3ff', href: 'mailto:behayhoc@gmail.com' },
   { icon: '❓', label: 'Câu hỏi thường gặp', desc: 'Xem giải đáp nhanh', color: '#0ea5e9', bg: '#eff6ff', href: '/cau-hoi-thuong-gap' },
 ];

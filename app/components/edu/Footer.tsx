@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Users } from 'lucide-react';
+import { CONTACT } from '../../lib/contact';
 import { PARENT_LINKS } from './navData';
 import { ALL_GRADES, gradeHref, gradeName } from '../../lib/catalog';
 
@@ -171,6 +172,15 @@ export default function Footer() {
                   Email hỗ trợ:<br />
                   <a href="mailto:behayhoc@gmail.com" className="font-semibold text-white transition hover:underline">
                     behayhoc@gmail.com
+                  </a>
+                </span>
+              </p>
+              <p className="flex gap-3">
+                <Users size={18} className="mt-1 shrink-0 text-white/90" />
+                <span>
+                  Nhóm Zalo phụ huynh:<br />
+                  <a href={CONTACT.zaloGroup} target="_blank" rel="noopener noreferrer" className="font-semibold text-white transition hover:underline">
+                    Tham gia nhóm Bé Hay Học
                   </a>
                 </span>
               </p>

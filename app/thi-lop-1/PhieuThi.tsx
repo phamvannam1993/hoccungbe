@@ -9,7 +9,8 @@ import { createContext, useCallback, useContext, useMemo, useState, type CSSProp
 import { chamPhieu, nhomLietKe, type Bai, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
-const IMG = (n: string) => (n.startsWith('data:') ? n : n.startsWith('/') ? `${n}.webp` : `/thi-lop-1/${n}.webp`);
+/** Đường ảnh: "/…" không đuôi → thêm .webp; đã có đuôi (ảnh sẵn có .jpg/.png trong public) → giữ nguyên. */
+const IMG = (n: string) => (n.startsWith('data:') ? n : n.startsWith('/') ? (/\.\w+$/.test(n) ? n : `${n}.webp`) : `/thi-lop-1/${n}.webp`);
 
 type Ctx = {
   blanks: Record<string, Blank>;

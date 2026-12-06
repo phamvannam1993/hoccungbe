@@ -21,7 +21,7 @@ for (const p of THI_LOP_1) {
   if (slugs.has(p.slug)) bao(`slug trùng: ${p.slug}`);
   slugs.add(p.slug);
   const json = JSON.stringify(p.bai);
-  for (const m of json.matchAll(/"(?:img|src)":"([^"]+)"/g)) if (!existsSync(m[1].startsWith('/') ? `public${m[1]}.webp` : `public/thi-lop-1/${m[1]}.webp`)) bao(`${p.slug}: thiếu tranh ${m[1]}`);
+  for (const m of json.matchAll(/"(?:img|src)":"([^"]+)"/g)) if (!existsSync(m[1].startsWith('/') ? (/\.\w+$/.test(m[1]) ? `public${m[1]}` : `public${m[1]}.webp`) : `public/thi-lop-1/${m[1]}.webp`)) bao(`${p.slug}: thiếu tranh ${m[1]}`);
   const max = p.bai.reduce((s, b) => s + b.diem, 0);
   if (max > 10.001) bao(`${p.slug}: tổng điểm ${max} > 10`);
   p.bai.forEach((b) => {

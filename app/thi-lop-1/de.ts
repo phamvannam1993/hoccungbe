@@ -1,6 +1,7 @@
 // Chỉ mục khu /thi-lop-1 — các tờ đề Toán và Tiếng Việt lớp 1 vẽ lại từ bản giấy (không qua API /exams).
 import { DE_TOAN } from './de-toan';
 import { DE_TOAN_THEM } from './de-toan-them';
+import { DE_TOAN_HK1 } from './de-toan-hk1';
 import { DE_TV } from './de-tv';
 import { DE_TV_CK1_A } from './de-tv-ck1-a';
 import { DE_TV_CK1_B } from './de-tv-ck1-b';
@@ -8,11 +9,11 @@ import { DE_TV_CK1_LUYEN } from './de-tv-ck1-luyen';
 import { DE_TV_HK1 } from './de-tv-hk1';
 import { compile, type Phieu } from './kieu';
 
-// Đề giữa kì xếp theo số đề 1 → 30, rồi phiếu ôn tập, rồi Tiếng Việt
+// Đề giữa kì xếp theo số đề 1 → 30, rồi phiếu ôn tập, rồi 30 đề cuối học kì 1, rồi Tiếng Việt
 const soDe = (slug: string) => Number(/giua-ki-1-de-(\d+)$/.exec(slug)?.[1] ?? 999);
 export const THI_LOP_1: Phieu[] = [...DE_TOAN, ...DE_TOAN_THEM]
   .sort((a, b) => soDe(a.slug) - soDe(b.slug))
-  .concat(DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B, DE_TV_CK1_LUYEN)
+  .concat(DE_TOAN_HK1, DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B, DE_TV_CK1_LUYEN)
   .map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_1.find((e) => e.slug === slug) ?? null;
@@ -22,6 +23,8 @@ export const giuaKi = (p: Phieu) => /^toan-giua-ki-1-de-\d+$/.test(p.slug);
 /** Bộ đề Tiếng Việt riêng (gói in riêng) — không lẫn vào phiếu ôn tập / chính tả. */
 const tvHk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-hk1-');
 const tvCk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-cuoi-ki-1-');
+/** 30 đề Toán cuối học kì 1 tự soạn — in trong gói Ôn thi học kỳ 1 lớp 1. */
+const toanHk1 = (p: Phieu) => p.slug.startsWith('toan-hoc-ki-1-');
 /** Bộ đề luyện cuối kì 1 tự soạn — miễn phí, không thuộc gói in nào. */
 const tvLuyen = (p: Phieu) => p.slug.startsWith('tieng-viet-luyen-cuoi-ki-1-');
 export const TO_THEO_GOI: Record<string, Phieu[]> = {
@@ -45,6 +48,13 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     icon: '🧮',
     desc: 'Phiếu luyện tính nhẩm, tìm số chưa biết, điền dấu, chuỗi phép tính và viết phép tính theo tranh.',
     items: THI_LOP_1.filter((e) => e.slug.startsWith('toan-on-tap')),
+  },
+  {
+    key: 'toan-hoc-ki-1',
+    title: 'Toán – Kiểm tra cuối học kì 1 (30 đề)',
+    icon: '🏆',
+    desc: 'Đề 10 câu, 10 điểm: số đến 10, nhiều hơn – ít hơn, so sánh, mấy và mấy, cộng trừ trong phạm vi 10, hình phẳng, khối lập phương – khối hộp chữ nhật, vị trí; viết phép tính theo tranh và tình huống.',
+    items: THI_LOP_1.filter(toanHk1),
   },
   {
     key: 'tieng-viet-hk1',

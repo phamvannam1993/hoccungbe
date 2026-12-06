@@ -10,12 +10,12 @@ import { bieuThuc, dauSoSanh, day5, eqTranh, haiPhep, int, khacNhau, MAU_DEM, mc
 
 /* ─────────── Trợ giúp chung ─────────── */
 
-const m = (s: string) => s.replace(/ - /g, ' − ');
+export const m = (s: string) => s.replace(/ - /g, ' − ');
 /** Hạt giống riêng cho từng tờ (khác hẳn công thức của de-toan-them.ts). */
 const hat = (loai: number, n: number) => rngOf(loai * 100003 + n * 7477 + 3);
 
 /** Chạy lại tới khi hàm sinh không ném lỗi (đề vô nghiệm, nhiều nghiệm…). */
-function thu<T>(f: () => T): T {
+export function thu<T>(f: () => T): T {
   for (let i = 0; ; i++) {
     try {
       return f();
@@ -25,7 +25,7 @@ function thu<T>(f: () => T): T {
   }
 }
 /** n phần tử không trùng nhau. */
-function khac<T>(n: number, sinh: (i: number) => T): T[] {
+export function khac<T>(n: number, sinh: (i: number) => T): T[] {
   const out: T[] = [];
   const seen = new Set<string>();
   for (let lap = 0; out.length < n; lap++) {
@@ -38,9 +38,9 @@ function khac<T>(n: number, sinh: (i: number) => T): T[] {
   return out;
 }
 
-type Loai = 'cong' | 'tru' | 'tron';
+export type Loai = 'cong' | 'tru' | 'tron';
 /** Phép hai số trong 0…10; số 0 hoặc "a − a" chỉ thỉnh thoảng (≈10%) để giữ độ khó như đề thật. */
-function phep2(r: R, k: Loai = 'tron') {
+export function phep2(r: R, k: Loai = 'tron') {
   const cong = k === 'cong' ? true : k === 'tru' ? false : r() < 0.5;
   if (r() < 0.1) return bieuThuc(r, cong);
   if (cong) {
@@ -52,7 +52,7 @@ function phep2(r: R, k: Loai = 'tron') {
 }
 const dauOf = (r: R, k: Loai) => (k === 'cong' ? '+' : k === 'tru' ? '-' : pick(r, ['+', '-']));
 /** Ba số, kết quả và bước giữa đều trong 0…10. */
-function phep3(r: R, k: Loai = 'tron') {
+export function phep3(r: R, k: Loai = 'tron') {
   return thu(() => {
     const s = `${int(r, 1, 10)} ${dauOf(r, k)} ${int(r, 0, 9)} ${dauOf(r, k)} ${int(r, 0, 9)}`;
     if (kq(s) > 10 || kq(s.split(' ').slice(0, 3).join(' ')) > 10) throw new Error('quá 10');
@@ -60,7 +60,7 @@ function phep3(r: R, k: Loai = 'tron') {
   });
 }
 /** Biểu thức (2 hoặc 3 số) có giá trị v, khác chuỗi `khacVoi`. */
-function ra(r: R, v: number, khacVoi?: string, ba = false): string {
+export function ra(r: R, v: number, khacVoi?: string, ba = false): string {
   for (let lap = 0; ; lap++) {
     let s: string;
     if (ba && lap < 400) {
@@ -77,12 +77,12 @@ function ra(r: R, v: number, khacVoi?: string, ba = false): string {
   }
 }
 
-const tinh4 = (items: string[]): RawBlock => ({ t: 'lines', cols: 4, items: items.map((s) => calc(s)) });
+export const tinh4 = (items: string[]): RawBlock => ({ t: 'lines', cols: 4, items: items.map((s) => calc(s)) });
 /** Bài Tính: mỗi hàng 4 phép — 2 phép hai số rồi 2 phép ba số. */
 const tinhN = (r: R, k: Loai, n = 16) => tinh4(khac(n, (i) => `${i % 4 < 2 ? phep2(r, k) : phep3(r, k === 'cong' ? 'cong' : 'tron')} = ?`));
 
 /** Tìm số chưa biết: ẩn một số hạng của phép tính đúng. */
-function anSo(r: R, k: Loai, ba: boolean) {
+export function anSo(r: R, k: Loai, ba: boolean) {
   return thu(() => {
     const e = ba ? phep3(r, k) : phep2(r, k);
     const ts = e.split(' ');
@@ -91,10 +91,10 @@ function anSo(r: R, k: Loai, ba: boolean) {
   });
 }
 /** Bài Số? 16 ô; `ba` = cột cuối là phép ba số. */
-const soN = (r: R, k: Loai, ba: boolean): RawBlock => tinh4(khac(16, (i) => anSo(r, k, ba && i % 4 === 3)));
+export const soN = (r: R, k: Loai, ba: boolean): RawBlock => tinh4(khac(16, (i) => anSo(r, k, ba && i % 4 === 3)));
 
 /** Điền dấu + / −: cột thứ ba là phép ba số; chỉ nhận phép có đúng một cách điền. */
-const dauN = (r: R, n = 12): RawBlock => ({
+export const dauN = (r: R, n = 12): RawBlock => ({
   t: 'lines',
   cols: 3,
   items: khac(n, (i) =>
@@ -113,7 +113,7 @@ const daOK = (s: string) => {
   return xs.every((x) => x <= 10) && xs.length <= 9;
 };
 /** Ô số thoả bất đẳng thức theo mẫu: a, t số; e biểu thức. Vd. 'a + ? > t', 'e < ?', '? > a'. */
-function ineqItem(r: R, mau: string, box = true) {
+export function ineqItem(r: R, mau: string, box = true) {
   return thu(() => {
     const s = mau.replace('a', String(int(r, 1, 9))).replace('t', String(int(r, 2, 10))).replace('e', phep2(r));
     const out = ineq(s, box);
@@ -143,7 +143,7 @@ function cmpItem(r: R, kieu: 'so' | 'bs' | 'bb' | 'b3') {
   const e = ba ? phep3(r) : phep2(r);
   return `${e} ? ${r() < 0.25 ? ra(r, kq(e), e, ba) : ba ? phep3(r) : phep2(r)}`;
 }
-const cmpN = (r: R, mau: ('so' | 'bs' | 'bb' | 'b3')[], n: number, cols: number, box = true): RawBlock => ({
+export const cmpN = (r: R, mau: ('so' | 'bs' | 'bb' | 'b3')[], n: number, cols: number, box = true): RawBlock => ({
   t: 'lines',
   cols,
   items: khac(n, (i) => cmpItem(r, mau[i % mau.length])).map((s) => cmp(s, box)),
@@ -157,7 +157,7 @@ const noi = (top: string[], bottom: string[]) => {
     return js;
   });
 };
-const matchBlock = (top: string[], bottom: string[], topShape: string, bottomShape: string): RawBlock => ({
+export const matchBlock = (top: string[], bottom: string[], topShape: string, bottomShape: string): RawBlock => ({
   t: 'match',
   top: top.map((s) => ({ text: m(s) })),
   bottom: bottom.map((s) => ({ text: m(s) })),
@@ -166,7 +166,7 @@ const matchBlock = (top: string[], bottom: string[], topShape: string, bottomSha
   bottomShape,
 });
 /** Nối hai phép tính bằng nhau: n cặp, kết quả khác nhau. */
-function noiBangNhau(r: R, n: number, shape: string) {
+export function noiBangNhau(r: R, n: number, shape: string) {
   const kqs = khacNhau(r, n, 1, 10);
   const top = kqs.map((v) => ra(r, v));
   const bottom = tron(r, kqs.map((v, i) => ra(r, v, top[i])));
@@ -174,9 +174,9 @@ function noiBangNhau(r: R, n: number, shape: string) {
 }
 
 /** Tranh để viết phép tính: mỗi tranh một emoji khác nhau. */
-const eqN = (r: R, n: number) => ({ t: 'eq' as const, items: tron(r, MAU_DEM).slice(0, n).map((icon) => eqTranh(r, icon)) });
+export const eqN = (r: R, n: number) => ({ t: 'eq' as const, items: tron(r, MAU_DEM).slice(0, n).map((icon) => eqTranh(r, icon)) });
 /** Tranh cộng hai nhóm cùng loại (bài viết phép tính một tranh). */
-function eqCong(r: R) {
+export function eqCong(r: R) {
   const icon = pick(r, MAU_DEM);
   const a = int(r, 2, 6);
   const b = int(r, 1, 10 - a);
@@ -184,8 +184,8 @@ function eqCong(r: R) {
 }
 
 /** Đếm hình: tranh vẽ SVG kèm các dòng "Có … hình …". */
-const TEN_HINH: Record<HinhKind, string> = { tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hop: 'khối hộp chữ nhật' };
-const hinhBlock = (r: R, items: { kind: HinhKind; n: number }[], w = 190): RawBlock => ({ t: 'hinh', items, seed: int(r, 1, 999999), w });
+export const TEN_HINH: Record<HinhKind, string> = { tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hop: 'khối hộp chữ nhật' };
+export const hinhBlock = (r: R, items: { kind: HinhKind; n: number }[], w = 190): RawBlock => ({ t: 'hinh', items, seed: int(r, 1, 999999), w });
 
 /* ─────────── Bài toán có lời văn ─────────── */
 
@@ -201,7 +201,7 @@ const VAT_MOI: { ten: string; icon: string }[] = [
   { ten: 'chiếc ô tô đồ chơi', icon: '🚗' },
 ];
 /** Đề bài + khung phép tính, trả lời + tranh emoji. */
-function loiVanMoi(r: R, kieu: 'cong' | 'tru'): { text: string; khung: RawBlock } {
+export function loiVanMoi(r: R, kieu: 'cong' | 'tru'): { text: string; khung: RawBlock } {
   const [A, B] = tron(r, TEN_MOI);
   const v = pick(r, VAT_MOI);
   if (kieu === 'cong') {
@@ -231,22 +231,22 @@ function loiVanMoi(r: R, kieu: 'cong' | 'tru'): { text: string; khung: RawBlock 
 /* ─────────── Mẩu bài riêng ─────────── */
 
 const ineq6 = (r: R): RawBlock => ({ t: 'lines', cols: 3, items: [...khacNhau(r, 3, 3, 10).map((a) => `${a} > ?`), ...khacNhau(r, 3, 1, 9).map((a) => `${a} < ?`)].map((s) => ineq(s, false)) });
-const arrows4 = (r: R): RawBlock => ({ t: 'arrows', rows: khac(4, () => day5(r)).map((s) => ({ cells: day(s) })) });
-const trees4 = (r: R, shape: 'circle' | 'square', fill?: boolean): RawBlock => ({ t: 'trees', shape, fill, items: khac(4, () => tg(r)) });
+export const arrows4 = (r: R): RawBlock => ({ t: 'arrows', rows: khac(4, () => day5(r)).map((s) => ({ cells: day(s) })) });
+export const trees4 = (r: R, shape: 'circle' | 'square', fill?: boolean): RawBlock => ({ t: 'trees', shape, fill, items: khac(4, () => tg(r)) });
 /** Dãy 10 ô trong 0…10 (tăng từ 0/1 hoặc giảm từ 10/9), giữ lại 4 số bất kì. */
-function day10Moi(r: R, tang: boolean) {
+export function day10Moi(r: R, tang: boolean) {
   const dau0 = tang ? int(r, 0, 1) : int(r, 9, 10);
   const giu = khacNhau(r, 4, 0, 9);
   return day(Array.from({ length: 10 }, (_, i) => (giu.includes(i) ? String(tang ? dau0 + i : dau0 - i) : '_')).join(' '));
 }
 /** Tranh đếm: k nhóm emoji khác nhau với số lượng `dem`. */
-const picsDem = (r: R, dem: number[], framed: boolean): RawBlock => ({
+export const picsDem = (r: R, dem: number[], framed: boolean): RawBlock => ({
   t: 'pics',
   framed,
   items: tron(r, MAU_DEM).slice(0, dem.length).map((icon, i) => ({ nhom: { icon, n: dem[i] }, cell: o(dem[i]) })),
 });
 /** Chuỗi phép tính trong 0…10: n bước, `an(i)` = ô thứ i để trống. */
-function chuoiMoi(r: R, n: number, an: (i: number) => boolean, chiCong = false) {
+export function chuoiMoi(r: R, n: number, an: (i: number) => boolean, chiCong = false) {
   return thu(() => {
     let cur = chiCong ? int(r, 0, 4) : int(r, 2, 9);
     const vals = [cur];
@@ -262,7 +262,7 @@ function chuoiMoi(r: R, n: number, an: (i: number) => boolean, chiCong = false) 
   });
 }
 /** Tháp số 4 tầng, đỉnh 6…10 (ô = tổng hai ô dưới). */
-const thapMoi = (r: R) =>
+export const thapMoi = (r: R) =>
   thu(() => {
     const [w, x, y, z] = [int(r, 0, 3), int(r, 0, 2), int(r, 0, 2), int(r, 0, 3)];
     const top = w + 3 * x + 3 * y + z;
@@ -270,7 +270,7 @@ const thapMoi = (r: R) =>
     return thap([[top], [w + 2 * x + y, null], [null, x + y, null], [null, x, y, null]]);
   });
 /** Tách – gộp topShape vuông: 4 sơ đồ hai nhánh + 2 sơ đồ ba nhánh. */
-function trees6(r: R): RawBlock {
+export function trees6(r: R): RawBlock {
   const ba = () =>
     thu(() => {
       const top = int(r, 5, 10);

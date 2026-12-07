@@ -5,6 +5,7 @@
 // <audio> duy nhất và "mở khóa" nó ngay trong lần chạm đầu tiên (unlockAudio) — sau đó
 // mọi lần gọi speakText (kể cả tự động, không do chạm) đều phát được trên iPhone.
 
+import { docDaySo } from '../../../lib/docDaySo';
 export type SpeakTextOptions = {
   lang?: string;
   rate?: number;
@@ -93,7 +94,8 @@ const PHIEN_BAN_GIONG = 2;
  * các dấu gạch nối trong chữ ("Bê-la", "ba-lô").
  */
 function docKyHieuToan(text: string): string {
-  return text
+  // Dãy số "1 - 2 - ... - 5" đọc ngắt bằng dấu phẩy, không phải "trừ" (app/lib/docDaySo.ts)
+  return docDaySo(text)
     // Vế trái nhận cả dấu ")" để câu "(87 − 39) : 2" cũng đọc đúng.
     .replace(/([\d)])\s*[+＋]\s*(\d)/g, '$1 cộng $2')
     .replace(/([\d)])\s*[-−–—]\s*(\d)/g, '$1 trừ $2')

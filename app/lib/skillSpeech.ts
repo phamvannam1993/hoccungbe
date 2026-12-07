@@ -5,6 +5,7 @@
 // phần tiếng Việt cũng hỏng. Vì vậy phải cắt câu thành từng đoạn kèm nhãn ngôn
 // ngữ rồi phát nối tiếp.
 
+import { docDaySo } from './docDaySo';
 export type SpeechPart = { text: string; lang: 'en' | 'vi' };
 
 /** Ký tự ngoài bảng ASCII ⇒ chắc chắn là tiếng Việt (có dấu). */
@@ -43,7 +44,8 @@ export type SpeechSubject = 'math' | 'language' | 'english';
  * "5 mờ"; "tìm x" phải là "tìm ích", không phải "tìm xờ".
  */
 export function forSpeechToan(text: string): string {
-  return text
+  // Dãy số viết bằng gạch không phải phép trừ (docDaySo.ts)
+  return docDaySo(text)
     // "km/giờ" đọc là "ki-lô-mét trên giờ".
     .replace(/km\s*\/\s*giờ/g, 'ki-lô-mét trên giờ')
     // Đơn vị đứng RIÊNG một tiếng mới đổi.

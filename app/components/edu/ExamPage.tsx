@@ -3,11 +3,13 @@
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '../../lib/api';
+import { docDaySo } from '../../lib/docDaySo';
+import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
 
 // ─── TTS (giọng riêng /api/tts, same as QuizPlayPage) ────────────────────────────
 
 function preprocessTTS(text: string): string {
-  return text
+  return docDaySo(text)
     .replace(/[\u{1F000}-\u{1FFFF}|\u{2600}-\u{27BF}|\u{1F300}-\u{1F9FF}|\u{FE00}-\u{FE0F}|\u{200D}]/gu, '')
     .replace(/_{2,}/g, 'mấy')
     .replace(/\?/g, '')
@@ -623,7 +625,9 @@ export default function ExamPage({ slug }: { slug: string }) {
 
   useEffect(() => {
     apiFetch<ExamData>(`/exams/${slug}`)
-      .then((data) => {
+      .then((raw) => {
+        // Lựa chọn lưu dạng {A:'…'} / chuỗi JSON → [{ key, text }] (app/lib/luaChon.ts)
+        const data = { ...raw, questions: raw.questions.map((q) => (GIU_DANG_DOI_TUONG.has(q.questionType) ? q : { ...q, optionsJson: chuanHoaLuaChon(q.optionsJson) ?? q.optionsJson })) };
         setExam(data);
         const shuffled: Record<number, OptionItem[]> = {};
         data.questions.forEach((q) => {

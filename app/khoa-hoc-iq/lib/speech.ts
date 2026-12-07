@@ -1,5 +1,6 @@
 import { emojiRegex } from './emoji';
 import { EMOJI_NAMES } from './emojiNames';
+import { docDaySo } from '../../lib/docDaySo';
 
 /** Emoji đồng hồ 🕐…🕧 → "7 giờ", "7 giờ 30 phút". */
 function clockWords(ch: string) {
@@ -83,7 +84,7 @@ export function speechText(text: string): string {
   const asksCount = /bao nhiêu|mấy|đếm/i.test(text);
   return (
     // Đơn vị trong ngoặc ngay sau tên đầy đủ ("mi-li-lít (ml)") không đọc lại.
-    readUnits(readSlashes(text.replace(/\s*\((?:mm|cm|dm|km|kg|ml|m|g|l)\)/g, '')))
+    readUnits(readSlashes(docDaySo(text).replace(/\s*\((?:mm|cm|dm|km|kg|ml|m|g|l)\)/g, '')))
       // Xuống dòng = hết câu (đọc ngắt nghỉ, không dính sang câu sau).
       // (dòng sau viết thường thì chỉ là câu dài xuống dòng → nối bằng dấu cách).
       .replace(/([^\s.,!?:;])[ \t]*\n+(?=\s*[\p{Lu}\d\p{Extended_Pictographic}])/gu, '$1. ')

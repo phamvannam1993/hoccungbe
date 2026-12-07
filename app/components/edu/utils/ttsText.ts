@@ -3,6 +3,7 @@
 // đổi số sang chữ Việt, đọc phân số "a phần b", ô trống [bN] → "mấy", ký hiệu
 // toán → chữ (cộng/trừ/nhân/chia/bằng/lớn hơn/bé hơn…).
 
+import { docDaySo } from '../../../lib/docDaySo';
 const VI_NUMBERS: Record<number, string> = {
   0: 'không', 1: 'một', 2: 'hai', 3: 'ba', 4: 'bốn', 5: 'năm',
   6: 'sáu', 7: 'bảy', 8: 'tám', 9: 'chín', 10: 'mười',
@@ -23,7 +24,8 @@ export function numToVi(n: number): string {
 }
 
 export function preprocessTTS(text: string): string {
-  return text
+  // Dãy số "1 - 2 - ... - 5": dấu gạch là ngắt nghỉ, không phải "trừ" (giống api tts-preprocess)
+  return docDaySo(text)
     .replace(/[\u{1F000}-\u{1FFFF}|\u{2600}-\u{27BF}|\u{1F300}-\u{1F9FF}|\u{FE00}-\u{FE0F}|\u{200D}]/gu, '')
     // Gộp số ngăn cách hàng nghìn bằng dấu cách: "1 000" → "1000", "12 500" → "12500"
     // (để TTS đọc trọn số, không tách thành dãy rời rạc).

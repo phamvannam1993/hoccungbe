@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import { GRADES, TINH_NHANH_BY_GRADE, type TinhNhanhQ } from '../lib/tinhNhanhNangCao';
 import { speakText, unlockAudio, stopSpeaking } from '../components/edu/utils/speech';
 import { playCorrect, playWrong, playWin, confetti } from '../lib/celebrate';
+import { docDaySo } from '../lib/docDaySo';
 
 // Chuyển ký hiệu toán sang lời để đọc khi câu không có *_speech.
 function toSpeech(s: string): string {
-  return s
+  return docDaySo(s)
     .replace(/\n/g, '. ')
     .replace(/\.\.\./g, ' và cứ như vậy ')
     .replace(/×/g, ' nhân ')

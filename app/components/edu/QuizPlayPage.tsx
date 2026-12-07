@@ -14,6 +14,7 @@ import LetterTracingGame, { type LetterTracingGameRef } from '../../games/letter
 import QuestionLetterTracing, { type QuestionLetterTracingRef } from './QuestionLetterTracing';
 import QuestionTraceSentence, { type QuestionTraceSentenceRef } from './QuestionTraceSentence';
 import confetti from 'canvas-confetti';
+import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
 
 const KidsCtx = createContext(false);
 const useKids = () => useContext(KidsCtx);
@@ -2364,8 +2365,11 @@ export default function QuizPlayPage({
     setLoading(true);
     let cancelled = false;
     apiFetch<ExerciseData>(`/quizzes/exercises/${resolvedLessonId}/${exerciseNumber}`)
-      .then((exData) => {
+      .then((raw) => {
         if (cancelled) return;
+        // Lựa chọn lưu dạng {A:'43', B:'44'} (seed lớp 2 đợt 3) / chuỗi JSON → [{ key, text }]: thiếu bước này
+        // câu "Chọn đáp án đúng nhất" không hiện lựa chọn nào.
+        const exData = { ...raw, quizzes: raw.quizzes.map((q) => (GIU_DANG_DOI_TUONG.has(q.questionType) ? q : { ...q, optionsJson: (chuanHoaLuaChon(q.optionsJson) as OptionItem[] | undefined) ?? q.optionsJson })) };
         exerciseCacheRef.current[cacheKey] = exData;
         applyReview(exData);
       })

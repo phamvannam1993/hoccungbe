@@ -55,3 +55,9 @@ export const trackUpsellView = (spot: string) =>
 
 export const trackUpsellClick = (spot: string) =>
   track('select_promotion', { promotion_id: spot, promotion_name: 'Toán IQ', creative_slot: spot });
+
+/** Lời mời vào nhóm Zalo phụ huynh (components/MoiNhomZalo): `spot` = chỗ hiện ('hoc-hom-nay', 'ket-qua-de'…). */
+export const trackZaloView = (spot: string) =>
+  track('view_promotion', { promotion_id: `zalo-${spot}`, promotion_name: 'Nhóm Zalo phụ huynh', creative_slot: spot });
+export const trackZaloClick = (spot: string) =>
+  track('select_promotion', { promotion_id: `zalo-${spot}`, promotion_name: 'Nhóm Zalo phụ huynh', creative_slot: spot });

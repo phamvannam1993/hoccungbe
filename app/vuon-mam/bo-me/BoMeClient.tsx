@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BAI, CHU_DE, chuDeTheoThang, LINH_VUC, LOP_MN, tenLopMN } from '../../lib/vuonMam';
 import { datChuDe, datGioiHan, phutHomNay, thongKeTuan } from '../../lib/vuonMamTienDo';
 import { useBeVuonMam } from '../_tro/useBeVuonMam';
+import MoiNhomZalo from '../../components/MoiNhomZalo';
 
 const GIU_MS = 3000;
 const MAU_LV = ['var(--hue-purple)', 'var(--hue-pink)', 'var(--hue-teal)', 'var(--hue-orange)', 'var(--hue-amber)'];
@@ -63,6 +64,7 @@ export default function BoMeClient() {
 
   return (
     <div className="grid gap-4">
+      <MoiNhomZalo kieu="the" spot="goc-bo-me-vuon-mam" />
       <section className="rounded-[24px] bg-white p-5">
         <p className="text-xs font-black uppercase tracking-widest text-slate-400">7 ngày qua</p>
         <p className="kid-display mt-1 text-2xl font-black text-slate-800">{ten}{lop ? ` — ${tenLopMN(lop)}` : ''}</p>

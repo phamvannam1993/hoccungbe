@@ -7,6 +7,7 @@ import { listChildren, childStats, childStreak, childHistory, childMastery, dail
 import KidIcon, { ChildAvatar } from '../components/edu/KidIcon';
 import TuanTrenLop from '../components/gia-dinh/TuanTrenLop';
 import { laLopMN } from '../lib/vuonMam';
+import MoiNhomZalo from '../components/MoiNhomZalo';
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 function ymd(d: Date) {
@@ -156,6 +157,7 @@ export default function HocHomNayClient() {
               </Link>
             )}
             {child && <TheOnThi childId={child.id} lop={child.currentLevel} />}
+            <MoiNhomZalo kieu="the" spot="hoc-hom-nay" className="mt-3" />
             {child && <TuanTrenLop child={child} daLamHomNay={daLamHomNay} />}
 
             {/* KPI — 4 thẻ riêng */}

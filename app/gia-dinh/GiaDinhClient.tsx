@@ -20,6 +20,7 @@ import {
   type QuaBoMe,
 } from '../lib/giaDinh';
 import { getStarState } from '../lib/stars';
+import MoiNhomZalo from '../components/MoiNhomZalo';
 
 const PHUT = [0, 10, 15, 20, 30, 45];
 const MO_KHOA = 'bhh_gd_mo'; // đã qua cổng bố mẹ trong phiên này
@@ -158,6 +159,7 @@ export default function GiaDinhClient() {
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Khu bố mẹ · đã mở bằng mã</span>
         <h1 className="kid-display text-3xl font-black text-slate-900">Gia đình</h1>
       </header>
+      <MoiNhomZalo kieu="the" spot="gia-dinh" />
 
       <div role="tablist" aria-label="Chọn con" className="flex flex-wrap gap-2">
         {kids.map((k) => (

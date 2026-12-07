@@ -7,6 +7,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
+import MoiNhomZalo from '../components/MoiNhomZalo';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
 /** Đường ảnh: "/…" không đuôi → thêm .webp; đã có đuôi (ảnh sẵn có .jpg/.png trong public) → giữ nguyên. */
@@ -996,12 +997,13 @@ export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu;
                 {ketQua.theoBai.map((t, i) =>
                   t.tong ? (
                     <span key={i} className={`rounded-full px-2 py-0.5 ${t.dung === t.tong ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}`}>
-                      Bài {i + 1}: {fmt(t.dat)}/{fmt(t.diem)}
+                      {/^Câu/.test(phieu.bai[i]?.title ?? '') ? 'Câu' : 'Bài'} {i + 1}: {fmt(t.dat)}/{fmt(t.diem)}
                     </span>
                   ) : null,
                 )}
               </div>
             ) : null}
+            {mode === 'lam' ? <MoiNhomZalo kieu="ket-qua" spot="ket-qua-de" className="mt-3" /> : null}
             {ketQua.ngoai > 0 ? (
               <p className="mt-1 text-xs text-emerald-800">Phần đọc / viết ({fmt(ketQua.ngoai)} điểm) bố mẹ nghe bé đọc, xem bé viết rồi chấm thêm.</p>
             ) : null}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { apiFetch } from '../../lib/api';
 import { docDaySo } from '../../lib/docDaySo';
 import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
+import MoiNhomZalo from '../MoiNhomZalo';
 
 // ─── TTS (giọng riêng /api/tts, same as QuizPlayPage) ────────────────────────────
 
@@ -549,6 +550,7 @@ function ResultScreen({
             <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: grade.gradient }} />
           </div>
           <p className="text-xs text-purple-500 mt-2 font-bold">{pct}% câu đúng 🌟</p>
+          <MoiNhomZalo kieu="ket-qua" spot="ket-qua-de-thi" className="mt-5" />
         </div>
 
         <div

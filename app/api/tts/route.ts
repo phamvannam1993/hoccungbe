@@ -44,7 +44,10 @@ export async function GET(req: Request) {
   // Chấp nhận cả `tl` lẫn `lang` (alias) — để bundle client cũ gửi &lang=en vẫn ra giọng Anh.
   // 'en-US' → 'en' (Google chỉ nhận mã ngắn).
   const raw = (searchParams.get('tl') || searchParams.get('lang') || 'vi').toLowerCase();
-  const tl = (raw.startsWith('en') ? 'en' : raw.startsWith('vi') ? 'vi' : raw).slice(0, 5);
+  // Tiếng Anh ghi RÕ giọng Mỹ: gửi "en" thì Google tự chọn giọng theo vị trí máy chủ — máy chủ thật (Singapore) nhận giọng Anh-Anh,
+  // máy ở Việt Nam nhận giọng Mỹ (đo 07/12/2026: cùng "it", bản trên behayhoc.com trùng khít en-GB, gọi từ máy dev ra en-US), bé nghe
+  // "it" khác giọng cô dạy. "en-US" thì ở đâu cũng một giọng.
+  const tl = (raw.startsWith('en') ? 'en-US' : raw.startsWith('vi') ? 'vi' : raw).slice(0, 5);
   if (!q) return new Response('missing q', { status: 400 });
 
   // speed<1 → đọc chậm (dùng cho phonics "đánh vần"). Kẹp trong [0.1, 1].

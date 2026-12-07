@@ -18,12 +18,15 @@ const SEP = String.raw`\s*[-–−]\s*`;
 const CHUOI = new RegExp(`${ITEM}(?:${SEP}${ITEM}){2,}`, 'g');
 const CO_PH = new RegExp(PH);
 const PH_G = new RegExp(PH, 'g');
-/** "dãy tính" là chuỗi phép tính, không phải dãy số. */
-const TU_KHOA = /dãy(?!\s+tính)|tiếp theo|quy luật|còn thiếu/i;
+/** Câu nói rõ là dãy / thứ tự ("dãy tính" là chuỗi phép tính, không tính). Rà 122 câu có chuỗi số nối gạch trong DB 07/12/2026:
+ *  "Xếp từ lớn đến bé: 5 - 3 - 4 - 2 - 1 - 0" bị đọc "năm trừ ba trừ bốn…". */
+const TU_KHOA = /dãy(?!\s+tính)|tiếp theo|quy luật|còn thiếu|xếp|thứ tự|lớn đến (bé|nhỏ)|(bé|nhỏ) đến lớn|tăng dần|giảm dần|đổi chỗ|đếm|giữa|vị trí|đoàn tàu/i;
+/** …nhưng câu nói về phép tính thì chuỗi là phép trừ thật ("Sắp xếp kết quả: 9 - 3 - 2, …", "Kết quả của phép tính 8 − 4 − 1"). */
+const PHEP_TINH = /phép tính|phép trừ|kết quả|tính:|\btính\b|mượn/i;
 
 export function docDaySo(text: string): string {
   if (!/[-–−]/.test(text)) return text;
-  const noiRoLaDay = TU_KHOA.test(text);
+  const noiRoLaDay = TU_KHOA.test(text) && !PHEP_TINH.test(text);
   return text.replace(CHUOI, (m: string, off: number, all: string) => {
     if (/^\s*[=<>≤≥]/.test(all.slice(off + m.length)) || /[=<>≤≥]\s*$/.test(all.slice(0, off))) return m;
     if (!CO_PH.test(m) && !noiRoLaDay) return m;

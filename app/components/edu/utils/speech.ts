@@ -84,7 +84,7 @@ export function speakText(text: string, options: SpeakTextOptions = {}): void {
 // trước trả kèm `immutable, max-age=1 tuần` — bé nào đã nghe một từ bằng giọng
 // Google thì cả tuần sau vẫn nghe đúng tệp đó, dù kho đã có giọng riêng.
 // Tăng số này mỗi khi đổi nguồn giọng.
-const PHIEN_BAN_GIONG = 2;
+const PHIEN_BAN_GIONG = 3; // 3: tiếng Anh cố định giọng Mỹ (en-US) — URL mới để trình duyệt / CDN không phát lại bản Anh-Anh đã lưu
 
 /**
  * Đổi ký hiệu toán sang chữ TRƯỚC KHI đọc tiếng Việt.

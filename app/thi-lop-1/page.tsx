@@ -60,6 +60,18 @@ export default function ThiLop1Page() {
           </p>
         </div>
 
+        <Link
+          href="/thi-lop-1/on-thi-14-ngay"
+          className="mb-4 flex items-center gap-3 rounded-[24px] bg-gradient-to-r from-rose-400 to-pink-500 p-4 text-white shadow-md transition hover:-translate-y-0.5"
+        >
+          <span className="text-3xl" aria-hidden>🗓️</span>
+          <span className="min-w-0 flex-1">
+            <span className="kid-display block text-lg font-black leading-tight">Lộ trình ôn thi cuối kì 1 – 14 ngày</span>
+            <span className="text-sm font-semibold text-white/90">Mỗi ngày 15 phút: 3 câu Toán, đọc hiểu, làm lại câu sai; 3 ngày cuối làm đề trọn vẹn.</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-black text-pink-600">Bắt đầu →</span>
+        </Link>
+
         <DanhSachDeSach />
 
         <DanhSachDe bo={bo} />

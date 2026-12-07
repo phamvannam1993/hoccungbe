@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import TheOnThi from '../thi-lop-1/on-thi-14-ngay/TheOnThi';
 import { listChildren, childStats, childStreak, childHistory, childMastery, dailyPlan, getPlacementLocal, getCurrentChildId, gradeLabel, lessonHref, type Child, type Stats, type Streak, type HistoryItem, type Mastery, type PlanTask, type PlanKind, type PlacementResult } from '../lib/childData';
 import KidIcon, { ChildAvatar } from '../components/edu/KidIcon';
 import TuanTrenLop from '../components/gia-dinh/TuanTrenLop';
@@ -154,6 +155,7 @@ export default function HocHomNayClient() {
                 </span>
               </Link>
             )}
+            {child && <TheOnThi childId={child.id} lop={child.currentLevel} />}
             {child && <TuanTrenLop child={child} daLamHomNay={daLamHomNay} />}
 
             {/* KPI — 4 thẻ riêng */}

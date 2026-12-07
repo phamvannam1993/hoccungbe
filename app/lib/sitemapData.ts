@@ -131,6 +131,8 @@ const STATIC_PATHS: [string, string][] = [
   ['/cau-tao-so', '2026-09-13'],
   ['/xac-suat', '2026-09-13'],
   ['/xem-dong-ho', '2026-09-11'],
+  ['/lich-cua-be', '2026-12-07'],
+  ['/thi-lop-1/on-thi-14-ngay', '2026-12-07'],
   ['/phan-so', '2026-09-11'],
   ['/so-do-doan-thang', '2026-09-11'],
   ['/dat-tinh', '2026-09-11'],

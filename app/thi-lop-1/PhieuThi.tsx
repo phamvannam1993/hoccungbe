@@ -6,7 +6,7 @@
 // Bé điền thẳng vào tờ đề; Nộp bài → tô xanh/đỏ từng ô, hiện đáp án đúng và điểm trong ô "Điểm".
 
 import { createContext, useCallback, useContext, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { chamPhieu, nhomLietKe, type Bai, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
+import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
 /** Đường ảnh: "/…" không đuôi → thêm .webp; đã có đuôi (ảnh sẵn có .jpg/.png trong public) → giữ nguyên. */
@@ -842,7 +842,8 @@ function dapAnMau(phieu: Phieu): Record<string, string> {
   return out;
 }
 
-export default function PhieuThi({ phieu, mode = 'lam' }: { phieu: Phieu; mode?: Mode }) {
+/** `onNop`: báo kết quả khi bé bấm Nộp bài (Lộ trình ôn thi ghi lại điểm, câu sai). */
+export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu; mode?: Mode; onNop?: (kq: KetQua) => void }) {
   const [ans, setAns] = useState<Record<string, string>>(() => (mode === 'dap-an' ? dapAnMau(phieu) : {}));
   const [nop, setNop] = useState(mode === 'dap-an');
   const set = useCallback((id: string, v: string) => setAns((a) => ({ ...a, [id]: v })), []);
@@ -1029,6 +1030,7 @@ export default function PhieuThi({ phieu, mode = 'lam' }: { phieu: Phieu; mode?:
                   type="button"
                   onClick={() => {
                     setNop(true);
+                    onNop?.(ketQua);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-2 font-black text-white">

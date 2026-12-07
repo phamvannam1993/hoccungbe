@@ -289,6 +289,20 @@ export function chamPhieu(p: Pick<Phieu, 'bai' | 'blanks'>, ans: Record<string, 
   return { dung, goiY, theoBai, diem, max, ngoai };
 }
 
+/**
+ * Tờ đề con: chỉ giữ các bài `chiSo` (theo thứ tự cho) của tờ `p` — dùng cho bài luyện ngắn (Lộ trình ôn thi 14 ngày).
+ * Ô trống giữ nguyên id, chỉ đánh lại số bài; bỏ tiêu đề phần I/II (không còn đúng chỗ).
+ */
+export function catPhieu(p: Phieu, chiSo: number[], head?: string[]): Phieu {
+  const moi = new Map(chiSo.map((cu, i) => [cu, i]));
+  const blanks: Record<string, Blank> = {};
+  for (const b of Object.values(p.blanks)) {
+    const i = moi.get(b.bai);
+    if (i !== undefined) blanks[b.id] = { ...b, bai: i };
+  }
+  return { ...p, head: head ?? p.head, phan: undefined, bai: chiSo.map((i) => p.bai[i]).filter(Boolean), blanks, soO: Object.keys(blanks).length };
+}
+
 /** Chuẩn hoá câu trả lời số/chữ để so. */
 export const chuan = (s: string) => s.normalize('NFC').trim().replace(/−/g, '-').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').toLowerCase();
 

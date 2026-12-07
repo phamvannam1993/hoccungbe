@@ -33,6 +33,10 @@ export const CONG_CU_TOAN: CongCuToan[] = [
     moTa: 'Kéo kim đồng hồ để đọc giờ, chỉnh giờ theo đề và tính “mấy phút nữa là mấy giờ”.',
   },
   {
+    href: '/lich-cua-be', ten: 'Lịch của bé', emoji: '📅', lop: [1, 2], mau: '#e11d48', moi: true,
+    moTa: 'Tờ lịch hôm nay, lịch tuần thứ Hai → Chủ nhật và 10 câu đố về thứ, ngày; đếm ngày tới sinh nhật.',
+  },
+  {
     href: '/phan-so', ten: 'Phân số trực quan', emoji: '🍕', lop: [2, 3, 4, 5], mau: '#f97316', moi: true,
     moTa: 'Tô bánh và thanh dài để hiểu phân số, so sánh và cộng trừ cùng mẫu.',
   },

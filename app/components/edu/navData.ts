@@ -66,6 +66,7 @@ export const NAV_MENU: NavItem[] = [
           reg('/luyen-tinh-nham'),
           reg('/dat-tinh'),
           reg('/xem-dong-ho'),
+          { href: '/lich-cua-be', label: 'Lịch của bé', emoji: '📅' },
           reg('/phan-so'),
         ],
       },

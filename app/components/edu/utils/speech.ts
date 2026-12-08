@@ -121,7 +121,11 @@ function playSrc(src: string, onEnd?: () => void): void {
   try { el.pause(); } catch { /* ignore */ }
   el.muted = false;
   el.onended = onEnd
-    ? () => { el.onended = null; onEnd(); }
+    ? () => { el.onended = null; el.onerror = null; onEnd(); }
+    : null;
+  // Một mẩu tải lỗi (máy giọng đọc trả 502…) thì bỏ qua, đọc tiếp mẩu sau — không để cả chuỗi im bặt.
+  el.onerror = onEnd
+    ? () => { el.onended = null; el.onerror = null; onEnd(); }
     : null;
   el.src = src;
   el.play().catch(() => { /* chỉ dùng giọng API */ });
@@ -205,6 +209,7 @@ export function stopSpeaking(): void {
   _gen++; // vô hiệu hoá chuỗi speakSequence đang chờ
   if (_audioEl) {
     _audioEl.onended = null; // xoá callback nối chuỗi để không phát tiếp
+    _audioEl.onerror = null;
     try { _audioEl.pause(); } catch { /* ignore */ }
   }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

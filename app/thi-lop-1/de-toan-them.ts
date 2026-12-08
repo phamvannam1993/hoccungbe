@@ -124,11 +124,14 @@ export function eqTranh(r: R, icon: string) {
   if (r() < 0.6) {
     const a = int(r, 1, 6);
     const b = int(r, 1, 10 - a);
-    return { nhom: [{ icon, n: a }, { icon, n: b }] as Nhom[], ans: hoPhepTinh(a, b) };
+    // Tranh GỘP hai nhóm (có dấu + giữa hai khung): chỉ phép cộng, đổi chỗ hai số hạng vẫn đúng. Không nhận phép trừ.
+    return { nhom: [{ icon, n: a }, { icon, n: b }] as Nhom[], ans: hoPhepTinh(a, b).slice(0, 2) };
   }
   const a = int(r, 4, 9);
   const b = int(r, 1, a - 1);
-  return { nhom: [{ icon, n: a, gach: b }] as Nhom[], ans: hoPhepTinh(a - b, b) };
+  // Tranh GẠCH BỚT (a vật, gạch b): chỉ một phép trừ a − b. Trước đây lấy cả họ phép tính của (a − b, b) nên "3 + 4 = 7"
+  // được chấm đúng và in làm ví dụ cho tranh 7 xe gạch 4.
+  return { nhom: [{ icon, n: a, gach: b }] as Nhom[], ans: [`${a}-${b}=${a - b}`] };
 }
 
 /** "Số nào lớn/bé nhất?" — 4 số khác nhau. */

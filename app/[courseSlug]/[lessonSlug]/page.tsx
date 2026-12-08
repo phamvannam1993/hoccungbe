@@ -53,8 +53,16 @@ type Lesson = {
   course?: {
     id?: number; title: string; slug: string; courseType?: string;
     shortDescription?: string; description?: string;
-    targetAgeMin?: number; targetAgeMax?: number;
+    targetAgeMin?: number; targetAgeMax?: number; isFree?: boolean;
   };
+};
+// Hướng dẫn học riêng của bài (bảng lesson_details) — có thì thay phần hướng dẫn chung chung.
+type LessonGuide = {
+  goals?: string[] | null;
+  knowledge?: { summary?: string; points?: { title: string; explanation: string; example?: string }[] } | null;
+  warmup?: { steps?: string[] } | null;
+  review?: { keyPoints?: string[] } | null;
+  report?: { tips?: string[] } | null;
 };
 type Sibling = { id: number; slug: string; title: string; sortOrder?: number; topicId?: number; isPublished?: boolean };
 
@@ -63,6 +71,14 @@ async function fetchLesson(slug: string): Promise<Lesson | null> {
     const res = await fetch(`${API}/api/lessons/slug/${slug}`, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
     return (await res.json()) as Lesson;
+  } catch { return null; }
+}
+async function fetchGuide(id: number): Promise<LessonGuide | null> {
+  try {
+    const res = await fetch(`${API}/api/lessons/${id}/detail`, { next: { revalidate: 3600 } });
+    if (!res.ok) return null;
+    const d = (await res.json()) as { detail?: LessonGuide | null };
+    return d.detail?.knowledge?.points?.length ? d.detail : null;
   } catch { return null; }
 }
 async function fetchSiblings(courseId?: number): Promise<Sibling[]> {
@@ -270,7 +286,7 @@ function buildSeo(lesson: Lesson, typeLabels: string[] = []) {
   ];
   const faqs = [
     { q: `Bài "${t}" dành cho bé lớp mấy?`, a: `Bài học phù hợp với ${ageText}${gradeText ? `, tương ứng ${gradeText}` : ''}${course ? `, nằm trong khóa "${course.title}"${course.shortDescription ? ` — ${course.shortDescription}` : ''}` : ''}.` },
-    { q: `Học bài "${t}" mất bao lâu?`, a: `Bài học kéo dài khoảng ${dur} phút, chia thành 3 mức độ từ dễ đến nâng cao. Bé có thể học lại nhiều lần hoàn toàn miễn phí để nắm chắc kiến thức.` },
+    { q: `Học bài "${t}" mất bao lâu?`, a: `Bài học kéo dài khoảng ${dur} phút, chia thành 3 mức độ từ dễ đến nâng cao. Bé có thể học lại nhiều lần${lesson.course?.isFree === false ? '' : ' hoàn toàn miễn phí'} để nắm chắc kiến thức.` },
     { q: `Bài "${t}" có những dạng bài tập nào?`, a: `${typeLabels.length ? `Bài gồm các dạng bài tập tương tác: ${typeLabels.slice(0, 6).join(', ')}.` : 'Bài gồm nhiều dạng bài tập tương tác như trắc nghiệm, điền vào chỗ trống, nối từ và sắp xếp câu.'} Sau khi làm, bé được xem đáp án đúng, giải thích và ôn lại những câu còn sai.` },
   ];
   return { intro, willLearn, faqs, dur, ageText };
@@ -382,12 +398,22 @@ export default async function Page({ params }: Props) {
   const lessonHref = (s: string) => `/${cSlug}/${s}`;
 
   const resolvedCourseId = lesson.courseId ?? lesson.course?.id;
-  const [quiz, siblings] = await Promise.all([
+  const [quiz, siblings, rieng] = await Promise.all([
     fetchQuizSamples(lesson.id),
     fetchSiblings(resolvedCourseId),
+    fetchGuide(lesson.id),
   ]);
   const seo = buildSeo(lesson, quiz.typeLabels);
   const guide = buildGuide(lesson);
+  // Bài có hướng dẫn riêng: dùng nội dung đó thay cho câu chung chung theo dạng bài.
+  if (rieng) {
+    if (rieng.knowledge?.summary) seo.intro = rieng.knowledge.summary;
+    if (rieng.goals?.length) seo.willLearn = rieng.goals;
+    if (rieng.review?.keyPoints?.length) guide.mistakes = rieng.review.keyPoints;
+    if (rieng.report?.tips?.length) guide.tips = rieng.report.tips;
+  }
+  const canNho = rieng?.knowledge?.points ?? [];
+  const cachHoc = rieng?.warmup?.steps ?? [];
   const idx = siblings.findIndex((s) => s.slug === lesson.slug);
   const prevLesson = idx > 0 ? siblings[idx - 1] : null;
   const nextLesson = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
@@ -437,6 +463,33 @@ export default async function Page({ params }: Props) {
                 ))}
               </ul>
             </div>
+            {canNho.length > 0 && (
+              <div>
+                <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2"><span>📌</span> Bé cần nhớ</h3>
+                <ul className="space-y-3">
+                  {canNho.map((d, i) => (
+                    <li key={i} className="rounded-2xl bg-violet-50/70 px-4 py-3 ring-1 ring-violet-100">
+                      <p className="font-bold text-violet-800">{d.title}</p>
+                      <p className="mt-1 text-[15px] leading-7">{d.explanation}</p>
+                      {d.example && <p className="mt-1 rounded-xl bg-white px-3 py-2 text-[15px] leading-7 font-semibold text-slate-800 ring-1 ring-violet-100">{d.example}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {cachHoc.length > 0 && (
+              <div>
+                <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2"><span>🪜</span> Cách học bài này</h3>
+                <ol className="space-y-2">
+                  {cachHoc.map((b, i) => (
+                    <li key={i} className="flex gap-3 text-[15px] leading-7">
+                      <span className="shrink-0 mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-100 text-sky-700 text-xs font-bold">{i + 1}</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
             {quiz.samples.length > 0 && (
               <div>
                 <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2"><span>✏️</span> Ví dụ câu hỏi trong bài</h3>
@@ -448,7 +501,7 @@ export default async function Page({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-sm text-slate-500">Và nhiều câu khác trong 3 mức độ — bé luyện trực tiếp ngay trong bài, hoàn toàn miễn phí.</p>
+                <p className="mt-3 text-sm text-slate-500">Và nhiều câu khác trong 3 mức độ — bé luyện trực tiếp ngay trong bài{lesson.course?.isFree === false ? '' : ', hoàn toàn miễn phí'}.</p>
               </div>
             )}
             <div>
@@ -519,7 +572,7 @@ export default async function Page({ params }: Props) {
               <p className="text-sm text-slate-500 pt-2 border-t border-slate-100">
                 Bài học nằm trong khóa{' '}
                 <Link href={`/khoa-hoc/${lesson.course.slug}`} className="font-semibold text-blue-600 hover:underline">{lesson.course.title}</Link>{' '}
-                — {seo.ageText}. Tất cả bài học tại Bé Hay Học đều miễn phí và học lại được nhiều lần.
+                — {seo.ageText}. {lesson.course?.isFree === false ? 'Bé học lại được nhiều lần.' : 'Tất cả bài học tại Bé Hay Học đều miễn phí và học lại được nhiều lần.'}
               </p>
             )}
           </div>

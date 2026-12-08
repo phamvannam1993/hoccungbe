@@ -692,9 +692,9 @@ function SeoDescriptionSection({ lesson }: { lesson: LessonData }) {
           <p className="text-sm leading-7 text-slate-700">
             <span className="inline-block text-xl mr-2">👨‍👩‍👧</span>
             <strong className="text-slate-900">Hướng dẫn phụ huynh:</strong>{' '}
-            Khuyến khích bé thực hiện đầy đủ các phần bài học. Bé sẽ nhận được phản hồi ngay lập tức
-            để biết điểm mạnh và cần cải thiện ở đâu. Hãy tạo môi trường yên tĩnh và động viên bé
-            khi hoàn thành mỗi phần bài học.
+            {lesson.detail?.report?.tips?.length
+              ? lesson.detail.report.tips.join(' ')
+              : 'Khuyến khích bé thực hiện đầy đủ các phần bài học. Bé sẽ nhận được phản hồi ngay lập tức để biết điểm mạnh và cần cải thiện ở đâu. Hãy tạo môi trường yên tĩnh và động viên bé khi hoàn thành mỗi phần bài học.'}
           </p>
         </div>
       </div>

@@ -9,6 +9,8 @@ import { apiFetch } from '../../lib/api';
 import { recordAttempt, getCurrentChildId, wrongQuizIdsFor } from '../../lib/childData';
 import { buildExerciseUrl, DIFF_TO_SLUG } from '../../lib/quiz-slug';
 import { preprocessTTS } from './utils/ttsText';
+import { cacMauDoc } from './utils/tachGiong';
+import { speakSequence, stopSpeaking } from './utils/speech';
 import NumberTrace from './NumberTrace';
 import LetterTracingGame, { type LetterTracingGameRef } from '../../games/letter-tracing/LetterTracingGame';
 import QuestionLetterTracing, { type QuestionLetterTracingRef } from './QuestionLetterTracing';
@@ -344,7 +346,7 @@ const SingleChoice = memo(function SingleChoice({ options, selected, checked, co
         const animClass = isRight ? 'kid-bounce' : isWrong ? 'kid-shake' : '';
         return (
           <button key={opt.key ?? `opt-${idx}`}
-            onClick={() => { if (!checked) { onSelect(opt.key); if (opt.audioUrl) playAudio(opt.audioUrl); else speak(opt.text); } }}
+            onClick={() => { if (!checked) { onSelect(opt.key); if (opt.audioUrl) playAudio(opt.audioUrl); else speak(opt.text, options.map((o) => String(o.text ?? ''))); } }}
             style={{
               flexBasis: basis,
               maxWidth: basis,
@@ -469,7 +471,7 @@ const MultipleChoice = memo(function MultipleChoice({ options, selected, checked
         const animClass = isRight ? 'kid-bounce' : isWrong ? 'kid-shake' : '';
         return (
           <button key={opt.key ?? `opt-${idx}`}
-            onClick={() => { if (!checked) { onToggle(opt.key); if (opt.audioUrl) playAudio(opt.audioUrl); else speak(opt.text); } }}
+            onClick={() => { if (!checked) { onToggle(opt.key); if (opt.audioUrl) playAudio(opt.audioUrl); else speak(opt.text, options.map((o) => String(o.text ?? ''))); } }}
             style={{
               borderWidth: 3,
               borderStyle: 'solid',
@@ -1998,15 +2000,20 @@ let _ttsAudio: HTMLAudioElement | null = null;
 // Cờ: bài hiện tại có thuộc khóa TIẾNG ANH không (chỉ khi đó mới tách giọng Anh).
 let _ttsEnglish = false;
 
-function speak(text: string) {
+/** `cungLuaChon`: khi đọc một lựa chọn, truyền các lựa chọn của cùng câu để đoán lựa chọn không dấu là Anh hay Việt. */
+function speak(text: string, cungLuaChon: string[] = []) {
+  // Bài tiếng Anh: tách phần tiếng Anh đọc giọng Mỹ, phần tiếng Việt đọc giọng Việt, phát nối tiếp.
+  // (Trước đây gửi cả câu kèm en=1 nhưng /api/tts không đọc tham số đó → cả câu giọng Việt, "Hello" thành "hê-lô".)
+  if (_ttsEnglish) {
+    const mau = cacMauDoc(text, preprocessTTS, cungLuaChon);
+    stopSpeak();
+    if (mau.length) speakSequence(mau);
+    return;
+  }
   const cleaned = preprocessTTS(text);
   if (!cleaned) return;
   stopSpeak();
-  // Bài tiếng Anh → thêm en=1 (đọc giọng bản ngữ) + v=2 (bỏ cache giọng Việt cũ).
-  // Bài khác → giữ NGUYÊN URL cũ (cả câu giọng Việt như trước).
-  const url = _ttsEnglish
-    ? `/api/tts?q=${encodeURIComponent(cleaned)}&en=1&v=2`
-    : `/api/tts?q=${encodeURIComponent(cleaned)}`;
+  const url = `/api/tts?q=${encodeURIComponent(cleaned)}`;
   const audio = new Audio(url);
   _ttsAudio = audio;
   // Chỉ dùng giọng đọc riêng của app (/api/tts). Không fallback sang Google TTS.
@@ -2014,6 +2021,7 @@ function speak(text: string) {
 }
 
 function stopSpeak() {
+  stopSpeaking(); // chuỗi đọc Anh/Việt của bài tiếng Anh
   if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio.src = ''; _ttsAudio = null; }
   if (typeof window !== 'undefined' && window.speechSynthesis) {
     window.speechSynthesis.cancel();

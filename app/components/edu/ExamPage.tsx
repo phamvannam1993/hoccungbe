@@ -6,6 +6,8 @@ import { apiFetch } from '../../lib/api';
 import { docDaySo } from '../../lib/docDaySo';
 import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
 import MoiNhomZalo from '../MoiNhomZalo';
+import { cacMauDoc } from './utils/tachGiong';
+import { speakSequence, stopSpeaking } from './utils/speech';
 
 // ─── TTS (giọng riêng /api/tts, same as QuizPlayPage) ────────────────────────────
 
@@ -31,7 +33,17 @@ function preprocessTTS(text: string): string {
 
 let _examTtsAudio: HTMLAudioElement | null = null;
 
+// Đề tiếng Anh: tách giọng Anh / Việt như trang làm bài (đặt cờ khi tải đề).
+let _examTiengAnh = false;
+
 function speakExam(text: string) {
+  if (_examTiengAnh) {
+    if (_examTtsAudio) { _examTtsAudio.pause(); _examTtsAudio = null; }
+    const mau = cacMauDoc(text, preprocessTTS);
+    stopSpeaking();
+    if (mau.length) speakSequence(mau);
+    return;
+  }
   const cleaned = preprocessTTS(text);
   if (!cleaned) return;
   if (_examTtsAudio) { _examTtsAudio.pause(); _examTtsAudio = null; }
@@ -630,6 +642,7 @@ export default function ExamPage({ slug }: { slug: string }) {
       .then((raw) => {
         // Lựa chọn lưu dạng {A:'…'} / chuỗi JSON → [{ key, text }] (app/lib/luaChon.ts)
         const data = { ...raw, questions: raw.questions.map((q) => (GIU_DANG_DOI_TUONG.has(q.questionType) ? q : { ...q, optionsJson: chuanHoaLuaChon(q.optionsJson) ?? q.optionsJson })) };
+        _examTiengAnh = /tieng-anh|english/i.test(String(data?.subject ?? ''));
         setExam(data);
         const shuffled: Record<number, OptionItem[]> = {};
         data.questions.forEach((q) => {

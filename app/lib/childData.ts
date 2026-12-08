@@ -17,6 +17,7 @@ export type ChildPrefs = {
   dailyGoalMin?: number;    // Mục tiêu phút/ngày (10/15/20)
   desiredLevel?: string;    // Mức độ mong muốn: 'easy' | 'medium' | 'hard'
   weakSkills?: string[];    // Kỹ năng phụ huynh thấy bé còn yếu
+  anXepHang?: boolean;      // Phụ huynh ẩn con khỏi bảng xếp hạng / Đấu trường (API thi-dau đọc cờ này)
 };
 export type Child = { id: number; fullName: string; nickname?: string; gender?: string; birthDate?: string; avatarUrl?: string; age?: number; currentLevel?: string; prefsJson?: ChildPrefs; placementJson?: PlacementResult };
 export type AnswerInput = { quizId: number; isCorrect: boolean };

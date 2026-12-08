@@ -358,8 +358,20 @@ function QuestionBody({ q }: { q: Quiz }) {
   // Điền bảng: optionsJson là OBJECT {headers, rows}. Ô null/rỗng → chỗ trống.
   if (type === 'table_fill') {
     const oj = optObj(q.optionsJson);
-    const headers = oj.headers ?? [];
-    const rows = oj.rows ?? [];
+    const headers: (string | number)[] = Array.isArray(oj.headers) ? oj.headers : [];
+    // Hàng lưu nhiều dạng: mảng ['27', '_'], đối tượng {c1:'27', c2:'_'} (seed Toán lớp 2 — trước đây làm sập cả trang
+    // phiếu vì gọi cells.map trên đối tượng), hoặc chuỗi "27|_". Đưa hết về mảng ô theo thứ tự cột.
+    const oHang = (r: unknown): (string | number | null)[] => {
+      if (Array.isArray(r)) return r as (string | number | null)[];
+      if (typeof r === 'string') return r.split('|');
+      if (r && typeof r === 'object') {
+        return Object.entries(r as Record<string, string | number | null>)
+          .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+          .map(([, v]) => v);
+      }
+      return [];
+    };
+    const rows = (Array.isArray(oj.rows) ? oj.rows : []).map(oHang).filter((r) => r.length);
     if (!rows.length) return null;
     const isBlank = (c: string | number | null) =>
       c === null || c === '' || (typeof c === 'string' && c.startsWith('_'));

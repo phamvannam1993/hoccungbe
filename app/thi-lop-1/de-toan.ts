@@ -180,7 +180,8 @@ export function eqCong(r: R) {
   const icon = pick(r, MAU_DEM);
   const a = int(r, 2, 6);
   const b = int(r, 1, 10 - a);
-  return { t: 'eq' as const, items: [{ nhom: [{ icon, n: a }, { icon, n: b }] as Nhom[], ans: hoPhepTinh(a, b) }] };
+  // Tranh gộp hai nhóm: chỉ phép cộng (a + b, b + a), không nhận phép trừ.
+  return { t: 'eq' as const, items: [{ nhom: [{ icon, n: a }, { icon, n: b }] as Nhom[], ans: hoPhepTinh(a, b).slice(0, 2) }] };
 }
 
 /** Đếm hình: tranh vẽ SVG kèm các dòng "Có … hình …". */

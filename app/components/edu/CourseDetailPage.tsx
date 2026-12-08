@@ -6,6 +6,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { ApiCourse, ApiLesson, ApiVolume, ApiTopic } from '../../lib/api';
 import { childHistory, getCurrentChildId } from '../../lib/childData';
 import { topicSlug } from '../../lib/topicSlug';
+import BangXepHangKhoa from '../thi-dau/BangXepHangKhoa';
+import TheDauTruong from '../thi-dau/TheDauTruong';
 
 // Trạng thái đã-học của từng bài (theo bé đang chọn) — truyền xuống LessonRow.
 type DoneInfo = { stars: number; bestScore: number };
@@ -134,10 +136,12 @@ export default function CourseDetailPage({ slug, initial }: CourseDetailProps) {
         </nav>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-4 relative">
+      {/* Hai cột trên màn rộng: nội dung khoá | cột phải (bảng xếp hạng + Đấu trường), cột phải dính khi cuộn.
+          Điện thoại: giới thiệu → cột phải → danh sách bài. */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 sm:py-4 relative lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-6 lg:items-start">
         {/* Hero card */}
         <div
-          className="bg-white rounded-[24px] sm:rounded-[32px] border-4 border-pink-200 p-4 sm:p-8 mb-4 sm:mb-6 kid-pop-in"
+          className="bg-white rounded-[24px] sm:rounded-[32px] border-4 border-pink-200 p-4 sm:p-8 mb-4 sm:mb-6 kid-pop-in lg:col-start-1 lg:row-start-1"
           style={{ boxShadow: '0 12px 40px rgba(255,107,157,0.20)' }}
         >
           <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest mb-0.5 sm:mb-1 kid-display" style={{ color: '#FF6B9D' }}>
@@ -218,9 +222,15 @@ export default function CourseDetailPage({ slug, initial }: CourseDetailProps) {
           </div>
         </div>
 
+        {/* Cột phải */}
+        <aside className="grid gap-4 mb-4 sm:mb-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-4" aria-label="Xếp hạng và thi đấu">
+          <BangXepHangKhoa slug={slug} title={course.title} />
+          <TheDauTruong slug={slug} />
+        </aside>
+
         {/* Lesson list */}
         <div
-          className="bg-white rounded-3xl border-4 border-pink-200 p-4 sm:p-8 mb-4 sm:mb-6"
+          className="bg-white rounded-3xl border-4 border-pink-200 p-4 sm:p-8 mb-4 sm:mb-6 lg:col-start-1 lg:row-start-2 min-w-0"
           style={{ boxShadow: '0 8px 30px rgba(255,107,157,0.20)' }}
         >
           <p className="text-[11px] sm:text-xs font-black uppercase tracking-widest mb-0.5 sm:mb-1 kid-display" style={{ color: '#A06CD5' }}>

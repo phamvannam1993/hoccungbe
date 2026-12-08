@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import CongBoMe from '../components/gia-dinh/CongBoMe';
 import NhacTrenMay from '../components/gia-dinh/NhacTrenMay';
 import TienBoCuaCon from '../components/gia-dinh/TienBoCuaCon';
-import { getCurrentChildId, gradeLabel, isGuest, listChildren, setCurrentChildId, type Child } from '../lib/childData';
+import { getCurrentChildId, gradeLabel, isGuest, listChildren, setCurrentChildId, updateChild, type Child } from '../lib/childData';
 import {
   baiCuaTuan,
   baiTheoLop,
@@ -181,6 +181,33 @@ export default function GiaDinhClient() {
           +
         </Link>
       </div>
+
+      {be && !khach && (
+        <The>
+          <label className="flex items-start justify-between gap-3">
+            <span className="flex flex-col">
+              <b className="text-slate-900">Hiện {ten} trên bảng xếp hạng</b>
+              <small className="text-slate-500">Bảng xếp hạng khoá học và Đấu trường chỉ hiện biệt danh và ảnh đại diện của con.</small>
+            </span>
+            <input
+              id="hien-xep-hang"
+              type="checkbox"
+              className="mt-1 h-5 w-5 shrink-0 accent-slate-900"
+              checked={!be.prefsJson?.anXepHang}
+              onChange={async (e) => {
+                const prefsJson = { ...(be.prefsJson ?? {}), anXepHang: !e.target.checked };
+                try {
+                  const moi = await updateChild(be.id, { prefsJson });
+                  setKids((ds) => ds.map((k) => (k.id === be.id ? { ...k, prefsJson: moi?.prefsJson ?? prefsJson } : k)));
+                  setTin(prefsJson.anXepHang ? `Đã ẩn ${ten} khỏi bảng xếp hạng.` : `${ten} sẽ hiện lại trên bảng xếp hạng.`);
+                } catch {
+                  setBaoLoi('Chưa lưu được cài đặt bảng xếp hạng, thử lại nhé.');
+                }
+              }}
+            />
+          </label>
+        </The>
+      )}
 
       {!kids.length && (
         <The>

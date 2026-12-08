@@ -17,7 +17,9 @@ import EnglishProfileCard from './EnglishProfileCard';
 import EnglishFlashcardPanel from './EnglishFlashcardPanel';
 import EnglishLeaderboard from './EnglishLeaderboard';
 import Link from 'next/link';
-import { speakText, stopSpeaking } from './utils/speech';
+import { speakText, speakViList, stopSpeaking } from './utils/speech';
+import { docNghiaDs } from '../../lib/docTuVung';
+import { useVocabImages, isImageUrl } from './utils/vocabImages';
 
 type BuiltEnglishQuestion = EnglishWordItem & {
   options: string[];
@@ -431,6 +433,7 @@ export default function EnglishVocabularyPage() {
     useState<EnglishVocabularyLevel | null>(null);
   const [currentTheme, setCurrentTheme] = useState<ThemeInfo | null>(null);
   const [questions, setQuestions] = useState<BuiltEnglishQuestion[]>([]);
+  const vocabImages = useVocabImages();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -631,9 +634,13 @@ export default function EnglishVocabularyPage() {
     speakText(text, { lang: 'en-US' });
   };
 
+  // Nghĩa nhiều vế ("chú, bác, cậu") phải đọc rời từng vế: nhồi cả chuỗi vào
+  // một lần đọc thì máy vấp ở dấu phẩy và phát ra thứ khác hẳn.
   const speakVietnamese = (text: string) => {
     if (!speechEnabled) return;
-    speakText(text);
+    const manh = docNghiaDs(text);
+    if (manh.length > 1) speakViList(manh);
+    else speakText(text);
   };
 
   const speakWord = (text: string) => {
@@ -1134,7 +1141,7 @@ export default function EnglishVocabularyPage() {
 
   if (!selectedLevel) {
     return (
-      <section className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <section className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
         <div className="mb-4 rounded-[24px] bg-gradient-to-r from-emerald-500 to-sky-500 p-4 text-white shadow-lg sm:mb-6 sm:rounded-[28px] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -1460,7 +1467,7 @@ export default function EnglishVocabularyPage() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+    <section className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
       <div className="mb-4 rounded-[24px] bg-gradient-to-r from-emerald-500 to-sky-500 p-4 text-white shadow-lg sm:mb-6 sm:rounded-[28px] sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -1654,8 +1661,17 @@ export default function EnglishVocabularyPage() {
                 </>
               ) : (
                 <>
-                  <div className="mb-3 text-[88px] leading-none sm:mb-4 sm:text-[140px]">
-                    {currentQuestion.image}
+                  <div className="mb-3 flex items-center justify-center text-[88px] leading-none sm:mb-4 sm:text-[140px]">
+                    {isImageUrl(vocabImages[currentQuestion.id]) ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={vocabImages[currentQuestion.id]}
+                        alt={currentQuestion.word}
+                        className="h-[88px] w-auto max-w-full object-contain sm:h-[140px]"
+                      />
+                    ) : (
+                      currentQuestion.image
+                    )}
                   </div>
 
                   {selectedLevel.mode === 'look-and-choose' ||

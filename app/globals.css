@@ -5,21 +5,141 @@
   --foreground: #171717;
 }
 
+/* ───────────────────────── DESIGN TOKENS (một chỗ duy nhất) ─────────────────────────
+   Mọi màu / bo góc / bóng / khoảng cách / cỡ chữ dùng chung cho các trang học đặt ở đây.
+   - Trong TS/inline style: dùng chuỗi var(--…) (catalog.ts PALETTE đọc thẳng các biến này).
+   - Trong className: dùng tiện ích Tailwind sinh từ khối @theme bên dưới
+     (text-toan, bg-toan-soft, border-toan-line, bg-surface, text-ink, rounded-card, shadow-card, text-h1…).
+   Màu theo môn (bản thiết kế "cấu trúc mới"): Toán tím · Tiếng Việt hồng · Tiếng Anh xanh ngọc · Thi cam.
+   Mỗi tông có 3 mức: chữ/nhấn (đủ tương phản trên nền trắng) · soft (nền nhạt) · line (viền).
+   Không có dark mode — xem ghi chú bên dưới. */
+:root {
+  /* Thương hiệu */
+  --brand-pink: #ff6b9d;
+  --brand-pink-ink: #c81e5b;
+  --brand-purple: #a06cd5;
+  --brand-purple-ink: #6d28d9;
+  --brand-grad: linear-gradient(135deg, #ff6b9d 0%, #a06cd5 100%);
+
+  /* Thang màu (tông → chữ / soft / line) */
+  --hue-purple: #6d28d9; --hue-purple-soft: #f3ecff; --hue-purple-line: #e2d4fb;
+  --hue-pink:   #c81e5b; --hue-pink-soft:   #ffeef4; --hue-pink-line:   #fbcfe0;
+  --hue-teal:   #0f766e; --hue-teal-soft:   #e6f7f5; --hue-teal-line:   #b5e8e2;
+  --hue-orange: #c2410c; --hue-orange-soft: #fff3e6; --hue-orange-line: #fed7aa;
+  --hue-sky:    #0369a1; --hue-sky-soft:    #eaf6ff; --hue-sky-line:    #bae6fd;
+  --hue-green:  #15803d; --hue-green-soft:  #eefbf2; --hue-green-line:  #bbf7d0;
+  --hue-amber:  #a16207; --hue-amber-soft:  #fff9e0; --hue-amber-line:  #fde68a;
+  --hue-slate:  #475569; --hue-slate-soft:  #f1f5f9; --hue-slate-line:  #e2e8f0;
+
+  /* Gradient tiêu đề cũ (KidHero) — giữ để trang chưa chuyển khung không đổi diện mạo */
+  --grad-pink: linear-gradient(135deg, #ff6b9d, #ff9f45);
+  --grad-purple: linear-gradient(135deg, #a06cd5, #4ecdc4);
+  --grad-teal: linear-gradient(135deg, #4ecdc4, #87ceeb);
+  --grad-orange: linear-gradient(135deg, #ff9f45, #ffd93d);
+  --grad-green: linear-gradient(135deg, #6bcb77, #4ecdc4);
+  --grad-sky: linear-gradient(135deg, #87ceeb, #4ecdc4);
+  --grad-amber: linear-gradient(135deg, #ffd93d, #ff9f45);
+
+  /* Màu theo môn / loại trang */
+  --mon-toan: var(--hue-purple);  --mon-toan-soft: var(--hue-purple-soft);  --mon-toan-line: var(--hue-purple-line);
+  --mon-tv: var(--hue-pink);      --mon-tv-soft: var(--hue-pink-soft);      --mon-tv-line: var(--hue-pink-line);
+  --mon-ta: var(--hue-teal);      --mon-ta-soft: var(--hue-teal-soft);      --mon-ta-line: var(--hue-teal-line);
+  --mon-thi: var(--hue-orange);   --mon-thi-soft: var(--hue-orange-soft);   --mon-thi-line: var(--hue-orange-line);
+  --mon-tu-duy: var(--hue-sky);   --mon-tu-duy-soft: var(--hue-sky-soft);   --mon-tu-duy-line: var(--hue-sky-line);
+  --mon-choi: var(--hue-green);   --mon-choi-soft: var(--hue-green-soft);   --mon-choi-line: var(--hue-green-line);
+  --mon-in: var(--hue-amber);     --mon-in-soft: var(--hue-amber-soft);     --mon-in-line: var(--hue-amber-line);
+
+  /* Trung tính & bề mặt */
+  --ink: #0f172a;          /* tiêu đề */
+  --ink-2: #334155;        /* chữ thường */
+  --ink-muted: #64748b;    /* chữ phụ */
+  --surface: #ffffff;      /* thẻ */
+  --surface-muted: #f8fafc;
+  --line: #e2e8f0;         /* viền trung tính */
+
+  /* Bo góc */
+  --r-chip: 9999px;
+  --r-sm: 0.75rem;   /* 12px — nút nhỏ */
+  --r-md: 1rem;      /* 16px — ô icon */
+  --r-card: 1.5rem;  /* 24px — thẻ */
+  --r-panel: 1.75rem; /* 28px — khối lớn, header trang */
+
+  /* Bóng — kiểu "phím nổi" của site: bóng đặc 3px cùng màu viền */
+  --sh-card: 0 3px 0 var(--line);
+  --sh-raised: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+  /* Khoảng cách */
+  --sp-gutter: 1rem;      /* lề hai bên trên điện thoại */
+  --sp-block: 2rem;       /* giữa các khối trong trang học */
+  --page-max: 64rem;      /* bề ngang tối đa trang học (max-w-5xl) */
+
+  /* Cỡ chữ */
+  --fs-h1: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-h2: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-small: 0.8125rem;
+  --fs-chip: 0.75rem;
+}
+
+@theme inline {
+  /* Ánh xạ token → tiện ích Tailwind */
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-pink-ink: var(--brand-pink-ink);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-ink: var(--brand-purple-ink);
+  --color-toan: var(--mon-toan);
+  --color-toan-soft: var(--mon-toan-soft);
+  --color-toan-line: var(--mon-toan-line);
+  --color-tv: var(--mon-tv);
+  --color-tv-soft: var(--mon-tv-soft);
+  --color-tv-line: var(--mon-tv-line);
+  --color-ta: var(--mon-ta);
+  --color-ta-soft: var(--mon-ta-soft);
+  --color-ta-line: var(--mon-ta-line);
+  --color-thi: var(--mon-thi);
+  --color-thi-soft: var(--mon-thi-soft);
+  --color-thi-line: var(--mon-thi-line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --radius-chip: var(--r-chip);
+  --radius-card: var(--r-card);
+  --radius-panel: var(--r-panel);
+  --shadow-card: var(--sh-card);
+  --shadow-raised: var(--sh-raised);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-small: var(--fs-small);
+  --text-chip: var(--fs-chip);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-nunito), 'Nunito', sans-serif;
+  --font-sans: var(--font-quicksand), var(--font-nunito), 'Quicksand', 'Nunito', sans-serif;
   --font-display: var(--font-baloo2), 'Baloo 2', sans-serif;
   --font-mono: ui-monospace, monospace;
+  /* Chữ mẫu cho bé tập đọc — dùng qua class `font-chu-mau` (Tailwind sinh sẵn). */
+  --font-chu-mau: var(--font-chu-mau-src), 'Andika', var(--font-quicksand), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* KHÔNG đảo màu theo prefers-color-scheme.
+   Khối dark-mode mặc định của Next starter từng nằm ở đây và gây lỗi thật: nó đổi
+   --foreground thành #ededed (chữ sáng) trong khi toàn bộ giao diện là nền sáng cố
+   định (header teal, thẻ trắng, bảng màu slate hardcode). Máy bật dark mode sẽ thấy
+   chữ trắng trên thẻ trắng — gần như không đọc được.
+   Muốn có dark mode thật thì phải làm cả bộ token cho từng bề mặt, không chỉ hai
+   biến này. */
 
+
+/* Chặn kéo/cuộn NGANG trên mobile khi có phần tử lẻ tràn ra ngoài viewport.
+   Dùng clip (không phải hidden) để không phá position: sticky. */
+html {
+  overflow-x: clip;
+}
 
 body {
   color: var(--foreground);
@@ -34,3 +154,229 @@ h1, h2, h3, h4, h5, h6 {
 input, select, optgroup, textarea {
     color: revert;
 }
+
+/* ───────────────────────── KID THEME ───────────────────────── */
+:root {
+  --kid-pink: #FF6B9D;
+  --kid-purple: #A06CD5;
+  --kid-blue: #4ECDC4;
+  --kid-yellow: #FFD93D;
+  --kid-orange: #FF9F45;
+  --kid-green: #6BCB77;
+  --kid-red: #FF6B6B;
+  --kid-sky: #87CEEB;
+
+  --kid-bg: linear-gradient(135deg, #FFE5F1 0%, #E5F4FF 50%, #FFF5E5 100%);
+  --kid-bg-vivid: linear-gradient(135deg, #FF6B9D 0%, #FFD93D 50%, #4ECDC4 100%);
+}
+
+@keyframes bounce-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,217,61,0.6); }
+  50% { box-shadow: 0 0 40px rgba(255,217,61,0.9); }
+}
+/* Trang Menu trên điện thoại (MobileMenu) trượt nhẹ lên khi mở */
+@keyframes menu-sheet-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes kid-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.kid-bounce { animation: bounce-pop 0.4s ease-out; }
+.kid-wiggle { animation: wiggle 0.5s ease-in-out; }
+.kid-shake { animation: shake 0.4s ease-in-out; }
+.kid-pop-in { animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.kid-pulse-glow { animation: pulse-glow 2s infinite; }
+.kid-float-up { animation: float-up 1.2s ease-out forwards; }
+
+.kid-btn-3d {
+  position: relative;
+  border-radius: 9999px;
+  font-weight: 900;
+  color: white;
+  padding: 12px 32px;
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+}
+.kid-btn-3d:hover:not(:disabled) { filter: brightness(1.05); }
+.kid-btn-3d:active:not(:disabled) { transform: translateY(2px); }
+.kid-btn-3d:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.kid-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kid-card-hover:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 12px 30px rgba(255, 107, 157, 0.25);
+}
+
+.kid-display { font-family: var(--font-display); }
+
+/* Chỗ nào TRÌNH BÀY chữ cái/từ cho bé nhận mặt chữ thì dùng class này. */
+.chu-mau { font-family: var(--font-chu-mau); font-feature-settings: 'ss01' 1; }
+
+.kid-bg { background: var(--kid-bg); }
+.kid-bg-vivid { background: var(--kid-bg-vivid); }
+/* Linh vật Hổ Con nổi nhẹ nhàng — trôi lên xuống chậm, dịu mắt. */
+@keyframes bhhFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.bhh-float { animation: bhhFloat 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bhh-float { animation: none; } }
+
+/* ─── Game nối âm vần ────────────────────────────────────────────────────────
+   Hiệu ứng gom về đây thay vì đặt trong component: giữ được `prefers-reduced-
+   motion` ở một chỗ, và bé nào bị say chuyển động thì tắt được toàn bộ.        */
+
+@keyframes nav-ve-duong { from { stroke-dashoffset: var(--dai); } to { stroke-dashoffset: 0; } }
+@keyframes nav-rung     { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes nav-bung     { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes nav-toa      { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes nav-troi     { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+@keyframes nav-sao      { 0% { transform: scale(0) rotate(0deg); opacity: 1; } 100% { transform: scale(1.6) rotate(140deg); opacity: 0; } }
+
+.nav-duong  { animation: nav-ve-duong .45s ease-out both; }
+.nav-rung   { animation: nav-rung .38s ease-in-out; }
+.nav-bung   { animation: nav-bung .45s ease-out; }
+.nav-toa    { animation: nav-toa 1.1s ease-out infinite; }
+.nav-troi   { animation: nav-troi 7s ease-in-out infinite; }
+.nav-sao    { animation: nav-sao .7s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-duong, .nav-rung, .nav-bung, .nav-toa, .nav-troi, .nav-sao { animation: none; }
+}
+
+/* ── Hình khẩu hình động ở trang Bảng phiên âm IPA ───────────────────────── */
+/* Luồng hơi thở nhè nhẹ và vòng tròn điểm cản nhấp nháy: hai chi tiết nhỏ này
+   khiến hình trông như đang phát ra âm, thay vì một bức vẽ đứng im. */
+@keyframes kh-hoi-tho { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.kh-hoi { animation: kh-hoi-tho 1.6s ease-in-out infinite; }
+
+@keyframes kh-nhay-vong { 0% { r: 9; opacity: .9; } 70% { r: 17; opacity: 0; } 100% { r: 9; opacity: 0; } }
+.kh-nhay { animation: kh-nhay-vong 1.8s ease-out infinite; }
+
+@keyframes kh-rung-co { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+.kh-rung { animation: kh-rung-co .5s ease-in-out infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kh-hoi, .kh-nhay, .kh-rung { animation: none; }
+}
+
+/* ── Ba công cụ Toán: đồng hồ, phân số, sơ đồ đoạn thẳng ─────────────────── */
+/* Vài hiệu ứng nhỏ để màn hình có sức sống với trẻ, nhưng không làm rối mắt
+   lúc bé đang tính: chỉ chạy khi ĐÚNG hoặc khi cần hướng sự chú ý. */
+
+/* Ăn mừng khi trả lời đúng: nảy nhẹ một cái rồi thôi. */
+@keyframes toan-an-mung {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.06) rotate(-1.5deg); }
+  70% { transform: scale(.98) rotate(1deg); }
+  100% { transform: scale(1); }
+}
+.toan-an-mung { animation: toan-an-mung .5s ease-out; }
+
+/* Ô ẩn số trong sơ đồ: viền chạy như kiến bò, kéo mắt bé về chỗ cần tìm. */
+@keyframes toan-vien-chay { to { stroke-dashoffset: -20; } }
+.toan-an-so { animation: toan-vien-chay 1.2s linear infinite; }
+
+/* Nút bấm kiểu phím nổi: nhấn xuống là lún, cảm giác như bấm phím thật. */
+.toan-nut-noi { transition: transform .08s ease, box-shadow .08s ease; }
+.toan-nut-noi:active:not(:disabled) { transform: translateY(4px); box-shadow: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toan-an-mung, .toan-an-so { animation: none; }
+}
+
+/* ── Bộ mặt chung cho các công cụ Toán ───────────────────────────────────── */
+/* Mục tiêu: nhìn vui mắt như đồ chơi, nhưng KHÔNG động đậy lúc bé đang tính.
+   Mọi chuyển động chỉ xảy ra khi mở bài mới hoặc khi trả lời đúng. */
+
+/* Nền khung có chấm bi mờ — giống giấy kẻ ô của vở bé, đỡ trống trải. */
+.toan-nen {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, .06) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Thẻ câu hỏi trượt lên khi sang bài mới. */
+@keyframes toan-vao-cho {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.toan-vao { animation: toan-vao-cho .32s cubic-bezier(.2, .8, .3, 1); }
+
+/* Tiêu đề dán như nhãn sticker, hơi nghiêng cho có nét vẽ tay. */
+.toan-nhan {
+  display: inline-block;
+  transform: rotate(-1.4deg);
+  box-shadow: 0 3px 0 rgba(15, 23, 42, .12);
+}
+
+/* Pháo giấy khi trả lời đúng: mỗi mẩu bay theo một hướng riêng, biến mất sau
+   900ms. Các biến --x, --y, --xoay do React đặt cho từng mẩu. */
+@keyframes toan-phao-bay {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); }
+  25% { opacity: 1; transform: translate(calc(var(--x) * .5), calc(var(--y) * .5)) scale(1.15); }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--xoay)) scale(.9); }
+}
+.toan-phao-manh {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  font-size: 20px;
+  pointer-events: none;
+  animation: toan-phao-bay .9s ease-out forwards;
+}
+
+/* Ngôi sao điểm số nảy lên mỗi lần được cộng điểm. */
+@keyframes toan-sao-nay {
+  0%, 100% { transform: scale(1) rotate(0); }
+  40% { transform: scale(1.35) rotate(-12deg); }
+  70% { transform: scale(.95) rotate(6deg); }
+}
+.toan-sao-nay { animation: toan-sao-nay .45s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toan-vao, .toan-phao-manh, .toan-sao-nay { animation: none; }
+  .toan-phao-manh { display: none; }
+}
+
+/* Vườn Mầm (app/vuon-mam): chạm đúng nảy nhẹ, chạm sai lắc nhẹ — không dấu ✗ đỏ. */
+@keyframes vm-nay { 30% { transform: scale(1.06); } 60% { transform: scale(0.97); } }
+@keyframes vm-lac { 20% { transform: translateX(-8px); } 60% { transform: translateX(8px); } }
+.vm-nay { animation: vm-nay 0.45s ease; }
+.vm-lac { animation: vm-lac 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .vm-nay, .vm-lac { animation: none; } }
+/* Vườn Mầm "Bóng của con gì?": phủ đen ảnh thành cái bóng; trả lời đúng thì hiện màu. */
+.vm-bong img, .vm-bong span { filter: brightness(0); opacity: 0.88; transition: filter 0.3s; }
+@media (prefers-reduced-motion: reduce) { .vm-bong img, .vm-bong span { transition: none; } }

@@ -27,20 +27,20 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: '/faq',
+    canonical: '/cau-hoi-thuong-gap',
   },
 
   openGraph: {
     title: 'Câu hỏi thường gặp | Bé Hay Học',
     description:
       'Giải đáp các thắc mắc phổ biến của phụ huynh khi cho bé học chữ, toán, tiếng Anh và tư duy qua trò chơi giáo dục.',
-    url: '/faq',
+    url: '/cau-hoi-thuong-gap',
     siteName: 'Bé Hay Học',
     locale: 'vi_VN',
     type: 'website',
     images: [
       {
-        url: '/og-faq.jpg',
+        url: '/og-home.jpg',
         width: 1200,
         height: 630,
         alt: 'Câu hỏi thường gặp về Bé Hay Học',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: 'Câu hỏi thường gặp | Bé Hay Học',
     description:
       'Thông tin hỗ trợ phụ huynh khi cho bé học tập tại nhà cùng Bé Hay Học.',
-    images: ['/og-faq.jpg'],
+    images: ['/og-home.jpg'],
   },
 };
 
@@ -116,7 +116,7 @@ const faqs = [
     icon: HelpCircle,
     question: 'Nếu gặp lỗi khi sử dụng thì liên hệ ở đâu?',
     answer:
-      'Nếu gặp lỗi đăng nhập, lỗi hiển thị, vấn đề với bài học, trò chơi hoặc tài khoản, phụ huynh có thể gửi email đến support@behayhoc.com hoặc truy cập trang Liên hệ để gửi yêu cầu hỗ trợ. Khi liên hệ, nên mô tả ngắn vấn đề, thiết bị đang dùng và tài khoản nếu có.',
+      'Nếu gặp lỗi đăng nhập, lỗi hiển thị, vấn đề với bài học, trò chơi hoặc tài khoản, phụ huynh có thể gửi email đến behayhoc@gmail.com hoặc truy cập trang Liên hệ để gửi yêu cầu hỗ trợ. Khi liên hệ, nên mô tả ngắn vấn đề, thiết bị đang dùng và tài khoản nếu có.',
   },
 ];
 
@@ -164,7 +164,7 @@ export default function FAQPage() {
             </Link>
 
             <Link
-              href="/lien-he"
+              href="/ho-tro"
               className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:border-sky-200 hover:text-sky-700"
             >
               Gửi câu hỏi hỗ trợ
@@ -215,10 +215,10 @@ export default function FAQPage() {
 
           <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              href="/lien-he"
+              href="/ho-tro"
               className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-sky-700 shadow-sm transition hover:bg-sky-50"
             >
-              Liên hệ hỗ trợ
+              Hỗ trợ
             </Link>
 
             <Link

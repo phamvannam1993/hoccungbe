@@ -1,7 +1,11 @@
 // utils/speech.ts
-// Primary: Google TTS via /api/tts (natural voice, cached)
-// Fallback: Web Speech API (browser-native)
+// Đọc bằng giọng riêng của app qua /api/tts (natural voice, cached). Không dùng Google TTS.
+//
+// iOS Safari chặn phát audio ngoài cử chỉ người dùng. Vì vậy ta DÙNG CHUNG một phần tử
+// <audio> duy nhất và "mở khóa" nó ngay trong lần chạm đầu tiên (unlockAudio) — sau đó
+// mọi lần gọi speakText (kể cả tự động, không do chạm) đều phát được trên iPhone.
 
+import { docDaySo } from '../../../lib/docDaySo';
 export type SpeakTextOptions = {
   lang?: string;
   rate?: number;
@@ -10,71 +14,203 @@ export type SpeakTextOptions = {
   preferredVoiceNameIncludes?: string[];
 };
 
-let _currentAudio: HTMLAudioElement | null = null;
+// WAV im lặng cực ngắn để "bless" phần tử audio trong cử chỉ chạm.
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 
-function speakWebSpeech(text: string, options: SpeakTextOptions = {}): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+let _audioEl: HTMLAudioElement | null = null;
+let _unlocked = false;
+let _gen = 0; // đánh dấu lần phát mới nhất → huỷ chuỗi audio nối tiếp cũ đang chờ
 
-  const {
-    lang = 'vi-VN',
-    rate = 0.9,
-    pitch = 1.1,
-    volume = 1,
-    preferredVoiceNameIncludes = ['female', 'woman', 'girl', 'linh', 'mai', 'han', 'oanh', 'vy'],
-  } = options;
-
-  const synth = window.speechSynthesis;
-  synth.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voices = synth.getVoices();
-  const normalizedLang = lang.toLowerCase();
-  const sameLang = voices.filter((v) => v.lang.toLowerCase().startsWith(normalizedLang.split('-')[0]));
-  const preferred = sameLang.find((v) =>
-    preferredVoiceNameIncludes.some((kw) => v.name.toLowerCase().includes(kw.toLowerCase()))
-  );
-  const voice = preferred || sameLang[0] || voices[0] || null;
-
-  utterance.lang = lang;
-  utterance.rate = rate;
-  utterance.pitch = pitch;
-  utterance.volume = volume;
-  if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
-
-  synth.speak(utterance);
+function getEl(): HTMLAudioElement | null {
+  if (typeof window === 'undefined') return null;
+  if (!_audioEl) {
+    _audioEl = new Audio();
+    _audioEl.preload = 'auto';
+  }
+  return _audioEl;
 }
 
-export function speakText(
-  text: string,
-  options: SpeakTextOptions = {}
-): void {
-  if (typeof window === 'undefined' || !text.trim()) return;
-
-  // Stop any current audio
-  if (_currentAudio) {
-    _currentAudio.pause();
-    _currentAudio.src = '';
-    _currentAudio = null;
+// Gọi trong một sự kiện chạm/click (vd khi bấm "Bắt đầu đua") để cho phép iOS
+// phát audio tự động về sau. An toàn khi gọi nhiều lần.
+export function unlockAudio(): void {
+  if (typeof window === 'undefined' || _unlocked) return;
+  const el = getEl();
+  if (!el) return;
+  try {
+    el.muted = true;
+    el.src = SILENT_WAV;
+    const p = el.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        el.pause();
+        try { el.currentTime = 0; } catch { /* ignore */ }
+        el.muted = false;
+        _unlocked = true;
+      }).catch(() => { el.muted = false; });
+    } else {
+      el.muted = false;
+      _unlocked = true;
+    }
+  } catch {
+    el.muted = false;
   }
+}
+
+export function speakText(text: string, options: SpeakTextOptions = {}): void {
+  if (typeof window === 'undefined' || !text || !text.trim()) return;
+  const el = getEl();
+  if (!el) return;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  try { el.pause(); } catch { /* ignore */ }
+  _gen++; // huỷ mọi chuỗi speakSequence đang chờ
+  el.onended = null; // xoá callback nối chuỗi cũ để không "hồi sinh" ở lần phát này
+  el.muted = false;
+  // Ép ngôn ngữ theo option.lang: 'en-US'/'en' → giọng Anh, còn lại → giọng Việt.
+  // (Route /api/tts đọc tham số `tl`.) Không có lang → mặc định tiếng Việt.
+  const tl = options.lang && options.lang.toLowerCase().startsWith('en') ? 'en' : 'vi';
+  // Tái sử dụng cùng một phần tử (đã được mở khóa) → phát được cả khi tự động.
+  el.src = ttsUrl(text, tl);
+  el.play().catch(() => { /* chỉ dùng giọng API */ });
+}
 
-  const url = `/api/tts?q=${encodeURIComponent(text.trim())}`;
-  const audio = new Audio(url);
-  _currentAudio = audio;
+// URL đọc qua proxy /api/tts: tl='en' → giọng Mỹ, 'vi' → giọng Việt. speed<1 → đọc chậm.
+// Dùng MP3 server-side (Google Translate TTS) nên KHÔNG phụ thuộc giọng cài trên máy —
+// tiếng Anh luôn ra giọng Anh chuẩn, kể cả khi trình duyệt không có voice tiếng Anh.
+//
+// `v`: đổi số này là mọi trình duyệt bỏ tệp cũ và hỏi lại từ đầu. Cần vì bản
+// trước trả kèm `immutable, max-age=1 tuần` — bé nào đã nghe một từ bằng giọng
+// Google thì cả tuần sau vẫn nghe đúng tệp đó, dù kho đã có giọng riêng.
+// Tăng số này mỗi khi đổi nguồn giọng.
+const PHIEN_BAN_GIONG = 3; // 3: tiếng Anh cố định giọng Mỹ (en-US) — URL mới để trình duyệt / CDN không phát lại bản Anh-Anh đã lưu
 
-  audio.play().catch(() => {
-    // Fallback to Web Speech API if Google TTS fails
-    speakWebSpeech(text, options);
-  });
+/**
+ * Đổi ký hiệu toán sang chữ TRƯỚC KHI đọc tiếng Việt.
+ *
+ * Máy đọc dấu "−" thành "gạch ngang", "×" thành "chữ x" — đã nghe thấy thật ở
+ * trang sơ đồ đoạn thẳng. Chỉ đổi khi ký hiệu nằm GIỮA HAI SỐ, để không phá
+ * các dấu gạch nối trong chữ ("Bê-la", "ba-lô").
+ */
+function docKyHieuToan(text: string): string {
+  // Dãy số "1 - 2 - ... - 5" đọc ngắt bằng dấu phẩy, không phải "trừ" (app/lib/docDaySo.ts)
+  return docDaySo(text)
+    // Vế trái nhận cả dấu ")" để câu "(87 − 39) : 2" cũng đọc đúng.
+    .replace(/([\d)])\s*[+＋]\s*(\d)/g, '$1 cộng $2')
+    .replace(/([\d)])\s*[-−–—]\s*(\d)/g, '$1 trừ $2')
+    .replace(/([\d)])\s*[×✕x*]\s*(\d)/g, '$1 nhân $2')
+    .replace(/([\d)])\s*[:÷]\s*(\d)/g, '$1 chia $2')
+    .replace(/([\d)])\s*=\s*(\d)/g, '$1 bằng $2')
+    .replace(/(\d)\s*\/\s*(\d)/g, '$1 phần $2')
+    // Bỏ ngoặc: đọc lên thì ngoặc không thành tiếng, để lại máy đọc lắp bắp.
+    .replace(/[()]/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+const ttsUrl = (text: string, tl: 'en' | 'vi', speed?: number) =>
+  `/api/tts?q=${encodeURIComponent(tl === 'vi' ? docKyHieuToan(text) : text.trim())}&tl=${tl}` +
+  `${speed && speed < 1 ? `&speed=${speed}` : ''}&v=${PHIEN_BAN_GIONG}`;
+
+// Phát 1 nguồn audio qua phần tử dùng chung; onEnd (nếu có) chạy khi phát xong.
+function playSrc(src: string, onEnd?: () => void): void {
+  const el = getEl();
+  if (!el) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  try { el.pause(); } catch { /* ignore */ }
+  el.muted = false;
+  el.onended = onEnd
+    ? () => { el.onended = null; el.onerror = null; onEnd(); }
+    : null;
+  // Một mẩu tải lỗi (máy giọng đọc trả 502…) thì bỏ qua, đọc tiếp mẩu sau — không để cả chuỗi im bặt.
+  el.onerror = onEnd
+    ? () => { el.onended = null; el.onerror = null; onEnd(); }
+    : null;
+  el.src = src;
+  el.play().catch(() => { /* chỉ dùng giọng API */ });
+}
+
+// Đọc TIẾNG ANH (giọng Mỹ, proxy).
+export function speakEnglish(text: string): void {
+  if (typeof window === 'undefined' || !text || !text.trim()) return;
+  playSrc(ttsUrl(text, 'en'));
+}
+
+// Đọc TIẾNG ANH CHẬM (nút con rùa 🐢) — giúp bé nghe rõ từng âm.
+export function speakEnglishSlow(text: string): void {
+  if (typeof window === 'undefined' || !text || !text.trim()) return;
+  playSrc(ttsUrl(text, 'en', 0.5));
+}
+
+// ĐÁNH VẦN: đọc CHẬM rồi đọc THƯỜNG (proxy tl=en). Dùng cho phonics.
+export function soundOutWord(word: string): void {
+  if (typeof window === 'undefined' || !word || !word.trim()) return;
+  const w = word.trim();
+  playSrc(ttsUrl(w, 'en', 0.3), () => playSrc(ttsUrl(w, 'en')));
+}
+
+// Đọc TIẾNG ANH (giọng Mỹ) rồi TỰ ĐỘNG đọc NGHĨA TIẾNG VIỆT (giọng Việt), nối tiếp.
+// _gen (khai báo ở đầu file): lần gọi mới huỷ phần tiếng Việt còn chờ của lần cũ.
+export function speakEnThenVi(en: string, vi: string): void {
+  if (typeof window === 'undefined') return;
+  const myGen = ++_gen;
+  const thenVi = () => {
+    if (myGen !== _gen) return; // đã bị lần gọi mới thay thế
+    if (vi && vi.trim()) playSrc(ttsUrl(vi, 'vi'));
+  };
+  if (en && en.trim()) playSrc(ttsUrl(en, 'en'), thenVi);
+  else thenVi();
+}
+
+// Đọc TIẾNG ANH rồi đọc LẦN LƯỢT từng nghĩa tiếng Việt.
+//
+// Nghĩa nhiều vế ("chú, bác, cậu") phải tách ra đọc rời: đưa cả chuỗi cho máy
+// đọc thì nó vấp ở dấu phẩy và phát ra thứ khác hẳn ("2, 3, cầu").
+export function speakEnThenViList(en: string, vis: string[]): void {
+  if (typeof window === 'undefined') return;
+  const items: { text: string; lang: 'en' | 'vi' }[] = [];
+  if (en && en.trim()) items.push({ text: en, lang: 'en' });
+  for (const v of vis || []) if (v && v.trim()) items.push({ text: v, lang: 'vi' });
+  if (!items.length) return;
+  speakSequence(items);
+}
+
+// Đọc lần lượt các nghĩa tiếng Việt (nút loa 🔊 chỉ đọc nghĩa).
+export function speakViList(vis: string[]): void {
+  if (typeof window === 'undefined') return;
+  const items = (vis || []).filter((v) => v && v.trim()).map((v) => ({ text: v, lang: 'vi' as const }));
+  if (items.length) speakSequence(items);
+}
+
+// Phát NỐI TIẾP nhiều mẩu (hội thoại, bài hát). Mỗi mẩu {text, lang}.
+// Dùng chung _gen nên gọi mới (hoặc stopSpeaking) sẽ dừng chuỗi đang phát.
+export function speakSequence(
+  items: { text: string; lang: 'en' | 'vi'; speed?: number }[],
+  onIndex?: (i: number) => void,
+  onDone?: () => void,
+): void {
+  if (typeof window === 'undefined' || !items || !items.length) return;
+  const myGen = ++_gen;
+  let i = 0;
+  const step = () => {
+    if (myGen !== _gen) return; // đã dừng / chuyển nội dung khác
+    if (i >= items.length) { onDone?.(); return; }
+    const idx = i;
+    const it = items[i++];
+    if (!it || !it.text || !it.text.trim()) { step(); return; }
+    onIndex?.(idx);
+    playSrc(ttsUrl(it.text, it.lang, it.speed), step); // speed<1 → mẩu này đọc chậm
+  };
+  step();
 }
 
 export function stopSpeaking(): void {
-  if (_currentAudio) {
-    _currentAudio.pause();
-    _currentAudio.src = '';
-    _currentAudio = null;
+  _gen++; // vô hiệu hoá chuỗi speakSequence đang chờ
+  if (_audioEl) {
+    _audioEl.onended = null; // xoá callback nối chuỗi để không phát tiếp
+    _audioEl.onerror = null;
+    try { _audioEl.pause(); } catch { /* ignore */ }
   }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -82,14 +218,16 @@ export function stopSpeaking(): void {
 }
 
 export function pauseSpeaking(): void {
-  if (_currentAudio) _currentAudio.pause();
+  if (_audioEl) {
+    try { _audioEl.pause(); } catch { /* ignore */ }
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.pause();
   }
 }
 
 export function resumeSpeaking(): void {
-  if (_currentAudio) _currentAudio.play().catch(() => {});
+  if (_audioEl) _audioEl.play().catch(() => {});
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.resume();
   }

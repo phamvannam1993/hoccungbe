@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     'bé hay học',
   ],
   alternates: {
-    canonical: '/login',
+    canonical: '/dang-nhap',
   },
   robots: {
     index: false,
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     title: 'Đăng nhập | Bé Hay Học',
     description:
       'Đăng nhập để tiếp tục học, lưu tiến độ và theo dõi hành trình học tập của bé.',
-    url: '/login',
+    url: '/dang-nhap',
     type: 'website',
     images: [
       {
-        url: '/og-login.jpg',
+        url: '/og-home.jpg',
         width: 1200,
         height: 630,
         alt: 'Đăng nhập - Bé Hay Học',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: 'Đăng nhập | Bé Hay Học',
     description:
       'Đăng nhập để tiếp tục học và theo dõi tiến độ học tập của bé.',
-    images: ['/og-login.jpg'],
+    images: ['/og-home.jpg'],
   },
 };
 

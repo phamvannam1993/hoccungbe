@@ -32,28 +32,28 @@ export const learningCategories: LearningCategory[] = [
     icon: '🔤',
     title: 'Làm quen mặt chữ',
     desc: 'Bé nhận diện chữ, âm và từ đơn giản qua hình ảnh trực quan.',
-    href: '/courses/lam-quen-mat-chu',
+    href: '/khoa-hoc/lam-quen-mat-chu',
     bg: 'bg-sky-50',
   },
   {
     icon: '🔢',
     title: 'Toán vui mỗi ngày',
     desc: 'Học đếm số, so sánh, cộng trừ cơ bản bằng trò chơi ngắn.',
-    href: '/courses/toan-vui-moi-ngay',
+    href: '/khoa-hoc/toan-vui-moi-ngay',
     bg: 'bg-violet-50',
   },
   {
     icon: '🧠',
     title: 'Phản xạ và ghi nhớ',
     desc: 'Rèn khả năng quan sát, ghi nhớ và suy luận theo độ tuổi.',
-    href: '/courses/phan-xa-va-ghi-nho',
+    href: '/khoa-hoc/phan-xa-va-ghi-nho',
     bg: 'bg-pink-50',
   },
   {
     icon: '🇬🇧',
     title: 'Tiếng Anh đầu đời',
     desc: 'Bé học từ vựng tiếng Anh cơ bản qua hình ảnh, âm thanh, flashcard và trò chơi tương tác ngắn.',
-    href: '/courses/tieng-anh-dau-doi',
+    href: '/khoa-hoc/tieng-anh-dau-doi',
     bg: 'bg-emerald-50',
   },
 ];
@@ -78,31 +78,31 @@ export const howItWorksSteps: HowItWorksStep[] = [
 
 export const parentResources: ParentResource[] = [
   {
-    title: '5 cách giúp bé tập trung hơn khi học tại nhà',
-    desc: 'Những thay đổi nhỏ nhưng rất hiệu quả để bé vào nhịp học tốt hơn mỗi ngày.',
-    href: '/blog/giup-be-tap-trung-khi-hoc',
+    title: 'Phương pháp dạy trẻ đếm số từ 1 đến 100 hiệu quả',
+    desc: 'Các bước giúp bé đếm số thành thạo, không nhầm lẫn khi học toán lớp 1.',
+    href: '/bai-viet/phuong-phap-day-tre-dem-so-tu-1-den-100-hieu-qua',
   },
   {
-    title: 'Nên cho trẻ 3–6 tuổi học bao lâu mỗi lần',
-    desc: 'Thời lượng học phù hợp giúp bé hứng thú và không bị quá tải.',
-    href: '/blog/thoi-luong-hoc-phu-hop-cho-tre',
+    title: 'Mẹo dạy trẻ học bảng cộng trừ trong phạm vi 10 nhanh nhất',
+    desc: 'Bí quyết giúp bé ghi nhớ bảng cộng, bảng trừ và tính nhẩm nhanh mỗi ngày.',
+    href: '/bai-viet/meo-day-tre-hoc-bang-cong-tru-trong-pham-vi-10-nhanh-nhat',
   },
   {
-    title: 'Gợi ý góc học tập đơn giản cho bé',
-    desc: 'Một không gian học đúng sẽ giúp bé tập trung và chủ động hơn.',
-    href: '/blog/goc-hoc-tap-cho-be',
+    title: 'Cách giải toán có lời văn lớp 1 đơn giản cho bé',
+    desc: 'Hướng dẫn từng bước giúp bé đọc hiểu đề và trình bày lời giải đúng.',
+    href: '/bai-viet/cach-giai-toan-co-loi-van-lop-1-don-gian-cho-be',
   },
 ];
 
 const FEATURED_GAME_SLUGS = [
-  'ghep-tu',
-  'toan-vui',
-  'tu-vung-tieng-anh',
-  'me-cung-nho',
+  'tho-vao-hang',
+  'tho-cap-ca-rot',
+  'chim-bay-mat',
+  'dem-chim',
 ] as const;
 
 export const featuredGames: FeaturedGame[] = FEATURED_GAME_SLUGS.map((pageKey) => {
-  const game = gamesData.find((g) => g.page === pageKey);
+  const game = gamesData.find((g) => g.page === pageKey || g.slug === pageKey);
   if (!game) {
     throw new Error(`Featured game with page="${pageKey}" not found in gamesData`);
   }
@@ -110,6 +110,6 @@ export const featuredGames: FeaturedGame[] = FEATURED_GAME_SLUGS.map((pageKey) =
     title: game.title,
     desc: game.description,
     age: game.age,
-    href: `/tro-choi/${game.page}`,
+    href: `/tro-choi/${game.slug}`,
   };
 });

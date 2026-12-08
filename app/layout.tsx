@@ -1,8 +1,13 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Nunito, Baloo_2 } from 'next/font/google';
+import { Nunito, Baloo_2, Quicksand, Andika } from 'next/font/google';
 import SiteShell from './components/SiteShell';
+import PWARegister from './components/PWARegister';
+import { DEFAULT_LOGO, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absoluteUrl } from './lib/seo';
+
+// Tăng số này mỗi khi đổi favicon/icon để ép trình duyệt tải icon mới (chống cache).
+const ICON_VER = '20260828';
 
 const nunito = Nunito({
   subsets: ['latin', 'vietnamese'],
@@ -18,36 +23,90 @@ const baloo2 = Baloo_2({
   display: 'swap',
 });
 
+// Font chữ cho bé: 'a' một tầng (ɑ), 'g' một tầng — đúng kiểu chữ mẫu tập đọc.
+const quicksand = Quicksand({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-quicksand',
+  display: 'swap',
+});
+
+// CHỮ MẪU TẬP ĐỌC. Andika là font do SIL làm riêng cho người MỚI học đọc: 'a' và
+// 'g' một tầng, 'l' có chân, 'I'/'l'/'1' không lẫn nhau — đúng dạng chữ bé được
+// dạy viết ở lớp 1. Chỉ dùng cho những chỗ TRÌNH BÀY CHỮ CÁI/TỪ để bé nhận mặt
+// chữ (vòng tròn âm vần, bước đánh vần), không thay font toàn site.
+const andika = Andika({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '700'],
+  variable: '--font-chu-mau',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://behayhoc.com'),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default:
-      'Bé Hay Học - Nền tảng học tập & trò chơi giáo dục cho bé 3-10 tuổi',
+      'Bé Hay Học – Game học toán, trò chơi giáo dục cho bé 3-10 tuổi miễn phí',
     template: '%s | Bé Hay Học',
   },
 
   description:
-    'Bé Hay Học giúp trẻ 3-10 tuổi học chữ, toán, tiếng Anh và tư duy qua trò chơi giáo dục ngắn, trực quan; phụ huynh dễ theo dõi tiến độ mỗi ngày.',
+    'Bé Hay Học – nền tảng game học toán cho bé, trò chơi giáo dục cho trẻ 3-10 tuổi miễn phí. Game đếm số, học chữ cái, tư duy logic, ghi nhớ. Phụ huynh theo dõi tiến độ học tập dễ dàng.',
 
   keywords: [
+    // Brand
     'Bé Hay Học',
-    'Bé Hay Học',
-    'nền tảng học tập cho bé',
+    'behayhoc',
+    // Toán học
+    'học toán lớp 1',
+    'học toán lớp 2',
+    'toán tư duy cho trẻ em',
+    'trò chơi toán học',
+    'phép cộng cho bé',
+    'phép trừ cho bé',
+    'bảng cửu chương',
+    'game học toán cho bé',
     'trò chơi giáo dục cho bé',
-    'học online cho trẻ em',
-    'khóa học cho bé 3-10 tuổi',
-    'học chữ cái cho bé',
-    'học toán vui cho bé',
+    'game đếm số cho bé',
+    // Tiếng Việt
+    'học chữ cái tiếng Việt',
+    'tập đánh vần cho bé',
+    'học đọc cho bé',
+    'học viết chữ cho bé',
+    'tiếng Việt lớp 1',
+    // Tiếng Anh
     'học tiếng Anh cho bé',
-    'trò chơi tư duy cho trẻ em',
+    'từ vựng tiếng Anh cho trẻ em',
+    'học tiếng Anh lớp 1',
+    'trò chơi tiếng Anh cho bé',
+    'học phát âm tiếng Anh cho trẻ em',
+    // Tư duy
+    'trò chơi trí tuệ cho trẻ em',
+    'trò chơi tư duy logic',
+    'câu đố cho trẻ em',
+    'bài tập IQ cho bé',
+    'phát triển tư duy cho trẻ em',
+    // Phụ huynh tìm
     'ứng dụng học tập cho trẻ em',
-    'website học tập cho bé tại nhà',
+    'website học tập cho trẻ em',
+    'học online miễn phí cho bé',
+    'học tại nhà cho trẻ em',
+    'chương trình học cho bé 5 tuổi',
+    'chương trình học cho bé 6 tuổi',
+    'chương trình học cho bé 7 tuổi',
   ],
 
-  authors: [{ name: 'Bé Hay Học' }],
-  creator: 'Bé Hay Học',
-  publisher: 'Bé Hay Học',
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 
   robots: {
     index: true,
@@ -65,20 +124,28 @@ export const metadata: Metadata = {
     canonical: '/',
   },
 
+  // iOS: khi "Thêm vào Màn hình chính" sẽ mở toàn màn hình như app.
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: 'default',
+  },
+
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/icon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/icon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: `/favicon.ico?v=${ICON_VER}` },
+      { url: `/icon.ico?v=${ICON_VER}`, sizes: '100x100', type: 'image/x-icon' },
+      { url: `/icon-16x16.png?v=${ICON_VER}`, sizes: '16x16', type: 'image/png' },
+      { url: `/icon-32x32.png?v=${ICON_VER}`, sizes: '32x32', type: 'image/png' },
     ],
     apple: [
       {
-        url: '/apple-touch-icon.png',
+        url: `/apple-touch-icon.png?v=${ICON_VER}`,
         sizes: '180x180',
         type: 'image/png',
       },
     ],
-    shortcut: ['/favicon.ico'],
+    shortcut: [`/favicon.ico?v=${ICON_VER}`],
   },
 
   openGraph: {
@@ -86,13 +153,13 @@ export const metadata: Metadata = {
       'Bé Hay Học - Nền tảng học tập & trò chơi giáo dục cho bé 3-10 tuổi',
     description:
       'Giúp bé học chữ, toán, tiếng Anh và tư duy qua trò chơi giáo dục ngắn, vui, trực quan; phụ huynh dễ dàng theo dõi tiến độ học tập mỗi ngày.',
-    url: 'https://behayhoc.com',
+    url: SITE_URL,
     siteName: 'Bé Hay Học',
     locale: 'vi_VN',
     type: 'website',
     images: [
       {
-        url: '/og-image.jpg',
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
         alt: 'Bé Hay Học - Nền tảng học tập và trò chơi giáo dục cho bé 3-10 tuổi',
@@ -106,10 +173,14 @@ export const metadata: Metadata = {
       'Bé Hay Học - Nền tảng học tập & trò chơi giáo dục cho bé 3-10 tuổi',
     description:
       'Trò chơi giáo dục, bài học ngắn và báo cáo tiến độ rõ ràng giúp bé học vui mỗi ngày.',
-    images: ['/og-image.jpg'],
+    images: [DEFAULT_OG_IMAGE],
   },
 
   category: 'education',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({
@@ -117,41 +188,64 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Bé Hay Học',
-    alternateName: 'Bé Hay Học',
-    url: 'https://behayhoc.com',
-    inLanguage: 'vi-VN',
-    description:
-      'Nền tảng học tập và trò chơi giáo dục cho bé 3-10 tuổi, giúp trẻ học chữ, toán, tiếng Anh và tư duy qua các hoạt động ngắn, trực quan.',
-  };
-
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Bé Hay Học',
+    name: SITE_NAME,
     alternateName: 'Bé Hay Học',
-    url: 'https://behayhoc.com',
-    logo: 'https://behayhoc.com/logo.png',
-    sameAs: [],
+    url: SITE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(DEFAULT_LOGO),
+      width: 1000,
+      height: 250,
+    },
+    description: 'Nền tảng học tập và trò chơi giáo dục cho trẻ em 3-10 tuổi tại Việt Nam',
+    inLanguage: 'vi-VN',
+    areaServed: { '@type': 'Country', name: 'Vietnam' },
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=61593302216660',
+      'https://www.youtube.com/@behayhoc',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'behayhoc@gmail.com',
+      availableLanguage: 'Vietnamese',
+    },
   };
 
   return (
-    <html lang="vi" className={`${nunito.variable} ${baloo2.variable}`}>
+    <html lang="vi" className={`${nunito.variable} ${baloo2.variable} ${quicksand.variable} ${andika.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        {/* Bắt sớm sự kiện cài app của Chrome/Android: nó thường bắn TRƯỚC khi React chạy xong,
+            nếu chỉ nghe trong PWARegister thì hay bị lỡ → nút "Cài App" không cài thẳng được.
+            Dùng next/script beforeInteractive: thẻ <script> thường trong component làm React báo lỗi
+            "Encountered a script tag" (React không chạy script khi render ở trình duyệt). */}
+        <Script
+          id="bhh-bat-cai-app"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bhhInstall=e;window.dispatchEvent(new Event('bhh:install-ready'))});window.addEventListener('appinstalled',function(){window.__bhhInstall=null})",
+          }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-screen text-slate-900 antialiased bg-[#6ec6c6] font-sans">
+      {/* Nền sáng thay cho teal: bản thiết kế mới là nền trắng, và nền teal chính
+          là thứ lộ ra thành "vệt xanh" mỗi khi một trang con không phủ kín chiều cao. */}
+      <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased">
         <SiteShell>{children}</SiteShell>
+        <PWARegister />
+
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3236340785559696"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0SJ6BCCVGN"

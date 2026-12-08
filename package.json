@@ -3,10 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "kiem:tu-duy": "node scripts/kiem-tu-duy.cjs",
+    "kiem:toan": "node scripts/kiem-toan.cjs",
+    "kiem:ipa": "node scripts/kiem-ipa.cjs",
+    "kiem:kieu": "tsc --noEmit",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "kiem:danh-van": "tsc --target es2020 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-danh-van.ts && node .tmp-kiem/scripts/kiem-danh-van.js",
+    "kiem:viet": "node scripts/kiem-luyen-viet.cjs",
+    "kiem:gia-dinh": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-gia-dinh.ts && node .tmp-kiem/scripts/kiem-gia-dinh.js",
+    "kiem:vuon-mam": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-vuon-mam.ts && node .tmp-kiem/scripts/kiem-vuon-mam.js",
+    "kiem:thi": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --resolveJsonModule --outDir .tmp-kiem scripts/kiem-thi-lop-1.ts && node .tmp-kiem/scripts/kiem-thi-lop-1.js > /dev/null"
   },
   "dependencies": {
     "@tiptap/extension-image": "^3.23.6",
@@ -21,9 +30,13 @@
     "@tiptap/pm": "^3.23.6",
     "@tiptap/react": "^3.23.6",
     "@tiptap/starter-kit": "^3.23.6",
+    "@types/qrcode": "^1.5.6",
     "canvas-confetti": "^1.9.4",
+    "html2canvas-pro": "^2.2.4",
     "lucide-react": "^1.8.0",
     "next": "16.2.3",
+    "phaser": "3.88.2",
+    "qrcode": "^1.5.4",
     "quill-image-resize-module-react": "^3.0.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -38,7 +51,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
+    "puppeteer-core": "^25.3.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

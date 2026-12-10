@@ -18,7 +18,7 @@ export type CongCuToan = {
 export const CONG_CU_TOAN: CongCuToan[] = [
   {
     href: '/bang-cong-tru', ten: 'Bảng cộng trừ', emoji: '➕', lop: [1, 2], mau: '#f43f5e', moi: true,
-    moTa: 'Bảng trong phạm vi 10 và 20, bấm một ô là mọi phép cho cùng kết quả sáng lên.',
+    moTa: 'Tự điền bảng cộng trừ trong phạm vi 10 như poster: sai có quả cam để đếm, xong cột có hổ con khen.',
   },
   {
     href: '/bang-cuu-chuong', ten: 'Bảng cửu chương', emoji: '✖️', lop: [2, 3, 4, 5], mau: '#f59e0b',

@@ -6,8 +6,10 @@ import {
 } from '../lib/bangCongTru';
 import { speakText, stopSpeaking, unlockAudio } from '../components/edu/utils/speech';
 import PhaoAnMung from '../components/edu/PhaoAnMung';
+import TuDienBang from './TuDienBang';
 
-// Hai chế độ:
+// Ba chế độ:
+//   ✏️ Tự điền (mặc định) — bảng trong 10 như poster treo tường, ô trống bé tự điền (TuDienBang).
 //   📋 Xem bảng — bảng vuông, bấm vào một ô thì máy đọc phép đó, và MỌI Ô CÙNG
 //      KẾT QUẢ sáng lên. Đây là điểm khác bảng in trong vở: bé thấy ngay 3+4,
 //      4+3, 5+2 cùng ra 7, tức là thấy được quy luật chứ không học vẹt.
@@ -22,7 +24,7 @@ const CAU_MO_MAN: CauDo = { a: 3, b: 4, kq: 7, phep: 'cong', an: 'kq', dapAn: 7,
 export default function BangCongTruClient() {
   const [pham, setPham] = useState<Pham>(10);
   const [phep, setPhep] = useState<Phep>('cong');
-  const [man, setMan] = useState<'bang' | 'do'>('bang');
+  const [man, setMan] = useState<'dien' | 'bang' | 'do'>('dien');
   const [sang, setSang] = useState<number | null>(null);
 
   const [anSoHang, setAnSoHang] = useState(false);
@@ -76,8 +78,21 @@ export default function BangCongTruClient() {
 
   return (
     <div className="mt-6">
-      {/* Phạm vi + phép tính */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex gap-2 rounded-full bg-slate-100 p-1">
+        {([['dien', '✏️ Tự điền'], ['bang', '📋 Bảng quy luật'], ['do', '🎮 Đố nhanh']] as const).map(([id, ten]) => (
+          <button key={id} onClick={() => { stopSpeaking(); setMan(id); }}
+                  className={`flex-1 rounded-full px-3 py-2 text-xs font-black transition sm:text-sm ${
+                    man === id ? 'bg-white text-slate-900 shadow' : 'text-slate-500'}`}>
+            {ten}
+          </button>
+        ))}
+      </div>
+
+      {man === 'dien' && <TuDienBang />}
+
+      {/* Phạm vi + phép tính (bảng quy luật, đố nhanh) */}
+      {man !== 'dien' && <>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {([10, 20] as Pham[]).map((p) => (
           <button key={p} onClick={() => doiPham(p)}
                   className={`rounded-2xl border-2 px-4 py-2 text-sm font-black transition active:translate-y-0.5 ${
@@ -101,15 +116,6 @@ export default function BangCongTruClient() {
         </span>
       </div>
 
-      <div className="mt-4 flex gap-2 rounded-full bg-slate-100 p-1">
-        {([['bang', '📋 Xem bảng'], ['do', '🎮 Đố nhanh']] as const).map(([id, ten]) => (
-          <button key={id} onClick={() => { stopSpeaking(); setMan(id); }}
-                  className={`flex-1 rounded-full px-3 py-2 text-xs font-black transition sm:text-sm ${
-                    man === id ? 'bg-white text-slate-900 shadow' : 'text-slate-500'}`}>
-            {ten}
-          </button>
-        ))}
-      </div>
 
       {/* 📋 XEM BẢNG */}
       {man === 'bang' && (
@@ -222,6 +228,7 @@ export default function BangCongTruClient() {
           )}
         </div>
       )}
+      </>}
     </div>
   );
 }

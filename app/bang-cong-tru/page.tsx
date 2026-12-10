@@ -9,7 +9,7 @@ export const revalidate = 86400;
 
 const TITLE = 'Bảng cộng, bảng trừ trong phạm vi 10 và 20 cho bé lớp 1';
 const DESCRIPTION =
-  'Bảng cộng trừ bấm được: bấm một ô là nghe đọc và mọi phép cho cùng kết quả sáng lên, bé thấy được quy luật thay vì học vẹt. Có chế độ đố nhanh, ẩn kết quả hoặc ẩn số hạng. Miễn phí.';
+  'Bảng cộng trừ trong phạm vi 10 như poster treo tường, ô để trống cho bé tự điền: sai thì có quả cam để đếm, xong cột có hổ con khen. Thêm bảng quy luật bấm được và đố nhanh. Miễn phí.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -64,12 +64,12 @@ export default function Page() {
         crumbLabel="Bảng cộng trừ"
         emoji="➕"
         eyebrow="Toán · Lớp 1"
-        title="Bảng cộng trừ – bấm để thấy quy luật"
+        title="Bảng cộng trừ – bé tự điền, tự học"
         description={
           <>
-            Bảng trong phạm vi <strong>10 và 20</strong>. Bấm một ô là nghe đọc phép đó, và{' '}
-            <strong>mọi ô cho cùng kết quả sáng lên</strong> — bé thấy 3+4, 4+3, 5+2 cùng ra 7. Có chế độ{' '}
-            <strong>đố nhanh</strong>, ẩn kết quả hoặc ẩn số hạng.
+            Bảng trong phạm vi 10 như tấm poster, <strong>ô để trống cho bé tự điền</strong>: sai thì có quả cam
+            để đếm, xong một cột có hổ con khen và sao thưởng. Thêm <strong>bảng quy luật</strong> (phạm vi 10 và 20,
+            bấm một ô là mọi ô cùng kết quả sáng lên) và <strong>đố nhanh</strong>.
           </>
         }
       />

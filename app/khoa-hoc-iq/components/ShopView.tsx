@@ -8,6 +8,7 @@ import { img } from '../lib/assets';
 import { withClocks } from './Clock';
 import { useProgress } from '../lib/progress';
 import { ACCESS_LABEL, formatDate, formatVnd, useShop } from './ShopProvider';
+import { BAN_TREN_WEB } from '../../lib/banHang';
 import PlanPicker from './PlanPicker';
 
 export type ShopCourse = Course & { unlocked: boolean; expiresAt: number | null; lessonIds: string[]; questionCount: number };
@@ -227,7 +228,7 @@ export default function ShopView({ grades, activeGrade, courses, combo, typeCoun
                           onClick={() => buyCourse(c)}
                           className="khv-btn-buy flex-1"
                         >
-                          Mua khóa này
+                          {BAN_TREN_WEB ? 'Mua khóa này' : 'Liên hệ mua'}
                         </button>
                         <button type="button" onClick={openActivate} className="khv-btn-active flex-1">
                           Kích hoạt

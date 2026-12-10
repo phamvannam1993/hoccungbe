@@ -9,6 +9,7 @@ import Mascot from './edu/Mascot';
 import FloatingActions from './FloatingActions';
 import GiaDinhNen from './gia-dinh/GiaDinhNen';
 import DonChoThanhToan from './gia-dinh/DonChoThanhToan';
+import { BAN_TREN_WEB } from '../lib/banHang';
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -58,7 +59,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {!isQuizPlay && <Mascot />}
       {!isQuizPlay && <FloatingActions />}
       <GiaDinhNen />
-      {!isQuizPlay && <DonChoThanhToan />}
+      {!isQuizPlay && BAN_TREN_WEB && <DonChoThanhToan />}
     </>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useShop, formatVnd } from '../../khoa-hoc-iq/components/ShopProvider';
 import { gaItem, trackViewPricing } from '../../lib/analytics';
 import { PACK_MONTHS, type Pack } from '../packs';
+import { BAN_TREN_WEB } from '../../lib/banHang';
 
 /** Nút mua một gói tài liệu (mở hộp thanh toán payOS / chuyển khoản dùng chung với Toán IQ). */
 export default function BuyPack({ pack, list, compact = false }: { pack: Pick<Pack, 'codePrefix' | 'title' | 'price' | 'oldPrice'>; list: string; compact?: boolean }) {
@@ -26,7 +27,7 @@ export default function BuyPack({ pack, list, compact = false }: { pack: Pick<Pa
           onClick={() => openBuy({ title: pack.title, price: pack.price, codePrefix: pack.codePrefix, months: PACK_MONTHS })}
           className="khv-btn-buy px-6"
         >
-          Mua gói
+          {BAN_TREN_WEB ? 'Mua gói' : 'Liên hệ mua'}
         </button>
         <button type="button" onClick={openActivate} className="khv-btn-active px-4">
           Nhập mã

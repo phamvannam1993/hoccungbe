@@ -7,7 +7,9 @@ import type { ShopInfo } from '../lib/types';
 import { img } from '../lib/assets';
 import PayosQR from './PayosQR';
 import { authHref, getAccountToken, getAccountUser } from '../lib/account';
-import { gaItem, trackBeginCheckout, trackPaymentInfo, trackPurchase } from '../../lib/analytics';
+import { gaItem, trackBeginCheckout, trackPaymentInfo, trackPurchase, trackZaloClick, trackZaloView } from '../../lib/analytics';
+import { BAN_TREN_WEB } from '../../lib/banHang';
+import { CONTACT, zaloLink } from '../../lib/contact';
 
 /** months: thời hạn gói (1 = gói tháng, 12 = gói năm 'L2ALLY'). */
 export type BuyTarget = { title: string; price: number; codePrefix: string; months?: number };
@@ -34,22 +36,25 @@ export default function ShopProvider({ shop, children }: { shop: ShopInfo; child
   const [buy, setBuy] = useState<BuyTarget | null>(null);
   const [activate, setActivate] = useState(false);
   const openBuy = (t: BuyTarget) => {
-    trackBeginCheckout(gaItem(t.codePrefix, t.title, t.price));
+    if (BAN_TREN_WEB) trackBeginCheckout(gaItem(t.codePrefix, t.title, t.price));
+    else trackZaloView(`mua-${t.codePrefix}`);
     setBuy(t);
+  };
+  const toActivate = () => {
+    setBuy(null);
+    setActivate(true);
   };
 
   return (
     <Ctx.Provider value={{ openBuy, openActivate: () => setActivate(true) }}>
       {children}
-      {buy && (
+      {buy && !BAN_TREN_WEB && <ContactModal shop={shop} target={buy} onClose={() => setBuy(null)} onActivate={toActivate} />}
+      {buy && BAN_TREN_WEB && (
         <BuyModal
           shop={shop}
           target={buy}
           onClose={() => setBuy(null)}
-          onActivate={() => {
-            setBuy(null);
-            setActivate(true);
-          }}
+          onActivate={toActivate}
         />
       )}
       {activate && <ActivateModal onClose={() => setActivate(false)} />}
@@ -73,6 +78,69 @@ function Modal({ onClose, children }: { onClose: () => void; children: React.Rea
         {children}
       </div>
     </div>
+  );
+}
+
+/**
+ * Không bán trên web (BAN_TREN_WEB tắt): giới thiệu gói rồi mời nhắn Zalo / Messenger. Không tạo đơn,
+ * không form đặt mua, không QR — chốt đơn và nhận tiền ngoài web, admin gửi mã để phụ huynh tự nhập.
+ */
+function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; target: BuyTarget; onClose: () => void; onActivate: () => void }) {
+  const [user] = useState(() => getAccountUser());
+  const [copied, setCopied] = useState(false);
+  const goi = /^DL/.test(target.codePrefix);
+  const zalo = shop.zalo || CONTACT.zalo;
+  const spot = `mua-${target.codePrefix}`;
+  const message = `Chào Bé Hay Học, mình muốn hỏi ${goi ? 'gói' : 'khóa'} "${target.title}"${user?.email ? `. Tài khoản: ${user.email}` : ''}.`;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {}
+  };
+
+  return (
+    <Modal onClose={onClose}>
+      <p className="mr-8 rounded-[30px] bg-[#1ea3cf] py-2 text-center text-sm font-extrabold text-white">{goi ? 'GÓI TÀI LIỆU' : 'KHÓA HỌC'}</p>
+      <h2 className="mt-4 text-xl font-black text-slate-800">{target.title}</h2>
+      <p className="text-2xl font-black text-[#e34a4a]">
+        {formatVnd(target.price)} <span className="text-base font-bold text-slate-500">/ {accessLabel(target.months)}</span>
+      </p>
+      <p className="mt-4 text-sm text-slate-700">
+        Bố mẹ nhắn Bé Hay Học qua Zalo hoặc Messenger để được tư vấn và đăng ký {goi ? 'gói' : 'khóa học'}. Đăng ký xong, Bé Hay Học gửi{' '}
+        <b>mã kích hoạt</b>; bố mẹ đăng nhập rồi bấm <b>Nhập mã</b> là {goi ? 'in / tải được ngay' : 'bé học được ngay'}.
+      </p>
+      <div className="mt-4 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50 p-3 text-sm text-slate-700">
+        <p className="text-xs font-bold text-slate-500">TIN NHẮN GỢI Ý</p>
+        <p className="mt-1">{message}</p>
+        <button type="button" onClick={copy} className="mt-1 text-xs font-bold text-sky-600 underline">
+          {copied ? 'Đã sao chép ✓' : 'Sao chép'}
+        </button>
+      </div>
+      <a
+        href={zaloLink(zalo)}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackZaloClick(spot)}
+        className="khv-btn-buy mt-4 block w-full text-center"
+      >
+        NHẮN ZALO {zalo}
+      </a>
+      <a
+        href={CONTACT.messenger}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackZaloClick(`${spot}-messenger`)}
+        className="khv-btn-active mt-3 block w-full px-4 text-center"
+      >
+        Nhắn Messenger
+      </a>
+      <button type="button" onClick={onActivate} className="mt-4 w-full text-center text-sm font-bold text-[#1d9bbd] underline">
+        Đã có mã kích hoạt? Nhập mã
+      </button>
+    </Modal>
   );
 }
 

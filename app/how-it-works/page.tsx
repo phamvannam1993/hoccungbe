@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, Brain, ChevronDown, Sparkles } from 'lucide-react';
 import InstallAppCard from './InstallAppCard';
 import { CONTACT, zaloLink } from '../lib/contact';
+import { BAN_TREN_WEB } from '../lib/banHang';
 
 export const metadata: Metadata = {
   title: 'Cách bắt đầu cho bé học tại nhà',
@@ -133,7 +134,9 @@ const faqs = [
   },
   {
     q: 'Mua khóa Toán IQ như thế nào?',
-    a: 'Đăng nhập, bấm "Mua" ở khóa muốn học rồi chuyển khoản theo mã QR (nội dung là mã kích hoạt). Bé Hay Học xác nhận xong, khóa tự mở trên tài khoản, học 1 tháng tính từ lúc kích hoạt.',
+    a: BAN_TREN_WEB
+      ? 'Đăng nhập, bấm "Mua" ở khóa muốn học rồi chuyển khoản theo mã QR (nội dung là mã kích hoạt). Bé Hay Học xác nhận xong, khóa tự mở trên tài khoản, học 1 tháng tính từ lúc kích hoạt.'
+      : `Bố mẹ nhắn Zalo ${CONTACT.zaloDisplay} để được tư vấn và đăng ký. Bé Hay Học gửi mã kích hoạt; đăng nhập, bấm "Nhập mã" là khóa mở trên tài khoản, học 1 tháng tính từ lúc kích hoạt.`,
   },
   {
     q: 'Bé nên học bao lâu mỗi ngày?',

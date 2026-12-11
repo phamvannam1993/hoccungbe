@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
+import { BAN_TREN_WEB } from '../lib/banHang';
 
 export const metadata: Metadata = {
   title: 'Chính sách thanh toán và kích hoạt gói',
@@ -40,7 +41,20 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Cách đăng ký gói',
-    content: (
+    content: BAN_TREN_WEB ? (
+      <ol>
+        <li>
+          Phụ huynh tạo tài khoản miễn phí (hoặc đăng nhập). Gói được gắn với tài khoản, dùng được trên điện
+          thoại, máy tính bảng và máy tính.
+        </li>
+        <li>
+          Tại trang <Link href="/khoa-hoc-iq">Toán IQ</Link> hoặc <Link href="/goi-tai-lieu">Gói tài liệu in</Link>,
+          phụ huynh chọn gói và bấm <b>Mua</b>. Màn hình hiện tên gói, giá, thời hạn trước khi thanh toán.
+        </li>
+        <li>Phụ huynh thanh toán theo hướng dẫn ở mục 3. Đơn hàng được tạo kèm một mã, cũng là mã kích hoạt.</li>
+        <li>Tiền về, gói tự mở trên tài khoản (mục 4). Phụ huynh có thể đóng màn hình thanh toán và quay lại sau.</li>
+      </ol>
+    ) : (
       <ol>
         <li>
           Phụ huynh tạo tài khoản miễn phí (hoặc đăng nhập). Gói được gắn với tài khoản, dùng được trên điện
@@ -68,15 +82,17 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Bé Hay Học nhận thanh toán bằng <b>chuyển khoản ngân hàng</b> (quét mã QR hoặc chuyển khoản thủ
-          công). Không thu tiền mặt, không thu qua thẻ cào hay ví không rõ nguồn gốc.
+          Bé Hay Học nhận thanh toán bằng <b>chuyển khoản ngân hàng</b>: quét mã QR (số tiền và nội dung điền
+          sẵn) qua cổng thanh toán payOS, hoặc chuyển khoản thủ công. Không thu tiền mặt, không thu qua thẻ
+          cào hay ví không rõ nguồn gốc.
         </p>
         <ul>
           <li>
-            Chỉ chuyển vào tài khoản do Bé Hay Học gửi qua kênh liên hệ chính thức ở cuối trang này. Bé Hay Học
-            không bao giờ đề nghị chuyển tiền qua người trung gian.
+            Chỉ chuyển vào tài khoản hiện trên màn hình thanh toán của behayhoc.com hoặc do Bé Hay Học gửi qua
+            kênh liên hệ chính thức ở cuối trang này. Bé Hay Học không bao giờ đề nghị chuyển tiền qua người
+            trung gian.
           </li>
-          <li>Nội dung chuyển khoản ghi theo mã Bé Hay Học cung cấp để đối soát nhanh.</li>
+          <li>Nội dung chuyển khoản ghi đúng mã đơn hàng để hệ thống tự đối soát.</li>
           <li>
             Bé Hay Học không lưu thông tin thẻ hay tài khoản ngân hàng của phụ huynh. Giao dịch do ngân hàng của
             phụ huynh thực hiện.
@@ -91,12 +107,13 @@ const sections: LegalSection[] = [
       <>
         <ul>
           <li>
-            Sau khi nhận được tiền, Bé Hay Học gửi mã kích hoạt trong vòng <b>24 giờ</b> (thường chỉ vài phút
-            trong giờ hành chính).
+            Thanh toán qua mã QR payOS: gói <b>tự mở trong vài giây</b> khi tiền về. Chuyển khoản thủ công: gói
+            được mở trong vòng <b>24 giờ</b> sau khi Bé Hay Học xác nhận tiền về (thường chỉ vài phút trong giờ
+            hành chính).
           </li>
           <li>
-            Phụ huynh đăng nhập, bấm <b>Nhập mã</b> ở trang khóa học hoặc trang gói tài liệu. Gói mở ngay sau
-            khi nhập mã đúng.
+            Có mã kích hoạt (mua qua Zalo, được tặng…): phụ huynh đăng nhập, bấm <b>Nhập mã</b> ở trang khóa
+            học hoặc trang gói tài liệu. Gói mở ngay sau khi nhập mã đúng.
           </li>
           <li>
             Thời hạn tính từ lúc kích hoạt. Mua tiếp khi gói còn hạn thì thời hạn mới được cộng nối vào, không
@@ -129,9 +146,7 @@ const sections: LegalSection[] = [
     title: 'Thông tin người bán',
     content: (
       <ul>
-        <li>Chủ quản website: {OWNER.name} (cá nhân)</li>
-        <li>Mã số thuế: {OWNER.taxCode}</li>
-        <li>Địa chỉ: {OWNER.address}</li>
+        <li>Người phụ trách: {OWNER.name}</li>
         <li>
           Điện thoại / Zalo: <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>
         </li>

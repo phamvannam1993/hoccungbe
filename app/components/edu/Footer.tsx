@@ -222,9 +222,9 @@ export default function Footer() {
               <Link href="/ho-tro" className="transition hover:text-white">Hỗ trợ</Link>
             </div>
           </div>
-          {/* Thông tin chủ quản — bắt buộc công khai (Luật TMĐT 122/2025, NĐ 248/2026 Điều 4), khớp tờ khai thông báo. */}
+          {/* Người phụ trách + liên hệ. Khi nộp thông báo TMĐT thì thêm tên hộ KD, MST, địa chỉ (xem OWNER ở lib/contact.ts). */}
           <p className="mt-3 text-[12px] leading-5 text-white/80 sm:text-[13px]">
-            Chủ quản website: {OWNER.name} · MST: {OWNER.taxCode} · Địa chỉ: {OWNER.address} · Điện thoại / Zalo:{' '}
+            Người phụ trách: {OWNER.name} · Điện thoại / Zalo:{' '}
             <a href={`tel:${OWNER.phone}`} className="hover:text-white">
               {OWNER.phoneDisplay}
             </a>{' '}

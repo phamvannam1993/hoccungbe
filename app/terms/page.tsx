@@ -162,7 +162,7 @@ const sections: LegalSection[] = [
     title: 'Liên hệ',
     content: (
       <p>
-        Website {OWNER.domain} do cá nhân {OWNER.name} (mã số thuế {OWNER.taxCode}, địa chỉ {OWNER.address})
+        Website {OWNER.domain} do {OWNER.name}
         chịu trách nhiệm quản lý, vận hành. Mọi câu hỏi về điều khoản sử dụng xin gửi qua email{' '}
         <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> hoặc điện thoại / Zalo{' '}
         <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>.

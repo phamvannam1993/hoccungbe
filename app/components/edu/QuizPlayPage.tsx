@@ -17,6 +17,8 @@ import QuestionLetterTracing, { type QuestionLetterTracingRef } from './Question
 import QuestionTraceSentence, { type QuestionTraceSentenceRef } from './QuestionTraceSentence';
 import confetti from 'canvas-confetti';
 import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
+import { useVocabImages } from './utils/vocabImages';
+import { phanTichDem, boEmoji, type NhomDem } from './utils/hinhDem';
 
 const KidsCtx = createContext(false);
 const useKids = () => useContext(KidsCtx);
@@ -217,6 +219,30 @@ function ShapeSVG({ shape, color, size = 44 }: { shape: ShapeKind; color: string
   );
 }
 
+/** Hàng ảnh đếm: mỗi nhóm một khung, ảnh xếp lưới tối đa 5 cột để bé dễ đếm. */
+function HangAnhDem({ nhom }: { nhom: NhomDem[] }) {
+  const KHUNG = ['#fff7ed', '#eff6ff', '#f0fdf4'];
+  const VIEN = ['#fdba74', '#93c5fd', '#86efac'];
+  const tong = nhom.reduce((s, g) => s + g.n, 0);
+  const co = tong > 12 ? 34 : tong > 8 ? 40 : 48;
+  return (
+    <div className="mb-3 flex flex-wrap items-stretch justify-center gap-2.5">
+      {nhom.map((g, i) => (
+        <div key={i} className="rounded-2xl border-2 px-2 py-2"
+          style={{ background: KHUNG[i % 3], borderColor: VIEN[i % 3] }}>
+          <div className="grid justify-center gap-1" style={{ gridTemplateColumns: `repeat(${Math.min(g.n, 5)}, ${co}px)` }}>
+            {Array.from({ length: g.n }, (_, k) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={k} src={g.anh} alt={k === 0 ? g.ten : ''} width={co} height={co}
+                className="rounded-lg bg-white object-contain" style={{ width: co, height: co }} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type OptionItem = { key: string; text: string; audioUrl?: string; imageUrl?: string; pair?: string; pairImageUrl?: string };
@@ -309,6 +335,18 @@ function AudioBtn({ url, small }: { url?: string; small?: boolean }) {
 
 // ─── Existing interaction components ─────────────────────────────────────────
 
+// Tên màu TIẾNG VIỆT → mã màu, để vẽ ô màu cạnh đáp án ("'red' nghĩa là màu gì?" → đỏ / vàng / xanh…).
+// Cố ý KHÔNG nhận tên màu tiếng Anh: câu "'màu tím' = ?" mà vẽ ô màu cạnh "purple" thì lộ đáp án.
+const MAU_VI: Record<string, string> = {
+  'đỏ': '#ef4444', 'xanh dương': '#3b82f6', 'xanh da trời': '#38bdf8', 'xanh lá': '#22c55e', 'xanh lá cây': '#22c55e',
+  'vàng': '#facc15', 'cam': '#f97316', 'hồng': '#f472b6', 'tím': '#a855f7', 'đen': '#1f2937', 'trắng': '#ffffff',
+  'nâu': '#92400e', 'xám': '#9ca3af',
+};
+function mauCua(text: unknown): string | null {
+  const t = String(text ?? '').normalize('NFC').toLowerCase().trim().replace(/[.!]+$/, '').replace(/^màu\s+/, '');
+  return MAU_VI[t] ?? null;
+}
+
 const SingleChoice = memo(function SingleChoice({ options, selected, checked, correctKey, onSelect, compact }: {
   options: OptionItem[]; selected: string; checked: boolean; correctKey: string | null; onSelect: (key: string) => void; compact?: boolean;
 }) {
@@ -329,7 +367,9 @@ const SingleChoice = memo(function SingleChoice({ options, selected, checked, co
   const allImages = options.length > 0 && options.every((o) => !!o.imageUrl);
   // Mọi đáp án chỉ là EMOJI → cũng cho vào lưới để phóng to.
   const allEmoji = options.length > 0 && options.every((o) => !o.imageUrl && isEmojiOnly(String(o?.text ?? '')));
-  const useRows = !allShortOrMath && !hasShape && !allImages && !allEmoji;
+  // Mọi đáp án là tên màu tiếng Việt → lưới ô màu.
+  const allColors = options.length > 1 && options.every((o) => !o.imageUrl && !!mauCua(o.text));
+  const useRows = !allShortOrMath && !hasShape && !allImages && !allEmoji && !allColors;
   const basis = useRows
     ? '100%'
     : options.length <= 2 ? 'calc(50% - 6px)' : options.length === 3 ? 'calc(33.333% - 8px)' : 'calc(50% - 6px)';
@@ -384,7 +424,7 @@ const SingleChoice = memo(function SingleChoice({ options, selected, checked, co
               const isShort = !opt.imageUrl && txt.trim().length <= 4;
               // Đáp án chỉ gồm emoji (nhóm con vật, ngôi sao…) → phóng to riêng.
               const emojiOnly = !opt.imageUrl && isEmojiOnly(txt);
-              const isBig = isMath || isShort;
+              const isBig = (isMath || isShort) && !allColors; // tên màu: chữ thường, không tô màu thẻ
               // Dùng sharedBaseSize → tất cả đáp án cùng font size
               // Font scale theo độ rộng card (vw) ÷ số ký tự để không tràn
               // 3 cột: card ≈ 28vw, 2 cột: card ≈ 42vw (sau gap)
@@ -406,6 +446,10 @@ const SingleChoice = memo(function SingleChoice({ options, selected, checked, co
                     />
                   )}
                   {shape && <ShapeSVG shape={shape} color={optColor} size={compact ? 40 : 56} />}
+                  {allColors && (
+                    <span aria-hidden="true" className="block rounded-xl"
+                      style={{ width: compact ? 44 : 60, height: compact ? 44 : 60, background: mauCua(txt) ?? '#fff', border: '2px solid #cbd5e1', boxShadow: 'inset 0 -4px 0 rgba(0,0,0,0.12)' }} />
+                  )}
                   <div className={`flex min-w-0 max-w-full items-center gap-2 ${useRows ? 'flex-1' : 'w-full justify-center'}`}>
                     {opt.audioUrl && <AudioBtn url={opt.audioUrl} small />}
                     <span style={{
@@ -2031,7 +2075,8 @@ function stopSpeak() {
 // (Đã bỏ speakWebSpeech dùng giọng Google — app chỉ đọc bằng /api/tts.)
 
 const ENCOURAGE_CORRECT = ['Xuất sắc!', 'Tuyệt vời!', 'Giỏi lắm!', 'Chính xác!', 'Bạn thật thông minh!'];
-const ENCOURAGE_WRONG = ['Ồ, cố gắng lên!', 'Thử lại nhé!', 'Gần đúng rồi!', 'Đừng nản lòng nhé!'];
+// Sai: Hổ Con động viên (11/12/2026 — trước đây hiện 🤦 + ớt, đọc như bị chê). Lời ngắn, nói được bằng giọng đọc.
+const ENCOURAGE_WRONG = ['Gần đúng rồi!', 'Thử lại nào!', 'Cố lên, con làm được!', 'Mình xem lại nhé!'];
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
@@ -2398,7 +2443,19 @@ export default function QuizPlayPage({
   };
 
   // ─── Derived values (memoized) — MUST be declared before any early return ──
-  const q = exercise?.quizzes[current];
+  const kho = useVocabImages();
+  const qGoc = exercise?.quizzes[current];
+  // Câu đếm / so sánh số lượng ("Có 3 con vịt và 2 con gà…") → hàng ảnh thật từ kho.
+  // Có hàng ảnh thì bỏ emoji trong chữ đề cho khỏi lặp hình.
+  const hinhDem = useMemo(() => {
+    if (!qGoc || qGoc.questionImageUrl) return null;
+    if (Array.isArray(qGoc.optionsJson) && qGoc.optionsJson.some((o) => !!o?.imageUrl)) return null;
+    return phanTichDem(qGoc.questionText, kho).nhom;
+  }, [qGoc, kho]);
+  const q = useMemo(
+    () => (qGoc && hinhDem ? { ...qGoc, questionText: boEmoji(qGoc.questionText) } : qGoc),
+    [qGoc, hinhDem],
+  );
   const options: OptionItem[] = useMemo(
     () => (q ? (shuffledOpts[q.id] ?? (Array.isArray(q.optionsJson) ? q.optionsJson : [])) : []),
     [shuffledOpts, q],
@@ -2748,6 +2805,24 @@ export default function QuizPlayPage({
     Object.values(correctMatchMap).some((v) => /[a-zA-ZÀ-ỹ]/.test(String(v)));
 
   const showVirtualKeyboard = !isChecked && !isTextFillBlank && (q.questionType === 'fill_blank' || q.questionType === 'table_fill' || q.questionType === 'counting');
+  // Bàn phím chỉ hiện dấu mà đáp án CẦN (11/12/2026): câu điền một số lớp 1 trước đây vẫn bày đủ + − × : > < = , → bé bấm nhầm.
+  // Không đọc được đáp án thì hiện đủ như cũ.
+  const dauCan = (() => {
+    const dap: string[] = [];
+    const gom = (v: unknown) => {
+      if (v == null) return;
+      if (typeof v === 'string' || typeof v === 'number') dap.push(String(v));
+      else if (Array.isArray(v)) v.forEach(gom);
+      else if (typeof v === 'object') Object.values(v as Record<string, unknown>).forEach(gom);
+    };
+    gom(correctKey); gom(correctKeys); gom(correctMatchMap);
+    const TAT_CA = ['+', '-', '×', ':', '>', '<', '=', ','];
+    if (!dap.length) return TAT_CA;
+    const chuoi = dap.join(' ');
+    return TAT_CA.filter((k) =>
+      k === '×' ? /[×x*]/i.test(chuoi.replace(/[a-wyz]/gi, '')) : k === ':' ? /[:/÷]/.test(chuoi) : k === '-' ? /[-−]/.test(chuoi) : chuoi.includes(k),
+    );
+  })();
 
   return (
     <div className="min-h-screen flex flex-col pb-24 md:pb-0" style={{ background: 'linear-gradient(135deg, #FFE5F1 0%, #C9F0FF 50%, #FFF4D6 100%)' }}>
@@ -2908,12 +2983,12 @@ export default function QuizPlayPage({
             let extra = '';
             if (isActive) { bg = 'linear-gradient(135deg, #FF6B9D, #FF9F45)'; txtColor = '#fff'; extra = 'kid-pulse-glow'; }
             else if (done && ok) { bg = 'linear-gradient(135deg, #6BCB77, #16a34a)'; txtColor = '#fff'; }
-            else if (done && !ok) { bg = 'linear-gradient(135deg, #FF6B6B, #ef4444)'; txtColor = '#fff'; }
+            else if (done && !ok) { bg = '#fed7aa'; txtColor = '#9a3412'; }
             return (
               <button key={qz.id} onClick={() => canNavigate && setCurrent(idx)} disabled={!canNavigate}
                 className={`text-sm font-black w-10 h-10 mx-auto rounded-full transition-all kid-display flex items-center justify-center ${canNavigate ? 'hover:scale-110 cursor-pointer' : 'cursor-not-allowed'} ${extra}`}
                 style={{ background: bg, color: txtColor, boxShadow: isActive ? '0 4px 12px rgba(255,107,157,0.5)' : '0 2px 4px rgba(0,0,0,0.08)' }}>
-                {done && ok ? '⭐' : done && !ok ? '💔' : idx + 1}
+                {done && ok ? '⭐' : idx + 1}
               </button>
             );
           })}
@@ -3111,6 +3186,8 @@ export default function QuizPlayPage({
               // Bỏ emoji minh hoạ tự động trên câu hỏi (chỉ giữ hình khối SVG toán học + ảnh thật).
               return null;
             })()}
+
+            {hinhDem && <HangAnhDem nhom={hinhDem} />}
 
             {q.questionImageUrl && (
               <div className="flex justify-center mb-3">
@@ -3440,7 +3517,7 @@ export default function QuizPlayPage({
                       {k}
                     </button>
                   ))}
-                  {['+','-','×',':','>','<','=',','].map((k) => (
+                  {dauCan.map((k) => (
                     <button key={k} onClick={() => handleVirtualKey(k === '×' ? '*' : k === ':' ? '/' : k)}
                       className="w-11 h-11 bg-sky-400 rounded-lg border border-sky-500 text-white font-black text-base shadow-sm hover:bg-sky-500 active:scale-95 transition-all">
                       {k}
@@ -3565,12 +3642,12 @@ export default function QuizPlayPage({
           let txtColor = '#9ca3af';
           if (isActive) { bg = 'linear-gradient(135deg, #FF6B9D, #FF9F45)'; txtColor = '#fff'; }
           else if (done && ok) { bg = 'linear-gradient(135deg, #6BCB77, #16a34a)'; txtColor = '#fff'; }
-          else if (done && !ok) { bg = 'linear-gradient(135deg, #FF6B6B, #ef4444)'; txtColor = '#fff'; }
+          else if (done && !ok) { bg = '#fed7aa'; txtColor = '#9a3412'; }
           return (
             <button key={qz.id} onClick={() => canNavigate && setCurrent(idx)} disabled={!canNavigate}
               className={`shrink-0 flex h-8 w-8 items-center justify-center rounded-full text-xs font-black kid-display ${canNavigate ? 'cursor-pointer' : 'cursor-not-allowed'}`}
               style={{ background: bg, color: txtColor, boxShadow: isActive ? '0 2px 8px rgba(255,107,157,0.5)' : '0 1px 3px rgba(0,0,0,0.08)' }}>
-              {done && ok ? '⭐' : done && !ok ? '💔' : idx + 1}
+              {done && ok ? '⭐' : idx + 1}
             </button>
           );
         })}
@@ -3587,17 +3664,25 @@ export default function QuizPlayPage({
           <div className="relative flex flex-col items-center justify-center">
             <div className="absolute" style={{ width:340,height:340,background:'#fffde7',clipPath:'polygon(50% 0%,55% 18%,61% 5%,63% 24%,72% 13%,71% 32%,83% 23%,79% 41%,93% 36%,86% 52%,100% 51%,91% 64%,100% 68%,88% 77%,95% 84%,80% 88%,84% 97%,69% 97%,70% 100%,57% 96%,55% 100%,45% 96%,43% 100%,30% 97%,31% 97%,16% 97%,20% 88%,5% 84%,12% 77%,0% 68%,9% 64%,0% 51%,14% 52%,7% 36%,21% 41%,17% 23%,29% 32%,28% 13%,37% 24%,39% 5%,45% 18%)',animation:'starPulse 0.7s ease infinite' }} />
             <div className="relative flex flex-col items-center gap-1 px-6 pt-2">
-              <div className="text-5xl select-none mb-1" style={{ animation:'bounceIn 0.4s ease forwards',filter:'drop-shadow(2px 4px 6px rgba(0,0,0,0.2))' }}>
-                {celebrate === 'correct' ? '🌟🎉🌟' : '🌶️🫑🌶️'}
-              </div>
+              {celebrate === 'correct' ? (
+                <div className="text-5xl select-none mb-1" style={{ animation:'bounceIn 0.4s ease forwards',filter:'drop-shadow(2px 4px 6px rgba(0,0,0,0.2))' }}>
+                  🌟🎉🌟
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/icons/khao_sat/15_tiger_mascot.webp" alt="" className="mb-1 h-28 w-28 select-none object-contain"
+                  style={{ animation:'bounceIn 0.4s ease forwards',filter:'drop-shadow(2px 4px 6px rgba(0,0,0,0.2))' }} />
+              )}
               <p className="text-4xl font-black text-center leading-tight px-4" style={celebrate === 'correct'
                 ? { color:'#4caf50',WebkitTextStroke:'2px #1b5e20',textShadow:'3px 3px 0 #1b5e20',fontFamily:'sans-serif' }
-                : { color:'#e53935',WebkitTextStroke:'2px #7f0000',textShadow:'3px 3px 0 #b71c1c',fontFamily:'sans-serif' }}>
+                : { color:'#fb923c',WebkitTextStroke:'2px #9a3412',textShadow:'3px 3px 0 #c2410c',fontFamily:'sans-serif' }}>
                 {celebrateMsg}
               </p>
-              <span className="text-7xl select-none mt-1" style={{ filter:'drop-shadow(2px 4px 8px rgba(0,0,0,0.25))' }}>
-                {celebrate === 'correct' ? '😉👌' : '🤦'}
-              </span>
+              {celebrate === 'correct' ? (
+                <span className="text-7xl select-none mt-1" style={{ filter:'drop-shadow(2px 4px 8px rgba(0,0,0,0.25))' }}>😉👌</span>
+              ) : (
+                <span className="mt-1 text-lg font-extrabold text-orange-700">Hổ Con tin con làm được 💪</span>
+              )}
             </div>
           </div>
         </div>

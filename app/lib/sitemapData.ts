@@ -181,8 +181,10 @@ const STATIC_PATHS: [string, string][] = [
   ['/nghe-nhanh', '2026-09-08'],
   ['/nghe-truyen', '2026-09-08'],
   ['/luyen-nghe', '2026-09-08'],
-  ['/chinh-sach-bao-mat', '2026-04-01'],
-  ['/dieu-khoan', '2026-04-01'],
+  ['/chinh-sach-bao-mat', '2026-12-11'],
+  ['/dieu-khoan', '2026-12-11'],
+  ['/chinh-sach-thanh-toan', '2026-12-11'],
+  ['/chinh-sach-hoan-tien', '2026-12-11'],
 ];
 
 export function staticEntries(): SitemapEntry[] {

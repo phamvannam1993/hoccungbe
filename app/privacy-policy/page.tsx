@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
+import { OWNER } from '../lib/contact';
 
 export const metadata: Metadata = {
   title: 'Chính sách bảo mật',
@@ -88,6 +89,14 @@ const sections: LegalSection[] = [
           Chúng tôi khuyến khích chỉ cung cấp các thông tin cần thiết cho mục đích
           sử dụng nền tảng và hạn chế chia sẻ thông tin nhạy cảm không cần thiết.
         </p>
+        <p>
+          Tài khoản do phụ huynh hoặc người giám hộ tạo và quản lý; hồ sơ của bé (tên
+          gọi, lớp, tiến độ học) do phụ huynh tự tạo, thể hiện sự đồng ý của phụ huynh
+          theo Luật Bảo vệ dữ liệu cá nhân. Bé Hay Học không bán dữ liệu của trẻ và không
+          dùng dữ liệu của trẻ cho mục đích khác ngoài việc học. Phụ huynh có thể
+          yêu cầu xem, sửa hoặc xóa toàn bộ dữ liệu của bé bất cứ lúc nào qua kênh liên
+          hệ ở cuối trang.
+        </p>
       </>
     ),
   },
@@ -139,9 +148,11 @@ const sections: LegalSection[] = [
     title: 'Liên hệ',
     content: (
       <p>
-        Nếu bạn có câu hỏi hoặc yêu cầu liên quan đến chính sách bảo mật, vui lòng
-        liên hệ qua email{' '}
-        <a href="mailto:behayhoc@gmail.com">behayhoc@gmail.com</a>.
+        Bên kiểm soát và xử lý dữ liệu cá nhân: {OWNER.name}, chủ quản website{' '}
+        {OWNER.domain} (mã số thuế {OWNER.taxCode}, địa chỉ {OWNER.address}). Mọi câu
+        hỏi, yêu cầu về dữ liệu cá nhân xin gửi qua email{' '}
+        <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> hoặc điện thoại / Zalo{' '}
+        <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>.
       </p>
     ),
   },
@@ -154,7 +165,7 @@ export default function PrivacyPolicyPage() {
       title="Chính sách bảo mật"
       crumb="Chính sách bảo mật"
       intro="Bé Hay Học cam kết tôn trọng và bảo vệ thông tin cá nhân của người dùng. Chính sách này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo mật thông tin khi bạn truy cập hoặc sử dụng nền tảng."
-      updated="16/07/2026"
+      updated="11/12/2026"
       sections={sections}
       related={{ href: '/dieu-khoan', label: 'Điều khoản sử dụng' }}
     />

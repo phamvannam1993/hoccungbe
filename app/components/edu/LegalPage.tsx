@@ -108,7 +108,7 @@ export default function LegalPage({
                   {s.title}
                 </h2>
               </div>
-              <div className="prose prose-slate mt-4 max-w-none prose-p:leading-8 prose-p:text-slate-600 prose-li:leading-8 prose-li:text-slate-600 prose-a:font-semibold prose-a:text-sky-700 prose-a:no-underline hover:prose-a:underline">
+              <div className="prose prose-slate mt-4 max-w-none [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1 [&_p+p]:mt-3 [&_p+ul]:mt-2 [&_p+ol]:mt-2 [&_ul+p]:mt-3 [&_ol+p]:mt-3 prose-p:leading-8 prose-p:text-slate-600 prose-li:leading-8 prose-li:text-slate-600 prose-a:font-semibold prose-a:text-sky-700 prose-a:no-underline hover:prose-a:underline">
                 {s.content}
               </div>
             </article>

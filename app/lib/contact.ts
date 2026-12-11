@@ -14,3 +14,19 @@ export const CONTACT = {
 };
 
 export const zaloLink = (phone = CONTACT.zalo) => `https://zalo.me/${phone}`;
+
+/**
+ * Chủ quản website (cá nhân) — bắt buộc công khai theo Luật TMĐT 122/2025 và NĐ 248/2026 (Điều 4):
+ * tên, địa chỉ cư trú, mã số thuế cá nhân. Phải khớp từng chữ với tờ khai thông báo website;
+ * đổi gì ở đây thì nộp sửa đổi thông báo trong 20 ngày làm việc.
+ */
+export const OWNER = {
+  name: 'Phạm Văn Nam',
+  /** Mã số thuế cá nhân = số định danh cá nhân (CCCD 12 số). */
+  taxCode: '033093015024',
+  address: 'Từ Liêm, Hà Nội',
+  phone: '0966900893',
+  phoneDisplay: '0966 900 893',
+  email: 'behayhoc@gmail.com',
+  domain: 'behayhoc.com',
+};

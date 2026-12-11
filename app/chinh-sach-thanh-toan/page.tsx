@@ -146,9 +146,7 @@ const sections: LegalSection[] = [
     title: 'Thông tin người bán',
     content: (
       <ul>
-        <li>Chủ quản website: {OWNER.name} (cá nhân)</li>
-        <li>Mã số thuế: {OWNER.taxCode}</li>
-        <li>Địa chỉ: {OWNER.address}</li>
+        <li>Người phụ trách: {OWNER.name}</li>
         <li>
           Điện thoại / Zalo: <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>
         </li>

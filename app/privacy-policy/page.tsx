@@ -149,7 +149,7 @@ const sections: LegalSection[] = [
     content: (
       <p>
         Bên kiểm soát và xử lý dữ liệu cá nhân: {OWNER.name}, chủ quản website{' '}
-        {OWNER.domain} (mã số thuế {OWNER.taxCode}, địa chỉ {OWNER.address}). Mọi câu
+        {OWNER.domain}. Mọi câu
         hỏi, yêu cầu về dữ liệu cá nhân xin gửi qua email{' '}
         <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> hoặc điện thoại / Zalo{' '}
         <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>.

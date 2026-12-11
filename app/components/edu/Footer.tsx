@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Mail, MapPin, Users } from 'lucide-react';
 import { CONTACT, OWNER } from '../../lib/contact';
+import { BAN_TREN_WEB } from '../../lib/banHang';
 import { PARENT_LINKS } from './navData';
 import { ALL_GRADES, gradeHref, gradeName } from '../../lib/catalog';
 
@@ -72,8 +73,13 @@ const legalLinks = [
   { label: 'Sơ đồ trang', href: '/so-do-trang' },
   { label: 'Chính sách bảo mật', href: '/chinh-sach-bao-mat' },
   { label: 'Điều khoản sử dụng', href: '/dieu-khoan' },
-  { label: 'Thanh toán', href: '/chinh-sach-thanh-toan' },
-  { label: 'Hoàn tiền & khiếu nại', href: '/chinh-sach-hoan-tien' },
+  // Trang chính sách bán hàng chỉ hiện khi bán trên web (lib/banHang.ts).
+  ...(BAN_TREN_WEB
+    ? [
+        { label: 'Thanh toán', href: '/chinh-sach-thanh-toan' },
+        { label: 'Hoàn tiền & khiếu nại', href: '/chinh-sach-hoan-tien' },
+      ]
+    : []),
 ];
 
 export default function Footer() {

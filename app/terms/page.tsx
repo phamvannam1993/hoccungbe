@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { OWNER } from '../lib/contact';
+import { BAN_TREN_WEB } from '../lib/banHang';
 
 export const metadata: Metadata = {
   title: 'Điều khoản sử dụng',
@@ -79,16 +80,23 @@ const sections: LegalSection[] = [
       <>
         <p>
           Phần lớn nội dung được dùng miễn phí. Khóa học Toán IQ và gói tài liệu in là dịch vụ trả phí; giá, thời
-          hạn và nội dung từng gói được ghi tại trang giới thiệu gói. Cách đăng ký, thanh toán và kích hoạt xem
-          tại <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán và kích hoạt gói</Link>.
+          hạn và nội dung từng gói được ghi tại trang giới thiệu gói.
+          {BAN_TREN_WEB && (
+            <>
+              {' '}Cách đăng ký, thanh toán và kích hoạt xem tại{' '}
+              <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán và kích hoạt gói</Link>.
+            </>
+          )}
         </p>
         <ul>
           <li>Gói gắn với một tài khoản, có thời hạn tính từ lúc kích hoạt, không tự động gia hạn.</li>
           <li>Mã kích hoạt dùng cho một tài khoản; không chia sẻ, bán lại mã.</li>
-          <li>
-            Hoàn tiền và khiếu nại theo{' '}
-            <Link href="/chinh-sach-hoan-tien">Chính sách hoàn tiền và giải quyết khiếu nại</Link>.
-          </li>
+          {BAN_TREN_WEB && (
+            <li>
+              Hoàn tiền và khiếu nại theo{' '}
+              <Link href="/chinh-sach-hoan-tien">Chính sách hoàn tiền và giải quyết khiếu nại</Link>.
+            </li>
+          )}
         </ul>
       </>
     ),

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import CongBoMe from '../components/gia-dinh/CongBoMe';
+import { NHAC_NGHI_MAT } from '../components/gia-dinh/GiaDinhNen';
 import NhacTrenMay from '../components/gia-dinh/NhacTrenMay';
 import TienBoCuaCon from '../components/gia-dinh/TienBoCuaCon';
 import { getCurrentChildId, gradeLabel, isGuest, listChildren, setCurrentChildId, updateChild, type Child } from '../lib/childData';
@@ -229,20 +230,22 @@ export default function GiaDinhClient() {
       {be && cd && (
         <>
           <The className="gap-0 py-1">
-            <Dong ten="Mỗi lần học tối đa" phu="Hết giờ Hổ Con nhắc nghỉ mắt 5 phút">
-              <select
-                aria-label="Mỗi lần học tối đa"
-                value={cd.phutMoiLan}
-                onChange={(e) => void sua({ phutMoiLan: Number(e.target.value) })}
-                className="min-h-10 rounded-xl border border-slate-200 bg-white px-2 font-extrabold text-violet-700"
-              >
-                {PHUT.map((p) => (
-                  <option key={p} value={p}>
-                    {p ? `${p} phút` : 'Không giới hạn'}
-                  </option>
-                ))}
-              </select>
-            </Dong>
+            {NHAC_NGHI_MAT && (
+              <Dong ten="Mỗi lần học tối đa" phu="Hết giờ Hổ Con nhắc nghỉ mắt 5 phút">
+                <select
+                  aria-label="Mỗi lần học tối đa"
+                  value={cd.phutMoiLan}
+                  onChange={(e) => void sua({ phutMoiLan: Number(e.target.value) })}
+                  className="min-h-10 rounded-xl border border-slate-200 bg-white px-2 font-extrabold text-violet-700"
+                >
+                  {PHUT.map((p) => (
+                    <option key={p} value={p}>
+                      {p ? `${p} phút` : 'Không giới hạn'}
+                    </option>
+                  ))}
+                </select>
+              </Dong>
+            )}
             <Dong ten="Giờ đi ngủ" phu="Sau giờ này (tới 6 giờ sáng) app chỉ mở truyện nghe">
               <span className="flex items-center gap-2">
                 <input

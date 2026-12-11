@@ -17,6 +17,11 @@ import CongBoMe from './CongBoMe';
  */
 
 const NGHI_PHUT = 5;
+/**
+ * Màn "Nghỉ mắt một chút nhé! Con đã học 20 phút…" — TẮT (người dùng 11/12/2026: bỏ popup học 20 phút).
+ * Mặc định 20 phút nên bé nào cũng bị chặn giữa bài. Bật lại: đổi thành true (ô cài đặt ở /gia-dinh hiện lại theo).
+ */
+export const NHAC_NGHI_MAT = false;
 const CHO_PHEP_KHI_NGU = ['/nghe-truyen', '/truyen-co-tich', '/gia-dinh', '/login', '/dong-dao-ca-dao'];
 const KHOA_PHIEN = 'bhh_phien';
 
@@ -82,7 +87,7 @@ export default function GiaDinhNen() {
       }
       p.giay += 15;
       // Chạm ngưỡng phút bố mẹ đặt → bắt đầu nghỉ (không tính khi bố mẹ đang ở khu Gia đình).
-      const han = caiDatTrenMay(getCurrentChildId()).phutMoiLan;
+      const han = NHAC_NGHI_MAT ? caiDatTrenMay(getCurrentChildId()).phutMoiLan : 0;
       if (han && p.giay >= han * 60 && !location.pathname.startsWith('/gia-dinh')) p.nghiDen = Date.now() + NGHI_PHUT * 60_000;
       ghiPhien(p);
       setPhien(p);
@@ -93,7 +98,7 @@ export default function GiaDinhNen() {
   if (!cd) return null;
 
   const ngu = dangGioNgu(cd.gioDiNgu, hhmm(new Date(bay))) && phien.boQuaNgu !== new Date(bay).toDateString() && !CHO_PHEP_KHI_NGU.some((p) => path.startsWith(p));
-  const hetGio = !!cd.phutMoiLan && !!phien.nghiDen && bay < phien.nghiDen && !path.startsWith('/gia-dinh');
+  const hetGio = NHAC_NGHI_MAT && !!cd.phutMoiLan && !!phien.nghiDen && bay < phien.nghiDen && !path.startsWith('/gia-dinh');
   if (!ngu && !hetGio) return null;
 
   const conLai = phien.nghiDen ? Math.max(0, Math.ceil((phien.nghiDen - bay) / 60_000)) : NGHI_PHUT;

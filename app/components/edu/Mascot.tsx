@@ -35,10 +35,9 @@ export default function Mascot() {
     let alive = true;
     const t = setTimeout(async () => {
       if (!alive) return;
-      let greeting =
-        pathname === '/'
-          ? 'Chào bé! Mình là Hổ Con. Hôm nay mình học gì nào? 😄'
-          : GENERAL[0];
+      // Chỉ tự bật bong bóng khi có điều đáng nói (chuỗi ngày học). Lời chào chung tự bật ở mọi trang từng che
+      // thẻ nội dung (11/12/2026) — giờ Hổ Con ngồi im, bé chạm mới nói.
+      let greeting: string | null = null;
       try {
         const id = getCurrentChildId();
         if (id) {
@@ -54,7 +53,7 @@ export default function Mascot() {
       setShown(true);
       // Điện thoại (<768px): chỉ hiện linh vật thu gọn, KHÔNG tự bật bong bóng — bong bóng từng che thẻ nội dung
       // và thanh tab dưới. Bé chạm vào Hổ Con thì mới nói.
-      if (!window.matchMedia?.('(min-width: 768px)').matches) return;
+      if (!greeting || !window.matchMedia?.('(min-width: 768px)').matches) return;
       setMsg(greeting);
     }, 1200);
     return () => {

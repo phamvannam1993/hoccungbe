@@ -5,6 +5,8 @@ import HomeCourseSection from './HomeCourseSection';
 import HomeTheoLop, { type GradeBlock, type HomeTheoLopData } from './HomeTheoLop';
 import { ALL_GRADES, type CatalogItem, type Grade } from '../../lib/catalog';
 import { examSummary, queryCatalog, upcomingTerm } from '../../lib/catalogFull';
+import HomeSoLieu, { type SoLieu } from './HomeSoLieu';
+import HomeXemBeHoc from './HomeXemBeHoc';
 
 interface Article {
   id: number; title: string; slug: string;
@@ -62,6 +64,23 @@ function buildTheoLop(): HomeTheoLopData {
   const byGrade: Record<string, GradeBlock> = {};
   for (const g of ALL_GRADES) byGrade[String(g)] = block(g);
   return { pool, byGrade, general: block(null), term: upcomingTerm() };
+}
+
+// ── Dải số liệu dưới hero: đếm THẬT từ dữ liệu (khóa học ở API, đề/trò chơi/công cụ ở sổ đăng ký) ──
+// Làm tròn xuống (≥100 → bội số 10, kèm "+") để không phải sửa mỗi lần thêm bài, và không bao giờ nói quá.
+const tronXuong = (n: number) => (n >= 100 ? `${(Math.floor(n / 10) * 10).toLocaleString('vi-VN')}+` : String(n));
+
+function soLieu(courses: ApiCourse[]): SoLieu[] {
+  const baiHoc = courses.reduce((n, c) => n + (c.totalLessons ?? 0), 0);
+  const deThi = ALL_GRADES.reduce<number>((n, g) => n + (examSummary(g)?.total ?? 0), 0);
+  const troChoi = queryCatalog({ kind: 'tro-choi' }).length;
+  const congCu = queryCatalog({ kind: 'cong-cu' }).length;
+  const out: SoLieu[] = [];
+  if (baiHoc > 0) out.push({ so: tronXuong(baiHoc), nhan: 'bài học theo SGK', mau: '#2563eb' });
+  if (deThi > 0) out.push({ so: tronXuong(deThi), nhan: 'đề thi có chấm điểm', mau: '#db2777' });
+  if (troChoi > 0) out.push({ so: tronXuong(troChoi), nhan: 'trò chơi học tập', mau: '#ea580c' });
+  if (congCu > 0) out.push({ so: tronXuong(congCu), nhan: 'công cụ học Toán, Việt, Anh', mau: '#059669' });
+  return out;
 }
 
 // Dải cam kết — trả lời câu hỏi "vì sao nên dùng" ngay trên màn hình đầu.
@@ -130,12 +149,7 @@ export default async function HomePage() {
         {/* Màn hẹp: chữ thật trên nền trời, đọc được ở mọi cỡ */}
         <div className="relative overflow-hidden rounded-b-[36px] lg:hidden"
           style={{ background: 'linear-gradient(180deg,#bfe9ff 0%,#daf3ff 45%,#eaf9e6 100%)' }}>
-          <div className="pointer-events-none absolute inset-0 select-none" aria-hidden>
-            <span className="absolute left-[6%] top-[12%] text-4xl opacity-80">☁️</span>
-            <span className="absolute right-[8%] top-[6%] text-3xl opacity-70">☁️</span>
-            <span className="absolute right-[12%] bottom-[8%] text-5xl opacity-90">🏫</span>
-          </div>
-          <div className="relative px-4 pb-8 pt-7">
+          <div className="relative px-4 pb-4 pt-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-black text-slate-600 shadow-sm">
               ⭐ Nền tảng học tập dành cho học sinh tiểu học
             </span>
@@ -153,10 +167,19 @@ export default async function HomePage() {
               ▶ Bắt đầu học ngay
             </Link>
           </div>
+          {/* Tranh của chính banner (không vẽ mới — banner giữ nguyên): cắt nửa phải có hai bé, mèo, trường.
+              Ảnh 1536×370; khung tỉ lệ 956×370 + object-right = đúng 956px bên phải. */}
+          <div className="relative aspect-[956/370] w-full" aria-hidden>
+            <Image src="/assets/images/banner.png" alt="" fill sizes="100vw" className="object-cover object-right" priority />
+          </div>
         </div>
       </section>
 
+      <HomeSoLieu items={soLieu(courses)} />
+
       <HomeTheoLop data={theoLop} />
+
+      <HomeXemBeHoc />
 
       {/* ── COURSES ── */}
       <section className="mx-auto w-full max-w-[1200px] px-4 py-5 sm:px-6">

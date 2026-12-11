@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { BookOpen, Download, Heart, Mail, Phone } from 'lucide-react';
+import { BookOpen, Download, Heart, Mail, Phone, X } from 'lucide-react';
 import { CONTACT, zaloLink } from '../lib/contact';
 import { INSTALL_EVENT } from '../lib/pwa';
 
@@ -17,7 +17,8 @@ const iconChip = 'grid h-9 w-9 shrink-0 place-items-center rounded-full';
 const label = 'hidden text-[14px] font-bold sm:inline';
 
 /**
- * Cụm nút nổi góc phải: Ủng hộ · Cài App · Hướng dẫn · Nhóm Zalo · Liên hệ (mở bảng nhóm Zalo / Zalo / Messenger / Fanpage / Form).
+ * Nút nổi góc phải: MỘT nút "Hỗ trợ" mở bảng nhóm Zalo / Zalo / Messenger / Fanpage / Form / Hướng dẫn / Cài App / Ủng hộ
+ * (11/12/2026: gộp từ 5 nút xếp chồng — chúng che thẻ nội dung trên máy tính).
  * Điện thoại (<768px): ẨN hẳn — cụm nút che thẻ nội dung và thanh tab dưới; các việc này đã chuyển vào trang
  * Menu "Tôi" (MobileMenu → khối "Hỗ trợ & liên hệ"). Máy tính bảng: chỉ biểu tượng tròn, trên thanh tab.
  */
@@ -46,8 +47,8 @@ export default function FloatingActions() {
       {open && (
         <div
           role="dialog"
-          aria-label="Liên hệ Bé Hay Học"
-          className="mb-1 w-[290px] rounded-[26px] border border-slate-100 bg-white p-2.5 shadow-2xl"
+          aria-label="Hỗ trợ Bé Hay Học"
+          className="mb-1 max-h-[calc(100vh-8rem)] w-[290px] overflow-y-auto rounded-[26px] border border-slate-100 bg-white p-2.5 shadow-2xl"
         >
           <ContactRow href={CONTACT.zaloGroup} external icon={<ZaloIcon />} iconBg="bg-blue-50" title="Nhóm Zalo phụ huynh" sub="Tham gia nhóm Bé Hay Học" />
           <ContactRow href={zaloLink()} external icon={<ZaloIcon />} iconBg="bg-blue-50" title="Chat qua Zalo" sub={CONTACT.zaloDisplay} />
@@ -61,64 +62,56 @@ export default function FloatingActions() {
             sub="Hỗ trợ giải đáp 24/7"
             onClick={() => setOpen(false)}
           />
+          <div className="my-1.5 border-t border-slate-100" />
+          <ContactRow
+            href={CONTACT.guidePath}
+            icon={<BookOpen className="h-6 w-6 text-violet-600" />}
+            iconBg="bg-violet-50"
+            title="Hướng dẫn sử dụng"
+            sub="Bắt đầu với Bé Hay Học"
+            onClick={() => setOpen(false)}
+          />
+          {!installed && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                window.dispatchEvent(new Event(INSTALL_EVENT));
+              }}
+              className="flex w-full items-center gap-3 rounded-2xl px-2.5 py-2.5 text-left transition hover:bg-slate-50"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-50">
+                <Download className="h-6 w-6 text-sky-600" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-extrabold text-slate-900">Cài App</span>
+                <span className="block truncate text-[13px] font-semibold text-slate-500">Mở nhanh từ màn hình chính</span>
+              </span>
+            </button>
+          )}
+          <ContactRow
+            href={CONTACT.donatePath}
+            icon={<Heart className="h-6 w-6 fill-orange-500 text-orange-500" />}
+            iconBg="bg-orange-50"
+            title="Ủng hộ Bé Hay Học"
+            sub="Giúp duy trì nội dung miễn phí"
+            onClick={() => setOpen(false)}
+          />
         </div>
       )}
 
-      {/* Ủng hộ: cùng màu cam với nút Ủng hộ trên header. */}
-      <Link
-        href={CONTACT.donatePath}
-        className={`${pill} bg-gradient-to-r from-amber-400 to-orange-500 text-white ring-orange-300/60`}
-        aria-label="Ủng hộ"
-      >
-        <span className={`${iconChip} bg-white/25`}>
-          <Heart className="h-[18px] w-[18px] fill-white" />
-        </span>
-        <span className={label}>Ủng hộ</span>
-      </Link>
-
-      {!installed && (
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new Event(INSTALL_EVENT))}
-          className={pill}
-          aria-label="Cài App"
-        >
-          <span className={`${iconChip} bg-sky-50 text-sky-600`}>
-            <Download className="h-[18px] w-[18px]" />
-          </span>
-          <span className={label}>Cài App</span>
-          <span className="absolute -right-1 -top-2 rounded-full bg-[#FF6B9D] px-1.5 text-[9px] font-black leading-4 text-white shadow-sm ring-2 ring-white">
-            APP
-          </span>
-        </button>
-      )}
-
-      <Link href={CONTACT.guidePath} className={pill} aria-label="Hướng dẫn">
-        <span className={`${iconChip} bg-violet-50 text-violet-600`}>
-          <BookOpen className="h-[18px] w-[18px]" />
-        </span>
-        <span className={label}>Hướng dẫn</span>
-      </Link>
-
-      {/* Nhóm Zalo phụ huynh: mở thẳng link nhóm (tab mới) */}
-      <a href={CONTACT.zaloGroup} target="_blank" rel="noopener noreferrer" className={pill} aria-label="Nhóm Zalo phụ huynh">
-        <span className={`${iconChip} bg-[#0068ff] text-[10px] font-black text-white`} aria-hidden>
-          Zalo
-        </span>
-        <span className={label}>Nhóm Zalo</span>
-      </a>
-
+      {/* Một nút duy nhất (trước đây 5 nút xếp chồng che cả thẻ nội dung) — bấm mới mở danh sách. */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={`${pill} ${open ? 'ring-2 ring-[#2563eb]' : ''}`}
-        aria-label="Liên hệ"
+        aria-label="Hỗ trợ"
       >
         <span className={`${iconChip} bg-blue-600 text-white`}>
-          <Phone className="h-[18px] w-[18px]" />
+          {open ? <X className="h-[18px] w-[18px]" /> : <Phone className="h-[18px] w-[18px]" />}
         </span>
-        <span className={label}>Liên hệ</span>
+        <span className={label}>{open ? 'Đóng' : 'Hỗ trợ'}</span>
       </button>
     </div>
   );

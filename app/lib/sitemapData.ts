@@ -1,4 +1,5 @@
 import { SITE_URL, safeDate } from './seo';
+import { BAN_TREN_WEB } from './banHang';
 import { gamesData } from '../components/edu/data/gamesData';
 import { parseExamDbSlug } from './examNav';
 import { getCourseTopics, topicLastmod } from './topicSeo';
@@ -183,8 +184,13 @@ const STATIC_PATHS: [string, string][] = [
   ['/luyen-nghe', '2026-09-08'],
   ['/chinh-sach-bao-mat', '2026-12-11'],
   ['/dieu-khoan', '2026-12-11'],
-  ['/chinh-sach-thanh-toan', '2026-12-11'],
-  ['/chinh-sach-hoan-tien', '2026-12-11'],
+  // Trang chính sách bán hàng: chỉ khi bán trên web (lib/banHang.ts), tắt thì trang trả 404.
+  ...(BAN_TREN_WEB
+    ? ([
+        ['/chinh-sach-thanh-toan', '2026-12-11'],
+        ['/chinh-sach-hoan-tien', '2026-12-11'],
+      ] as [string, string][])
+    : []),
 ];
 
 export function staticEntries(): SitemapEntry[] {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
 import { BAN_TREN_WEB } from '../lib/banHang';
@@ -159,6 +160,8 @@ const sections: LegalSection[] = [
 ];
 
 export default function ChinhSachThanhToanPage() {
+  // Tạm ẩn khi chưa bán trên web (chưa nộp được thông báo TMĐT) — bật lại cùng cờ BAN_TREN_WEB.
+  if (!BAN_TREN_WEB) notFound();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"

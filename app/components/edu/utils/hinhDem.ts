@@ -10,40 +10,41 @@
 const DON_VI = ['con', 'quả', 'trái', 'cái', 'chiếc', 'củ', 'chú', 'cây', 'viên', 'cuốn', 'quyển', 'bắp', 'lá', 'bông', 'bạn', 'hạt', 'cục', 'bong'];
 
 /**
- * Tên vật (tiếng Việt) → khoá ảnh trong kho. Giá trị null = biết là vật này nhưng kho CHƯA có ảnh
+ * Tên vật (tiếng Việt) → khoá ảnh trong kho (trang /admin/vocabulary). Khoá đã nối mà chưa tải ảnh thì câu
+ * giữ như cũ; tải ảnh lên là tự hiện. Giá trị null = danh sách từ vựng chưa có từ này
  * (đặt vào để "gấu bông" không bị "gấu" nuốt mất, và để liệt kê ảnh cần bổ sung).
  * Cụm dài đặt trước.
  */
 export const VAT_ANH: [string, string | null][] = [
   // cụm nhiều chữ / dễ nhầm
-  ['gấu bông', null], ['gà con', 'dong-vat:chick'], ['vịt con', 'dong-vat:duckling'], ['mèo con', 'dong-vat:kitten'],
+  ['gấu bông', 'do-choi:teddy bear'], ['gà con', 'dong-vat:chick'], ['vịt con', 'dong-vat:duckling'], ['mèo con', 'dong-vat:kitten'],
   ['chó con', 'dong-vat:puppy'], ['cá vàng', 'dong-vat:goldfish'], ['bóng bay', 'do-choi:balloon'], ['búp bê', 'am-van:búp-bê'],
   ['ô tô', 'phuong-tien:car'], ['xe đạp', 'phuong-tien:bike'], ['xe máy', 'phuong-tien:motorbike'], ['xe buýt', 'phuong-tien:bus'],
   ['máy bay', 'phuong-tien:plane'], ['đồng hồ', 'am-van:đồng-hồ'], ['đu đủ', 'am-van:đu-đủ'], ['bút sáp', 'do-dung-hoc-tap:crayon'],
-  ['bút màu', 'do-dung-hoc-tap:crayon'], ['cà rốt', null], ['bắp cải', 'rau-cu:cabbage'], ['bí ngô', 'rau-cu:pumpkin'],
-  ['dưa hấu', null], ['bánh quy', null], ['quả bóng', null], ['bóng đèn', null], ['lá cờ', 'am-van:cờ'], ['ngôi sao', null],
-  ['bông hoa', null], ['chiếc lá', null], ['con sâu', null], ['bong bóng', null], ['bạn nhỏ', null], ['hạt thóc', null],
+  ['bút màu', 'do-dung-hoc-tap:crayon'], ['cà rốt', 'rau-cu:carrot'], ['bắp cải', 'rau-cu:cabbage'], ['bí ngô', 'rau-cu:pumpkin'],
+  ['dưa hấu', null], ['bánh quy', 'do-an:cookie'], ['quả bóng', 'do-choi:ball'], ['bóng đèn', null], ['lá cờ', 'am-van:cờ'], ['ngôi sao', null],
+  ['bông hoa', 'thien-nhien:flower'], ['chiếc lá', 'thien-nhien:leaf'], ['con sâu', 'con-trung:caterpillar'], ['bong bóng', null], ['bạn nhỏ', null], ['hạt thóc', null],
   // con vật
   ['gà', 'am-van:gà'], ['vịt', 'dong-vat:duck'], ['chó', 'am-van:chó'], ['mèo', 'am-van:mèo'], ['cá', 'am-van:cá'],
   ['chim', 'am-van:chim'], ['thỏ', 'am-van:thỏ'], ['gấu', 'am-van:gấu'], ['lợn', 'am-van:lợn'], ['heo', 'am-van:lợn'],
   ['trâu', 'dong-vat:buffalo'], ['bò', 'dong-vat:cow'], ['ngựa', 'dong-vat:horse'], ['dê', 'am-van:dê'], ['cừu', 'dong-vat:sheep'],
   ['khỉ', 'am-van:khỉ'], ['hổ', 'am-van:hổ'], ['hươu', 'am-van:hươu'], ['ếch', 'am-van:ếch'], ['cua', 'am-van:cua'],
   ['kiến', 'am-van:kiến'], ['rùa', 'dong-vat:turtle'], ['sói', 'am-van:sói'], ['ngan', 'am-van:ngan'], ['chuột', 'dong-vat:mouse'],
-  ['rắn', 'dong-vat:snake'], ['sư tử', 'dong-vat:lion'], ['voi', null], ['ong', null], ['bướm', null], ['sâu', null], ['ốc', null],
+  ['rắn', 'dong-vat:snake'], ['sư tử', 'dong-vat:lion'], ['voi', null], ['ong', 'con-trung:bee'], ['bướm', 'con-trung:butterfly'], ['sâu', 'con-trung:caterpillar'], ['ốc', null],
   ['tôm', null], ['nhím', null], ['sóc', null], ['vẹt', null], ['ngỗng', null], ['cò', 'am-van:cò'], ['dơi', 'am-van:dơi'],
   // quả, rau
   ['cam', 'am-van:cam'], ['chuối', 'am-van:chuối'], ['chanh', 'am-van:chanh'], ['dâu', 'am-van:dâu'], ['lê', 'am-van:lê'],
   ['dừa', 'am-van:dừa'], ['bưởi', 'am-van:bưởi'], ['khế', 'am-van:khế'], ['na', 'am-van:na'], ['mận', 'am-van:mận'],
-  ['nhãn', 'am-van:nhãn'], ['gấc', 'am-van:gấc'], ['bầu', 'am-van:bầu'], ['táo', null], ['xoài', null], ['nho', null],
-  ['dứa', null], ['đào', null], ['ớt', null], ['cà chua', null], ['ngô', null], ['nấm', null], ['trứng', null],
+  ['nhãn', 'am-van:nhãn'], ['gấc', 'am-van:gấc'], ['bầu', 'am-van:bầu'], ['táo', 'trai-cay:apple'], ['xoài', 'trai-cay:mango'], ['nho', 'trai-cay:grape'],
+  ['dứa', 'trai-cay:pineapple'], ['đào', null], ['ớt', 'rau-cu:chili'], ['cà chua', 'rau-cu:tomato'], ['ngô', 'rau-cu:corn'], ['nấm', 'rau-cu:mushroom'], ['trứng', 'do-an:egg'],
   // đồ vật
   ['diều', 'do-choi:kite'], ['trống', 'do-choi:drum'], ['ghế', 'do-trong-nha:chair'], ['bàn', 'am-van:bàn'], ['cốc', 'do-trong-nha:cup'],
   ['bát', 'do-trong-nha:bowl'], ['đĩa', 'do-trong-nha:plate'], ['thìa', 'do-trong-nha:spoon'], ['đèn', 'am-van:đèn'],
   ['quạt', 'am-van:quạt'], ['thuyền', 'phuong-tien:boat'], ['thước', 'do-dung-hoc-tap:ruler'], ['tẩy', 'do-dung-hoc-tap:eraser'],
   ['cờ', 'am-van:cờ'], ['cây', 'am-van:cây'], ['áo', 'am-van:áo'], ['dép', 'am-van:dép'], ['ô', 'am-van:dù'], ['dù', 'am-van:dù'],
   ['giỏ', 'am-van:giỏ'], ['hộp', 'am-van:hộp'], ['bi', 'am-van:bi'], ['kéo', 'am-van:kéo'], ['còi', 'am-van:còi'],
-  ['bóng', null], ['bánh', null], ['kẹo', null], ['bút', null], ['sách', null], ['vở', null], ['hoa', null], ['lá', null],
-  ['xe', null], ['nhà', null], ['mũ', null], ['nến', null],
+  ['bóng', 'do-choi:ball'], ['bánh', 'do-an:cake'], ['kẹo', 'do-an:candy'], ['bút', 'do-dung-hoc-tap:pen'], ['sách', 'do-dung-hoc-tap:book'], ['vở', null], ['hoa', 'thien-nhien:flower'], ['lá', 'thien-nhien:leaf'],
+  ['xe', null], ['nhà', null], ['mũ', 'quan-ao:hat'], ['nến', null],
 ];
 
 export type NhomDem = { n: number; ten: string; anh: string };

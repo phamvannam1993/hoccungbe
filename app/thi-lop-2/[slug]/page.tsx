@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { deTheoSlug, THI_LOP_2, TO_THEO_GOI_L2 } from '../de';
 import { getPack } from '../../goi-tai-lieu/packs';
 import PhieuThi from '../../thi-lop-1/PhieuThi';
+import InDeAdmin from '../../thi-lop-1/InDeAdmin';
 import PackUpsell from '../../components/upsell/PackUpsell';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
@@ -63,6 +64,7 @@ export default async function Page({ params }: Props) {
         <h1 className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl">{de.title}</h1>
         <p className="mt-1 text-sm text-slate-600">{de.description}</p>
       </section>
+      <InDeAdmin phieu={de} />
       <PhieuThi phieu={de} />
       <div className="mx-auto -mt-20 w-full max-w-3xl px-4 pb-32">
         {(() => {

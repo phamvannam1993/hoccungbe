@@ -149,6 +149,19 @@ export async function createOrder(prefix: string, token: string | null): Promise
 }
 
 /**
+ * Chưa bán trên web (BAN_TREN_WEB tắt): bấm "Liên hệ mua" vẫn ghi một đơn chờ duyệt để admin thấy và duyệt ở
+ * /admin (nhận tiền ngoài web). Chỉ trả mã đơn — không đưa link / QR thanh toán ra trình duyệt.
+ */
+export async function taoDonLienHe(
+  prefix: string,
+  token: string | null,
+): Promise<{ ok: true; code: string; status: Order['status'] } | { ok: false; needLogin?: boolean }> {
+  const r = await createOrder(prefix, token);
+  if (!r.ok) return { ok: false, needLogin: r.needLogin };
+  return { ok: true, code: r.order.code, status: r.order.status };
+}
+
+/**
  * Kiểm tra đơn: đã duyệt thì cập nhật quyền học ngay (không chờ 10 phút đồng bộ).
  * Trả về đơn mới nhất; `unlocked` = vừa mở khóa (cần tải lại trang).
  */

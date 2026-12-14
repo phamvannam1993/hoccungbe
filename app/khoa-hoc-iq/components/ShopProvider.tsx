@@ -153,8 +153,8 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
         Bố mẹ nhắn Bé Hay Học qua Zalo hoặc Messenger để được tư vấn và đăng ký {goi ? 'gói' : 'khóa học'}.
         {don ? null : (
           <>
-            {' '}Đăng ký xong, Bé Hay Học gửi <b>mã kích hoạt</b>; bố mẹ đăng nhập rồi bấm <b>Nhập mã</b> là{' '}
-            {goi ? 'in / tải được ngay' : 'bé học được ngay'}.
+            {' '}Đăng ký xong, Bé Hay Học kích hoạt {goi ? 'gói' : 'khóa học'} vào tài khoản của bố mẹ — chỉ cần{' '}
+            <b>đăng nhập</b> là {goi ? 'in / tải được ngay' : 'bé học được ngay'}, không cần nhập mã.
           </>
         )}
       </p>

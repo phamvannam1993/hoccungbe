@@ -36,6 +36,10 @@ export type Pack = {
 
 export const PACK_MONTHS = 12;
 
+/** Cỡ card của bản in phonics (?co=…); mỗi cỡ một file PDF làm sẵn. */
+export const PHONICS_SIZES = ['nho', 'lon'] as const;
+export type PhonicsSize = (typeof PHONICS_SIZES)[number];
+
 const hk1 = (grade: number, subjects: string[], price: number, oldPrice: number): Pack => {
   const n = subjects.length * 10;
   const names = subjects.map((s) => SUBJECT_LABEL[s]).join(', ');

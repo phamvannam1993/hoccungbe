@@ -69,7 +69,7 @@ export default async function GoiTaiLieuPage() {
         Mua một lần, in hoặc lưu PDF bao nhiêu lần cũng được trong 12 tháng.{' '}
         {BAN_TREN_WEB
           ? 'Thanh toán bằng QR ngân hàng, gói tự mở ngay khi tiền về.'
-          : 'Bố mẹ nhắn Zalo để đăng ký, nhận mã kích hoạt rồi nhập mã là dùng được ngay.'}
+          : 'Bố mẹ nhắn Zalo để đăng ký; Bé Hay Học kích hoạt gói vào tài khoản, bố mẹ đăng nhập là dùng được ngay, không cần nhập mã.'}
       </p>
 
       <h2 className="mt-8 text-xl font-black text-slate-800">📝 Đề kiểm tra giữa kì 1 · cuối kì 1</h2>

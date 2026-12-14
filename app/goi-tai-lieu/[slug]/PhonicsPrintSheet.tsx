@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import type { PhonicsSize } from '../packs';
 import { ENGLISH_ALPHABET } from '../../lib/englishAlphabet';
 import { PHONICS_GROUPS } from '../../lib/phonics';
 import { WORD_FAMILIES } from '../../lib/wordFamilies';
@@ -94,9 +96,26 @@ const CSS = `
  * Trọn bộ card Phonics để in. `limit` = số card mỗi phần khi CHƯA mua (bản xem thử); null = đủ bộ.
  * Danh sách cắt bớt ở đây là dữ liệu công khai (trang phonics miễn phí cũng có) — cái được bán là bản in trọn bộ.
  */
-export default function PhonicsPrintSheet({ fallback, limit, locked }: { fallback: VocabFallback; limit: number | null; locked: React.ReactNode }) {
+export default function PhonicsPrintSheet({
+  fallback,
+  limit,
+  locked,
+  co,
+  pdf,
+}: {
+  fallback: VocabFallback;
+  limit: number | null;
+  locked: React.ReactNode;
+  /** Cỡ card ban đầu (?co=…, script tạo bản in dùng để in từng cỡ). */
+  co: PhonicsSize;
+  /** Các cỡ có PDF làm sẵn (đã mua). Bản làm sẵn là trọn bộ → chỉ tải khi đang chọn đủ các phần. */
+  pdf: PhonicsSize[];
+}) {
   const [parts, setParts] = useState<Part[]>(PARTS.map((p) => p.id));
-  const [size, setSize] = useState<'nho' | 'lon'>('nho');
+  const [size, setSize] = useState<PhonicsSize>(co);
+  const pathname = usePathname();
+  const tron = parts.length === PARTS.length;
+  const pdfHref = tron && pdf.includes(size) ? `${pathname}/pdf?co=${size}` : undefined;
   const cut = <T,>(xs: T[]) => (limit === null ? xs : xs.slice(0, limit));
   const families = cut(WORD_FAMILIES);
   const on = (p: Part) => parts.includes(p);
@@ -113,7 +132,7 @@ export default function PhonicsPrintSheet({ fallback, limit, locked }: { fallbac
   return (
     <PhonicsImagesProvider fallback={fallback}>
       <style>{CSS}</style>
-      <PackToolbar>
+      <PackToolbar pdf={pdfHref}>
         <div className="flex flex-wrap gap-1.5">
           {PARTS.map((p) => (
             <label key={p.id} className="flex items-center gap-1.5 rounded-xl border-2 border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-700">

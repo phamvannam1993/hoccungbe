@@ -2,7 +2,7 @@
 
 import { createContext, useActionState, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { activateCode, checkOrder, createOrder, type ActivateState, type OrderState } from '../actions';
+import { activateCode, checkOrder, createOrder, taoDonLienHe, type ActivateState, type OrderState } from '../actions';
 import type { ShopInfo } from '../lib/types';
 import { img } from '../lib/assets';
 import PayosQR from './PayosQR';
@@ -82,16 +82,57 @@ function Modal({ onClose, children }: { onClose: () => void; children: React.Rea
 }
 
 /**
- * Không bán trên web (BAN_TREN_WEB tắt): giới thiệu gói rồi mời nhắn Zalo / Messenger. Không tạo đơn,
- * không form đặt mua, không QR — chốt đơn và nhận tiền ngoài web, admin gửi mã để phụ huynh tự nhập.
+ * Không bán trên web (BAN_TREN_WEB tắt): giới thiệu gói rồi mời nhắn Zalo / Messenger. Không QR, không thanh toán
+ * trên web — nhận tiền ngoài web. Đã đăng nhập thì vẫn ghi một đơn chờ duyệt (mã đơn đưa vào tin nhắn) để admin
+ * duyệt ở /admin như thường; duyệt xong gói tự mở trên tài khoản, màn này tự cập nhật.
  */
 function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; target: BuyTarget; onClose: () => void; onActivate: () => void }) {
+  const router = useRouter();
   const [user] = useState(() => getAccountUser());
+  const [token] = useState(() => getAccountToken());
+  const [don, setDon] = useState<{ code: string; status: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const goi = /^DL/.test(target.codePrefix);
   const zalo = shop.zalo || CONTACT.zalo;
   const spot = `mua-${target.codePrefix}`;
-  const message = `Chào Bé Hay Học, mình muốn hỏi ${goi ? 'gói' : 'khóa'} "${target.title}"${user?.email ? `. Tài khoản: ${user.email}` : ''}.`;
+  const message =
+    `Chào Bé Hay Học, mình muốn ${don ? 'đăng ký' : 'hỏi'} ${goi ? 'gói' : 'khóa'} "${target.title}"` +
+    `${don ? `. Mã đơn: ${don.code}` : ''}${user?.email ? `. Tài khoản: ${user.email}` : ''}.`;
+
+  // Mở hộp = ghi (hoặc lấy lại) đơn chờ duyệt của tài khoản cho gói này.
+  useEffect(() => {
+    if (!token) return;
+    let alive = true;
+    taoDonLienHe(target.codePrefix, token)
+      .then((r) => alive && r.ok && setDon({ code: r.code, status: r.status }))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [token, target.codePrefix]);
+
+  // Đơn đang chờ: admin duyệt là mở gói ngay trên màn này.
+  const choDuyet = don?.status === 'pending' ? don.code : null;
+  useEffect(() => {
+    if (!choDuyet || !token) return;
+    let alive = true;
+    const timer = setInterval(() => {
+      checkOrder(choDuyet, token)
+        .then((r) => {
+          if (!alive || !r.order || r.order.status === 'pending') return;
+          setDon({ code: r.order.code, status: r.order.status });
+          if (r.order.status === 'approved') {
+            trackPurchase(r.order.code, gaItem(r.order.prefix, r.order.title, r.order.amount));
+            router.refresh();
+          }
+        })
+        .catch(() => {});
+    }, POLL_MS);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, [choDuyet, token, router]);
 
   const copy = async () => {
     try {
@@ -109,9 +150,29 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
         {formatVnd(target.price)} <span className="text-base font-bold text-slate-500">/ {accessLabel(target.months)}</span>
       </p>
       <p className="mt-4 text-sm text-slate-700">
-        Bố mẹ nhắn Bé Hay Học qua Zalo hoặc Messenger để được tư vấn và đăng ký {goi ? 'gói' : 'khóa học'}. Đăng ký xong, Bé Hay Học gửi{' '}
-        <b>mã kích hoạt</b>; bố mẹ đăng nhập rồi bấm <b>Nhập mã</b> là {goi ? 'in / tải được ngay' : 'bé học được ngay'}.
+        Bố mẹ nhắn Bé Hay Học qua Zalo hoặc Messenger để được tư vấn và đăng ký {goi ? 'gói' : 'khóa học'}.
+        {don ? null : (
+          <>
+            {' '}Đăng ký xong, Bé Hay Học gửi <b>mã kích hoạt</b>; bố mẹ đăng nhập rồi bấm <b>Nhập mã</b> là{' '}
+            {goi ? 'in / tải được ngay' : 'bé học được ngay'}.
+          </>
+        )}
       </p>
+      {don?.status === 'approved' ? (
+        <p className="mt-4 rounded-2xl bg-emerald-50 p-3 text-center text-sm font-bold text-emerald-700">
+          🎉 Đơn {don.code} đã được duyệt — {goi ? 'gói đã mở, bố mẹ in / tải được ngay' : 'khóa học đã mở cho bé'}.
+        </p>
+      ) : don?.status === 'pending' ? (
+        <p className="mt-4 rounded-2xl bg-amber-50 p-3 text-sm text-amber-800">
+          Đã ghi đơn <b className="font-mono text-base">{don.code}</b> (chờ duyệt). Bố mẹ nhắn kèm mã đơn này; Bé Hay Học
+          duyệt xong là {goi ? 'gói' : 'khóa học'} tự mở trên tài khoản, không cần nhập mã.
+        </p>
+      ) : !token ? (
+        <p className="mt-4 text-sm text-slate-600">
+          <a href={authHref('login')} className="font-bold text-sky-600 underline">Đăng nhập</a> trước để Bé Hay Học ghi đơn
+          vào tài khoản của bố mẹ.
+        </p>
+      ) : null}
       <div className="mt-4 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50 p-3 text-sm text-slate-700">
         <p className="text-xs font-bold text-slate-500">TIN NHẮN GỢI Ý</p>
         <p className="mt-1">{message}</p>

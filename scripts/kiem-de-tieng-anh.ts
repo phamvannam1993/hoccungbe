@@ -2,11 +2,11 @@
  *
  * Lỗi (✗, thoát mã 1): biên dịch hỏng, tổng điểm ≠ 10, slug trùng / sai mẫu, đáp án dồn một vị trí, lời nghe sai
  * định dạng hoặc có tiếng Việt, bài nghe không có câu chấm, ảnh không có trong kho, thiếu phần kĩ năng, ô liệt kê.
- * Cảnh báo (!): bộ chưa đủ 5 đề, hai đề trùng nhiều câu.
+ * Cảnh báo (!): bộ chưa đủ 5 đề, hai đề trùng nhiều câu, một từ làm đáp án quá 2 lần trong đề, câu nghe lặp giữa hai bài.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { nhomLietKe, type Blank, type Block, type Phieu } from '../app/thi-lop-1/kieu';
+import { chuan, nhomLietKe, type Blank, type Block, type Phieu } from '../app/thi-lop-1/kieu';
 import { slugTu } from '../app/thi-lop-1/ta';
 import { bienDich, chonLop } from './ta-de/tat-ca';
 
@@ -64,6 +64,36 @@ for (const { lop, de } of chonLop()) {
     }
     const tf = Object.values(p.blanks).filter((b) => b.kind === 't' && b.opts?.join() === 'T,F');
     if (tf.length >= 3 && (tf.every((b) => b.ans[0] === 'T') || tf.every((b) => b.ans[0] === 'F'))) loi.push(`${ten}: câu Đúng/Sai toàn ${tf[0].ans[0]}`);
+
+    // Lặp trong một đề: một từ làm đáp án đúng quá 2 lần (ô chữ + tranh đúng của câu chọn tranh),
+    // một câu nghe xuất hiện ở hai bài.
+    const demTu = new Map<string, number>();
+    const them = (w: string) => demTu.set(w, (demTu.get(w) ?? 0) + 1);
+    const BO_QUA = /^(t|f|yes|no|true|false|a|an|the|is|are|am|i|it|in|on|at)$/;
+    for (const b of Object.values(p.blanks)) {
+      if (b.kind !== 't' && b.kind !== 'w') continue;
+      const w = chuan(b.ans[0].split('|')[0]);
+      if (/^[a-z][a-z' -]*$/.test(w) && w.length >= 3 && !BO_QUA.test(w) && w.split(' ').length <= 2) them(w);
+    }
+    const cauNghe = new Map<string, Set<number>>();
+    p.bai.forEach((bai, i) => {
+      let tranh: string[] = [];
+      for (const b of phang(bai.blocks)) {
+        if (b.t === 'cards') tranh = b.items.map((x) => (x.img ? path.basename(x.img, '.webp') : ''));
+        if (b.t === 'mc' && b.opts.every((o, k) => !o || o === 'ABCD'[k]) && tranh.length) {
+          const w = tranh[+p.blanks[b.b].ans[0]];
+          if (w) them(w.replace(/-/g, ' '));
+        }
+        if (b.t === 'nghe')
+          for (const l of b.loi.filter((x) => !x.startsWith('K: '))) {
+            const s = chuan(l.slice(3));
+            if (s.split(' ').length < 3) continue; // câu đáp ngắn (Yes, it is.) lặp là bình thường
+            cauNghe.set(s, (cauNghe.get(s) ?? new Set()).add(i));
+          }
+      }
+    });
+    for (const [w, n] of demTu) if (n > 2) canh.push(`${ten}: "${w}" làm đáp án ${n} lần (tối đa 2)`);
+    for (const [s, bs] of cauNghe) if (bs.size > 1) canh.push(`${ten}: câu nghe "${s}" lặp ở bài ${[...bs].map((x) => x + 1).join(', ')}`);
 
     // Nghe, ảnh
     p.bai.forEach((bai, i) => {

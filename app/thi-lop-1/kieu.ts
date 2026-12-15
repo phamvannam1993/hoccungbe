@@ -319,7 +319,7 @@ export function catPhieu(p: Phieu, chiSo: number[], head?: string[]): Phieu {
 }
 
 /** Chuẩn hoá câu trả lời số/chữ để so. */
-export const chuan = (s: string) => s.normalize('NFC').replace(/[’‘]/g, "'").trim().replace(/−/g, '-').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').toLowerCase();
+export const chuan = (s: string) => s.normalize('NFC').replace(/[’‘]/g, "'").replace(/["“”]/g, '').trim().replace(/−/g, '-').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').toLowerCase();
 
 /** Số bé gõ: "17/6", "2 5/6" (hỗn số), "12", "3,50" → [tử, mẫu] nguyên (thập phân → mẫu 10ⁿ); không hiểu → null. */
 function docSo(s: string): [number, number] | null {

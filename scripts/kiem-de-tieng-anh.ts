@@ -1,0 +1,108 @@
+/* Kiểm tra đề Tiếng Anh lớp 1–5 trước khi lên trang.  npx tsx scripts/kiem-de-tieng-anh.ts   (LOP=3 để chỉ một lớp)
+ *
+ * Lỗi (✗, thoát mã 1): biên dịch hỏng, tổng điểm ≠ 10, slug trùng / sai mẫu, đáp án dồn một vị trí, lời nghe sai
+ * định dạng hoặc có tiếng Việt, bài nghe không có câu chấm, ảnh không có trong kho, thiếu phần kĩ năng, ô liệt kê.
+ * Cảnh báo (!): bộ chưa đủ 5 đề, hai đề trùng nhiều câu.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { nhomLietKe, type Blank, type Block, type Phieu } from '../app/thi-lop-1/kieu';
+import { slugTu } from '../app/thi-lop-1/ta';
+import { bienDich, chonLop } from './ta-de/tat-ca';
+
+const KHO = new Set(Object.keys(JSON.parse(readFileSync(path.join(__dirname, 'ta-de', 'anh-co-san.json'), 'utf8'))).map(slugTu));
+const KI = ['giua-hk1', 'cuoi-hk1', 'giua-hk2', 'cuoi-hk2'];
+const VIET = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i;
+const loi: string[] = [];
+const canh: string[] = [];
+
+const viTri = (b: Blank): number | null => {
+  if (b.kind === 'mc') return Number(b.ans[0]);
+  if (b.kind === 't' && b.opts && !(b.opts.length === 2 && b.opts.includes('T') && b.opts.includes('F'))) return b.opts.indexOf(b.ans[0]);
+  return null;
+};
+const phang = (bs: Block[]): Block[] => bs.flatMap((b) => (b.t === 'row' ? phang(b.cols.flat()) : [b]));
+const chuCau = (p: Phieu) =>
+  new Set(
+    p.bai
+      .flatMap((b) => phang(b.blocks))
+      .map((b) => JSON.stringify(b).replace(/"b":"o\d+"|"o\d+"/g, ''))
+      .filter((s) => s.length > 60),
+  );
+
+for (const { lop, de } of chonLop()) {
+  let ds: Phieu[];
+  try {
+    ds = bienDich(de);
+  } catch (e) {
+    loi.push(`lớp ${lop}: biên dịch lỗi — ${(e as Error).message}`);
+    continue;
+  }
+  const slugs = new Set<string>();
+  const demLop = [0, 0, 0, 0];
+  for (const p of ds) {
+    const ten = `lớp ${lop} · ${p.slug}`;
+    if (!new RegExp(`^tieng-anh-lop-${lop}-(${KI.join('|')})-de-[1-9]\\d*$`).test(p.slug)) loi.push(`${ten}: slug sai mẫu`);
+    if (slugs.has(p.slug)) loi.push(`${ten}: slug trùng`);
+    slugs.add(p.slug);
+    const tong = p.bai.reduce((s, b) => s + b.diem, 0);
+    if (Math.abs(tong - 10) > 1e-6) loi.push(`${ten}: tổng điểm ${tong} ≠ 10`);
+    if (nhomLietKe(p.blanks).length) loi.push(`${ten}: có ô điền nhiều đáp án nằm cùng dòng (bị chấm kiểu liệt kê) — tách mỗi ô một dòng`);
+
+    // Phần kĩ năng
+    const phan = Object.values(p.phan ?? {}).join(' ').toUpperCase();
+    const can = lop >= 3 ? ['LISTENING', 'READING', 'WRITING'] : ['LISTENING'];
+    if (p.slug.includes('cuoi-') && lop >= 3) can.push('SPEAKING');
+    for (const c of can) if (!phan.includes(c)) loi.push(`${ten}: thiếu phần ${c}`);
+
+    // Vị trí đáp án đúng
+    const vt = Object.values(p.blanks).map(viTri).filter((x): x is number => x !== null && x >= 0);
+    vt.forEach((v) => v < 4 && demLop[v]++);
+    if (vt.length >= 5) {
+      const max = Math.max(...[0, 1, 2, 3].map((k) => vt.filter((v) => v === k).length));
+      if (max / vt.length > 0.5) loi.push(`${ten}: ${max}/${vt.length} câu chọn có đáp án cùng một vị trí — xếp lại cho đều A/B/C/D`);
+    }
+    const tf = Object.values(p.blanks).filter((b) => b.kind === 't' && b.opts?.join() === 'T,F');
+    if (tf.length >= 3 && (tf.every((b) => b.ans[0] === 'T') || tf.every((b) => b.ans[0] === 'F'))) loi.push(`${ten}: câu Đúng/Sai toàn ${tf[0].ans[0]}`);
+
+    // Nghe, ảnh
+    p.bai.forEach((bai, i) => {
+      for (const b of phang(bai.blocks)) {
+        if (b.t === 'nghe') {
+          if (!bai.coO) loi.push(`${ten}: bài ${i + 1} có đoạn nghe nhưng không có câu máy chấm`);
+          for (const l of b.loi) if (VIET.test(l)) loi.push(`${ten}: lời nghe có tiếng Việt: ${l}`);
+          if (b.loi.length < 2) loi.push(`${ten}: bài nghe quá ngắn`);
+        }
+      }
+      const anhs = JSON.stringify(bai.blocks).match(/\/thi-tieng-anh\/anh\/([a-z0-9-]+)\.webp/g) ?? [];
+      for (const a of anhs) {
+        const s = /anh\/([a-z0-9-]+)\.webp/.exec(a)![1];
+        if (!KHO.has(s)) loi.push(`${ten}: ảnh "${s}" không có trong kho (scripts/ta-de/anh-co-san.json)`);
+      }
+    });
+  }
+
+  // Cả lớp
+  const tongVt = demLop.reduce((a, b) => a + b, 0);
+  if (tongVt >= 40) {
+    const it = demLop.slice(0, 3).map((x) => x / tongVt);
+    if (it.some((x) => x < 0.15)) loi.push(`lớp ${lop}: đáp án lệch vị trí A/B/C/D = ${demLop.join('/')}`);
+  }
+  for (const ki of KI) {
+    const bo = ds.filter((p) => p.slug.includes(`-${ki}-`));
+    if (bo.length && bo.length !== 5) canh.push(`lớp ${lop} · ${ki}: ${bo.length} đề (cần 5)`);
+    for (let i = 0; i < bo.length; i++)
+      for (let j = i + 1; j < bo.length; j++) {
+        const a = chuCau(bo[i]);
+        const b = chuCau(bo[j]);
+        const chung = [...a].filter((x) => b.has(x)).length;
+        if (chung > 2) canh.push(`${bo[i].slug} và ${bo[j].slug}: ${chung} câu giống hệt nhau`);
+      }
+  }
+  console.log(`lớp ${lop}: ${ds.length} đề, vị trí đáp án A/B/C/D = ${demLop.join('/')}`);
+}
+
+canh.forEach((c) => console.log(`! ${c}`));
+loi.forEach((c) => console.log(`✗ ${c}`));
+if (loi.length) process.exit(1);
+console.log('✓ đề Tiếng Anh hợp lệ');

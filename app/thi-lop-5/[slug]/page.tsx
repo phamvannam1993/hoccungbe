@@ -8,7 +8,7 @@ import InDeAdmin from '../../thi-lop-1/InDeAdmin';
 import PackUpsell from '../../components/upsell/PackUpsell';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
-const MON: Record<string, string> = { toan: 'Toán', 'tieng-viet': 'Tiếng Việt' };
+const MON: Record<string, string> = { toan: 'Toán', 'tieng-viet': 'Tiếng Việt', 'tieng-anh': 'Tiếng Anh' };
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -45,6 +45,11 @@ export default function ThiLop5Page() {
           </p>
         </div>
 
+        {THI_LOP_5.some((e) => e.mon === 'tieng-anh') ? (
+          <p className="mb-3 text-sm font-semibold text-purple-700">
+            🌍 Có thêm <strong>{THI_LOP_5.filter((e) => e.mon === 'tieng-anh').length} đề Tiếng Anh lớp 5</strong> theo sách Global Success — đủ nghe, đọc, viết, nói; bài nghe bấm phát ngay trên đề.
+          </p>
+        ) : null}
         <DanhSachDe bo={taoBo(NHOM_DE, TO_THEO_GOI_L5)} base="/thi-lop-5" spot="thi-lop-5-hub" />
 
         <p className="py-8 text-center text-sm font-semibold text-purple-600">

@@ -5,7 +5,8 @@
 // bảng tính, hàng ô, sơ đồ tách – gộp, nối bằng đường kẻ, ô viết phép tính dưới tranh…
 // Bé điền thẳng vào tờ đề; Nộp bài → tô xanh/đỏ từng ô, hiện đáp án đúng và điểm trong ô "Điểm".
 
-import { createContext, useCallback, useContext, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import QRCode from 'qrcode';
 import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 import MoiNhomZalo from '../components/MoiNhomZalo';
 
@@ -339,6 +340,8 @@ function Mc({ b }: { b: Extract<Block, { t: 'mc' }> }) {
   const { blanks, ans, set, nop } = useC();
   const chon = ans[b.b];
   const dungIdx = blanks[b.b].ans[0];
+  // Lựa chọn chỉ là chữ cái (chọn tranh A, B, C ở hàng ảnh ngay trên) → canh giữa cột cho thẳng dưới từng ảnh
+  const chiChu = b.opts.every((o, i) => !o || o === 'ABCDEFG'[i]);
   return (
     <div className="py-1">
       {b.q ? (
@@ -346,7 +349,7 @@ function Mc({ b }: { b: Extract<Block, { t: 'mc' }> }) {
           <T tpl={b.q} />
         </div>
       ) : null}
-      <div className="grid gap-y-1 pl-6" style={{ gridTemplateColumns: `repeat(${b.cols ?? Math.min(4, b.opts.length)}, minmax(0, 1fr))` }}>
+      <div className={`grid gap-y-1 ${chiChu ? 'justify-items-center' : 'pl-6'}`} style={{ gridTemplateColumns: `repeat(${b.cols ?? Math.min(4, b.opts.length)}, minmax(0, 1fr))` }}>
         {b.opts.map((o, i) => {
           const sel = chon === String(i);
           const isDung = nop && String(i) === dungIdx;
@@ -394,7 +397,7 @@ function Pics({ b }: { b: Extract<Block, { t: 'pics' }> }) {
 
 function Shape({ shape, children, fill }: { shape: string; children: ReactNode; fill?: string }) {
   const { kieu } = useC();
-  const line = kieu === 'giua-ki' ? '#222' : '#e8710a';
+  const line = kieu === 'giua-ki' || kieu === 'ta' ? '#222' : '#e8710a';
   const base: CSSProperties = { width: '2.6em', height: '2.6em', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: fill ?? '#fff', flex: 'none' };
   if (shape === 'circle') return <span style={{ ...base, borderRadius: '50%', border: `1.5px solid ${line}` }}>{children}</span>;
   if (shape === 'tri')
@@ -693,6 +696,60 @@ function Cards({ b }: { b: Extract<Block, { t: 'cards' }> }) {
   );
 }
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
+const VAI: Record<string, string> = { K: '', F: 'Nữ', M: 'Nam' };
+
+/** Bài nghe Tiếng Anh: làm bài → nút phát (mỗi đoạn đã đọc 2 lần trong file); bản in → mã QR mở file nghe;
+ *  bản đáp án → lời đọc để bố mẹ tự đọc cho bé khi không có loa. */
+function Nghe({ b }: { b: Extract<Block, { t: 'nghe' }> }) {
+  const { mode } = useC();
+  const [qr, setQr] = useState<string | null>(null);
+  const url = `${SITE}${b.src}`;
+  useEffect(() => {
+    if (mode !== 'in') return;
+    let alive = true;
+    QRCode.toDataURL(url, { width: 220, margin: 0, errorCorrectionLevel: 'M' })
+      .then((u) => alive && setQr(u))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [mode, url]);
+
+  if (mode === 'dap-an')
+    return (
+      <div className="my-1 rounded-md border border-dashed border-slate-400 px-3 py-1.5 text-[0.92em]">
+        <p className="font-bold italic">Lời đọc (Audio script):</p>
+        {b.loi.map((l, i) => {
+          const vai = VAI[l[0]];
+          return (
+            <p key={i} className="leading-snug">
+              {vai ? <b className="mr-1">{vai}:</b> : null}
+              {l.slice(3)}
+            </p>
+          );
+        })}
+      </div>
+    );
+  if (mode === 'in')
+    return (
+      <div className="my-1 flex items-center gap-3">
+        {qr ? <img src={qr} alt="Mã QR bài nghe" width={64} height={64} /> : <span className="inline-block h-16 w-16 border border-slate-300" />}
+        <p className="text-[0.85em] italic leading-snug">
+          Quét mã để nghe (mỗi đoạn đọc 2 lần). Không có điện thoại: bố mẹ đọc lời trong phần đáp án cho bé nghe.
+        </p>
+      </div>
+    );
+  return (
+    <div className="my-1.5 flex flex-wrap items-center gap-2">
+      <audio controls preload="none" src={b.src} className="h-10 w-full max-w-sm">
+        <track kind="captions" />
+      </audio>
+      <span className="text-xs italic text-slate-500">Mỗi đoạn đọc 2 lần. Bé nghe xong rồi làm bài.</span>
+    </div>
+  );
+}
+
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'text':
@@ -753,6 +810,8 @@ function BlockView({ b }: { b: Block }) {
           <p className="no-print mt-1 text-xs italic text-slate-500">Phần viết tay — bé viết ra giấy, phụ huynh / giáo viên chấm.</p>
         </div>
       );
+    case 'nghe':
+      return <Nghe b={b} />;
     case 'img':
       return <img src={IMG(b.src)} alt="" className="mx-auto object-contain" style={{ maxWidth: b.w ? `${b.w}px` : '100%', width: '100%' }} />;
     case 'row':
@@ -869,14 +928,16 @@ export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu;
   );
 
   let giay: ReactNode;
-  if (phieu.kieu === 'giua-ki') {
+  // Đề Tiếng Anh ('ta') dùng chung khuôn tờ đề kiểm tra giấy, nhãn tiếng Anh như đề trường in
+  if (phieu.kieu === 'giua-ki' || phieu.kieu === 'ta') {
+    const ta = phieu.kieu === 'ta';
     giay = (
       <div className="rounded-sm bg-white p-4 text-[15px] text-black shadow-lg sm:p-8 sm:text-[19px]" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
         <div className="flex items-start gap-3">
           <div className="flex-1">
             <div className="flex flex-wrap justify-between gap-x-6 font-bold">
-              <span>Họ và tên:………………………</span>
-              <span>Lớp{phieu.head[2] ?? ''}: ………</span>
+              <span>{ta ? 'Name' : 'Họ và tên'}:………………………</span>
+              <span>{ta ? 'Class' : 'Lớp'}{phieu.head[2] ?? ''}: ………</span>
             </div>
             <p className="mt-2 text-center font-bold">{phieu.head[0]}</p>
             <p className="text-center font-bold" style={{ color: phieu.head[1].includes('Đề') && !phieu.phan ? DO : undefined }}>{phieu.head[1]}</p>

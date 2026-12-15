@@ -1,11 +1,13 @@
 // Chỉ mục khu /thi-lop-5 — đề Toán lớp 5 vẽ lại từ bản giấy, dùng chung bộ hiển thị và chấm điểm của /thi-lop-1.
 import { compile, type Phieu } from '../thi-lop-1/kieu';
+import { nhomTA } from '../thi-lop-1/ta';
+import { DE_TA_L5 } from './de-tieng-anh';
 import { DE_GK_A } from './de-gk-a';
 import { DE_GK_B } from './de-gk-b';
 import { DE_HK_A } from './de-hk-a';
 import { DE_HK_B } from './de-hk-b';
 
-export const THI_LOP_5: Phieu[] = [...DE_GK_A, ...DE_GK_B, ...DE_HK_A, ...DE_HK_B].map(compile);
+export const THI_LOP_5: Phieu[] = [...DE_GK_A, ...DE_GK_B, ...DE_HK_A, ...DE_HK_B, ...DE_TA_L5].map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_5.find((e) => e.slug === slug) ?? null;
 
@@ -30,4 +32,5 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     desc: 'Cộng trừ nhân chia số thập phân, tìm x, tỉ số phần trăm, diện tích hình tam giác, đổi đơn vị đo, bài toán có lời văn.',
     items: TO_THEO_GOI_L5['de-hoc-ki-1-toan-lop-5'],
   },
+  ...nhomTA(THI_LOP_5, 5),
 ];

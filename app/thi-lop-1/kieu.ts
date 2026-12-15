@@ -35,15 +35,21 @@ export type RawBlock =
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
   | { t: 'nhom'; nhom: Nhom[] }
   /** Đếm hình: vẽ rời từng hình — đúng `n` hình mỗi loại, xếp lẫn theo `seed`; `w` bề rộng tối đa (px). */
-  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number };
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number }
+  /**
+   * Bài nghe (đề Tiếng Anh): `loi` là lời đọc, mỗi dòng "K: …" (người dẫn), "F: …" (giọng nữ / bạn gái),
+   * "M: …" (giọng nam / bạn trai). scripts/tao-nghe-tieng-anh.ts đọc thành mp3 (mỗi đoạn đọc 2 lần);
+   * bản in có mã QR mở file nghe, bản đáp án in lời đọc.
+   */
+  | { t: 'nghe'; loi: string[] };
 
 export type RawBai = { title: string; diem?: number; blocks: RawBlock[] };
-export type Kieu = 'giua-ki' | 'on-tap' | 'ct-gh' | 'ct' | 'tv-phieu' | 'tv-hk1';
+export type Kieu = 'giua-ki' | 'on-tap' | 'ct-gh' | 'ct' | 'tv-phieu' | 'tv-hk1' | 'ta';
 export type RawPhieu = {
   slug: string;
   title: string; // tiêu đề SEO / danh sách
   description: string;
-  mon: 'toan' | 'tieng-viet';
+  mon: 'toan' | 'tieng-viet' | 'tieng-anh';
   kieu: Kieu;
   /** Dòng đầu tờ đề, vd. ['KIỂM TRA GIỮA KÌ 1', 'MÔN: TOÁN - Đề 13'] */
   head: string[];
@@ -73,7 +79,12 @@ export type Block =
   /** Phần viết tự do (tập chép, viết câu): ô li để viết tay, không chấm trên máy. `mau`: chữ mẫu. */
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
   | { t: 'nhom'; nhom: Nhom[] }
-  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number };
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number }
+  /** `src`: file mp3 trong public/ (tên theo slug đề + số thứ tự bài nghe). */
+  | { t: 'nghe'; src: string; loi: string[] };
+
+/** File nghe thứ `k` (từ 1) của tờ đề `slug` — script tạo mp3 và trang đề dùng chung. */
+export const fileNghe = (slug: string, k: number) => `/thi-tieng-anh/nghe/${slug}-${k}.mp3`;
 
 /** `coO`: bài có ô máy chấm (bài đọc / viết tay thì không — bố mẹ chấm). */
 export type Bai = { title: string; diem: number; blocks: Block[]; coO: boolean };
@@ -86,6 +97,7 @@ export function compile(raw: RawPhieu): Phieu {
   let n = 0;
   let bai = 0;
   let dong = 0;
+  let nghe = 0;
   const add = (b: Omit<Blank, 'id' | 'bai'>) => {
     const id = `o${++n}`;
     blanks[id] = { ...b, id, bai };
@@ -187,6 +199,9 @@ export function compile(raw: RawPhieu): Phieu {
         }
         return { t: 'gach', tu, b: add({ kind: 'g', box: false, ans: [[...chon].sort((a, b) => a - b).join(',')] }) };
       }
+      case 'nghe':
+        for (const l of r.loi) if (!/^[KFM]: \S/.test(l)) throw new Error(`Lời nghe phải bắt đầu bằng "K: ", "F: " hoặc "M: ": ${l}`);
+        return { t: 'nghe', src: fileNghe(raw.slug, ++nghe), loi: r.loi };
       case 'img':
       case 'nhom':
       case 'hinh':
@@ -304,7 +319,7 @@ export function catPhieu(p: Phieu, chiSo: number[], head?: string[]): Phieu {
 }
 
 /** Chuẩn hoá câu trả lời số/chữ để so. */
-export const chuan = (s: string) => s.normalize('NFC').trim().replace(/−/g, '-').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').toLowerCase();
+export const chuan = (s: string) => s.normalize('NFC').replace(/[’‘]/g, "'").trim().replace(/−/g, '-').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').toLowerCase();
 
 /** Số bé gõ: "17/6", "2 5/6" (hỗn số), "12", "3,50" → [tử, mẫu] nguyên (thập phân → mẫu 10ⁿ); không hiểu → null. */
 function docSo(s: string): [number, number] | null {

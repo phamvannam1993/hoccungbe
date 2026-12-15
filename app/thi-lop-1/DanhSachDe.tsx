@@ -1,6 +1,6 @@
 'use client';
 
-// Danh sách đề /thi-lop-1 chia tab hai tầng: tab môn (Toán / Tiếng Việt) → tab từng bộ đề (Cuối học kì 1, Ôn tập, Giữa kì…).
+// Danh sách đề /thi-lop-1 chia tab hai tầng: tab môn (Toán / Tiếng Việt / Tiếng Anh) → tab từng bộ đề (Cuối học kì 1, Ôn tập, Giữa kì…).
 // Mỗi lúc chỉ hiện MỘT bộ: lưới ô "Đề 1 … Đề 30" + một dòng dẫn tới gói in của bộ đó.
 // Bộ đang ẩn vẫn nằm trong HTML (thuộc tính hidden) — máy tìm kiếm vẫn thấy đủ link mọi đề.
 
@@ -10,7 +10,7 @@ import UpsellLink from '../components/upsell/UpsellLink';
 
 export type BoDe = {
   key: string;
-  mon: 'toan' | 'tieng-viet';
+  mon: 'toan' | 'tieng-viet' | 'tieng-anh';
   /** Tên đầy đủ (tiêu đề khung) và tên ngắn trên tab */
   title: string;
   tab: string;
@@ -23,6 +23,7 @@ export type BoDe = {
 const MON = [
   { ma: 'toan', ten: 'Toán', icon: '🔢' },
   { ma: 'tieng-viet', ten: 'Tiếng Việt', icon: '📖' },
+  { ma: 'tieng-anh', ten: 'Tiếng Anh', icon: '🌍' },
 ] as const;
 
 /** `base`: đường dẫn khu đề (vd. /thi-lop-2); `spot`: mã chỗ đặt quảng cáo gói in (thống kê). */

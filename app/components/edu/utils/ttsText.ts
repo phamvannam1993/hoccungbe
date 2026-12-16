@@ -3,6 +3,7 @@
 // đổi số sang chữ Việt, đọc phân số "a phần b", ô trống [bN] → "mấy", ký hiệu
 // toán → chữ (cộng/trừ/nhân/chia/bằng/lớn hơn/bé hơn…).
 
+import { chiKhi } from '../../../lib/chiKhi';
 import { docDaySo } from '../../../lib/docDaySo';
 const VI_NUMBERS: Record<number, string> = {
   0: 'không', 1: 'một', 2: 'hai', 3: 'ba', 4: 'bốn', 5: 'năm',
@@ -52,7 +53,7 @@ export function preprocessTTS(text: string): string {
     // "Điền dấu: 2+5 [?] 10-2" → "Điền dấu so sánh thích hợp…: … như thế nào so với …?"
     .replace(/[Dd]iền dấu[^:]*:\s*(.*?)\s*\[\?\]\s*([\w\d\s+\-×÷=<>]+)/g, (_m, left, right) => {
       const mathToVi = (s: string) => s
-        .replace(/(?<!\d)(\d)[-−–](\d)/g, '$1 đến $2')
+        .replace(/(\d)[-−–](\d)/g, chiKhi(/\d$/, false, '$1 đến $2'))
         .replace(/[+＋]/g, ' cộng ').replace(/[-−–]/g, ' trừ ')
         .replace(/[×✕*＊·]/g, ' nhân ').replace(/[÷]/g, ' chia ')
         .replace(/\d+/g, (n) => numToVi(parseInt(n))).trim();
@@ -62,32 +63,32 @@ export function preprocessTTS(text: string): string {
     .replace(/_{2,}/g, 'mấy')
     .replace(/_/g, 'mấy')
     .replace(/\?/g, '')
-    .replace(/(?<!\d)(\d)[-−–](\d)/g, '$1 đến $2')
+    .replace(/(\d)[-−–](\d)/g, chiKhi(/\d$/, false, '$1 đến $2'))
     .replace(/[+＋]/g, ' cộng ')
     /* ĐƠN VỊ ĐO VIẾT TẮT → ĐỌC THÀNH CHỮ. Soát 1.682 câu của khoá IQ (17/10/2026):
      * 110 chỗ "cm", 55 "kg", 20 "dm", cùng km/mm/ml/cm². Để nguyên thì máy đánh vần
      * từng chữ cái. Chỉ đổi khi đứng SAU MỘT CON SỐ — nếu không "m"/"l" nuốt mọi chữ
      * cái lẻ trong câu. */
-    .replace(/(?<=\d\s{0,2})(cm|dm|mm|km|kg|ml|l|m)(²|2)?(?![\p{L}\d])/gu, (_m, dv, mu) => {
+    .replace(/(cm|dm|mm|km|kg|ml|l|m)(²|2)?(?![\p{L}\d])/gu, chiKhi(/\d\s{0,2}$/, true, (_m, dv, mu) => {
       const ten: Record<string, string> = { cm: 'xăng ti mét', dm: 'đề xi mét', mm: 'mi li mét', km: 'ki lô mét', kg: 'ki lô gam', ml: 'mi li lít', l: 'lít', m: 'mét' };
       return ` ${ten[String(dv).toLowerCase()] ?? dv}${mu ? ' vuông' : ''} `;
-    })
+    }))
     /* PHÂN SỐ "1/4" → "một phần tư". Trước luật chia, để "/" không thành phép chia. */
-    .replace(/(?<![\d/])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])/g, (_m, a, b) => {
+    .replace(/(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])/g, chiKhi(/[\d/]$/, false, (_m, a, b) => {
       const mau: Record<string, string> = { '2': 'hai', '3': 'ba', '4': 'tư', '5': 'năm', '6': 'sáu', '8': 'tám', '10': 'mười' };
       return ` ${numToVi(parseInt(String(a)))} phần ${mau[String(b)] ?? numToVi(parseInt(String(b)))} `;
-    })
+    }))
     /* GẠCH NỐI GIỮA HAI CHỮ CÁI LÀ TỪ GHÉP, KHÔNG PHẢI PHÉP TRỪ: "xăng-ti-mét" bị
      * đọc thành "xăng trừ ti trừ mét" (thầy nghe 17/10/2026). Phải chạy TRƯỚC luật
      * phép trừ ngay dưới.
      *
      * BẢN NÀY PHẢI GIỐNG HỆT `api-hoccungbe/src/modules/tts/tts-preprocess.ts`:
      * `cacheKey` tính từ kết quả của phép này, lệch một ký tự là tra trượt hết. */
-    .replace(/(?<=\p{L})[-−–](?=\p{L})/gu, ' ')
+    .replace(/[-−–](?=\p{L})/gu, chiKhi(/\p{L}$/u, true, ' '))
     .replace(/[-−–]/g, ' trừ ')
     .replace(/[×✕*＊·]/g, ' nhân ')
     // Dấu chia toán: "x : 6" / "12 : 3" → "chia" (chỉ khi ":" có space 2 bên, không phải nhãn).
-    .replace(/(?<=\w)\s+:\s+(?=\w)/g, ' chia ')
+    .replace(/\s+:\s+(?=\w)/g, chiKhi(/\w$/, true, ' chia '))
     .replace(/(\d)\s*:\s*(\d)/g, '$1 chia $2')
     .replace(/[÷]/g, ' chia ')
     .replace(/=/g, ' bằng ')
@@ -98,27 +99,27 @@ export function preprocessTTS(text: string): string {
     .replace(/≠/g, ' khác ')
     // ── Đơn vị đo → đọc đầy đủ tiếng Việt (đặt TRƯỚC bước đổi số sang chữ) ──
     // Vận tốc (có "/") — xử lý trước đơn vị cơ bản.
-    .replace(/(?<!\p{L})km\s*\/\s*(?:giờ|h)(?!\p{L})/gu, ' ki lô mét trên giờ ')
-    .replace(/(?<!\p{L})m\s*\/\s*(?:giây|s)(?!\p{L})/gu, ' mét trên giây ')
-    .replace(/(?<!\p{L})m\s*\/\s*phút(?!\p{L})/gu, ' mét trên phút ')
+    .replace(/km\s*\/\s*(?:giờ|h)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' ki lô mét trên giờ '))
+    .replace(/m\s*\/\s*(?:giây|s)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mét trên giây '))
+    .replace(/m\s*\/\s*phút(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mét trên phút '))
     // Diện tích / thể tích (mũ ² ³) — xử lý trước đơn vị dài.
-    .replace(/(?<!\p{L})km(?:²|2)(?!\p{L})/gu, ' ki lô mét vuông ')
-    .replace(/(?<!\p{L})dm(?:²|2)(?!\p{L})/gu, ' đề xi mét vuông ')
-    .replace(/(?<!\p{L})cm(?:²|2)(?!\p{L})/gu, ' xen ti mét vuông ')
-    .replace(/(?<!\p{L})mm(?:²|2)(?!\p{L})/gu, ' mi li mét vuông ')
-    .replace(/(?<!\p{L})m(?:²|2)(?!\p{L})/gu, ' mét vuông ')
-    .replace(/(?<!\p{L})dm(?:³|3)(?!\p{L})/gu, ' đề xi mét khối ')
-    .replace(/(?<!\p{L})cm(?:³|3)(?!\p{L})/gu, ' xen ti mét khối ')
-    .replace(/(?<!\p{L})m(?:³|3)(?!\p{L})/gu, ' mét khối ')
+    .replace(/km(?:²|2)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' ki lô mét vuông '))
+    .replace(/dm(?:²|2)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' đề xi mét vuông '))
+    .replace(/cm(?:²|2)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' xen ti mét vuông '))
+    .replace(/mm(?:²|2)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mi li mét vuông '))
+    .replace(/m(?:²|2)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mét vuông '))
+    .replace(/dm(?:³|3)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' đề xi mét khối '))
+    .replace(/cm(?:³|3)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' xen ti mét khối '))
+    .replace(/m(?:³|3)(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mét khối '))
     // Đơn vị cơ bản (nhiều ký tự).
-    .replace(/(?<!\p{L})km(?!\p{L})/gu, ' ki lô mét ')
-    .replace(/(?<!\p{L})dm(?!\p{L})/gu, ' đề xi mét ')
-    .replace(/(?<!\p{L})cm(?!\p{L})/gu, ' xen ti mét ')
-    .replace(/(?<!\p{L})mm(?!\p{L})/gu, ' mi li mét ')
-    .replace(/(?<!\p{L})kg(?!\p{L})/gu, ' ki lô gam ')
-    .replace(/(?<!\p{L})mg(?!\p{L})/gu, ' mi li gam ')
-    .replace(/(?<!\p{L})ml(?!\p{L})/gu, ' mi li lít ')
-    .replace(/(?<!\p{L})ha(?!\p{L})/gu, ' héc ta ')
+    .replace(/km(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' ki lô mét '))
+    .replace(/dm(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' đề xi mét '))
+    .replace(/cm(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' xen ti mét '))
+    .replace(/mm(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mi li mét '))
+    .replace(/kg(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' ki lô gam '))
+    .replace(/mg(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mi li gam '))
+    .replace(/ml(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' mi li lít '))
+    .replace(/ha(?!\p{L})/gu, chiKhi(/\p{L}$/u, false, ' héc ta '))
     // Đơn vị 1 ký tự (m, g) chỉ đổi khi đứng ngay sau một chữ số.
     .replace(/(\d)\s*m(?!\p{L})/gu, '$1 mét ')
     .replace(/(\d)\s*g(?!\p{L})/gu, '$1 gam ')

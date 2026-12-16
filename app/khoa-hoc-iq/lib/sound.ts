@@ -66,6 +66,7 @@ export function playSfx(kind: Sfx, n = 1) {
 /** API giọng đọc nhận tối đa ~200 ký tự mỗi lần → chia theo câu / dấu phẩy rồi đọc nối tiếp. */
 const MAX_CHUNK = 180;
 
+// Không dùng lookbehind (?<=…) — Safari < 16.4 (iPhone 6…) báo lỗi; đánh dấu chỗ cắt bằng \u0000 rồi split.
 export function splitForSpeech(text: string): string[] {
   const clean = text.replace(/\s+/g, ' ').trim();
   const out: string[] = [];
@@ -74,7 +75,7 @@ export function splitForSpeech(text: string): string[] {
     if (cur.trim()) out.push(cur.trim());
     cur = '';
   };
-  for (const sentence of clean.split(/(?<=[.!?…:;])\s+/)) {
+  for (const sentence of clean.replace(/([.!?…:;])\s+/g, '$1\u0000').split('\u0000')) {
     if ((cur + ' ' + sentence).length <= MAX_CHUNK) {
       cur = cur ? `${cur} ${sentence}` : sentence;
       continue;
@@ -85,7 +86,7 @@ export function splitForSpeech(text: string): string[] {
       continue;
     }
     // Câu quá dài: cắt tiếp theo dấu phẩy, cuối cùng theo khoảng trắng.
-    for (const part of sentence.split(/(?<=,)\s+/)) {
+    for (const part of sentence.replace(/,\s+/g, ',\u0000').split('\u0000')) {
       if ((cur + ' ' + part).length <= MAX_CHUNK) {
         cur = cur ? `${cur} ${part}` : part;
         continue;

@@ -1,5 +1,6 @@
 import { emojiRegex } from './emoji';
 import { EMOJI_NAMES } from './emojiNames';
+import { chiKhi } from '../../lib/chiKhi';
 import { docDaySo } from '../../lib/docDaySo';
 
 /** Emoji đồng hồ 🕐…🕧 → "7 giờ", "7 giờ 30 phút". */
@@ -56,7 +57,7 @@ function readUnits(text: string) {
     t = t.replace(new RegExp(`([\\d?_☐□…])\\s?${abbr}([²³]?)(?![\\p{L}\\d])`, 'gu'), (_, d, p) => `${d} ${word}${POWER[p] ?? ''}`);
     // Đứng riêng ("đổi ra cm", "bao nhiêu kg?") — chỉ đơn vị 2 chữ, không trùng chữ tiếng Việt.
     if (abbr.length > 1)
-      t = t.replace(new RegExp(`(?<![\\p{L}\\d])${abbr}([²³]?)(?![\\p{L}\\d])`, 'gu'), (_, p) => `${word}${POWER[p] ?? ''}`);
+      t = t.replace(new RegExp(`${abbr}([²³]?)(?![\\p{L}\\d])`, 'gu'), chiKhi(/[\p{L}\d]$/u, false, (_, p) => `${word}${POWER[p] ?? ''}`));
     // Đơn vị 1 chữ đứng riêng giữa các dấu ngăn ("km → m → dm", "đo bằng m,").
     else t = t.replace(new RegExp(`(^|[,→;:]\\s*|bằng\\s+)${abbr}(?=\\s*(?:[,→;.)]|$))`, 'gu'), (_, pre) => `${pre}${word}`);
   }

@@ -7,7 +7,7 @@ import DanhSachDeSach from './sach/DanhSachDeSach';
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
 
 /** Thứ tự bộ đề trên trang (đề cuối kì lên đầu) và tên tab ngắn. */
-const THU_TU = ['toan-hoc-ki-1', 'toan-on-tap', 'toan-giua-ki-1', 'tieng-viet-cuoi-ki-1', 'tieng-viet-luyen-cuoi-ki-1', 'tieng-viet-hk1', 'tieng-viet', 'tieng-anh-cuoi-hk1', 'tieng-anh-giua-hk1', 'tieng-anh-cuoi-hk2', 'tieng-anh-giua-hk2'];
+const THU_TU = ['toan-hoc-ki-1', 'toan-on-tap', 'toan-giua-ki-1', 'tieng-viet-cuoi-ki-1', 'tieng-viet-luyen-cuoi-ki-1', 'tieng-viet-hk1', 'tieng-viet', 'tieng-anh-cuoi-hk1', 'tieng-anh-on-tap-hk1', 'tieng-anh-cuoi-hk2'];
 const TEN_TAB: Record<string, string> = {
   'toan-hoc-ki-1': 'Cuối học kì 1',
   'toan-on-tap': 'Ôn tập học kì 1',

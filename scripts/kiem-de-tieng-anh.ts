@@ -11,7 +11,7 @@ import { slugTu } from '../app/thi-lop-1/ta';
 import { bienDich, chonLop } from './ta-de/tat-ca';
 
 const KHO = new Set(Object.keys(JSON.parse(readFileSync(path.join(__dirname, 'ta-de', 'anh-co-san.json'), 'utf8'))).map(slugTu));
-const KI = ['giua-hk1', 'cuoi-hk1', 'giua-hk2', 'cuoi-hk2'];
+const KI = ['cuoi-hk1', 'cuoi-hk2', 'on-tap-hk1'];
 const VIET = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i;
 const loi: string[] = [];
 const canh: string[] = [];
@@ -51,13 +51,21 @@ for (const { lop, de } of chonLop()) {
 
     // Phần kĩ năng
     const phan = Object.values(p.phan ?? {}).join(' ').toUpperCase();
-    const can = lop >= 3 ? ['LISTENING', 'READING', 'WRITING'] : ['LISTENING'];
+    // Đề ôn tập (theo đề cương nhà trường) chỉ đọc – viết, không có phần nghe.
+    const can = p.slug.includes('-on-tap-') ? [] : lop >= 3 ? ['LISTENING', 'READING', 'WRITING'] : ['LISTENING'];
     if (p.slug.includes('cuoi-') && lop >= 3) can.push('SPEAKING');
     for (const c of can) if (!phan.includes(c)) loi.push(`${ten}: thiếu phần ${c}`);
 
     // Vị trí đáp án đúng
     const vt = Object.values(p.blanks).map(viTri).filter((x): x is number => x !== null && x >= 0);
-    vt.forEach((v) => v < 4 && demLop[v]++);
+    // Cân A/B/C/D cả lớp chỉ tính câu có từ 3 lựa chọn (câu 2 lựa chọn tự nhiên chỉ rơi vào A/B).
+    const soLC = new Map<string, number>();
+    for (const bai of p.bai) for (const b of phang(bai.blocks)) if (b.t === 'mc') soLC.set(b.b, b.opts.length);
+    for (const b of Object.values(p.blanks)) {
+      const v = viTri(b);
+      const n = b.kind === 'mc' ? soLC.get(b.id) : b.opts?.length;
+      if (v !== null && v >= 0 && v < 4 && (n ?? 0) >= 3) demLop[v]++;
+    }
     if (vt.length >= 5) {
       const max = Math.max(...[0, 1, 2, 3].map((k) => vt.filter((v) => v === k).length));
       if (max / vt.length > 0.5) loi.push(`${ten}: ${max}/${vt.length} câu chọn có đáp án cùng một vị trí — xếp lại cho đều A/B/C/D`);
@@ -120,7 +128,7 @@ for (const { lop, de } of chonLop()) {
   }
   for (const ki of KI) {
     const bo = ds.filter((p) => p.slug.includes(`-${ki}-`));
-    if (bo.length && bo.length !== 5) canh.push(`lớp ${lop} · ${ki}: ${bo.length} đề (cần 5)`);
+    if (bo.length && bo.length !== 5 && !ki.startsWith('on-tap')) canh.push(`lớp ${lop} · ${ki}: ${bo.length} đề (cần 5)`);
     for (let i = 0; i < bo.length; i++)
       for (let j = i + 1; j < bo.length; j++) {
         const a = chuCau(bo[i]);

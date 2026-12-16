@@ -5,9 +5,10 @@
 
 import type { Item, Phieu, RawBai, RawBlock, RawPhieu } from './kieu';
 
-export type Ki = 'giua-hk1' | 'cuoi-hk1' | 'giua-hk2' | 'cuoi-hk2';
-const TEN_KI: Record<Ki, string> = { 'giua-hk1': 'giữa học kì 1', 'cuoi-hk1': 'cuối học kì 1', 'giua-hk2': 'giữa học kì 2', 'cuoi-hk2': 'cuối học kì 2' };
-const HEAD_KI: Record<Ki, string> = { 'giua-hk1': 'MID-TERM 1 TEST', 'cuoi-hk1': 'END OF TERM 1 TEST', 'giua-hk2': 'MID-TERM 2 TEST', 'cuoi-hk2': 'END OF TERM 2 TEST' };
+// Chỉ làm đề cuối học kì (và đề ôn tập cuối học kì theo đề cương) — đề giữa kì đã bỏ (12/2026).
+export type Ki = 'cuoi-hk1' | 'cuoi-hk2' | 'on-tap-hk1';
+const TEN_KI: Record<Ki, string> = { 'cuoi-hk1': 'cuối học kì 1', 'cuoi-hk2': 'cuối học kì 2', 'on-tap-hk1': 'ôn tập cuối học kì 1' };
+const HEAD_KI: Record<Ki, string> = { 'cuoi-hk1': 'END OF TERM 1 TEST', 'cuoi-hk2': 'END OF TERM 2 TEST', 'on-tap-hk1': 'PRACTICE TEST — TERM 1 REVIEW' };
 
 /** Ảnh từ vựng: anh('school bag') → /thi-tieng-anh/anh/school-bag.webp */
 export const slugTu = (tu: string) => tu.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -69,7 +70,7 @@ export const B = (title: string, blocks: RawBlock[], diem: number): RawBai => ({
 export function deTA(o: { lop: number; ki: Ki; so: number; units: string; thoiGian: number; mota: string; phan: Record<number, string>; bai: RawBai[] }): RawPhieu {
   return {
     slug: `tieng-anh-lop-${o.lop}-${o.ki}-de-${o.so}`,
-    title: `Đề kiểm tra ${TEN_KI[o.ki]} – Tiếng Anh lớp ${o.lop} – Đề ${o.so}`,
+    title: `${o.ki.startsWith('on-tap') ? 'Đề' : 'Đề kiểm tra'} ${TEN_KI[o.ki]} – Tiếng Anh lớp ${o.lop} – Đề ${o.so}`,
     description: o.mota,
     mon: 'tieng-anh',
     kieu: 'ta',
@@ -84,9 +85,8 @@ export function deTA(o: { lop: number; ki: Ki; so: number; units: string; thoiGi
 export function nhomTA(tatCa: Phieu[], lop: number) {
   const NHOM: { ki: Ki; title: string; icon: string; desc: string }[] = [
     { ki: 'cuoi-hk1', title: 'Tiếng Anh – Kiểm tra cuối học kì 1', icon: '🌍', desc: `Global Success ${lop}: nghe, đọc, viết, nói — phạm vi các Unit học kì 1.` },
-    { ki: 'giua-hk1', title: 'Tiếng Anh – Kiểm tra giữa học kì 1', icon: '🌍', desc: `Global Success ${lop}: nghe, đọc, viết — nửa đầu học kì 1.` },
+    { ki: 'on-tap-hk1', title: 'Tiếng Anh – Ôn tập cuối học kì 1', icon: '📝', desc: `Global Success ${lop}: đọc, viết theo đề cương ôn tập cuối học kì 1.` },
     { ki: 'cuoi-hk2', title: 'Tiếng Anh – Kiểm tra cuối học kì 2', icon: '🌍', desc: `Global Success ${lop}: nghe, đọc, viết, nói — phạm vi các Unit học kì 2.` },
-    { ki: 'giua-hk2', title: 'Tiếng Anh – Kiểm tra giữa học kì 2', icon: '🌍', desc: `Global Success ${lop}: nghe, đọc, viết — nửa đầu học kì 2.` },
   ];
   return NHOM.map((n) => ({ key: `tieng-anh-${n.ki}`, title: n.title, icon: n.icon, desc: n.desc, items: tatCa.filter((p) => p.slug.startsWith(`tieng-anh-lop-${lop}-${n.ki}-`)) }));
 }

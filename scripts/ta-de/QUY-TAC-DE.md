@@ -1,7 +1,8 @@
 # Quy tắc soạn đề kiểm tra Tiếng Anh lớp 1–5 (sách Global Success)
 
-Đề hiện ở `/thi-lop-N/{slug}`: làm trực tuyến (máy chấm), in A4, bản đáp án. Mỗi lớp có 4 kì × 5 đề = 20 đề:
-giữa HK1, cuối HK1, giữa HK2, cuối HK2.
+Đề hiện ở `/thi-lop-N/{slug}`: làm trực tuyến (máy chấm), in A4, bản đáp án. **Chỉ làm đề cuối học kì** (đề giữa kì đã bỏ,
+12/2026): mỗi lớp 5 đề cuối HK1 + 5 đề cuối HK2. Lớp 1 có thêm 10 đề ôn tập cuối HK1 (`on-tap-hk1`, chỉ đọc – viết)
+theo đề cương của nhà trường, trong `app/thi-lop-1/de-tieng-anh-on-tap.ts`. Các mục nói về giữa kì bên dưới không còn dùng.
 
 ## File
 

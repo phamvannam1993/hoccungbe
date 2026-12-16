@@ -14,31 +14,60 @@
 //   Unit 15 In the clothes shop — sh /ʃ/: shirts, shoes, shorts · Look at the … · Where are the …? – Over there.
 //   Unit 16 At the campsite — T/t /t/: tent, teapot, blanket · The … is on/in/near the … · Is the … near the …? – No, it isn't. It's …
 // Không có ảnh: yogurt, yams, zebra, zebu, grapes, cake, shirts, shoes, shorts, tent, teapot → các từ này chỉ dùng ở câu chữ.
+//
+// KHUÔN CHUẨN cuối HK2 lớp 2 (rút từ đề thật 2023–2026, 12/2026) — 35 phút, 10 điểm, 4 kĩ năng:
+//   PART A. LISTENING 4đ: 1. Listen and tick (chọn tranh) · 2. Listen and circle (chữ cái / âm: y, z, i, a, n, er, sh, t)
+//     · 3. Listen and match · 4. Listen and tick (✓) or cross (✗) (đề 2, 4: Listen and circle từ trong câu)
+//   PART B. READING 2đ: 5. Read and match · 6. Look, read and circle / Read and tick
+//   PART C. WRITING 2đ: 7. Look and write (tranh + câu, từ trong khung) · 8. Put the words in order / Reorder the letters
+//   PART D. SPEAKING 2đ: 9. Getting to know each other (bố mẹ hỏi tên, tuổi anh chị…) · 10. Look, point and say
+//   Mỗi bài 4 câu × 0,25đ. Ma trận hoatieu: Nghe 8 câu 4đ (tick · circle z/i · match · tick or cross), Đọc 2đ
+//   (Read and match · Read and circle), Viết 2đ (Look and write · Reorder the letters), Nói 2đ (get to know each
+//   other · describing picture). Đề loigiaihay / dethilop2 chỉ in 4 bài (Listen and circle âm · Listen and tick ·
+//   Read and match/tick · Look and write), phần nói tổ chức riêng.
+// Đề tham khảo (cấu trúc, không chép câu):
+//   https://hoatieu.vn/ma-tran-de-thi-hoc-ki-2-lop-2-kntt-249724 và https://hoatieu.vn/ma-tran-de-thi-hoc-ki-2-lop-2-249730
+//   https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-2-global-success-de-so-1-a137150.html
+//   https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-2-global-success-de-so-2-a137158.html
+//   https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-2-global-success-de-so-3-a137161.html
+//   https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-2-global-success-de-so-4-a137162.html
+//   https://loigiaihay.com/de-thi-hoc-ki-2-tieng-anh-2-global-success-de-so-5-a137165.html
+//   https://dethilop2.com/de-kiem-tra-cuoi-ki-2-mon-tieng-anh-lop-2-sach-global-successco-dap-an-978/
+//   https://vietjack.com/de-kiem-tra-lop-2/de-thi-hoc-ki-2-tieng-anh-lop-2-ket-noi-tri-thuc.jsp (Look and complete the
+//     words, Match, Reorder)
 import type { Item, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
-import { anh, B, ch, chonTranh, deTA, dien, ds, nghe, noi, text, xep } from '../thi-lop-1/ta';
+import { anh, B, ch, chonTranh, deTA, dien, mc, nghe, noi, noi_hoi, text, xep } from '../thi-lop-1/ta';
 
-const PHAN = { 0: 'PART A. LISTENING (4 points)', 4: 'PART B. READING (3 points)', 7: 'PART C. WRITING (3 points)' };
+const PHAN = { 0: 'PART A. LISTENING (4 points)', 4: 'PART B. READING (2 points)', 6: 'PART C. WRITING (2 points)', 8: 'PART D. SPEAKING (2 points)' };
 const h = (tu: string): Item => ({ img: anh(tu) });
-/** Thẻ tranh + chữ (khoanh từ, đúng sai, điền chữ cái). */
+/** Thẻ tranh + chữ (khoanh từ, ✓/✗, viết từ). */
 const the = (items: [string, string][]): RawBlock => ({ t: 'cards', cols: 4, items: items.map(([tu, word]) => ({ img: anh(tu), word })) });
-const the6 = (items: [string, string][]): RawBlock => ({ t: 'cards', cols: 3, items: items.map(([tu, word]) => ({ img: anh(tu), word })) });
+const goiY = (...tu: string[]) => text(`Words (Từ gợi ý): ${tu.join(' / ')}`, true);
+/** Ô ✓ / ✗ (luôn in theo thứ tự ✓ rồi ✗). */
+const tc = (dung: boolean) => (dung ? ch('✓', ['✗'], 0) : ch('✗', ['✓'], 1));
+/** Tranh a–d cho phần nói. */
+const tranhNoi = (...tu: string[]): RawBlock => ({ t: 'cards', cols: 4, items: tu.map((x, i) => ({ img: anh(x), word: 'abcd'[i] })) });
 
-const T1 = '1. Listen and tick. (Nghe và chọn tranh đúng) (1 point)';
-const T2 = '2. Listen and match. (Nghe và nối) (1 point)';
-const T3 = '3. Listen and circle. (Nghe và khoanh từ đúng) (1 point)';
-const T5 = '5. Look and circle. (Nhìn tranh và khoanh từ đúng) (1 point)';
-const T6 = '6. Read and match. (Đọc và nối) (1 point)';
-const T8 = '8. Look and write the missing letters. (Nhìn tranh, viết chữ cái còn thiếu) (1.5 points)';
-const T9 = '9. Put the words in order. (Sắp xếp từ thành câu) (1.5 points)';
-const TF = '7. Look and read. Choose T (true) or F (false). (Nhìn tranh, đọc và chọn T đúng / F sai) (1 point)';
-const TF_DOC = '7. Read and choose T (true) or F (false). (Đọc đoạn văn rồi chọn T đúng / F sai) (1 point)';
+const T1 = '1. Listen and tick. (Nghe và chọn tranh đúng A, B hoặc C) (1 point)';
+const T2 = '2. Listen and circle. (Nghe và khoanh chữ cái còn thiếu) (1 point)';
+const T3 = '3. Listen and match. (Nghe và nối) (1 point)';
+const T4 = '4. Listen and tick (✓) or cross (✗). (Nghe: đúng với tranh chọn ✓, sai chọn ✗) (1 point)';
+const T4_TU = '4. Listen and circle. (Nghe và khoanh từ đúng) (1 point)';
+const T5 = '5. Read and match. (Đọc và nối) (1 point)';
+const T6 = '6. Look, read and circle. (Nhìn tranh, đọc và khoanh từ đúng) (1 point)';
+const T6_TICK = '6. Read and tick. (Đọc và chọn tranh đúng A, B hoặc C) (1 point)';
+const T7 = '7. Look and write. (Nhìn tranh, chọn từ trong khung viết vào chỗ trống) (1 point)';
+const T8 = '8. Put the words in order. (Sắp xếp từ thành câu) (1 point)';
+const T8_CHU = '8. Reorder the letters. (Sắp xếp chữ cái thành từ) (1 point)';
+const T9 = '9. Getting to know each other. (Bố mẹ hỏi, bé trả lời) (1 point)';
+const T10 = '10. Look, point and say. (Nhìn tranh, chỉ và nói) (1 point)';
 const cuoi = (so: number, mota: string, bai: ReturnType<typeof B>[]): RawPhieu =>
-  deTA({ lop: 2, ki: 'cuoi-hk2', so, units: 'Unit 9–16', thoiGian: 25, mota, phan: PHAN, bai });
+  deTA({ lop: 2, ki: 'cuoi-hk2', so, units: 'Unit 9–16', thoiGian: 35, mota, phan: PHAN, bai });
 
 export const DE_TA_L2_HK2: RawPhieu[] = [
 
   /* ───────────── CUỐI HỌC KÌ 2 (Unit 9–16) ───────────── */
-  cuoi(1, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe nối số tuổi, nghe khoanh từ, nghe viết số; khoanh từ theo tranh, nối câu hỏi – trả lời, đọc đoạn chọn đúng sai; viết chữ còn thiếu, sắp xếp câu.', [
+  cuoi(1, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe khoanh chữ cái, nghe nối số tuổi, nghe đánh dấu ✓/✗; đọc nối hỏi – đáp, nhìn tranh khoanh từ; viết từ theo tranh, sắp xếp câu; phần nói.', [
     B(T1, [
       nghe(
         'K: Listen and tick. There are four questions.',
@@ -59,6 +88,13 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ...chonTranh('4.', ['table', 'blanket', 'yo-yo'], 1),
     ], 1),
     B(T2, [
+      nghe('K: Listen and circle.', 'K: Number one.', 'F: Yogurt.', 'K: Number two.', 'M: Zebra.', 'K: Number three.', 'F: Shorts.', 'K: Number four.', 'M: Tent.'),
+      mc('1. ___ogurt', ['y', 'z', 'j'], 0),
+      mc('2. ___ebra', ['s', 'y', 'z'], 2),
+      mc('3. ___orts', ['t', 'sh', 'z'], 1),
+      mc('4. ___ent', ['n', 't', 'y'], 1),
+    ], 1),
+    B(T3, [
       nghe(
         'K: Listen and match.',
         'F: Tom, how old is your brother?',
@@ -72,75 +108,36 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ),
       noi(["1. Tom's brother", "2. Lucy's sister", "3. Minh's brother", "4. Linh's sister"], [h('sixteen'), h('twenty'), h('eighteen'), h('nineteen')], [2, 0, 3, 1]),
     ], 1),
-    B(T3, [
-      nghe(
-        'K: Listen and circle.',
-        'K: Number one.',
-        'M: Look at the shorts.',
-        'K: Number two.',
-        'F: Where are the shoes?',
-        'M: Over there.',
-        'K: Number three.',
-        'M: The teapot is on the table.',
-        'K: Number four.',
-        'F: What do you want?',
-        'M: I want some yogurt.',
-      ),
-      text(`1. Look at the ${ch('shorts', ['shirts'], 1)}.`),
-      text(`2. Where are the ${ch('shoes', ['shirts', 'shorts'], 0)}?`),
-      text(`3. The teapot is ${ch('on', ['in', 'near'], 0)} the table.`),
-      text(`4. I want some ${ch('yogurt', ['yams'], 1)}.`),
+    B(T4, [
+      nghe('K: Listen and tick or cross.', 'K: Number one.', 'F: Look at my mother.', 'K: Number two.', 'F: What number is it?', "M: It's fifteen.", 'K: Number three.', "M: She's riding a bike.", 'K: Number four.', 'F: I want some yo-yos.'),
+      the([['father', `1. ${tc(false)}`], ['fifteen', `2. ${tc(true)}`], ['car', `3. ${tc(false)}`], ['yo-yo', `4. ${tc(true)}`]]),
     ], 1),
-    B('4. Listen and write the number. (Nghe và viết số) (1 point)', [
-      nghe(
-        'K: Listen and write the number.',
-        'K: Number one.',
-        'M: Can you see the number fourteen?',
-        'K: Number two.',
-        'F: My sister is eleven.',
-        'K: Number three.',
-        "M: Look! It's sixteen.",
-        'K: Number four.',
-        'F: My brother is nineteen.',
-      ),
-      text(`1. Can you see the number ${dien('14|fourteen')}?`),
-      text(`2. My sister is ${dien('11|eleven')}.`),
-      text(`3. It's ${dien('16|sixteen')}.`),
-      text(`4. My brother is ${dien('19|nineteen')}.`),
-    ], 1),
-    B(T5, [the([['father', ch('father', ['mother'], 1)], ['thirteen', ch('thirteen', ['fifteen', 'twelve'], 2)], ['table', ch('table', ['tent'], 0)], ['brother', ch('brother', ['sister'], 0)]])], 1),
-    B(T6, [
+    B(T5, [
       noi(
         ['1. What number is it?', '2. How old is your sister?', '3. Where are the shorts?', '4. Is the tent near the table?'],
         ['a. Over there.', "b. No, it isn't.", "c. It's eleven.", "d. She's eighteen."],
         [2, 3, 0, 1],
       ),
     ], 1),
-    B(TF_DOC, [
-      text("Hi. I'm Mary. This is my family. We are at the campsite. My brother is sixteen. My sister is twenty. Our tent is near the table.", true),
-      text(`1. Mary's brother is sixteen. ${ds(true)}`),
-      text(`2. Her sister is eighteen. ${ds(false)}`),
-      text(`3. They are at the zoo. ${ds(false)}`),
-      text(`4. The tent is near the table. ${ds(true)}`),
+    B(T6, [the([['father', ch('father', ['mother'], 1)], ['thirteen', ch('thirteen', ['fifteen', 'twelve'], 2)], ['table', ch('table', ['tent'], 0)], ['brother', ch('brother', ['sister'], 0)]])], 1),
+    B(T7, [
+      goiY('blanket', 'sixteen', 'bike', 'grandmother'),
+      the([['sixteen', `My sister is ${dien('sixteen')}.`], ['grandmother', `That's my ${dien('grandmother')}.`], ['blanket', `The ${dien('blanket')} is near the tent.`], ['bike', `He's riding a ${dien('bike')}.`]]),
     ], 1),
     B(T8, [
-      the6([
-        ['sister', `sist${dien('er')}`],
-        ['brother', `broth${dien('er')}`],
-        ['blanket', `blanke${dien('t')}`],
-        ['twelve', `twel${dien('v')}e`],
-        ['fifteen', `fi${dien('f')}teen`],
-        ['grandmother', `grandmo${dien('th')}er`],
-      ]),
-    ], 1.5),
-    B(T9, [
       xep(1, ['see', 'Can', 'the number thirteen', 'you', '?'], 'Can you see the number thirteen?'),
       xep(2, ['the', 'Where', 'shirts', 'are', '?'], 'Where are the shirts?'),
       xep(3, ['is', 'The', 'near the tent', 'teapot', '.'], 'The teapot is near the tent.'),
-    ], 1.5),
+      xep(4, ['some', 'want', 'I', 'yogurt', '.'], 'I want some yogurt.'),
+    ], 1),
+    B(T9, noi_hoi(["Hello. What's your name?", 'How old is your brother / sister?', 'Do you like the zebra?'], ["I'm … / My name's …", "He's … / She's …", "Yes, I do. / No, I don't."]), 1),
+    B(T10, [
+      tranhNoi('eleven', 'grandmother', 'fox', 'yo-yo'),
+      ...noi_hoi(['Tranh a — bố mẹ hỏi: “What number is it?”', 'Tranh b — bé chỉ và nói: “That\'s my …”', 'Tranh c — bố mẹ hỏi: “Do you like the fox?”', 'Tranh d — bố mẹ hỏi: “What do you want?”'], ["It's eleven.", "That's my grandmother.", "Yes, I do. / No, I don't.", 'I want some yo-yos.']),
+    ], 1),
   ]),
 
-  cuoi(2, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe nối, nghe khoanh từ; khoanh từ theo tranh, nối nửa câu, đúng sai theo tranh; viết chữ còn thiếu, sắp xếp câu.', [
+  cuoi(2, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe khoanh chữ cái, nghe nối, nghe khoanh từ; đọc nối nửa câu, đọc chọn tranh; viết từ theo tranh, sắp xếp chữ cái; phần nói.', [
     B(T1, [
       nghe(
         'K: Listen and tick. There are four questions.',
@@ -162,6 +159,13 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ...chonTranh('4.', ['brother', 'sister', 'grandmother'], 0),
     ], 1),
     B(T2, [
+      nghe('K: Listen and circle.', 'K: Number one.', 'M: Zoo.', 'K: Number two.', 'F: Grapes.', 'K: Number three.', 'M: Driving.', 'K: Number four.', 'F: Sister.'),
+      mc('1. ___oo', ['y', 'z', 's'], 1),
+      mc('2. gr___pes', ['a', 'i', 'e'], 0),
+      mc('3. dr___ving', ['a', 'y', 'i'], 2),
+      mc('4. sist___', ['sh', 'er', 't'], 1),
+    ], 1),
+    B(T3, [
       nghe(
         'K: Listen and match.',
         "F: I'm Mai. Look at the shirts! I like the shirts.",
@@ -171,7 +175,7 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ),
       noi(['1. Mai', '2. Nam', '3. Mary', '4. Ben'], ['a. shoes', 'b. shirts', 'c. shorts', 'd. yo-yos'], [1, 2, 0, 3]),
     ], 1),
-    B(T3, [
+    B(T4_TU, [
       nghe(
         'K: Listen and circle.',
         'K: Number one.',
@@ -190,41 +194,28 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       text(`3. Do you like the ${ch('ox', ['zebra', 'fox'], 2)}?`),
       text(`4. She's having ${ch('grapes', ['cake'], 1)}.`),
     ], 1),
-    B('4. Listen and circle the word you hear. (Nghe và khoanh từ em nghe được) (1 point)', [
-      nghe('K: Listen and circle the word you hear.', 'K: Number one.', 'M: shirts', 'K: Number two.', 'F: sister', 'K: Number three.', 'M: teapot', 'K: Number four.', 'F: fourteen'),
-      text(`1. ${ch('shirts', ['shorts'], 0)}`),
-      text(`2. ${ch('sister', ['brother'], 1)}`),
-      text(`3. ${ch('teapot', ['tent'], 1)}`),
-      text(`4. ${ch('fourteen', ['thirteen', 'fifteen'], 2)}`),
+    B(T5, [noi(['1. How old is', '2. The teapot is', '3. Look at', '4. Can you see'], ['a. the number twelve?', 'b. the shorts.', 'c. your sister?', 'd. on the table.'], [2, 3, 1, 0])], 1),
+    B(T6_TICK, [
+      ...chonTranh("1. That's my father.", ['mother', 'father', 'brother'], 1),
+      ...chonTranh("2. It's a blanket.", ['blanket', 'table', 'bike'], 0),
+      ...chonTranh('3. My sister is twenty.', ['twelve', 'two', 'twenty'], 2),
+      ...chonTranh("4. He's driving a car.", ['bike', 'car', 'yo-yo'], 1),
     ], 1),
-    B(T5, [the([['father', ch('father', ['mother', 'brother'], 0)], ['eighteen', ch('eighteen', ['eleven'], 1)], ['blanket', ch('blanket', ['table'], 0)], ['grandmother', ch('grandmother', ['sister', 'mother'], 2)]])], 1),
-    B(T6, [noi(['1. How old is', '2. The teapot is', '3. Look at', '4. Can you see'], ['a. the number twelve?', 'b. the shorts.', 'c. your sister?', 'd. on the table.'], [2, 3, 1, 0])], 1),
-    B(TF, [
-      the([
-        ['brother', `This is my sister. ${ds(false)}`],
-        ['twenty', `It's twenty. ${ds(true)}`],
-        ['table', `It's a tent. ${ds(false)}`],
-        ['blanket', `It's a blanket. ${ds(true)}`],
-      ]),
+    B(T7, [
+      goiY('table', 'yo-yos', 'sixteen', 'brother'),
+      the([['brother', `Look at my ${dien('brother')}.`], ['table', `The teapot is on the ${dien('table')}.`], ['sixteen', `She's ${dien('sixteen')}.`], ['yo-yo', `I want some ${dien('yo-yos|yo-yo')}.`]]),
     ], 1),
-    B(T8, [
-      the6([
-        ['brother', `bro${dien('th')}er`],
-        ['mother', `moth${dien('er')}`],
-        ['table', `tab${dien('l')}e`],
-        ['eleven', `e${dien('l')}even`],
-        ['sixteen', `six${dien('t')}een`],
-        ['yo-yo', `y${dien('o')}-yo`],
-      ]),
-    ], 1.5),
-    B(T9, [
-      xep(1, ['is', 'How old', 'your', 'brother', '?'], 'How old is your brother?'),
-      xep(2, ['twenty', 'My', 'is', 'sister', '.'], 'My sister is twenty.'),
-      xep(3, ['the', 'Where', 'shoes', 'are', '?'], 'Where are the shoes?'),
-    ], 1.5),
+    B(T8_CHU, [
+      the([['sister', `r – s – i – t – e – s → ${dien('sister')}`], ['eleven', `n – e – l – e – v – e → ${dien('eleven')}`], ['bike', `e – k – i – b → ${dien('bike')}`], ['zoo', `o – z – o → ${dien('zoo')}`]]),
+    ], 1),
+    B(T9, noi_hoi(['What do you want? (bố mẹ chỉ đồ ăn trên bàn)', 'How old is your grandmother?', 'What are they doing? (bố mẹ chỉ các bạn ở sân chơi)'], ['I want some …', "She's …", "They're sliding. / They're riding bikes."]), 1),
+    B(T10, [
+      tranhNoi('fourteen', 'brother', 'zoo', 'car'),
+      ...noi_hoi(['Tranh a — bố mẹ hỏi: “What number is it?”', 'Tranh b — bé chỉ và nói: “Look at my …”', 'Tranh c — bố mẹ hỏi: “Can you see the zoo?”', 'Tranh d — bé chỉ và nói: “He\'s driving a …”'], ["It's fourteen.", 'Look at my brother.', 'Yes, I can.', "He's driving a car."]),
+    ], 1),
   ]),
 
-  cuoi(3, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe nối, nghe khoanh từ, nghe điền chữ cái; khoanh từ theo tranh, nối câu hỏi – trả lời, đọc đoạn chọn đúng sai; viết chữ còn thiếu, sắp xếp câu.', [
+  cuoi(3, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe khoanh chữ cái, nghe nối, nghe đánh dấu ✓/✗; đọc nối hỏi – đáp, nhìn tranh khoanh từ; viết từ theo tranh, sắp xếp câu; phần nói.', [
     B(T1, [
       nghe(
         'K: Listen and tick. There are four questions.',
@@ -246,6 +237,13 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ...chonTranh('4.', ['table', 'bike', 'blanket'], 2),
     ], 1),
     B(T2, [
+      nghe('K: Listen and circle.', 'K: Number one.', 'F: Shirts.', 'K: Number two.', 'M: Teapot.', 'K: Number three.', 'F: Yams.', 'K: Number four.', 'M: Brother.'),
+      mc('1. ___irts', ['s', 'sh', 't'], 1),
+      mc('2. ___eapot', ['t', 'y', 'z'], 0),
+      mc('3. ___ams', ['n', 'z', 'y'], 2),
+      mc('4. broth___', ['er', 't', 'sh'], 0),
+    ], 1),
+    B(T3, [
       nghe(
         'K: Listen and match.',
         "F: What's Tom doing?",
@@ -259,61 +257,36 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ),
       noi(['1. Tom', '2. Lucy', '3. Minh', '4. Mary'], ['a. riding a bike', 'b. driving a car', 'c. sliding', 'd. having grapes'], [3, 0, 2, 1]),
     ], 1),
-    B(T3, [
-      nghe(
-        'K: Listen and circle.',
-        'K: Number one.',
-        'M: How old is your sister?',
-        "F: She's eighteen.",
-        'K: Number two.',
-        'F: Where are the shorts?',
-        'M: Over there.',
-        'K: Number three.',
-        'M: Is the tent near the table?',
-        'F: Yes, it is. The tent is near the table.',
-      ),
-      text(`1. How old is your ${ch('sister', ['brother'], 1)}?`),
-      text(`2. She's ${ch('eighteen', ['sixteen', 'seventeen'], 2)}.`),
-      text(`3. Where are the ${ch('shorts', ['shoes'], 0)}?`),
-      text(`4. The tent is ${ch('near', ['in'], 1)} the table.`),
+    B(T4, [
+      nghe('K: Listen and tick or cross.', 'K: Number one.', "F: That's my sister.", 'K: Number two.', "M: It's eighteen.", 'K: Number three.', "F: They're sliding.", 'K: Number four.', "M: She's having an apple."),
+      the([['grandmother', `1. ${tc(false)}`], ['eighteen', `2. ${tc(true)}`], ['bike', `3. ${tc(false)}`], ['apple', `4. ${tc(true)}`]]),
     ], 1),
-    B('4. Listen and write the missing letters. (Nghe và viết chữ cái còn thiếu) (1 point)', [
-      nghe('K: Listen and write the missing letters.', 'K: Number one.', 'F: shirts', 'K: Number two.', 'M: teapot', 'K: Number three.', 'F: eleven', 'K: Number four.', 'M: brother'),
-      text(`1. ${dien('sh')}irts      2. ${dien('t')}eapot      3. eleve${dien('n')}      4. broth${dien('er')}`),
-    ], 1),
-    B(T5, [the([['fifteen', ch('fifteen', ['fourteen'], 1)], ['mother', ch('mother', ['brother'], 0)], ['ox', ch('ox', ['fox', 'zoo'], 2)], ['twelve', ch('twelve', ['twenty'], 0)]])], 1),
-    B(T6, [
+    B(T5, [
       noi(
         ['1. What do you want?', '2. Where are the shirts?', '3. What are they doing?', '4. Is the blanket in the tent?'],
         ['a. Yes, it is.', 'b. I want some yams.', "c. They're sliding.", 'd. Over there.'],
         [1, 3, 2, 0],
       ),
     ], 1),
-    B(TF_DOC, [
-      text("Look at my family. This is my father. This is my mother. This is my brother. He's nineteen. This is my sister. She's fifteen. My sister likes the shoes. My brother likes the shirts.", true),
-      text(`1. My brother is nineteen. ${ds(true)}`),
-      text(`2. My sister is seventeen. ${ds(false)}`),
-      text(`3. My sister likes the shoes. ${ds(true)}`),
-      text(`4. My brother likes the shorts. ${ds(false)}`),
+    B(T6, [the([['fifteen', ch('fifteen', ['fourteen'], 1)], ['mother', ch('mother', ['brother'], 0)], ['ox', ch('ox', ['fox', 'zoo'], 2)], ['twelve', ch('twelve', ['twenty'], 0)]])], 1),
+    B(T7, [
+      goiY('car', 'nineteen', 'blanket', 'sister'),
+      the([['nineteen', `My brother is ${dien('nineteen')}.`], ['sister', `Look at my ${dien('sister')}.`], ['blanket', `The ${dien('blanket')} is near the table.`], ['car', `He's driving a ${dien('car')}.`]]),
     ], 1),
     B(T8, [
-      the6([
-        ['sister', `${dien('s')}ister`],
-        ['grandmother', `gran${dien('d')}mother`],
-        ['twenty', `twen${dien('t')}y`],
-        ['fourteen', `fou${dien('r')}teen`],
-        ['blanket', `bl${dien('a')}nket`],
-        ['fox', `f${dien('o')}x`],
-      ]),
-    ], 1.5),
-    B(T9, [
       xep(1, ['the', 'Is', 'near', 'blanket', 'the tent', '?'], 'Is the blanket near the tent?'),
       xep(2, ['is', 'My', 'seventeen', 'brother', '.'], 'My brother is seventeen.'),
       xep(3, ['you', 'the number', 'see', 'Can', 'eleven', '?'], 'Can you see the number eleven?'),
-    ], 1.5),
+      xep(4, ['having', "She's", 'cake', '.'], "She's having cake.|She is having cake."),
+    ], 1),
+    B(T9, noi_hoi(["Hello. What's your name?", 'How old is your sister / brother?', 'Where are your shoes?'], ["I'm … / My name's …", "She's … / He's …", 'Over there.']), 1),
+    B(T10, [
+      tranhNoi('seventeen', 'grandmother', 'yo-yo', 'bike'),
+      ...noi_hoi(['Tranh a — bố mẹ hỏi: “What number is it?”', 'Tranh b — bé chỉ và nói: “That\'s my …”', 'Tranh c — bố mẹ hỏi: “What do you want?”', 'Tranh d — bé chỉ và nói: “I can see a …”'], ["It's seventeen.", "That's my grandmother.", 'I want some yo-yos.', 'I can see a bike.']),
+    ], 1),
   ]),
 
-  cuoi(4, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe nối vị trí đồ vật, nghe khoanh từ, nghe khoanh chữ cái; khoanh từ theo tranh, nối tranh – câu, đọc đoạn chọn đúng sai; viết chữ còn thiếu, sắp xếp câu.', [
+  cuoi(4, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe khoanh chữ cái, nghe nối vị trí đồ vật, nghe khoanh từ; đọc nối tranh – câu, đọc chọn tranh; viết từ theo tranh, sắp xếp chữ cái; phần nói.', [
     B(T1, [
       nghe(
         'K: Listen and tick. There are four questions.',
@@ -335,6 +308,13 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ...chonTranh('4.', ['apple', 'yo-yo', 'blanket'], 1),
     ], 1),
     B(T2, [
+      nghe('K: Listen and circle.', 'K: Number one.', 'F: Tent.', 'K: Number two.', 'M: Shoes.', 'K: Number three.', 'F: Nineteen.', 'K: Number four.', 'M: Brother.'),
+      mc('1. ___ent', ['t', 'sh', 'z'], 0),
+      mc('2. ___oes', ['t', 'z', 'sh'], 2),
+      mc('3. ___ineteen', ['z', 'n', 'y'], 1),
+      mc('4. broth___', ['t', 'er', 'sh'], 1),
+    ], 1),
+    B(T3, [
       nghe(
         'K: Listen and match.',
         'M: The teapot is on the table.',
@@ -344,7 +324,7 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ),
       noi(['1. The teapot', '2. The blanket', '3. The tent', '4. The cake'], ['a. in the tent', 'b. near the teapot', 'c. on the table', 'd. near the table'], [2, 0, 3, 1]),
     ], 1),
-    B(T3, [
+    B(T4_TU, [
       nghe(
         'K: Listen and circle.',
         'K: Number one.',
@@ -363,42 +343,30 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       text(`3. It's ${ch('thirteen', ['fourteen', 'fifteen'], 2)}.`),
       text(`4. They're ${ch('sliding', ['riding'], 0)}.`),
     ], 1),
-    B('4. Listen and circle the missing letters. (Nghe và khoanh chữ cái còn thiếu) (1 point)', [
-      nghe('K: Listen and circle the missing letters.', 'K: Number one.', 'F: tent', 'K: Number two.', 'M: shoes', 'K: Number three.', 'F: nineteen', 'K: Number four.', 'M: brother'),
-      text(`1. _ent: ${ch('t', ['sh'], 0)}`),
-      text(`2. __oes: ${ch('sh', ['t'], 1)}`),
-      text(`3. _ineteen: ${ch('n', ['z'], 1)}`),
-      text(`4. broth__: ${ch('er', ['sh'], 0)}`),
-    ], 1),
-    B(T5, [the([['table', ch('table', ['tent'], 0)], ['nineteen', ch('nineteen', ['nine'], 1)], ['father', ch('father', ['brother', 'mother'], 2)], ['car', ch('car', ['bike'], 0)]])], 1),
-    B('6. Look and match. (Nhìn tranh và nối với câu) (1 point)', [
+    B(T5, [
       noi([h('grandmother'), h('fifteen'), h('blanket'), h('bike')], ["a. It's fifteen.", "b. She's riding a bike.", 'c. This is my grandmother.', "d. It's a blanket."], [2, 0, 3, 1]),
     ], 1),
-    B(TF_DOC, [
-      text("Hello. I'm Bill. I'm at the campsite with my father and my brother. My brother is eighteen. Our tent is big. The blanket is near the tent. The teapot is near the table.", true),
-      text(`1. Bill is at the campsite. ${ds(true)}`),
-      text(`2. His brother is nineteen. ${ds(false)}`),
-      text(`3. The blanket is near the tent. ${ds(true)}`),
-      text(`4. The teapot is in the tent. ${ds(false)}`),
+    B(T6_TICK, [
+      ...chonTranh('1. Look at my father.', ['brother', 'father', 'grandmother'], 1),
+      ...chonTranh("2. It's sixteen.", ['sixteen', 'six', 'seventeen'], 0),
+      ...chonTranh('3. The teapot is on the table.', ['blanket', 'yo-yo', 'table'], 2),
+      ...chonTranh('4. Do you like the ox?', ['fox', 'ox', 'zoo'], 1),
     ], 1),
-    B(T8, [
-      the6([
-        ['father', `fath${dien('er')}`],
-        ['blanket', `${dien('b')}lanket`],
-        ['seventeen', `seve${dien('n')}teen`],
-        ['table', `${dien('t')}able`],
-        ['grandmother', `grandmoth${dien('er')}`],
-        ['bike', `b${dien('i')}ke`],
-      ]),
-    ], 1.5),
-    B(T9, [
-      xep(1, ['old', 'How', 'your', 'is', 'sister', '?'], 'How old is your sister?'),
-      xep(2, ['are', 'Where', 'shorts', 'the', '?'], 'Where are the shorts?'),
-      xep(3, ['is', 'The', 'blanket', 'near the table', '.'], 'The blanket is near the table.'),
-    ], 1.5),
+    B(T7, [
+      goiY('mother', 'eighteen', 'bike', 'eleven'),
+      the([['eighteen', `My brother is ${dien('eighteen')}.`], ['mother', `This is my ${dien('mother')}.`], ['bike', `She's riding a ${dien('bike')}.`], ['eleven', `Can you see the number ${dien('eleven')}?`]]),
+    ], 1),
+    B(T8_CHU, [
+      the([['table', `l – b – a – t – e → ${dien('table')}`], ['sister', `t – s – e – i – r – s → ${dien('sister')}`], ['twelve', `v – e – l – w – t – e → ${dien('twelve')}`], ['car', `r – a – c → ${dien('car')}`]]),
+    ], 1),
+    B(T9, noi_hoi(["Hello. What's your name?", 'How old is your brother / sister?', 'Do you like the zoo?'], ["I'm … / My name's …", "He's … / She's …", "Yes, I do. / No, I don't."]), 1),
+    B(T10, [
+      tranhNoi('nineteen', 'sister', 'apple', 'blanket'),
+      ...noi_hoi(['Tranh a — bố mẹ hỏi: “What number is it?”', 'Tranh b — bé chỉ và nói: “Look at my …”', 'Tranh c — bố mẹ hỏi: “What do you want?”', 'Tranh d — bé chỉ và nói: “It\'s a …”'], ["It's nineteen.", 'Look at my sister.', 'I want an apple.', "It's a blanket."]),
+    ], 1),
   ]),
 
-  cuoi(5, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe nối, nghe khoanh từ, nghe chọn đúng sai theo tranh; khoanh từ theo tranh, nối nửa câu, đúng sai theo tranh; viết chữ còn thiếu, sắp xếp câu.', [
+  cuoi(5, 'Đề cuối học kì 2 Tiếng Anh 2 Global Success (Unit 9–16): nghe chọn tranh, nghe khoanh chữ cái, nghe nối, nghe đánh dấu ✓/✗; đọc nối nửa câu, nhìn tranh khoanh từ; viết từ theo tranh, sắp xếp câu; phần nói.', [
     B(T1, [
       nghe(
         'K: Listen and tick. There are four questions.',
@@ -420,6 +388,13 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ...chonTranh('4.', ['fox', 'ox', 'yo-yo'], 1),
     ], 1),
     B(T2, [
+      nghe('K: Listen and circle.', 'K: Number one.', 'F: Zebu.', 'K: Number two.', 'M: Riding.', 'K: Number three.', 'F: Cake.', 'K: Number four.', 'M: Shoes.'),
+      mc('1. ___ebu', ['y', 'z', 't'], 1),
+      mc('2. r___ding', ['a', 'e', 'i'], 2),
+      mc('3. c___ke', ['a', 'i', 'y'], 0),
+      mc('4. ___oes', ['sh', 's', 't'], 0),
+    ], 1),
+    B(T3, [
       nghe(
         'K: Listen and match.',
         "F: Look at Lucy. She's having cake.",
@@ -429,67 +404,26 @@ export const DE_TA_L2_HK2: RawPhieu[] = [
       ),
       noi(['1. Lucy', '2. Tom', '3. Linh', '4. Ben'], ['a. cake', 'b. grapes', 'c. yogurt', 'd. an apple'], [0, 3, 1, 2]),
     ], 1),
-    B(T3, [
-      nghe(
-        'K: Listen and circle.',
-        'K: Number one.',
-        'F: The teapot is in the tent.',
-        'K: Number two.',
-        'M: Look at the shoes.',
-        'K: Number three.',
-        'F: My sister is nineteen.',
-        'K: Number four.',
-        'M: Can you see the number eleven?',
-        'F: Yes, I can.',
-      ),
-      text(`1. The ${ch('teapot', ['blanket'], 1)} is in the tent.`),
-      text(`2. Look at the ${ch('shoes', ['shorts', 'shirts'], 2)}.`),
-      text(`3. My sister is ${ch('nineteen', ['twenty'], 0)}.`),
-      text(`4. Can you see the number ${ch('eleven', ['twelve'], 1)}?`),
+    B(T4, [
+      nghe('K: Listen and tick or cross.', 'K: Number one.', "M: It's thirteen.", 'K: Number two.', "F: That's my grandmother.", 'K: Number three.', "M: It's a blanket.", 'K: Number four.', "F: He's riding a bike."),
+      the([['thirteen', `1. ${tc(true)}`], ['mother', `2. ${tc(false)}`], ['blanket', `3. ${tc(true)}`], ['car', `4. ${tc(false)}`]]),
     ], 1),
-    B('4. Listen and choose T (true) or F (false). (Nghe, nhìn tranh rồi chọn T đúng / F sai) (1 point)', [
-      nghe(
-        'K: Listen and choose T or F.',
-        'K: Number one.',
-        "M: It's thirteen.",
-        'K: Number two.',
-        "F: That's my grandmother.",
-        'K: Number three.',
-        "M: It's a blanket.",
-        'K: Number four.',
-        "F: He's riding a bike.",
-      ),
-      the([
-        ['thirteen', `1. ${ds(true)}`],
-        ['mother', `2. ${ds(false)}`],
-        ['blanket', `3. ${ds(true)}`],
-        ['car', `4. ${ds(false)}`],
-      ]),
-    ], 1),
-    B(T5, [the([['sister', ch('sister', ['brother'], 1)], ['twenty', ch('twenty', ['twelve', 'eleven'], 2)], ['zoo', ch('zoo', ['yo-yo'], 0)], ['father', ch('father', ['mother'], 0)]])], 1),
-    B(T6, [noi(['1. Where are', '2. My grandmother', '3. The blanket is', '4. What do'], ['a. you want?', 'b. the shoes?', 'c. in the tent.', 'd. is at home.'], [1, 3, 2, 0])], 1),
-    B(TF, [
-      the([
-        ['grandmother', `This is my grandmother. ${ds(true)}`],
-        ['fifteen', `It's fourteen. ${ds(false)}`],
-        ['sister', `This is my brother. ${ds(false)}`],
-        ['seventeen', `It's seventeen. ${ds(true)}`],
-      ]),
+    B(T5, [noi(['1. Where are', '2. My grandmother', '3. The blanket is', '4. What do'], ['a. you want?', 'b. the shoes?', 'c. in the tent.', 'd. is at home.'], [1, 3, 2, 0])], 1),
+    B(T6, [the([['sister', ch('sister', ['brother'], 1)], ['twenty', ch('twenty', ['twelve', 'eleven'], 2)], ['zoo', ch('zoo', ['yo-yo'], 0)], ['father', ch('father', ['mother'], 0)]])], 1),
+    B(T7, [
+      goiY('table', 'fourteen', 'bike', 'father'),
+      the([['father', `Look at my ${dien('father')}.`], ['fourteen', `It's ${dien('fourteen')}.`], ['table', `The teapot is near the ${dien('table')}.`], ['bike', `They're riding ${dien('bikes|bike')}.`]]),
     ], 1),
     B(T8, [
-      the6([
-        ['sixteen', `sixt${dien('ee')}n`],
-        ['brother', `${dien('b')}rother`],
-        ['grandmother', `gr${dien('a')}ndmother`],
-        ['twelve', `t${dien('w')}elve`],
-        ['table', `tabl${dien('e')}`],
-        ['blanket', `blan${dien('k')}et`],
-      ]),
-    ], 1.5),
-    B(T9, [
       xep(1, ['you', 'want', 'What', 'do', '?'], 'What do you want?'),
       xep(2, ['is', 'The', 'tent', 'near', 'the table', '.'], 'The tent is near the table.'),
       xep(3, ['eighteen', 'My', 'is', 'brother', '.'], 'My brother is eighteen.'),
-    ], 1.5),
+      xep(4, ['some', 'want', 'I', 'grapes', '.'], 'I want some grapes.'),
+    ], 1),
+    B(T9, noi_hoi(["Hello. What's your name?", 'How old is your grandmother?', 'Do you like the ox?'], ["I'm … / My name's …", "She's …", "Yes, I do. / No, I don't."]), 1),
+    B(T10, [
+      tranhNoi('twenty', 'father', 'table', 'yo-yo'),
+      ...noi_hoi(['Tranh a — bố mẹ hỏi: “Can you see the number twenty?”', 'Tranh b — bé chỉ và nói: “Look at my …”', 'Tranh c — bé chỉ và nói: “It\'s a …”', 'Tranh d — bố mẹ hỏi: “What do you want?”'], ['Yes, I can.', 'Look at my father.', "It's a table.", 'I want some yo-yos.']),
+    ], 1),
   ]),
 ];

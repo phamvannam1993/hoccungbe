@@ -55,10 +55,10 @@ từ khoá) phải đối chiếu chữ cái / âm của từng Unit.
 
 ## Tranh
 
-- `anh('từ')` và `chonTranh(...)` CHỈ dùng từ có trong `scripts/ta-de/anh-co-san.json` (514 từ). Từ không có ảnh → dùng
+- `anh('từ')` và `chonTranh(...)` CHỈ dùng từ có trong `app/thi-lop-1/kho-tieng-anh/anh.json` (kho /admin/vocabulary; đề dùng thẳng URL ảnh trên S3). Từ không có ảnh → dùng
   câu chữ. Tránh bộ tranh dễ nhầm (vd. library / classroom). Lớp 4–5 ít ảnh là bình thường.
-- Chạy `npx tsx scripts/lay-anh-tieng-anh.ts` để tải ảnh; rồi mở vài file trong `public/thi-tieng-anh/anh/` bằng Read
-  để chắc ảnh đúng nghĩa từ (ảnh sai nghĩa → đổi câu).
+- Admin gắn ảnh mới → `npx tsx scripts/ta-de/cap-nhat-kho-anh.ts`; tải ảnh về scratchpad mở bằng Read để chắc ảnh
+  đúng nghĩa từ (ảnh sai nghĩa → đổi câu).
 
 ## Đáp án
 
@@ -74,7 +74,7 @@ từ khoá) phải đối chiếu chữ cái / âm của từng Unit.
 ```
 cd /Users/macos/Nam/hoccungbe
 LOP=N npx tsx scripts/kiem-de-tieng-anh.ts      # phải in ✓ đề Tiếng Anh hợp lệ (cảnh báo "cần 5" của kì khác bình thường)
-npx tsx scripts/lay-anh-tieng-anh.ts            # tải ảnh, phải không báo thiếu
+npx tsx scripts/tao-nghe-tieng-anh.ts        # đọc lời nghe mới / đã sửa → đưa mp3 lên S3
 npx tsc --noEmit -p . 2>&1 | grep -v '^.next'   # không lỗi kiểu ở file của mình
 npx eslint app/thi-lop-N/de-tieng-anh-hkX.ts
 ```

@@ -35,7 +35,7 @@
 // Trong một đề: không lặp câu nghe giữa các bài; một từ làm đáp án đúng tối đa 2 lần. Phần viết chỉ: điền 1 chữ cái,
 // xếp 3–4 chữ cái (kèm nghĩa tiếng Việt — pot / top cùng chữ), chép từ trong khung vào câu mẫu.
 import type { Item, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
-import { anh, B, ch, chonTranh, deTA, dien, ds, nghe, noi, text } from '../thi-lop-1/ta';
+import { anh, B, ch, chonTranh, deTA, dien, ds, kemTranh, nghe, noi, text } from '../thi-lop-1/ta';
 
 const PHAN = { 0: 'PART A. LISTENING (4 points)', 4: 'PART B. READING (3 points)', 7: 'PART C. WRITING (3 points)' };
 const CUOI = { lop: 1, ki: 'cuoi-hk2' as const, units: 'Unit 9–16', thoiGian: 25, phan: PHAN };
@@ -47,9 +47,10 @@ const tron = (tu: string, sai: string[], vt: number, hinh = tu) => ({ img: anh(h
 /** Tranh + từ thiếu một chữ cái (vị trí i) để điền. */
 const thieu = (tu: string, i: number, hinh = tu) => ({ img: anh(hinh), word: `${tu.slice(0, i)}${dien(tu[i])}${tu.slice(i + 1)}` });
 /** Từ thiếu một chữ cái, không tranh — kèm nghĩa tiếng Việt. */
-const thieuChu = (n: number, tu: string, i: number, nghia: string) => text(`${n}. ${tu.slice(0, i)}${dien(tu[i])}${tu.slice(i + 1)}   (${nghia})`);
+const thieuChu = (n: number, tu: string, i: number, nghia: string) =>
+  kemTranh(tu, (g) => text(`${n}. ${tu.slice(0, i)}${dien(tu[i])}${tu.slice(i + 1)}${g && `   (${g})`}`), nghia);
 /** Sắp xếp 3–4 chữ cái thành từ, kèm nghĩa tiếng Việt. */
-const xepChu = (n: number, chu: string[], nghia: string, tu: string) => text(`${n}. ${chu.join(' / ')}   (${nghia})  →  ${dien(tu)}`);
+const xepChu = (n: number, chu: string[], nghia: string, tu: string) => kemTranh(tu, (g) => text(`${n}. ${chu.join(' / ')}${g && `   (${g})`}  →  ${dien(tu)}`), nghia);
 /** Tranh + câu / chữ tự viết. */
 const tranh = (hinh: string, word: string) => ({ img: anh(hinh), word });
 /** Ô tranh đánh chữ cho bài nối. */
@@ -185,10 +186,10 @@ export const DE_TA_L1_HK2: RawPhieu[] = [
       bai(9, T.xep, [xepChu(1, ['n', 'e', 'p'], 'cái bút', 'pen'), xepChu(2, ['d', 'n', 'a', 'h'], 'bàn tay', 'hand'), xepChu(3, ['p', 'm', 'o'], 'cây lau nhà', 'mop'), xepChu(4, ['x', 'i', 's'], 'số 6', 'six')]),
       bai(10, T.hopChu, [
         hop('noodles', 'seven', 'running', 'hand'),
-        dong(1, `She's having ${dien('noodles')}.`),
-        dong(2, `How many pens? – ${dien('seven|7')}.`),
-        dong(3, `She's ${dien('running')}.`),
-        dong(4, `Point to your ${dien('hand')}.   (bàn tay)`),
+        kemTranh('noodle', () => dong(1, `She's having ${dien('noodles')}.`)),
+        kemTranh(null, () => dong(2, `How many pens? – ${dien('seven|7')}.`)),
+        kemTranh(null, () => dong(3, `She's ${dien('running')}.`)),
+        kemTranh('hand', (g) => dong(4, `Point to your ${dien('hand')}.${g && `   (${g})`}`), 'bàn tay'),
       ]),
     ],
   }),
@@ -229,10 +230,10 @@ export const DE_TA_L1_HK2: RawPhieu[] = [
       bai(8, T.thieuTranh, [the([thieu('turtle', 0), thieu('face', 0), thieu('noodle', 0), thieu('mouse', 0)])]),
       bai(9, T.hopChu, [
         hop('hair', 'bananas', 'tiger', 'nine'),
-        dong(1, `Point to your ${dien('hair')}.   (tóc)`),
-        dong(2, `I like ${dien('bananas')}.   (quả chuối)`),
-        dong(3, `I can see a ${dien('tiger')}.   (con hổ)`),
-        dong(4, `There are ${dien('nine|9')} mops.`),
+        kemTranh('hair', (g) => dong(1, `Point to your ${dien('hair')}.${g && `   (${g})`}`), 'tóc'),
+        kemTranh('banana', (g) => dong(2, `I like ${dien('bananas')}.${g && `   (${g})`}`), 'quả chuối'),
+        kemTranh('tiger', (g) => dong(3, `I can see a ${dien('tiger')}.${g && `   (${g})`}`), 'con hổ'),
+        kemTranh(null, () => dong(4, `There are ${dien('nine|9')} mops.`)),
       ]),
       bai(10, T.xep, [xepChu(1, ['o', 't', 'p'], 'con quay – đồ chơi', 'top'), xepChu(2, ['t', 'n', 's', 'u'], 'hạt lạc', 'nuts'), xepChu(3, ['a', 'l', 'e', 'k'], 'hồ nước', 'lake'), xepChu(4, ['e', 'n', 't'], 'số 10', 'ten')]),
     ],
@@ -345,10 +346,10 @@ export const DE_TA_L1_HK2: RawPhieu[] = [
       bai(9, T.xep, [xepChu(1, ['x', 'i', 's'], 'số 6', 'six'), xepChu(2, ['n', 'h', 'd', 'a'], 'bàn tay', 'hand'), xepChu(3, ['p', 't', 'o'], 'cái nồi', 'pot'), xepChu(4, ['e', 'a', 'f', 'l'], 'chiếc lá', 'leaf')]),
       bai(10, T.hopChu, [
         hop('turtle', 'foot', 'nuts', 'ten'),
-        dong(1, `I can see a ${dien('turtle')}.   (con rùa)`),
-        dong(2, `It's a ${dien('foot')}.   (bàn chân)`),
-        dong(3, `She's having ${dien('nuts')}.   (hạt lạc)`),
-        dong(4, `How many windows can you see? – I can see ${dien('ten|10')}.`),
+        kemTranh('turtle', (g) => dong(1, `I can see a ${dien('turtle')}.${g && `   (${g})`}`), 'con rùa'),
+        kemTranh('foot', (g) => dong(2, `It's a ${dien('foot')}.${g && `   (${g})`}`), 'bàn chân'),
+        kemTranh('nut', (g) => dong(3, `She's having ${dien('nuts')}.${g && `   (${g})`}`), 'hạt lạc'),
+        kemTranh(null, () => dong(4, `How many windows can you see? – I can see ${dien('ten|10')}.`)),
       ]),
     ],
   }),

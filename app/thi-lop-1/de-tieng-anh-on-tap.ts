@@ -8,7 +8,7 @@
 // Tranh có cho: ball, bike, book, car, cat, cup, apple, desk, dog, door, duck, chicken (thịt gà), fish, goat, bag, bell,
 // cake, garden, gate, hat, milk, pen, pencil (kho ảnh, cập nhật bằng scripts/ta-de/cap-nhat-kho-anh.ts).
 // Từ không có tranh (can, chips, red, girl) dùng ở dạng chữ, khi là đáp án thì kèm gợi ý nghĩa tiếng Việt.
-// "It's a red …" chỉ gắn tranh đỏ (cup, apple, bike) — tranh car đen, bell vàng, pen xanh, pencil vàng → giữ gợi ý chữ.
+// "It's a red …" chỉ gắn tranh đỏ (cup, apple, bike); bell vàng, pen xanh, pencil vàng → dùng câu "It's a …" kèm tranh.
 // Tranh desk có sẵn táo, sách, bút chì, cặp → không đặt các từ đó làm phương án nhiễu bên tranh desk.
 //
 // Đề 1 bám đề mẫu của đề cương, đã sửa: bài 2 câu 4 "f / e" (f chưa học) → tranh car "c / e"; bài 3 câu 3 tranh món ăn
@@ -16,7 +16,7 @@
 // "c-h-i-c-k-e-n" chưa xáo → xáo lại; bài 6, 9 trùng câu "I like fish." / "I have a cup." → đổi câu;
 // tranh girl / hat / bag / gate / pen / bell (không có trong kho ảnh) → đổi tranh hoặc gợi ý tiếng Việt.
 import type { RawBai, RawBlock, RawPhieu } from './kieu';
-import { anh, B, ch, chonTranh, deTA, dien, mc, noi, text } from './ta';
+import { anh, B, ch, chonTranh, coAnh, deTA, dien, mc, noi, text } from './ta';
 
 const PHAN = { 0: 'READING AND WRITING (10 points)' };
 const CHUNG = { lop: 1, ki: 'on-tap-hk1' as const, units: 'Unit 1–7', thoiGian: 30, phan: PHAN };
@@ -73,20 +73,43 @@ type De = {
   b9: [string, [string, string], number][];
 };
 
+/** Gợi ý nghĩa tiếng Việt cuối câu: "There's a ____. (cái cổng)". */
+const GOI_Y = /\s*\([^)]*\)$/;
+/** Từ `tu` đã có ảnh trong kho thì dùng tranh — trừ câu nói màu đỏ (tranh trong kho không chắc màu đỏ). */
+const tranhCho = (tu: string, cau: string) => (coAnh(tu) && !/\bred\b/.test(cau) ? tu : null);
+
 const lamDe = (d: De): RawPhieu => {
   const bai: RawBai[] = [
     B(T.b1, [theTu(d.b1)], 1.25),
     B(T.b2, [theTu(d.b2)], 1.25),
     B(T.b3, d.b3.map(([h, c, dung], i) => hang(h, [text(`${i + 1}. ${c}   ${dx(dung)}`)])), 1),
-    B(T.b4, d.b4.map(([h, c, opts, dung], i) => hang(h, [mc(`${i + 1}. ${c}`, opts, dung)])), 1.25),
+    B(
+      T.b4,
+      d.b4.map(([h, c, opts, dung], i) => {
+        // Câu đang chỉ có gợi ý tiếng Việt "(…)" mà từ đáp án đã có ảnh → tự đổi sang tranh, bỏ gợi ý.
+        const tu = !h && GOI_Y.test(c) ? tranhCho(opts[dung], c) : null;
+        return hang(h ?? tu, [mc(`${i + 1}. ${tu ? c.replace(GOI_Y, '') : c}`, opts, dung)]);
+      }),
+      1.25,
+    ),
     B(
       T.b5,
-      d.b5.map(([xao, tu, h, nghia], i) => hang(h, [text(`${i + 1}. ${xao}${nghia ? ` (${nghia})` : ''}  →  ${dien(tu)}`)])),
+      d.b5.map(([xao, tu, h, nghia], i) => {
+        const hinh = h ?? tranhCho(tu, '');
+        return hang(hinh, [text(`${i + 1}. ${xao}${nghia && !hinh ? ` (${nghia})` : ''}  →  ${dien(tu)}`)]);
+      }),
       1.25,
     ),
     B(T.b6, [noi(d.b6.cau.map((c, i) => `${i + 1}. ${c}`), d.b6.tranh.map((h) => ({ img: anh(h) })), d.b6.cap)], 1),
     B(T.b7, [theTu(d.b7)], 1),
-    B(T.b8, d.b8.map(([h, truoc, tu, goiY], i) => hang(h, [text(`${i + 1}. ${truoc} ${dien(tu)}.${goiY ? ` (${goiY})` : ''}`)])), 1),
+    B(
+      T.b8,
+      d.b8.map(([h, truoc, tu, goiY], i) => {
+        const hinh = h ?? tranhCho(tu, truoc);
+        return hang(hinh, [text(`${i + 1}. ${truoc} ${dien(tu)}.${goiY && !hinh ? ` (${goiY})` : ''}`)]);
+      }),
+      1,
+    ),
     B(
       T.b9,
       d.b9.flatMap(([c, tranh, dung], i) => chonTranh(`${i + 1}. ${c}`, tranh, dung)),
@@ -115,7 +138,7 @@ const DE: De[] = [
     b5: [['c - t - a', 'cat', 'cat'], ['n - p - e', 'pen', 'pen'], ['c - k - i - h - n - e - c', 'chicken', 'chicken'], ['t - a - h', 'hat', 'hat']],
     b6: { cau: ["It's a red bike.", 'I like fish.', 'I have a cup.'], tranh: ['cup', 'bike', 'fish'], cap: [1, 2, 0] },
     b7: [['door', 'door', 'dog', 1], ['goat', 'goat', 'gate', 0], ['book', 'book', 'bag', 0], ['duck', 'duck', 'goat', 1]],
-    b8: [[null, "It's a red", 'bell', 'cái chuông'], ['bag', 'This is my', 'bag'], ['cat', 'I have a', 'cat']],
+    b8: [['bell', "It's a", 'bell'], ['bag', 'This is my', 'bag'], ['cat', 'I have a', 'cat']],
     b9: [['This is a desk.', ['door', 'desk'], 1], ['I like chicken.', ['fish', 'chicken'], 1], ["There's an apple.", ['apple', 'ball'], 0]],
   },
   {
@@ -133,7 +156,7 @@ const DE: De[] = [
     b5: [['k - o - b - o', 'book', 'book'], ['g - a - b', 'bag', 'bag'], ['k - s - e - d', 'desk', 'desk'], ['l - i - k - m', 'milk', 'milk']],
     b6: { cau: ['This is a duck.', 'I have a ball.', "There's a goat."], tranh: ['goat', 'duck', 'ball'], cap: [1, 2, 0] },
     b7: [['cat', 'cat', 'cake', 0], ['door', 'door', 'desk', 1], ['apple', 'apple', 'bag', 1], ['cup', 'cup', 'can', 0]],
-    b8: [['car', 'I have a', 'car'], ['gate', "There's a", 'gate'], [null, "It's a red", 'pencil', 'bút chì']],
+    b8: [['car', 'I have a', 'car'], ['gate', "There's a", 'gate'], ['pencil', "It's a", 'pencil']],
     b9: [['This is a dog.', ['duck', 'dog'], 1], ['I like fish.', ['chicken', 'fish'], 1], ['I have a bike.', ['bike', 'car'], 0]],
   },
   {
@@ -151,7 +174,7 @@ const DE: De[] = [
     b5: [['a - c - n', 'can', null, 'lon nước'], ['t - c - a', 'cat', 'cat'], ['t - o - g - a', 'goat', 'goat'], ['l - l - e - b', 'bell', 'bell']],
     b6: { cau: ['I have a car.', "It's a red cup.", 'This is a dog.'], tranh: ['cup', 'dog', 'car'], cap: [2, 0, 1] },
     b7: [['fish', 'fish', 'chips', 0], ['door', 'door', 'duck', 1], ['apple', 'apple', 'hat', 0], ['ball', 'ball', 'bell', 1]],
-    b8: [['desk', 'This is a', 'desk'], [null, "It's a red", 'pen', 'bút mực'], ['garden', "There's a", 'garden']],
+    b8: [['desk', 'This is a', 'desk'], ['pen', "It's a", 'pen'], ['garden', "There's a", 'garden']],
     b9: [["There's a duck.", ['chicken', 'duck'], 1], ['I have a book.', ['book', 'cup'], 0], ["It's a red apple.", ['ball', 'apple'], 1]],
   },
   {
@@ -163,7 +186,7 @@ const DE: De[] = [
     b4: [
       [null, "Hi, I'm ____.", ['Hi', 'Bye', 'Ben', 'bell'], 2],
       ['goat', "There's a ____.", ['gate', 'girl', 'cat', 'goat'], 3],
-      [null, "It's a red ____. (cái chuông)", ['bell', 'ball', 'book', 'bike'], 0],
+      ['bell', "It's a ____.", ['bell', 'ball', 'book', 'bike'], 0],
       ['book', 'This is my ____.', ['bag', 'pen', 'book', 'duck'], 2],
     ],
     b5: [['g - o - d', 'dog', 'dog'], ['s - i - f - h', 'fish', 'fish'], ['t - a - g - e', 'gate', 'gate'], ['e - c - k - a', 'cake', 'cake']],
@@ -205,7 +228,7 @@ const DE: De[] = [
       ['duck', "There's a ____.", ['door', 'dog', 'desk', 'duck'], 3],
       [null, "Hi, I'm ____.", ['Hi', 'Bye', 'Mai', 'milk'], 2],
       ['cup', 'I have a ____.', ['cup', 'cake', 'can', 'cat'], 0],
-      [null, "It's a red ____. (bút mực)", ['bell', 'pen', 'bag', 'pencil'], 1],
+      ['pen', "It's a ____.", ['bell', 'pen', 'bag', 'pencil'], 1],
     ],
     b5: [['a - h - t', 'hat', 'hat'], ['p - u - c', 'cup', 'cup'], ['s - p - h - i - c', 'chips', null, 'khoai tây chiên'], ['r - a - c', 'car', 'car']],
     b6: { cau: ['I like fish.', 'This is a desk.', "It's a red apple."], tranh: ['apple', 'fish', 'desk'], cap: [1, 2, 0] },
@@ -251,7 +274,7 @@ const DE: De[] = [
     b5: [['a - t - c', 'cat', 'cat'], ['i - k - m - l', 'milk', 'milk'], ['n - e - c - i - k - h - c', 'chicken', 'chicken'], ['d - e - r', 'red', null, 'màu đỏ']],
     b6: { cau: ['I have a book.', 'This is a duck.', "There's an apple."], tranh: ['duck', 'apple', 'book'], cap: [2, 0, 1] },
     b7: [['cup', 'cup', 'cat', 0], ['bike', 'bike', 'ball', 1], ['door', 'door', 'gate', 0], ['goat', 'goat', 'girl', 1]],
-    b8: [[null, "It's a red", 'pen', 'bút mực'], ['garden', "There's a", 'garden'], ['dog', 'I have a', 'dog']],
+    b8: [['pen', "It's a", 'pen'], ['garden', "There's a", 'garden'], ['dog', 'I have a', 'dog']],
     b9: [['I like fish.', ['cup', 'fish'], 1], ['This is my bike.', ['bike', 'ball'], 0], ['I have a car.', ['door', 'car'], 1]],
   },
   {
@@ -268,7 +291,7 @@ const DE: De[] = [
     b4: [
       ['fish', 'I like ____.', ['milk', 'chips', 'cake', 'fish'], 3],
       [null, 'Bye, ____.', ['Bye', 'Bill', 'cat', 'red'], 1],
-      [null, "It's a red ____. (bút chì)", ['pen', 'bell', 'pencil', 'bag'], 2],
+      ['pencil', "It's a ____.", ['pen', 'bell', 'pencil', 'bag'], 2],
       ['car', 'I have a ____.', ['cat', 'cake', 'car', 'cup'], 2],
     ],
     b5: [['k - i - b - e', 'bike', 'bike'], ['g - l - i - r', 'girl', null, 'cô bé'], ['d - o - r - o', 'door', 'door'], ['a - t - h', 'hat', 'hat']],
@@ -297,7 +320,7 @@ const DE: De[] = [
     b5: [['u - c - p', 'cup', 'cup'], ['o - k - o - b', 'book', 'book'], ['m - k - l - i', 'milk', 'milk'], ['t - e - g - a', 'gate', 'gate']],
     b6: { cau: ['I have a cat.', "It's a red apple.", "There's a goat."], tranh: ['goat', 'apple', 'cat'], cap: [2, 1, 0] },
     b7: [['duck', 'duck', 'desk', 1], ['fish', 'fish', 'chicken', 0], ['ball', 'ball', 'bag', 0], ['car', 'car', 'cake', 1]],
-    b8: [['bag', 'This is my', 'bag'], [null, "It's a red", 'bell', 'cái chuông'], ['desk', 'This is a', 'desk']],
+    b8: [['bag', 'This is my', 'bag'], ['bell', "It's a", 'bell'], ['desk', 'This is a', 'desk']],
     b9: [['I have a book.', ['book', 'bike'], 0], ['I like chicken.', ['fish', 'chicken'], 1], ['This is a door.', ['door', 'dog'], 0]],
   },
 ];

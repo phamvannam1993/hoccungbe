@@ -1,17 +1,19 @@
-/* Đọc lời các bài nghe trong đề Tiếng Anh thành mp3 → public/thi-tieng-anh/nghe/{slug}-{k}.mp3
+/* Đọc lời các bài nghe trong đề Tiếng Anh thành mp3, đưa lên S3 (thi-tieng-anh/nghe/{slug}-{k}-{dấu}.mp3, khoá S3 lấy
+ * từ .env của api-hoccungbe — xem ta-de/s3.ts) và ghi URL vào app/thi-lop-1/kho-tieng-anh/nghe.json.
  *
  * Giọng máy Mac (lệnh `say`): người dẫn + giọng nữ = Samantha (Mỹ), giọng nam = Daniel (Anh) — hai giọng chuẩn
  * nhất có sẵn. Cài thêm giọng Premium (Cài đặt › Trợ năng › Nội dung được đọc › Giọng) rồi đặt biến để đổi:
  *   GIONG_K="Ava (Premium)" GIONG_F="Ava (Premium)" GIONG_M="Evan (Enhanced)" npx tsx scripts/tao-nghe-tieng-anh.ts
  * Mỗi bài: người dẫn đọc yêu cầu một lần, phần hội thoại đọc 2 lần (nghỉ 2 giây giữa hai lần), tốc độ chậm cho trẻ.
- * File đã có và lời không đổi thì bỏ qua (lưu dấu lời đọc trong nghe/_dau.json). LOP=3 để chỉ làm một lớp.
+ * Lời không đổi (dấu trong nghe.json khớp) thì bỏ qua. LOP=3 để chỉ làm một lớp.
  * Cần ffmpeg (brew install ffmpeg).
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { dayLenS3 } from './ta-de/s3';
 import { bienDich, chonLop } from './ta-de/tat-ca';
 
 const GIONG = {
@@ -22,8 +24,9 @@ const GIONG = {
 const TOC_DO = Number(process.env.TOC_DO || 135); // từ / phút (mặc định của máy ~175)
 const BITRATE = '32k'; // giọng nói mono: 32 kbps vẫn rõ, mỗi đề ~0,6 MB
 const PUB = path.join(__dirname, '..', 'public');
-const OUT = path.join(PUB, 'thi-tieng-anh', 'nghe');
-const DAU = path.join(OUT, '_dau.json');
+const DAU_CU = path.join(PUB, 'thi-tieng-anh', 'nghe', '_dau.json');
+const KHO = path.join(__dirname, '..', 'app', 'thi-lop-1', 'kho-tieng-anh', 'nghe.json');
+type Kho = Record<string, { dau: string; url: string }>;
 
 const yeuCau = (l: string) => l.startsWith('K: ');
 
@@ -62,37 +65,50 @@ function doc(loi: string[], tam: string): string {
   return mp3;
 }
 
-mkdirSync(OUT, { recursive: true });
-const dau: Record<string, string> = existsSync(DAU) ? JSON.parse(readFileSync(DAU, 'utf8')) : {};
-// Ghi dấu sau mỗi file, đọc lại trước khi ghi để nhiều tiến trình (LOP=1, LOP=2…) chạy song song không đè nhau.
-function luuDau(ten: string, h: string) {
-  const cu: Record<string, string> = existsSync(DAU) ? JSON.parse(readFileSync(DAU, 'utf8')) : {};
-  cu[ten] = h;
-  const tam = `${DAU}.${process.pid}`;
-  writeFileSync(tam, JSON.stringify(cu, null, 1));
-  renameSync(tam, DAU);
+// Kho: { "<slug>-<k>": { dau, url } } — ghi sau mỗi file, đọc lại trước khi ghi để nhiều tiến trình
+// (LOP=1, LOP=2…) chạy song song không đè nhau.
+const docKho = (): Kho => JSON.parse(readFileSync(KHO, 'utf8'));
+function ghiKho(sua: (k: Kho) => void) {
+  const k = docKho();
+  sua(k);
+  const tam = `${KHO}.${process.pid}`;
+  writeFileSync(tam, JSON.stringify(Object.fromEntries(Object.entries(k).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))), null, 1) + '\n');
+  renameSync(tam, KHO);
 }
-let moi = 0;
-let giu = 0;
-for (const { lop, de } of chonLop()) {
-  for (const p of bienDich(de)) {
-    for (const bai of p.bai)
-      for (const b of bai.blocks.flatMap((x) => (x.t === 'row' ? x.cols.flat() : [x]))) {
-        if (b.t !== 'nghe') continue;
-        const ten = path.basename(b.src);
-        const h = createHash('sha1').update(JSON.stringify([GIONG, TOC_DO, BITRATE, b.loi])).digest('hex').slice(0, 12);
-        const dich = path.join(PUB, b.src);
-        if (dau[ten] === h && existsSync(dich)) {
-          giu++;
-          continue;
+
+(async () => {
+  const kho = docKho();
+  // mp3 cũ còn trong public/ (trước khi chuyển lên S3): lời không đổi thì đưa lên luôn, khỏi đọc lại.
+  const dauCu: Record<string, string> = existsSync(DAU_CU) ? JSON.parse(readFileSync(DAU_CU, 'utf8')) : {};
+  const dangDung = new Set<string>();
+  let moi = 0;
+  let giu = 0;
+  for (const { lop, de } of chonLop()) {
+    for (const p of bienDich(de)) {
+      for (const bai of p.bai)
+        for (const b of bai.blocks.flatMap((x) => (x.t === 'row' ? x.cols.flat() : [x]))) {
+          if (b.t !== 'nghe') continue;
+          const ma = path.basename(b.qr, '.mp3');
+          dangDung.add(ma);
+          const h = createHash('sha1').update(JSON.stringify([GIONG, TOC_DO, BITRATE, b.loi])).digest('hex').slice(0, 12);
+          if (kho[ma]?.dau === h) {
+            giu++;
+            continue;
+          }
+          const cu = path.join(PUB, b.qr);
+          const body = dauCu[`${ma}.mp3`] === h && existsSync(cu) ? readFileSync(cu) : readFileSync(doc(b.loi, mkdtempSync(path.join(os.tmpdir(), 'nghe-'))));
+          const url = await dayLenS3(`thi-tieng-anh/nghe/${ma}-${h}.mp3`, body, 'audio/mpeg');
+          kho[ma] = { dau: h, url };
+          ghiKho((k) => (k[ma] = { dau: h, url }));
+          moi++;
+          console.log(`  ✓ lớp ${lop} · ${ma}`);
         }
-        const tam = mkdtempSync(path.join(os.tmpdir(), 'nghe-'));
-        writeFileSync(dich, readFileSync(doc(b.loi, tam)));
-        dau[ten] = h;
-        luuDau(ten, h);
-        moi++;
-        console.log(`  ✓ lớp ${lop} · ${ten}`);
-      }
+    }
   }
-}
-console.log(`Xong: ${moi} file mới, ${giu} file giữ nguyên.`);
+  // Chạy đủ mọi lớp thì bỏ khỏi kho các bài nghe không còn đề nào dùng (file trên S3 để nguyên).
+  if (!process.env.LOP) ghiKho((k) => Object.keys(k).forEach((ma) => dangDung.has(ma) || delete k[ma]));
+  console.log(`Xong: ${moi} file đưa lên S3, ${giu} file giữ nguyên.`);
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

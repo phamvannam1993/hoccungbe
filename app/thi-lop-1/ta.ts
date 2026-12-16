@@ -1,8 +1,12 @@
 // Hàm soạn đề Tiếng Anh lớp 1–5 (sách Global Success) trên khuôn tờ đề /thi-lop-N.
 // Mỗi lớp một file app/thi-lop-N/de-tieng-anh.ts; quy tắc soạn ở scripts/ta-de/QUY-TAC-DE.md.
-// Ảnh: chỉ dùng từ có trong scripts/ta-de/anh-co-san.json (scripts/lay-anh-tieng-anh.ts tải về public/).
-// Nghe: scripts/tao-nghe-tieng-anh.ts đọc lời thành mp3 (giọng máy Mac: Samantha, Daniel).
+// Ảnh: lấy thẳng trên S3 từ kho ảnh từ vựng (/admin/vocabulary) — danh sách ở kho-tieng-anh/anh.json,
+//   làm mới bằng scripts/ta-de/cap-nhat-kho-anh.ts.
+// Nghe: scripts/tao-nghe-tieng-anh.ts đọc lời thành mp3 (giọng máy Mac: Samantha, Daniel), đưa lên S3 và ghi URL
+//   vào kho-tieng-anh/nghe.json.
 
+import KHO_ANH from './kho-tieng-anh/anh.json';
+import KHO_NGHE from './kho-tieng-anh/nghe.json';
 import type { Item, Phieu, RawBai, RawBlock, RawPhieu } from './kieu';
 
 // Chỉ làm đề cuối học kì (và đề ôn tập cuối học kì theo đề cương) — đề giữa kì đã bỏ (12/2026).
@@ -10,9 +14,23 @@ export type Ki = 'cuoi-hk1' | 'cuoi-hk2' | 'on-tap-hk1';
 const TEN_KI: Record<Ki, string> = { 'cuoi-hk1': 'cuối học kì 1', 'cuoi-hk2': 'cuối học kì 2', 'on-tap-hk1': 'ôn tập cuối học kì 1' };
 const HEAD_KI: Record<Ki, string> = { 'cuoi-hk1': 'END OF TERM 1 TEST', 'cuoi-hk2': 'END OF TERM 2 TEST', 'on-tap-hk1': 'PRACTICE TEST — TERM 1 REVIEW' };
 
-/** Ảnh từ vựng: anh('school bag') → /thi-tieng-anh/anh/school-bag.webp */
 export const slugTu = (tu: string) => tu.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-export const anh = (tu: string) => `/thi-tieng-anh/anh/${slugTu(tu)}.webp`;
+const URL_ANH = new Map(Object.entries(KHO_ANH as Record<string, { url: string }>).map(([tu, v]) => [slugTu(tu), v.url]));
+/** Tiền tố của ảnh chưa có trong kho — scripts/kiem-de-tieng-anh.ts báo lỗi khi gặp. */
+export const THIEU_ANH = '/thieu-anh/';
+/** Ảnh từ vựng trên S3: anh('school bag') → URL ảnh của từ "school bag" trong kho. */
+export const anh = (tu: string) => URL_ANH.get(slugTu(tu)) ?? `${THIEU_ANH}${slugTu(tu)}`;
+/** Từ đã có ảnh trong kho chưa (admin gắn thêm ảnh → chạy scripts/ta-de/cap-nhat-kho-anh.ts là đề tự có tranh). */
+export const coAnh = (tu: string) => URL_ANH.has(slugTu(tu));
+/**
+ * Câu chữ có cột tranh bên trái: từ `tu` đã có ảnh thì hiện tranh (bỏ gợi ý), chưa có (hoặc `tu` = null) thì để trống cột
+ * tranh và kèm `goiY` tiếng Việt. Mọi dòng trong một bài đều dùng hàm này để thẳng hàng nhau.
+ */
+export const kemTranh = (tu: string | null, cau: (goiY: string) => RawBlock, goiY = ''): RawBlock => {
+  const co = tu !== null && coAnh(tu);
+  return { t: 'row', widths: ['1fr', '5fr'], cols: [co ? [{ t: 'img', src: anh(tu), w: 64 }] : [], [cau(co ? '' : goiY)]] };
+};
+const URL_NGHE = KHO_NGHE as Record<string, { url: string }>;
 const CHU = 'ABCD';
 
 /** Lời nghe: các dòng "K: …" (người dẫn), "F: …" (nữ), "M: …" (nam). */
@@ -66,6 +84,14 @@ export const noi_hoi = (cau: string[], goiY: string[]): RawBlock[] => [
 
 export const B = (title: string, blocks: RawBlock[], diem: number): RawBai => ({ title, diem, blocks });
 
+/** Gắn URL S3 cho từng bài nghe — số thứ tự 1, 2… theo đúng thứ tự compile() đánh (kieu.ts fileNghe). */
+function ganNghe(slug: string, bai: RawBai[]): RawBai[] {
+  let k = 0;
+  const gan = (b: RawBlock): RawBlock =>
+    b.t === 'nghe' ? { ...b, src: URL_NGHE[`${slug}-${++k}`]?.url } : b.t === 'row' ? { ...b, cols: b.cols.map((c) => c.map(gan)) } : b;
+  return bai.map((x) => ({ ...x, blocks: x.blocks.map(gan) }));
+}
+
 /** Tờ đề Tiếng Anh. `units`: phạm vi kiến thức, vd. "Unit 1–10" (ghi trên tờ đề). */
 export function deTA(o: { lop: number; ki: Ki; so: number; units: string; thoiGian: number; mota: string; phan: Record<number, string>; bai: RawBai[] }): RawPhieu {
   return {
@@ -76,7 +102,7 @@ export function deTA(o: { lop: number; ki: Ki; so: number; units: string; thoiGi
     kieu: 'ta',
     head: [`${HEAD_KI[o.ki]} — ENGLISH ${o.lop} (Global Success)`, `${o.units} · Time: ${o.thoiGian} minutes · Test ${o.so}`, ` ${o.lop}`],
     phan: o.phan,
-    bai: o.bai,
+    bai: ganNghe(`tieng-anh-lop-${o.lop}-${o.ki}-de-${o.so}`, o.bai),
     thoiGian: o.thoiGian,
   };
 }

@@ -21,7 +21,7 @@
 // chữ cái đầu / từ / chữ cái còn thiếu, nghe-đọc Yes/No, nối chữ hoa – chữ thường, nối nửa câu, từ khác loại).
 // Phần viết chỉ: điền 1 chữ cái (chữ của các Unit), xếp 3–4 chữ cái, chép từ trong khung vào câu.
 import type { RawPhieu } from '../thi-lop-1/kieu';
-import { anh, B, ch, chonTranh, deTA, dien, ds, nghe, noi, text } from '../thi-lop-1/ta';
+import { anh, B, ch, chonTranh, deTA, dien, ds, kemTranh, nghe, noi, text } from '../thi-lop-1/ta';
 
 const PHAN = { 0: 'PART A. LISTENING (4 points)', 4: 'PART B. READING (3 points)', 7: 'PART C. WRITING (3 points)' };
 const tr = (tu: string) => ({ img: anh(tu) });
@@ -36,7 +36,7 @@ const yn = (dung: boolean) => (dung ? ch('Yes', ['No'], 0) : ch('No', ['Yes'], 1
 /** Khung từ cho bài chọn từ điền vào câu. */
 const hop = (tu: string[]) => ({ t: 'lines' as const, items: [tu.join('  ·  ')], boxed: true });
 /** Xếp chữ cái thành từ, gợi ý nghĩa tiếng Việt. */
-const xepChu = (i: number, chu: string, nghia: string, tu: string) => text(`${i}. ${chu} (${nghia}) → ${dien(tu)}`);
+const xepChu = (i: number, chu: string, nghia: string, tu: string) => kemTranh(tu, (g) => text(`${i}. ${chu}${g && ` (${g})`} → ${dien(tu)}`), nghia);
 
 const T = {
   tick: (n: number) => `${n}. Listen and tick. (Nghe và chọn tranh đúng.) (1 point)`,

@@ -4,13 +4,15 @@
  * định dạng hoặc có tiếng Việt, bài nghe không có câu chấm, ảnh không có trong kho, thiếu phần kĩ năng, ô liệt kê.
  * Cảnh báo (!): bộ chưa đủ 5 đề, hai đề trùng nhiều câu, một từ làm đáp án quá 2 lần trong đề, câu nghe lặp giữa hai bài.
  */
-import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { chuan, nhomLietKe, type Blank, type Block, type Phieu } from '../app/thi-lop-1/kieu';
+import KHO_ANH from '../app/thi-lop-1/kho-tieng-anh/anh.json';
 import { slugTu } from '../app/thi-lop-1/ta';
 import { bienDich, chonLop } from './ta-de/tat-ca';
 
-const KHO = new Set(Object.keys(JSON.parse(readFileSync(path.join(__dirname, 'ta-de', 'anh-co-san.json'), 'utf8'))).map(slugTu));
+/** URL ảnh S3 → từ (dạng slug) */
+const TU_ANH = new Map(Object.entries(KHO_ANH as Record<string, { url: string }>).map(([tu, v]) => [v.url, slugTu(tu)]));
+
 const KI = ['cuoi-hk1', 'cuoi-hk2', 'on-tap-hk1'];
 const VIET = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i;
 const loi: string[] = [];
@@ -25,7 +27,7 @@ const phang = (bs: Block[]): Block[] => bs.flatMap((b) => (b.t === 'row' ? phang
 const chuCau = (p: Phieu) =>
   new Set(
     p.bai
-      .flatMap((b) => phang(b.blocks))
+      .flatMap((b) => phang(b.blocks).filter((x) => x.t !== 'img'))
       .map((b) => JSON.stringify(b).replace(/"b":"o\d+"|"o\d+"/g, ''))
       .filter((s) => s.length > 60),
   );
@@ -87,7 +89,7 @@ for (const { lop, de } of chonLop()) {
     p.bai.forEach((bai, i) => {
       let tranh: string[] = [];
       for (const b of phang(bai.blocks)) {
-        if (b.t === 'cards') tranh = b.items.map((x) => (x.img ? path.basename(x.img, '.webp') : ''));
+        if (b.t === 'cards') tranh = b.items.map((x) => (x.img ? (TU_ANH.get(x.img) ?? path.basename(x.img)) : ''));
         if (b.t === 'mc' && b.opts.every((o, k) => !o || o === 'ABCD'[k]) && tranh.length) {
           const w = tranh[+p.blanks[b.b].ans[0]];
           if (w) them(w.replace(/-/g, ' '));
@@ -110,13 +112,11 @@ for (const { lop, de } of chonLop()) {
           if (!bai.coO) loi.push(`${ten}: bài ${i + 1} có đoạn nghe nhưng không có câu máy chấm`);
           for (const l of b.loi) if (VIET.test(l)) loi.push(`${ten}: lời nghe có tiếng Việt: ${l}`);
           if (b.loi.length < 2) loi.push(`${ten}: bài nghe quá ngắn`);
+          if (!b.src.startsWith('https://')) loi.push(`${ten}: ${b.qr} chưa có trên S3 — chạy scripts/tao-nghe-tieng-anh.ts`);
         }
       }
-      const anhs = JSON.stringify(bai.blocks).match(/\/thi-tieng-anh\/anh\/([a-z0-9-]+)\.webp/g) ?? [];
-      for (const a of anhs) {
-        const s = /anh\/([a-z0-9-]+)\.webp/.exec(a)![1];
-        if (!KHO.has(s)) loi.push(`${ten}: ảnh "${s}" không có trong kho (scripts/ta-de/anh-co-san.json)`);
-      }
+      for (const [, s] of JSON.stringify(bai.blocks).matchAll(/"\/thieu-anh\/([a-z0-9-]+)"/g))
+        loi.push(`${ten}: ảnh "${s}" không có trong kho (app/thi-lop-1/kho-tieng-anh/anh.json — admin gắn ảnh rồi chạy scripts/ta-de/cap-nhat-kho-anh.ts)`);
     });
   }
 

@@ -39,9 +39,9 @@ export type RawBlock =
   /**
    * Bài nghe (đề Tiếng Anh): `loi` là lời đọc, mỗi dòng "K: …" (người dẫn), "F: …" (giọng nữ / bạn gái),
    * "M: …" (giọng nam / bạn trai). scripts/tao-nghe-tieng-anh.ts đọc thành mp3 (mỗi đoạn đọc 2 lần);
-   * bản in có mã QR mở file nghe, bản đáp án in lời đọc.
+   * bản in có mã QR mở file nghe, bản đáp án in lời đọc. `src`: URL file nghe trên S3 (ta.ts gắn từ kho-tieng-anh/nghe.json).
    */
-  | { t: 'nghe'; loi: string[] };
+  | { t: 'nghe'; loi: string[]; src?: string };
 
 export type RawBai = { title: string; diem?: number; blocks: RawBlock[] };
 export type Kieu = 'giua-ki' | 'on-tap' | 'ct-gh' | 'ct' | 'tv-phieu' | 'tv-hk1' | 'ta';
@@ -80,10 +80,10 @@ export type Block =
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
   | { t: 'nhom'; nhom: Nhom[] }
   | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number }
-  /** `src`: file mp3 trong public/ (tên theo slug đề + số thứ tự bài nghe). */
-  | { t: 'nghe'; src: string; loi: string[] };
+  /** `src`: file mp3 trên S3 để phát; `qr`: đường ngắn trên site (chuyển tiếp sang S3) để in mã QR. */
+  | { t: 'nghe'; src: string; qr: string; loi: string[] };
 
-/** File nghe thứ `k` (từ 1) của tờ đề `slug` — script tạo mp3 và trang đề dùng chung. */
+/** Đường ngắn của file nghe thứ `k` (từ 1) của tờ đề `slug` — app/thi-tieng-anh/nghe/[ten] chuyển tiếp sang S3. */
 export const fileNghe = (slug: string, k: number) => `/thi-tieng-anh/nghe/${slug}-${k}.mp3`;
 
 /** `coO`: bài có ô máy chấm (bài đọc / viết tay thì không — bố mẹ chấm). */
@@ -199,9 +199,11 @@ export function compile(raw: RawPhieu): Phieu {
         }
         return { t: 'gach', tu, b: add({ kind: 'g', box: false, ans: [[...chon].sort((a, b) => a - b).join(',')] }) };
       }
-      case 'nghe':
+      case 'nghe': {
         for (const l of r.loi) if (!/^[KFM]: \S/.test(l)) throw new Error(`Lời nghe phải bắt đầu bằng "K: ", "F: " hoặc "M: ": ${l}`);
-        return { t: 'nghe', src: fileNghe(raw.slug, ++nghe), loi: r.loi };
+        const qr = fileNghe(raw.slug, ++nghe);
+        return { t: 'nghe', src: r.src ?? qr, qr, loi: r.loi };
+      }
       case 'img':
       case 'nhom':
       case 'hinh':

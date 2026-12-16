@@ -1,4 +1,4 @@
-/* Cập nhật scripts/ta-de/anh-co-san.json từ kho ảnh từ vựng (GET /api/vocab-images) — chạy sau khi admin gắn ảnh mới
+/* Cập nhật app/thi-lop-1/kho-tieng-anh/anh.json (URL ảnh S3 mà đề dùng thẳng) từ kho ảnh từ vựng (GET /api/vocab-images) — chạy sau khi admin gắn ảnh mới
  * ở /admin/vocabulary.  npx tsx scripts/ta-de/cap-nhat-kho-anh.ts
  * Chỉ lấy ảnh từ vựng tiếng Anh (bỏ "am-van:" của Tiếng Việt và "phonics:"); một từ có ở nhiều chủ đề thì giữ khoá cũ.
  * In ra các từ mới có ảnh để soạn lại câu đang chỉ có chữ thành câu có tranh.
@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const API = process.env.API_URL || 'https://api.behayhoc.com';
-const FILE = path.join(__dirname, 'anh-co-san.json');
+const FILE = path.join(__dirname, '..', '..', 'app', 'thi-lop-1', 'kho-tieng-anh', 'anh.json');
 
 async function main() {
   const res = await fetch(`${API}/api/vocab-images`);

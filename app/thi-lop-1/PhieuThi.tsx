@@ -11,8 +11,9 @@ import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, t
 import MoiNhomZalo from '../components/MoiNhomZalo';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
-/** Đường ảnh: "/…" không đuôi → thêm .webp; đã có đuôi (ảnh sẵn có .jpg/.png trong public) → giữ nguyên. */
-const IMG = (n: string) => (n.startsWith('data:') ? n : n.startsWith('/') ? (/\.\w+$/.test(n) ? n : `${n}.webp`) : `/thi-lop-1/${n}.webp`);
+/** Đường ảnh: data: / URL đầy đủ (ảnh S3) → giữ nguyên; "/…" không đuôi → thêm .webp; đã có đuôi (ảnh sẵn có
+ *  .jpg/.png trong public) → giữ nguyên. */
+const IMG = (n: string) => (/^(data:|https?:)/.test(n) ? n : n.startsWith('/') ? (/\.\w+$/.test(n) ? n : `${n}.webp`) : `/thi-lop-1/${n}.webp`);
 
 type Ctx = {
   blanks: Record<string, Blank>;
@@ -704,7 +705,7 @@ const VAI: Record<string, string> = { K: '', F: 'Nữ', M: 'Nam' };
 function Nghe({ b }: { b: Extract<Block, { t: 'nghe' }> }) {
   const { mode } = useC();
   const [qr, setQr] = useState<string | null>(null);
-  const url = `${SITE}${b.src}`;
+  const url = `${SITE}${b.qr}`;
   useEffect(() => {
     if (mode !== 'in') return;
     let alive = true;

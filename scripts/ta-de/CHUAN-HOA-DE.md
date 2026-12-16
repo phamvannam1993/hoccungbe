@@ -22,7 +22,7 @@ Rút ra KHUÔN CHUẨN cho cuối HK1 và cuối HK2: cấu trúc phổ biến n
 - KHÔNG chép nguyên câu / đoạn văn / bài nghe của đề trên mạng: viết câu mới cùng dạng, đúng từ vựng và mẫu câu sách.
 - Nội dung đã soát kĩ ở vòng trước — giữ lại câu tốt khi hợp khuôn mới, đừng làm hỏng: vẫn áp dụng mọi quy tắc trong
   `scripts/ta-de/QUY-TAC-DE.md` và 8 mục soát trong `scripts/ta-de/SOAT-DE.md` (đáp án không mơ hồ, đúng phạm vi kì,
-  giọng F/M khớp tên, không lặp trong đề, ô viết liệt kê đủ cách đúng, ảnh chỉ lấy từ kho `scripts/ta-de/anh-co-san.json`).
+  giọng F/M khớp tên, không lặp trong đề, ô viết liệt kê đủ cách đúng, ảnh chỉ lấy từ kho `app/thi-lop-1/kho-tieng-anh/anh.json`).
 - Dạng bài đề thật dùng tranh mà kho không có ảnh → chuyển sang dạng chữ tương đương, ghi lại trong báo cáo.
 - Nếu khuôn cần một kiểu khối mà khuôn tờ đề chưa có, dùng khối gần nhất trong `app/thi-lop-1/kieu.ts` / `ta.ts`;
   KHÔNG sửa `ta.ts`, `kieu.ts`, `PhieuThi.tsx` — ghi đề xuất vào báo cáo.
@@ -31,7 +31,7 @@ Rút ra KHUÔN CHUẨN cho cuối HK1 và cuối HK2: cấu trúc phổ biến n
 
 ```
 LOP=N npx tsx scripts/kiem-de-tieng-anh.ts      # hết cảnh báo của lớp mình
-npx tsx scripts/lay-anh-tieng-anh.ts
+npx tsx scripts/tao-nghe-tieng-anh.ts
 npx tsc --noEmit -p . 2>&1 | grep -v '^.next' | grep thi-lop
 npx eslint app/thi-lop-N/de-tieng-anh*.ts
 npx tsx scripts/ta-de/in-de.ts tieng-anh-lop-N-cuoi-hk1-de-1   # in kèm đáp án, tự làm lại như học sinh

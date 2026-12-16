@@ -8,12 +8,14 @@ import { DE_TV_CK1_B } from './de-tv-ck1-b';
 import { DE_TV_CK1_LUYEN } from './de-tv-ck1-luyen';
 import { DE_TV_HK1 } from './de-tv-hk1';
 import { compile, type Phieu } from './kieu';
+import { DE_TA_L1 } from './de-tieng-anh';
+import { nhomTA } from './ta';
 
 // Đề giữa kì xếp theo số đề 1 → 30, rồi phiếu ôn tập, rồi 30 đề cuối học kì 1, rồi Tiếng Việt
 const soDe = (slug: string) => Number(/giua-ki-1-de-(\d+)$/.exec(slug)?.[1] ?? 999);
 export const THI_LOP_1: Phieu[] = [...DE_TOAN, ...DE_TOAN_THEM]
   .sort((a, b) => soDe(a.slug) - soDe(b.slug))
-  .concat(DE_TOAN_HK1, DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B, DE_TV_CK1_LUYEN)
+  .concat(DE_TOAN_HK1, DE_TV, DE_TV_HK1, DE_TV_CK1_A, DE_TV_CK1_B, DE_TV_CK1_LUYEN, DE_TA_L1)
   .map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_1.find((e) => e.slug === slug) ?? null;
@@ -84,4 +86,5 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     desc: 'Phân biệt g/gh, ng/ngh, c/k theo tranh, điền âm – vần, chọn tiếng viết đúng và phiếu ôn giữa kì 1.',
     items: THI_LOP_1.filter((e) => e.mon === 'tieng-viet' && !tvHk1(e) && !tvCk1(e) && !tvLuyen(e)),
   },
+  ...nhomTA(THI_LOP_1, 1),
 ];

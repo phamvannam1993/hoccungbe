@@ -7,7 +7,7 @@ import DanhSachDeSach from './sach/DanhSachDeSach';
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
 
 /** Thứ tự bộ đề trên trang (đề cuối kì lên đầu) và tên tab ngắn. */
-const THU_TU = ['toan-hoc-ki-1', 'toan-on-tap', 'toan-giua-ki-1', 'tieng-viet-cuoi-ki-1', 'tieng-viet-luyen-cuoi-ki-1', 'tieng-viet-hk1', 'tieng-viet'];
+const THU_TU = ['toan-hoc-ki-1', 'toan-on-tap', 'toan-giua-ki-1', 'tieng-viet-cuoi-ki-1', 'tieng-viet-luyen-cuoi-ki-1', 'tieng-viet-hk1', 'tieng-viet', 'tieng-anh-cuoi-hk1', 'tieng-anh-on-tap-hk1', 'tieng-anh-cuoi-hk2'];
 const TEN_TAB: Record<string, string> = {
   'toan-hoc-ki-1': 'Cuối học kì 1',
   'toan-on-tap': 'Ôn tập học kì 1',
@@ -21,7 +21,7 @@ const TEN_TAB: Record<string, string> = {
 /** Khu thi riêng cho lớp 1: đề Toán giữa kì 1, phiếu ôn tập học kì 1 và bài Tiếng Việt — chấm điểm ngay trên trang. */
 export default function ThiLop1Page() {
   const soToan = THI_LOP_1.filter((e) => e.mon === 'toan').length;
-  const soTV = THI_LOP_1.length - soToan;
+  const soTV = THI_LOP_1.filter((e) => e.mon === 'tieng-viet').length;
   const bo = taoBo(NHOM_DE, TO_THEO_GOI, { thuTu: THU_TU, tenTab: TEN_TAB });
   const itemListLd = {
     '@context': 'https://schema.org',
@@ -74,6 +74,11 @@ export default function ThiLop1Page() {
 
         <DanhSachDeSach />
 
+        {THI_LOP_1.some((e) => e.mon === 'tieng-anh') ? (
+          <p className="mb-3 text-sm font-semibold text-purple-700">
+            🌍 Có thêm <strong>{THI_LOP_1.filter((e) => e.mon === 'tieng-anh').length} đề Tiếng Anh lớp 1</strong> theo sách Global Success — đủ nghe, đọc, viết, nói; bài nghe bấm phát ngay trên đề.
+          </p>
+        ) : null}
         <DanhSachDe bo={bo} />
 
         <p className="py-8 text-center text-sm font-semibold text-purple-600">

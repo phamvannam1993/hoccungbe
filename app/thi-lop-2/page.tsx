@@ -8,7 +8,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
 /** Khu thi riêng cho lớp 2: 5 đề Toán giữa kì 1 và 20 đề kiểm tra học kì 1 — chấm điểm ngay trên trang. */
 export default function ThiLop2Page() {
   const soToan = THI_LOP_2.filter((e) => e.mon === 'toan').length;
-  const soTV = THI_LOP_2.length - soToan;
+  const soTV = THI_LOP_2.filter((e) => e.mon === 'tieng-viet').length;
   const itemListLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -46,6 +46,11 @@ export default function ThiLop2Page() {
           </p>
         </div>
 
+        {THI_LOP_2.some((e) => e.mon === 'tieng-anh') ? (
+          <p className="mb-3 text-sm font-semibold text-purple-700">
+            🌍 Có thêm <strong>{THI_LOP_2.filter((e) => e.mon === 'tieng-anh').length} đề Tiếng Anh lớp 2</strong> theo sách Global Success — đủ nghe, đọc, viết, nói; bài nghe bấm phát ngay trên đề.
+          </p>
+        ) : null}
         <DanhSachDe bo={taoBo(NHOM_DE, TO_THEO_GOI_L2)} base="/thi-lop-2" spot="thi-lop-2-hub" />
 
         <p className="py-8 text-center text-sm font-semibold text-purple-600">

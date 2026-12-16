@@ -1,9 +1,11 @@
 // Chỉ mục khu /thi-lop-2 — đề Toán lớp 2 vẽ lại từ bản giấy, dùng chung bộ hiển thị và chấm điểm của /thi-lop-1.
 import { compile, type Phieu } from '../thi-lop-1/kieu';
+import { nhomTA } from '../thi-lop-1/ta';
+import { DE_TA_L2 } from './de-tieng-anh';
 import { DE_GK, DE_HK } from './de-toan';
 import { DE_TV_L2 } from './de-tv';
 
-export const THI_LOP_2: Phieu[] = [...DE_GK, ...DE_HK, ...DE_TV_L2].map(compile);
+export const THI_LOP_2: Phieu[] = [...DE_GK, ...DE_HK, ...DE_TV_L2, ...DE_TA_L2].map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_2.find((e) => e.slug === slug) ?? null;
 
@@ -43,4 +45,5 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     desc: 'Đọc hiểu, từ trái nghĩa, gạch chân từ, dấu chấm – phẩy – chấm hỏi; nghe viết và viết đoạn văn.',
     items: THI_LOP_2.filter((p) => p.slug.startsWith('tieng-viet-lop-2-cuoi-ki-1')),
   },
+  ...nhomTA(THI_LOP_2, 2),
 ];

@@ -31,8 +31,10 @@ function nhanBo(items: Phieu[]) {
   return ngan.some((x, i) => ngan.indexOf(x) !== i) ? items.map((e) => nhanTieuDe(e.title)) : ngan;
 }
 
-/** Tên tab: bỏ "Toán – " / "Tiếng Việt – " ở đầu và "(n đề)" ở cuối. */
-const tenTabTu = (title: string) => title.replace(/^(Toán|Tiếng Việt)\s*–\s*/, '').replace(/\s*\([^)]*\)\s*$/, '');
+const THU_MON = ['toan', 'tieng-viet', 'tieng-anh'];
+
+/** Tên tab: bỏ "Toán – " / "Tiếng Việt – " / "Tiếng Anh – " ở đầu và "(n đề)" ở cuối. */
+const tenTabTu = (title: string) => title.replace(/^(Toán|Tiếng Việt|Tiếng Anh)\s*–\s*/, '').replace(/\s*\([^)]*\)\s*$/, '');
 
 /** Đề cuối kì / học kì lên trước đề giữa kì (đúng mùa thi). */
 const uuTien = (key: string) => (/hoc-ki|cuoi/.test(key) ? 0 : /on-tap|luyen/.test(key) ? 1 : 2);
@@ -43,8 +45,8 @@ export function taoBo(nhom: Nhom[], goiTheo: Record<string, Phieu[]>, opts: { th
     .filter((n) => n.items.length)
     .map((n, i) => ({ n, i }))
     .sort((a, b) => {
-      const ma = a.n.items[0].mon === 'toan' ? 0 : 1;
-      const mb = b.n.items[0].mon === 'toan' ? 0 : 1;
+      const ma = THU_MON.indexOf(a.n.items[0].mon);
+      const mb = THU_MON.indexOf(b.n.items[0].mon);
       return ma - mb || thu(a.n.key) - thu(b.n.key) || a.i - b.i;
     })
     .map(({ n }) => {

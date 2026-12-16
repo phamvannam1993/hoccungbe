@@ -35,11 +35,12 @@ export default function ThiLop1Book({ pack, unlocked, locked }: { pack: Pack; un
         <p className="text-sm font-bold uppercase tracking-[0.3em] text-pink-500">Bé Hay Học</p>
         <h1 className="mt-4 text-4xl font-black text-slate-800">{pack.title}</h1>
         <p className="mt-2 text-xl font-bold text-slate-600">
-          {[dem('toan') && 'Toán', dem('tieng-viet') && 'Tiếng Việt'].filter(Boolean).join(' – ')} · Lớp {pack.grade ?? 1}
+          {[dem('toan') && 'Toán', dem('tieng-viet') && 'Tiếng Việt', dem('tieng-anh') && 'Tiếng Anh'].filter(Boolean).join(' – ')} · Lớp {pack.grade ?? 1}
         </p>
         <ul className="mx-auto mt-8 max-w-md space-y-2 text-left text-lg">
           {dem('toan') ? <li>🔢 <b>Toán</b> — {dem('toan')} tờ</li> : null}
           {dem('tieng-viet') ? <li>📖 <b>Tiếng Việt</b> — {dem('tieng-viet')} tờ</li> : null}
+          {dem('tieng-anh') ? <li>🌍 <b>Tiếng Anh</b> — {dem('tieng-anh')} tờ (bài nghe: quét mã QR trên tờ đề)</li> : null}
         </ul>
         <p className="mt-10 text-sm text-slate-500">Đáp án ở cuối bộ đề. Làm bài trực tuyến, có chấm điểm: behayhoc.com/thi-lop-{pack.grade ?? 1}</p>
       </section>

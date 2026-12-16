@@ -149,6 +149,8 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'niece', ipa: '/niːs/', vi: 'cháu gái', emoji: '👧' },
       { en: 'grandchild', ipa: '/ˈɡræntʃaɪld/', vi: 'cháu', emoji: '🧒' },
       { en: 'relatives', ipa: '/ˈrelətɪvz/', vi: 'họ hàng', emoji: '👨‍👩‍👧‍👦' },
+      { en: 'girl', ipa: '/ɡɜːrl/', vi: 'bé gái', emoji: '👧' },
+      { en: 'boy', ipa: '/bɔɪ/', vi: 'bé trai', emoji: '👦' },
     ],
   },
   {
@@ -319,6 +321,10 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'spaghetti', ipa: '/spəˈɡeti/', vi: 'mì Ý', emoji: '🍝' },
       { en: 'sushi', ipa: '/ˈsuːʃi/', vi: 'sushi', emoji: '🍣' },
       { en: 'porridge', ipa: '/ˈpɔːrɪdʒ/', vi: 'cháo', emoji: '🥣' },
+      { en: 'chips', ipa: '/tʃɪps/', vi: 'khoai tây chiên', emoji: '🍟' },
+      { en: 'nut', ipa: '/nʌt/', vi: 'hạt (lạc, điều…)', emoji: '🥜' },
+      { en: 'jam', ipa: '/dʒæm/', vi: 'mứt', emoji: '🍓' },
+      { en: 'jelly', ipa: '/ˈdʒeli/', vi: 'thạch', emoji: '🍮' },
     ],
   },
   {
@@ -510,6 +516,9 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'sailor', ipa: '/ˈseɪlər/', vi: 'thuỷ thủ', emoji: '⚓' },
       { en: 'mechanic', ipa: '/məˈkænɪk/', vi: 'thợ máy', emoji: '🔧' },
       { en: 'postman', ipa: '/ˈpoʊstmən/', vi: 'người đưa thư', emoji: '📮' },
+      { en: 'office worker', ipa: '/ˈɔːfɪs ˈwɜːrkər/', vi: 'nhân viên văn phòng', emoji: '💼' },
+      { en: 'reporter', ipa: '/rɪˈpɔːrtər/', vi: 'phóng viên', emoji: '🎤' },
+      { en: 'gardener', ipa: '/ˈɡɑːrdnər/', vi: 'người làm vườn', emoji: '🧑‍🌾' },
     ],
   },
   {
@@ -584,6 +593,9 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'basket', ipa: '/ˈbæskɪt/', vi: 'cái giỏ', emoji: '🧺' },
       { en: 'broom', ipa: '/bruːm/', vi: 'cái chổi', emoji: '🧹' },
       { en: 'bucket', ipa: '/ˈbʌkɪt/', vi: 'cái xô', emoji: '🪣' },
+      { en: 'lock', ipa: '/lɑːk/', vi: 'ổ khoá', emoji: '🔒' },
+      { en: 'mop', ipa: '/mɑːp/', vi: 'cây lau nhà', emoji: '🧹' },
+      { en: 'box', ipa: '/bɑːks/', vi: 'cái hộp', emoji: '📦' },
     ],
   },
   {
@@ -804,6 +816,8 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'whistle', ipa: '/ˈwɪsl/', vi: 'cái còi', emoji: '🎵' },
       { en: 'sticker', ipa: '/ˈstɪkər/', vi: 'hình dán', emoji: '🏷️' },
       { en: 'dice', ipa: '/daɪs/', vi: 'xúc xắc', emoji: '🎲' },
+      { en: 'tent', ipa: '/tent/', vi: 'cái lều', emoji: '⛺' },
+      { en: 'souvenir', ipa: '/ˌsuːvəˈnɪr/', vi: 'quà lưu niệm', emoji: '🎁' },
     ],
   },
   {
@@ -950,6 +964,10 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'bakery', ipa: '/ˈbeɪkəri/', vi: 'tiệm bánh', emoji: '🥐' },
       { en: 'pharmacy', ipa: '/ˈfɑːrməsi/', vi: 'nhà thuốc', emoji: '💊' },
       { en: 'gym', ipa: '/dʒɪm/', vi: 'phòng tập', emoji: '🏋️' },
+      { en: 'village', ipa: '/ˈvɪlɪdʒ/', vi: 'ngôi làng', emoji: '🏘️' },
+      { en: 'road', ipa: '/roʊd/', vi: 'con đường', emoji: '🛣️' },
+      { en: 'campsite', ipa: '/ˈkæmpsaɪt/', vi: 'khu cắm trại', emoji: '🏕️' },
+      { en: 'aquarium', ipa: '/əˈkweriəm/', vi: 'thuỷ cung', emoji: '🐠' },
     ],
   },
   {
@@ -1333,6 +1351,7 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'orange juice', ipa: '/ˈɔːrɪndʒ dʒuːs/', vi: 'nước cam', emoji: '🍊' },
       { en: 'apple juice', ipa: '/ˈæpl dʒuːs/', vi: 'nước táo', emoji: '🍎' },
       { en: 'sugarcane juice', ipa: '/ˈʃʊɡərkeɪn dʒuːs/', vi: 'nước mía', emoji: '🥤' },
+      { en: 'can', ipa: '/kæn/', vi: 'lon nước', emoji: '🥫' },
     ],
   },
   {
@@ -1357,6 +1376,7 @@ export const VOCAB_TOPICS: VocabTopic[] = [
       { en: 'tray', ipa: '/treɪ/', vi: 'cái khay', emoji: '🍽️' },
       { en: 'chopsticks', ipa: '/ˈtʃɑːpstɪks/', vi: 'đôi đũa', emoji: '🥢' },
       { en: 'napkin', ipa: '/ˈnæpkɪn/', vi: 'khăn ăn', emoji: '🧻' },
+      { en: 'teapot', ipa: '/ˈtiːpɑːt/', vi: 'ấm trà', emoji: '🫖' },
     ],
   },
   {

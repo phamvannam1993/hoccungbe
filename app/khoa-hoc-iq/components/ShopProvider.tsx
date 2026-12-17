@@ -8,7 +8,7 @@ import { img } from '../lib/assets';
 import PayosQR from './PayosQR';
 import { authHref, getAccountToken, getAccountUser } from '../lib/account';
 import { gaItem, trackBeginCheckout, trackPaymentInfo, trackPurchase, trackZaloClick, trackZaloView } from '../../lib/analytics';
-import { BAN_TREN_WEB } from '../../lib/banHang';
+import { BAN_TREN_WEB, GHI_DON_LIEN_HE } from '../../lib/banHang';
 import { CONTACT, zaloLink } from '../../lib/contact';
 
 /** months: thời hạn gói (1 = gói tháng, 12 = gói năm 'L2ALLY'). */
@@ -99,9 +99,9 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
     `Chào Bé Hay Học, mình muốn ${don ? 'đăng ký' : 'hỏi'} ${goi ? 'gói' : 'khóa'} "${target.title}"` +
     `${don ? `. Mã đơn: ${don.code}` : ''}${user?.email ? `. Tài khoản: ${user.email}` : ''}.`;
 
-  // Mở hộp = ghi (hoặc lấy lại) đơn chờ duyệt của tài khoản cho gói này.
+  // Mở hộp = ghi (hoặc lấy lại) đơn chờ duyệt của tài khoản cho gói này — chỉ khi bật GHI_DON_LIEN_HE.
   useEffect(() => {
-    if (!token) return;
+    if (!token || !GHI_DON_LIEN_HE) return;
     let alive = true;
     taoDonLienHe(target.codePrefix, token)
       .then((r) => alive && r.ok && setDon({ code: r.code, status: r.status }))
@@ -167,7 +167,7 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
           Đã ghi đơn <b className="font-mono text-base">{don.code}</b> (chờ duyệt). Bố mẹ nhắn kèm mã đơn này; Bé Hay Học
           duyệt xong là {goi ? 'gói' : 'khóa học'} tự mở trên tài khoản, không cần nhập mã.
         </p>
-      ) : !token ? (
+      ) : !token && GHI_DON_LIEN_HE ? (
         <p className="mt-4 text-sm text-slate-600">
           <a href={authHref('login')} className="font-bold text-sky-600 underline">Đăng nhập</a> trước để Bé Hay Học ghi đơn
           vào tài khoản của bố mẹ.

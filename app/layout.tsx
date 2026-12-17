@@ -234,18 +234,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        {/* AdSense: thẻ <script> thật trong <head> như Google hướng dẫn. next/script afterInteractive chỉ chèn thẻ
+            bằng JS sau khi tải trang → HTML gốc không có, bot xác minh AdSense báo "Không thể xác minh trang web". */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
+          crossOrigin="anonymous"
+        />
       </head>
       {/* Nền sáng thay cho teal: bản thiết kế mới là nền trắng, và nền teal chính
           là thứ lộ ra thành "vệt xanh" mỗi khi một trang con không phủ kín chiều cao. */}
       <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased">
         <SiteShell>{children}</SiteShell>
         <PWARegister />
-
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0SJ6BCCVGN"

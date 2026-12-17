@@ -242,7 +242,7 @@ export default function RootLayout({
         <PWARegister />
 
         <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3236340785559696"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />

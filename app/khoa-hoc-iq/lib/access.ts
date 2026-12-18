@@ -16,7 +16,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import testCodes from '../data/test-codes.json';
 import { comboForPrefix, courses, grades, slugsForPrefix } from './catalog';
-import { packForPrefix } from '../../goi-tai-lieu/packs';
+import { PACKS, packForPrefix, packKey } from '../../goi-tai-lieu/packs';
 
 export const ACCESS_COOKIE = 'khv_access';
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
@@ -154,6 +154,34 @@ export async function fetchAccount(token: string): Promise<AccessMap | null | 'e
   } catch {
     return 'error';
   }
+}
+
+// ── Admin: mở toàn bộ (người dùng 18/12/2026: "admin có quyền IN toàn bộ") ──
+
+/**
+ * Token có phải admin không: hỏi một route backend chỉ admin gọi được (UsersController có JWT + AdminGuard),
+ * như /api/admin/de-sach. 401/403 → không; 200/404 (email dò không tồn tại) → admin. Lỗi mạng → không.
+ */
+export async function laAdmin(token: string): Promise<boolean> {
+  try {
+    const r = await fetch(`${API}/api/users/email/${encodeURIComponent('kiem-quyen-admin@invalid.local')}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    });
+    return r.status === 200 || r.status === 404;
+  } catch {
+    return false;
+  }
+}
+
+/** Mọi khóa học + gói tài liệu, hạn 30 ngày (mỗi lần đồng bộ cookie lại gia hạn; hết admin thì lần đồng bộ sau mất). */
+export function adminAccessMap(): AccessMap {
+  const exp = Date.now() + 30 * 86400_000;
+  const out: AccessMap = {};
+  for (const c of courses) out[c.slug] = exp;
+  for (const p of PACKS) out[packKey(p.slug)] = exp;
+  return out;
 }
 
 // ── Đơn mua (bấm "Mua" → tạo đơn kèm mã kích hoạt; admin duyệt → mã được kích hoạt) ──

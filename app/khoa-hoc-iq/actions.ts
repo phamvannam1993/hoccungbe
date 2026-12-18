@@ -4,10 +4,12 @@ import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import {
   accessConfigured,
+  adminAccessMap,
   clearAccessCookie,
   createOrderOnApi,
   fetchAccount,
   fetchMyOrders,
+  laAdmin,
   normalizeCode,
   type Order,
   readAccessCookie,
@@ -123,6 +125,10 @@ export async function syncAccess(token: string | null, force = false): Promise<b
     await clearAccessCookie();
     revalidatePath('/khoa-hoc-iq', 'layout');
     return Object.keys(prev.a).length > 0;
+  }
+  // Admin: mở mọi khóa / gói (in được toàn bộ); gói đã mua thật giữ hạn xa hơn nếu có.
+  if (await laAdmin(token!)) {
+    for (const [slug, exp] of Object.entries(adminAccessMap())) account[slug] = Math.max(account[slug] ?? 0, exp);
   }
   const before = prev?.u === userId ? JSON.stringify(Object.keys(prev.a).sort()) : '';
   if (!(await writeAccessCookie({ u: userId, a: account, t: Date.now() }))) return false;

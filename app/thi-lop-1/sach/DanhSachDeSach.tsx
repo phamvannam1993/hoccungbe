@@ -3,6 +3,7 @@
 // (máy chủ trả danh sách thì mới vẽ; khách / người dùng thường không thấy gì, không có link nào trong HTML).
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import InBoDeSach from './InBoDeSach';
 import { goiDeSach } from './token';
 
 export default function DanhSachDeSach() {
@@ -20,6 +21,7 @@ export default function DanhSachDeSach() {
       <p className="mb-4 text-sm font-medium text-purple-700/80">
         20 đề giữ nguyên nội dung sách, mỗi lần mở xáo thứ tự lựa chọn và cột nối. Chỉ tài khoản admin thấy mục này.
       </p>
+      <InBoDeSach className="mb-4" />
       <div className="grid gap-3 sm:grid-cols-2">
         {ds.map((d) => (
           <Link

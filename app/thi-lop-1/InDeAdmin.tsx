@@ -3,9 +3,8 @@
 // của gói đề), có thể kèm trang đáp án. Khách thường không thấy nút — muốn in thì mua gói (PackUpsell bên dưới).
 // Nhận biết admin bằng token đăng nhập trang quản trị (bhh_admin_token, chỉ lưu khi role = admin) còn hạn.
 // Trang đã được máy chủ kiểm quyền admin (đề sách /thi-lop-1/sach/n) thì truyền daKiemAdmin để luôn hiện nút.
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import PhieuThi from './PhieuThi';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import BanInPhieu from './BanInPhieu';
 import type { Phieu } from './kieu';
 
 function laAdmin(): boolean {
@@ -23,31 +22,11 @@ function laAdmin(): boolean {
 export default function InDeAdmin({ phieu, daKiemAdmin = false }: { phieu: Phieu; daKiemAdmin?: boolean }) {
   const [admin, setAdmin] = useState(daKiemAdmin);
   const [kemDapAn, setKemDapAn] = useState<boolean | null>(null); // null = không in
-  const goc = useRef<HTMLDivElement>(null);
+  const xong = useCallback(() => setKemDapAn(null), []);
+  const ds = useMemo(() => [phieu], [phieu]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage chỉ đọc được ở trình duyệt
   useEffect(() => setAdmin(daKiemAdmin || laAdmin()), [daKiemAdmin]);
-
-  // Dựng xong bản in rồi mới mở hộp in; đóng hộp in thì gỡ bản in đi
-  useEffect(() => {
-    if (kemDapAn === null) return;
-    const xong = () => setKemDapAn(null);
-    window.addEventListener('afterprint', xong);
-    const t = setTimeout(() => {
-      // Mỗi tờ vừa một trang A4 (cao 297 − 24mm lề, chừa chút sai số khi in): đo tờ đã dựng ngoài màn hình, dài quá thì thu nhỏ lại
-      const mm = 96 / 25.4;
-      goc.current?.querySelectorAll<HTMLElement>('.in-to > div').forEach((el) => {
-        el.style.zoom = '';
-        const cao = el.getBoundingClientRect().height;
-        if (cao > 258 * mm) el.style.zoom = String(Math.max(0.55, (258 * mm) / cao));
-      });
-      window.print();
-    }, 400);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener('afterprint', xong);
-    };
-  }, [kemDapAn]);
 
   if (!admin) return null;
 
@@ -70,36 +49,7 @@ export default function InDeAdmin({ phieu, daKiemAdmin = false }: { phieu: Phieu
           In kèm đáp án
         </button>
       </div>
-
-      {kemDapAn !== null
-        ? createPortal(
-            <div id="in-de-admin" ref={goc}>
-              <style>{`
-                #in-de-admin { position: fixed; left: -10000px; top: 0; width: 180mm; visibility: hidden; background: #fff; }
-                #in-de-admin .no-print { display: none !important; }
-                #in-de-admin .in-to > div { width: 100% !important; max-width: 100% !important; box-sizing: border-box;
-                  font-size: 12.5px !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-                #in-de-admin .in-to img { max-height: 5.5rem !important; }
-                @media print {
-                  @page { size: A4; margin: 12mm 15mm; }
-                  html, body { min-width: 0 !important; overflow: visible !important; background: #fff !important; }
-                  body > *:not(#in-de-admin) { display: none !important; }
-                  #in-de-admin { position: static; visibility: visible; margin: 0 auto; }
-                  #in-de-admin .in-to + .in-to { break-before: page; }
-                }
-              `}</style>
-              <section className="in-to" data-kieu={phieu.kieu}>
-                <PhieuThi phieu={phieu} mode="in" />
-              </section>
-              {kemDapAn ? (
-                <section className="in-to" data-kieu={phieu.kieu}>
-                  <PhieuThi phieu={phieu} mode="dap-an" />
-                </section>
-              ) : null}
-            </div>,
-            document.body,
-          )
-        : null}
+      {kemDapAn !== null ? <BanInPhieu ds={ds} kemDapAn={kemDapAn} xong={xong} /> : null}
     </>
   );
 }

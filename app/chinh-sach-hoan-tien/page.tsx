@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Chính sách hoàn tiền và giải quyết khiếu nại',
@@ -143,9 +143,9 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function ChinhSachHoanTienPage() {
-  // Tạm ẩn khi chưa bán trên web (chưa nộp được thông báo TMĐT) — bật lại cùng cờ BAN_TREN_WEB.
-  if (!BAN_TREN_WEB) notFound();
+export default async function ChinhSachHoanTienPage() {
+  // Ẩn khi chưa bán trên web (chưa được xác nhận thông báo TMĐT) — hiện lại khi admin bật Bán trên web.
+  if (!(await layCaiDat()).banTrenWeb) notFound();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Mail, MapPin, Users } from 'lucide-react';
 import { CONTACT, OWNER } from '../../lib/contact';
-import { BAN_TREN_WEB } from '../../lib/banHang';
+import { useCaiDat } from '../CaiDatProvider';
 import { PARENT_LINKS } from './navData';
 import { ALL_GRADES, gradeHref, gradeName } from '../../lib/catalog';
 
@@ -69,12 +69,12 @@ const parentLinks = [
   { label: 'Hỗ trợ', href: '/ho-tro' },
 ];
 
-const legalLinks = [
+const legalLinksFor = (banTrenWeb: boolean) => [
   { label: 'Sơ đồ trang', href: '/so-do-trang' },
   { label: 'Chính sách bảo mật', href: '/chinh-sach-bao-mat' },
   { label: 'Điều khoản sử dụng', href: '/dieu-khoan' },
-  // Trang chính sách bán hàng chỉ hiện khi bán trên web (lib/banHang.ts).
-  ...(BAN_TREN_WEB
+  // Trang chính sách bán hàng chỉ hiện khi bán trên web (admin bật ở /admin/cai-dat).
+  ...(banTrenWeb
     ? [
         { label: 'Thanh toán', href: '/chinh-sach-thanh-toan' },
         { label: 'Hoàn tiền & khiếu nại', href: '/chinh-sach-hoan-tien' },
@@ -83,6 +83,7 @@ const legalLinks = [
 ];
 
 export default function Footer() {
+  const { banTrenWeb } = useCaiDat();
   // "Chủ đề học tập" lấy ĐỘNG theo khóa học đã xuất bản (không fix cứng landing page).
   const [seoLinks, setSeoLinks] = useState<{ label: string; href: string }[]>([
     { label: 'Toán lớp 1', href: '/khoa-hoc/toan-lop-1' },
@@ -220,7 +221,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5 text-[12px] text-white/80 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
             <p>© {new Date().getFullYear()} Bé Hay Học. Nền tảng học tập và trò chơi giáo dục cho bé.</p>
             <div className="flex flex-wrap gap-4">
-              {legalLinks.map((item) => (
+              {legalLinksFor(banTrenWeb).map((item) => (
                 <Link key={item.href} href={item.href} className="transition hover:text-white">
                   {item.label}
                 </Link>

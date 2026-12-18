@@ -72,6 +72,7 @@ export default function DashboardPage() {
   const [pending, setPending] = useState<OrderList | null>(null);
   const [approved, setApproved] = useState<Order[]>([]);
   const [feedback, setFeedback] = useState<Feedback[]>([]);
+  const [unreadTotal, setUnreadTotal] = useState<number | null>(null);
   const [totals, setTotals] = useState<{ users: number | null; children: number | null }>({ users: null, children: null });
   const [days, setDays] = useState(7);
   const [loading, setLoading] = useState(true);
@@ -83,7 +84,7 @@ export default function DashboardPage() {
     Promise.allSettled([
       apiFetch<OrderList>('/iq-orders?status=pending&limit=5'),
       apiFetch<OrderList>('/iq-orders?status=approved&limit=200'),
-      apiFetch<{ items: Feedback[] }>('/feedback?page=1&limit=50'),
+      apiFetch<{ items: Feedback[]; unread?: number }>('/feedback?page=1&limit=50'),
       apiFetch<Countable>('/users?page=1&limit=1'),
       apiFetch<Countable>('/children?page=1&limit=1'),
     ]).then(([p, a, f, u, c]) => {
@@ -91,6 +92,7 @@ export default function DashboardPage() {
       setPending(p.status === 'fulfilled' ? p.value : null);
       setApproved(a.status === 'fulfilled' ? a.value.items ?? [] : []);
       setFeedback(f.status === 'fulfilled' ? f.value.items ?? [] : []);
+      setUnreadTotal(f.status === 'fulfilled' ? f.value.unread ?? null : null);
       setTotals({
         users: u.status === 'fulfilled' ? count(u.value) : null,
         children: c.status === 'fulfilled' ? count(c.value) : null,
@@ -116,10 +118,11 @@ export default function DashboardPage() {
   }, [approved, days]);
 
   const unread = feedback.filter((f) => !f.isRead);
+  const unreadCount = unreadTotal ?? unread.length;
   const bugReports = unread.filter((f) => f.topic === 'technical' || f.topic === 'content').length;
   const pendingCount = pending?.pending ?? 0;
   const oldest = pending?.items?.length ? pending.items[pending.items.length - 1] : null;
-  const todo = (pendingCount > 0 ? 1 : 0) + (unread.length > 0 ? 1 : 0);
+  const todo = (pendingCount > 0 ? 1 : 0) + (unreadCount > 0 ? 1 : 0);
   const todayRaw = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
   const today = todayRaw.charAt(0).toUpperCase() + todayRaw.slice(1);
 
@@ -179,9 +182,9 @@ export default function DashboardPage() {
         </Link>
         <Link href="/admin/feedback" className={`${card} flex flex-col gap-1 p-5 hover:border-[#9fd6ea]`}>
           <span className="text-xs font-black tracking-[.06em] text-[#0a5670]">GÓP Ý CHƯA ĐỌC</span>
-          <span className="text-[26px] font-black">{unread.length} góp ý</span>
+          <span className="text-[26px] font-black">{unreadCount} góp ý</span>
           <span className="text-sm font-bold text-slate-500">
-            {unread.length ? `${bugReports} báo lỗi · Xem →` : 'Đã đọc hết'}
+            {unreadCount ? `${bugReports} báo lỗi · Xem →` : 'Đã đọc hết'}
           </span>
         </Link>
         <Link href="/admin/ma-kich-hoat" className={`${card} flex flex-col gap-1 p-5 hover:border-[#9fd6ea]`}>

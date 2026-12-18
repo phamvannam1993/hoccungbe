@@ -47,7 +47,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
     return xmlResponse(sitemapIndexXml(items));
   }
 
-  if (name === 'static') return xmlResponse(urlsetXml(staticEntries()));
+  if (name === 'static') return xmlResponse(urlsetXml(await staticEntries()));
   if (name === 'courses') return xmlResponse(urlsetXml(await courseEntries()));
   if (name === 'articles') return xmlResponse(urlsetXml(await articleEntries()));
   if (name === 'exams') return xmlResponse(urlsetXml(await examEntries()));

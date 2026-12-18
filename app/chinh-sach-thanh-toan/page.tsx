@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Chính sách thanh toán và kích hoạt gói',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-const sections: LegalSection[] = [
+const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
   {
     title: 'Dịch vụ có thu phí',
     content: (
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Cách đăng ký gói',
-    content: BAN_TREN_WEB ? (
+    content: banTrenWeb ? (
       <ol>
         <li>
           Phụ huynh tạo tài khoản miễn phí (hoặc đăng nhập). Gói được gắn với tài khoản, dùng được trên điện
@@ -159,9 +159,10 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function ChinhSachThanhToanPage() {
-  // Tạm ẩn khi chưa bán trên web (chưa nộp được thông báo TMĐT) — bật lại cùng cờ BAN_TREN_WEB.
-  if (!BAN_TREN_WEB) notFound();
+export default async function ChinhSachThanhToanPage() {
+  // Ẩn khi chưa bán trên web (chưa được xác nhận thông báo TMĐT) — hiện lại khi admin bật Bán trên web.
+  const { banTrenWeb } = await layCaiDat();
+  if (!banTrenWeb) notFound();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"
@@ -169,7 +170,7 @@ export default function ChinhSachThanhToanPage() {
       crumb="Chính sách thanh toán"
       intro="Trang này nói rõ Bé Hay Học thu phí những gì, giá bao nhiêu, thanh toán ra sao và gói được mở như thế nào, để phụ huynh biết chính xác mình trả tiền cho điều gì trước khi đăng ký."
       updated="11/12/2026"
-      sections={sections}
+      sections={sectionsFor(banTrenWeb)}
       related={{ href: '/chinh-sach-hoan-tien', label: 'Chính sách hoàn tiền và giải quyết khiếu nại' }}
     />
   );

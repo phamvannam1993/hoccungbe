@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { OWNER } from '../lib/contact';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Điều khoản sử dụng',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-const sections: LegalSection[] = [
+const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
   {
     title: 'Phạm vi áp dụng',
     content: (
@@ -81,7 +81,7 @@ const sections: LegalSection[] = [
         <p>
           Phần lớn nội dung được dùng miễn phí. Khóa học Toán IQ và gói tài liệu in là dịch vụ trả phí; giá, thời
           hạn và nội dung từng gói được ghi tại trang giới thiệu gói.
-          {BAN_TREN_WEB && (
+          {banTrenWeb && (
             <>
               {' '}Cách đăng ký, thanh toán và kích hoạt xem tại{' '}
               <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán và kích hoạt gói</Link>.
@@ -91,7 +91,7 @@ const sections: LegalSection[] = [
         <ul>
           <li>Gói gắn với một tài khoản, có thời hạn tính từ lúc kích hoạt, không tự động gia hạn.</li>
           <li>Mã kích hoạt dùng cho một tài khoản; không chia sẻ, bán lại mã.</li>
-          {BAN_TREN_WEB && (
+          {banTrenWeb && (
             <li>
               Hoàn tiền và khiếu nại theo{' '}
               <Link href="/chinh-sach-hoan-tien">Chính sách hoàn tiền và giải quyết khiếu nại</Link>.
@@ -179,7 +179,8 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { banTrenWeb } = await layCaiDat();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"
@@ -187,7 +188,7 @@ export default function TermsPage() {
       crumb="Điều khoản sử dụng"
       intro="Khi truy cập và sử dụng Bé Hay Học, người dùng đồng ý tuân thủ các điều khoản dưới đây. Những điều khoản này được xây dựng nhằm đảm bảo trải nghiệm an toàn, minh bạch và phù hợp cho phụ huynh và trẻ em."
       updated="11/12/2026"
-      sections={sections}
+      sections={sectionsFor(banTrenWeb)}
       related={{ href: '/chinh-sach-bao-mat', label: 'Chính sách bảo mật' }}
     />
   );

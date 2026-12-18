@@ -8,7 +8,7 @@ import { img } from '../lib/assets';
 import PayosQR from './PayosQR';
 import { authHref, getAccountToken, getAccountUser } from '../lib/account';
 import { gaItem, trackBeginCheckout, trackPaymentInfo, trackPurchase, trackZaloClick, trackZaloView } from '../../lib/analytics';
-import { BAN_TREN_WEB, GHI_DON_LIEN_HE } from '../../lib/banHang';
+import { useCaiDat } from '../../components/CaiDatProvider';
 import { CONTACT, zaloLink } from '../../lib/contact';
 
 /** months: thời hạn gói (1 = gói tháng, 12 = gói năm 'L2ALLY'). */
@@ -34,9 +34,10 @@ export const formatDate = (ms: number) =>
 
 export default function ShopProvider({ shop, children }: { shop: ShopInfo; children: React.ReactNode }) {
   const [buy, setBuy] = useState<BuyTarget | null>(null);
+  const { banTrenWeb } = useCaiDat();
   const [activate, setActivate] = useState(false);
   const openBuy = (t: BuyTarget) => {
-    if (BAN_TREN_WEB) trackBeginCheckout(gaItem(t.codePrefix, t.title, t.price));
+    if (banTrenWeb) trackBeginCheckout(gaItem(t.codePrefix, t.title, t.price));
     else trackZaloView(`mua-${t.codePrefix}`);
     setBuy(t);
   };
@@ -48,8 +49,8 @@ export default function ShopProvider({ shop, children }: { shop: ShopInfo; child
   return (
     <Ctx.Provider value={{ openBuy, openActivate: () => setActivate(true) }}>
       {children}
-      {buy && !BAN_TREN_WEB && <ContactModal shop={shop} target={buy} onClose={() => setBuy(null)} onActivate={toActivate} />}
-      {buy && BAN_TREN_WEB && (
+      {buy && !banTrenWeb && <ContactModal shop={shop} target={buy} onClose={() => setBuy(null)} onActivate={toActivate} />}
+      {buy && banTrenWeb && (
         <BuyModal
           shop={shop}
           target={buy}
@@ -88,6 +89,7 @@ function Modal({ onClose, children }: { onClose: () => void; children: React.Rea
  */
 function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; target: BuyTarget; onClose: () => void; onActivate: () => void }) {
   const router = useRouter();
+  const { ghiDonLienHe } = useCaiDat();
   const [user] = useState(() => getAccountUser());
   const [token] = useState(() => getAccountToken());
   const [don, setDon] = useState<{ code: string; status: string } | null>(null);
@@ -101,7 +103,7 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
 
   // Mở hộp = ghi (hoặc lấy lại) đơn chờ duyệt của tài khoản cho gói này — chỉ khi bật GHI_DON_LIEN_HE.
   useEffect(() => {
-    if (!token || !GHI_DON_LIEN_HE) return;
+    if (!token || !ghiDonLienHe) return;
     let alive = true;
     taoDonLienHe(target.codePrefix, token)
       .then((r) => alive && r.ok && setDon({ code: r.code, status: r.status }))
@@ -109,7 +111,7 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
     return () => {
       alive = false;
     };
-  }, [token, target.codePrefix]);
+  }, [token, target.codePrefix, ghiDonLienHe]);
 
   // Đơn đang chờ: admin duyệt là mở gói ngay trên màn này.
   const choDuyet = don?.status === 'pending' ? don.code : null;
@@ -167,7 +169,7 @@ function ContactModal({ shop, target, onClose, onActivate }: { shop: ShopInfo; t
           Đã ghi đơn <b className="font-mono text-base">{don.code}</b> (chờ duyệt). Bố mẹ nhắn kèm mã đơn này; Bé Hay Học
           duyệt xong là {goi ? 'gói' : 'khóa học'} tự mở trên tài khoản, không cần nhập mã.
         </p>
-      ) : !token && GHI_DON_LIEN_HE ? (
+      ) : !token && ghiDonLienHe ? (
         <p className="mt-4 text-sm text-slate-600">
           <a href={authHref('login')} className="font-bold text-sky-600 underline">Đăng nhập</a> trước để Bé Hay Học ghi đơn
           vào tài khoản của bố mẹ.

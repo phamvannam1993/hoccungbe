@@ -83,7 +83,7 @@ export default function PiecesList({
             width: '80px',
             height: '80px',
           }}
-          className="border border-gray-300 rounded"
+          className="border border-slate-300 rounded"
         />
       );
     }
@@ -96,7 +96,7 @@ export default function PiecesList({
   };
 
   if (loading) {
-    return <div className="p-4 text-gray-600">⏳ Đang tải mảnh...</div>;
+    return <div className="p-4 text-slate-600">⏳ Đang tải mảnh...</div>;
   }
 
   if (pieces.length === 0) {
@@ -109,19 +109,19 @@ export default function PiecesList({
 
   return (
     <div className="bg-white rounded-lg shadow p-6">
-      <h3 className="text-lg font-bold mb-4 text-gray-900">
+      <h3 className="text-lg font-bold mb-4 text-slate-900">
         📦 Danh Sách Mảnh ({pieces.length})
       </h3>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {pieces.map((piece) => (
-          <div key={piece.id} className="border border-gray-200 rounded-lg p-3 hover:shadow-md transition">
+          <div key={piece.id} className="border border-slate-200 rounded-lg p-3 hover:shadow-md transition">
             <div className="flex justify-center mb-2">{renderPiecePreview(piece)}</div>
 
             <div className="text-center text-sm">
-              <div className="text-gray-600">Vị trí: {piece.position + 1}</div>
+              <div className="text-slate-600">Vị trí: {piece.position + 1}</div>
               {piece.display === 'text' && (
-                <div className="text-gray-800 font-bold">{piece.content}</div>
+                <div className="text-slate-800 font-bold">{piece.content}</div>
               )}
             </div>
 

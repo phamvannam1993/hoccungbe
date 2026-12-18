@@ -93,47 +93,47 @@ export default function EditArticlePage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+      <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" />
     </div>
   );
 
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/articles" className="p-2 hover:bg-gray-100 rounded-lg"><ArrowLeft size={20} /></Link>
-        <h1 className="text-2xl font-bold text-gray-800">Sửa Bài viết</h1>
+        <Link href="/admin/articles" className="p-2 hover:bg-slate-100 rounded-lg"><ArrowLeft size={20} /></Link>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Sửa Bài viết</h1>
       </div>
 
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 max-w-4xl">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4 max-w-4xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tiêu đề *</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tiêu đề *</label>
             <input
               type="text" required value={form.title}
               onChange={(e) => { const v = e.target.value; setForm((f) => ({ ...f, title: v, slug: slugify(v) })); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Slug *</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Slug *</label>
             <input
               type="text" required value={form.slug}
               onChange={(e) => set('slug', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tóm tắt</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tóm tắt</label>
             <textarea
               rows={2} value={form.excerpt}
               onChange={(e) => set('excerpt', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nội dung *</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Nội dung *</label>
             <RichTextEditor
               value={form.content}
               onChange={(val) => set('content', val)}
@@ -142,14 +142,14 @@ export default function EditArticlePage() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Ảnh đại diện</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Ảnh đại diện</label>
             <ThumbnailUpload value={form.thumbnailUrl} onChange={(url) => set('thumbnailUrl', url)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Danh mục</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Danh mục</label>
             <select
               value={form.category} onChange={(e) => set('category', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             >
               <option value="">Chọn danh mục...</option>
               <option value="kien-thuc">Kiến thức</option>
@@ -159,20 +159,20 @@ export default function EditArticlePage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tác giả</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tác giả</label>
             <input
               type="text" value={form.authorName}
               onChange={(e) => set('authorName', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tags (phân cách bằng dấu phẩy)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tags (phân cách bằng dấu phẩy)</label>
             <input
               type="text" value={form.tags}
               onChange={(e) => set('tags', e.target.value)}
               placeholder="vd: giáo dục, trẻ em, học tập"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div>
@@ -180,20 +180,20 @@ export default function EditArticlePage() {
               <input
                 type="checkbox" checked={form.isPublished}
                 onChange={(e) => set('isPublished', e.target.checked)}
-                className="w-4 h-4 text-blue-600 rounded"
+                className="w-4 h-4 text-[#0f6f8f] rounded"
               />
-              <span className="text-sm text-gray-700">Xuất bản</span>
+              <span className="text-sm text-slate-700">Xuất bản</span>
             </label>
           </div>
         </div>
         <div className="flex gap-3 pt-2">
           <button
             type="submit" disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-60"
+            className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] transition-colors disabled:opacity-60"
           >
             {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
           </button>
-          <Link href="/admin/articles" className="px-6 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 transition-colors">Hủy</Link>
+          <Link href="/admin/articles" className="px-6 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 transition-colors">Hủy</Link>
         </div>
       </form>
     </div>

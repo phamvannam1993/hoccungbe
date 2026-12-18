@@ -18,7 +18,7 @@ export default function EditExamPage() {
       .finally(() => setLoading(false));
   }, [params.id]);
 
-  if (loading) return <div className="text-gray-400">Đang tải...</div>;
+  if (loading) return <div className="text-slate-400">Đang tải...</div>;
   if (!exam) return <div className="text-red-500">Không tìm thấy đề thi</div>;
 
   return (

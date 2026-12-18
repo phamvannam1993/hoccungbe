@@ -8,7 +8,7 @@ const variantClasses: Record<string, string> = {
   red: 'bg-red-100 text-red-700',
   blue: 'bg-[#e3f3fa] text-[#0a5670]',
   yellow: 'bg-yellow-100 text-yellow-700',
-  gray: 'bg-gray-100 text-gray-600',
+  gray: 'bg-slate-100 text-slate-600',
   orange: 'bg-[#fff1e6] text-[#a33f06]',
   purple: 'bg-purple-100 text-purple-700',
 };

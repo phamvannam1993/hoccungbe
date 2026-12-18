@@ -86,59 +86,59 @@ export default function NewLessonPage() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/lessons" className="p-2 hover:bg-gray-100 rounded-lg"><ArrowLeft size={20} /></Link>
-        <h1 className="text-2xl font-bold text-gray-800">Thêm Bài học mới</h1>
+        <Link href="/admin/lessons" className="p-2 hover:bg-slate-100 rounded-lg"><ArrowLeft size={20} /></Link>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Thêm Bài học mới</h1>
       </div>
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 max-w-2xl">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4 max-w-2xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Khóa học <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Khóa học <span className="text-red-500">*</span></label>
             <select required value={form.courseId} onChange={(e) => set('courseId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Chọn khóa học --</option>
               {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tiêu đề <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tiêu đề <span className="text-red-500">*</span></label>
             <input type="text" required value={form.title} onChange={(e) => { const v = e.target.value; setForm((f) => ({ ...f, title: v, slug: slugify(v) })); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Slug</label>
             <input type="text" value={form.slug} onChange={(e) => set('slug', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
 
           {/* Volume & Topic dropdowns */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tập</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tập</label>
             <select value={form.volumeId} onChange={(e) => set('volumeId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Không có --</option>
               {volumes.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
             </select>
             {form.courseId && volumes.length === 0 && (
-              <p className="mt-1 text-xs text-gray-400">Chưa có tập nào. <Link href="/admin/volumes" className="text-blue-500 hover:underline">Tạo tập</Link></p>
+              <p className="mt-1 text-xs text-slate-400">Chưa có tập nào. <Link href="/admin/volumes" className="text-[#1ea3cf] hover:underline">Tạo tập</Link></p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Chủ đề</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Chủ đề</label>
             <select value={form.topicId} onChange={(e) => set('topicId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Không có --</option>
               {topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
             {form.courseId && topics.length === 0 && (
-              <p className="mt-1 text-xs text-gray-400">Chưa có chủ đề. <Link href="/admin/topics" className="text-blue-500 hover:underline">Tạo chủ đề</Link></p>
+              <p className="mt-1 text-xs text-slate-400">Chưa có chủ đề. <Link href="/admin/topics" className="text-[#1ea3cf] hover:underline">Tạo chủ đề</Link></p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Loại bài học</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Loại bài học</label>
             <select value={form.lessonType} onChange={(e) => set('lessonType', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">Chọn...</option>
               <option value="video">Video</option>
               <option value="story">Câu chuyện</option>
@@ -148,53 +148,53 @@ export default function NewLessonPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thứ tự</label>
             <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thời gian (phút)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thời gian (phút)</label>
             <input type="number" value={form.durationMinutes} onChange={(e) => set('durationMinutes', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">YouTube URL (video bài giảng)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">YouTube URL (video bài giảng)</label>
             <input type="text" value={form.videoUrl} onChange={(e) => set('videoUrl', e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">URL Audio</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">URL Audio</label>
             <input type="text" value={form.audioUrl} onChange={(e) => set('audioUrl', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">URL Thumbnail</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">URL Thumbnail</label>
             <input type="text" value={form.thumbnailUrl} onChange={(e) => set('thumbnailUrl', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nội dung</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Nội dung</label>
             <textarea rows={5} value={form.content} onChange={(e) => set('content', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.isPreview} onChange={(e) => set('isPreview', e.target.checked)} className="w-4 h-4 rounded" />
-              <span className="text-sm text-gray-700">Preview miễn phí</span>
+              <span className="text-sm text-slate-700">Preview miễn phí</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.isPublished} onChange={(e) => set('isPublished', e.target.checked)} className="w-4 h-4 rounded" />
-              <span className="text-sm text-gray-700">Xuất bản</span>
+              <span className="text-sm text-slate-700">Xuất bản</span>
             </label>
           </div>
         </div>
         <div className="flex gap-3 pt-2">
           <button type="submit" disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60">
+            className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60">
             {saving ? 'Đang lưu...' : 'Tạo bài học'}
           </button>
-          <Link href="/admin/lessons" className="px-6 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50">Hủy</Link>
+          <Link href="/admin/lessons" className="px-6 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50">Hủy</Link>
         </div>
       </form>
     </div>

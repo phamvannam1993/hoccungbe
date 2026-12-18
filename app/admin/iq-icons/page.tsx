@@ -76,11 +76,11 @@ export default function IqIconsAdminPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] p-6">
+    <div className="mx-auto max-w-[1440px]">
       <div className="mb-5 flex flex-wrap items-end gap-3">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-gray-900">🧠 Icon khu Toán IQ</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-[28px] font-black text-slate-900 leading-tight">Icon khu Toán IQ</h1>
+          <p className="mt-1 text-sm text-slate-500">
             Upload ảnh để thay icon tương ứng trên trang <b>/khoa-hoc-iq</b>. Chưa upload thì dùng ảnh mặc định. Ảnh PNG nền trong suốt, tối đa 2 MB,
             nên cùng tỉ lệ với ảnh mặc định.
           </p>
@@ -92,7 +92,7 @@ export default function IqIconsAdminPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Tìm icon…"
-          className="w-full max-w-xs rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-xs rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         />
       </div>
 
@@ -103,23 +103,23 @@ export default function IqIconsAdminPage() {
       )}
 
       {loading ? (
-        <p className="text-gray-500">Đang tải…</p>
+        <p className="text-slate-500">Đang tải…</p>
       ) : (
         ICON_GROUPS.map((group) => {
           const icons = group.icons.filter((i) => !q || `${i.key} ${i.label} ${i.where}`.toLowerCase().includes(q));
           if (icons.length === 0) return null;
           return (
             <section key={group.title} className="mb-8">
-              <h2 className="mb-3 text-lg font-bold text-gray-800">{group.title}</h2>
+              <h2 className="mb-3 text-lg font-bold text-slate-800">{group.title}</h2>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {icons.map((icon) => {
                   const custom = map[icon.key];
                   return (
-                    <div key={icon.key} className="flex flex-col rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
+                    <div key={icon.key} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                       <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-lg bg-[repeating-conic-gradient(#f3f4f6_0_25%,#fff_0_50%)] bg-[length:16px_16px]">
                         <img src={custom || defaultImg(icon.key)} alt={icon.label} className="max-h-24 max-w-full object-contain" />
                         <span
-                          className={`absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${custom ? 'bg-emerald-500' : 'bg-gray-400'}`}
+                          className={`absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${custom ? 'bg-emerald-500' : 'bg-slate-400'}`}
                         >
                           {custom ? 'Đã thay' : 'Mặc định'}
                         </span>
@@ -128,21 +128,21 @@ export default function IqIconsAdminPage() {
                             src={defaultImg(icon.key)}
                             alt="Ảnh mặc định"
                             title="Ảnh mặc định"
-                            className="absolute bottom-1 right-1 h-8 w-8 rounded bg-white object-contain p-0.5 ring-1 ring-gray-200"
+                            className="absolute bottom-1 right-1 h-8 w-8 rounded bg-white object-contain p-0.5 ring-1 ring-slate-200"
                           />
                         )}
                       </div>
                       <div className="mt-2 flex-1">
-                        <div className="text-sm font-bold text-gray-900">{icon.label}</div>
-                        <div className="text-xs text-gray-500">{icon.where}</div>
-                        <code className="text-[10px] text-gray-400">{icon.key}</code>
+                        <div className="text-sm font-bold text-slate-900">{icon.label}</div>
+                        <div className="text-xs text-slate-500">{icon.where}</div>
+                        <code className="text-[10px] text-slate-400">{icon.key}</code>
                       </div>
                       <div className="mt-3 flex gap-2">
                         <button
                           type="button"
                           disabled={busy === icon.key}
                           onClick={() => inputs.current[icon.key]?.click()}
-                          className="flex-1 rounded-lg bg-blue-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                          className="flex-1 rounded-lg bg-[#1ea3cf] px-2 py-1.5 text-xs font-semibold text-white hover:bg-[#0f6f8f] disabled:opacity-60"
                         >
                           {busy === icon.key ? 'Đang tải…' : custom ? 'Đổi ảnh' : 'Upload ảnh'}
                         </button>

@@ -60,7 +60,7 @@ function rowStatus(r: CodeRow): { label: string; cls: string } {
   if (r.status === 'revoked') return { label: 'Đã thu hồi', cls: 'bg-red-100 text-red-700' };
   if (r.redeemedBy) {
     if (r.expiresAt && new Date(r.expiresAt).getTime() < Date.now()) return { label: 'Đã hết hạn', cls: 'bg-slate-200 text-slate-700' };
-    return { label: 'Đang học', cls: 'bg-sky-100 text-sky-700' };
+    return { label: 'Đang học', cls: 'bg-sky-100 text-[#0a5670]' };
   }
   return { label: 'Chưa dùng', cls: 'bg-emerald-100 text-emerald-700' };
 }
@@ -211,12 +211,12 @@ export default function ActivationCodesAdminPage() {
     ]);
   }
 
-  const input = 'rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none';
+  const input = 'rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1ea3cf] focus:outline-none';
 
   return (
-    <div className="mx-auto max-w-[1440px] p-6">
+    <div className="mx-auto max-w-[1440px]">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-slate-800">🔑 Mã kích hoạt Toán IQ</h1>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Mã kích hoạt Toán IQ</h1>
         <p className="text-sm text-slate-500">
           Tạo mã sau khi phụ huynh chuyển khoản, gửi mã qua Zalo. Phụ huynh đăng nhập rồi nhập mã ở /khoa-hoc-iq: mã gắn với tài khoản
           đó (1 mã = 1 tài khoản), học được 1 tháng kể từ lúc kích hoạt; mua tiếp khi còn hạn thì cộng nối thêm 1 tháng.
@@ -228,7 +228,7 @@ export default function ActivationCodesAdminPage() {
         {[
           ['Tổng số mã', totals.total, 'text-slate-800'],
           ['Chưa dùng', totals.active, 'text-emerald-600'],
-          ['Đã kích hoạt', totals.used, 'text-sky-600'],
+          ['Đã kích hoạt', totals.used, 'text-[#0f6f8f]'],
           ['Đã thu hồi', totals.revoked, 'text-red-600'],
         ].map(([label, n, cls]) => (
           <div key={label as string} className="rounded-xl border border-slate-200 bg-white p-4">
@@ -280,7 +280,7 @@ export default function ActivationCodesAdminPage() {
             </label>
             <button
               disabled={generating}
-              className="w-full rounded-lg bg-sky-600 py-2.5 font-bold text-white hover:bg-sky-700 disabled:opacity-60"
+              className="w-full rounded-lg bg-[#1ea3cf] py-2.5 font-bold text-white hover:bg-[#0f6f8f] disabled:opacity-60"
             >
               {generating ? 'Đang tạo…' : `Tạo ${count} mã`}
             </button>
@@ -351,7 +351,7 @@ export default function ActivationCodesAdminPage() {
                       >
                         <td className="py-1 font-mono">{s.prefix}</td>
                         <td className="text-right text-emerald-600">{s.active}</td>
-                        <td className="text-right text-sky-600">{s.used}</td>
+                        <td className="text-right text-[#0f6f8f]">{s.used}</td>
                         <td className="text-right text-red-600">{s.revoked}</td>
                       </tr>
                     ))}
@@ -449,7 +449,7 @@ export default function ActivationCodesAdminPage() {
                     return (
                       <tr key={r.code} className="border-b border-slate-100 align-top">
                         <td className="py-2 pr-3">
-                          <button onClick={() => copy(r.code)} className="font-mono font-semibold hover:text-sky-600" title="Sao chép">
+                          <button onClick={() => copy(r.code)} className="font-mono font-semibold hover:text-[#0a5670]" title="Sao chép">
                             {r.code}
                           </button>
                         </td>
@@ -464,7 +464,7 @@ export default function ActivationCodesAdminPage() {
                           {r.expiresAt ? `${fmtDay(r.startsAt)} → ${fmtDay(r.expiresAt)}` : r.redeemedBy ? 'Đã thu hồi' : '—'}
                         </td>
                         <td className="max-w-56 pr-3">
-                          <button onClick={() => editNote(r)} className="text-left text-slate-600 hover:text-sky-600">
+                          <button onClick={() => editNote(r)} className="text-left text-slate-600 hover:text-[#0a5670]">
                             {r.note || <span className="text-slate-400">+ thêm</span>}
                           </button>
                         </td>

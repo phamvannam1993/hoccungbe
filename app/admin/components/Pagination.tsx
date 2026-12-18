@@ -44,7 +44,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(1)}
           disabled={page <= 1}
           title="Trang đầu"
-          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsLeft size={16} />
         </button>
@@ -54,7 +54,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
           title="Trang trước"
-          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft size={16} />
         </button>
@@ -63,7 +63,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
         <div className="flex items-center gap-1 mx-1">
           {pages.map((p, i) =>
             p === '...' ? (
-              <span key={`ellipsis-${i}`} className="px-1 text-gray-300 text-sm select-none">…</span>
+              <span key={`ellipsis-${i}`} className="px-1 text-slate-300 text-sm select-none">…</span>
             ) : (
               <button
                 key={p}
@@ -85,7 +85,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
           title="Trang sau"
-          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronRight size={16} />
         </button>
@@ -95,7 +95,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(totalPages)}
           disabled={page >= totalPages}
           title="Trang cuối"
-          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsRight size={16} />
         </button>

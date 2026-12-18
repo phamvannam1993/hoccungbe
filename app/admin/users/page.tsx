@@ -88,24 +88,24 @@ export default function UsersPage() {
   const totalPages = Math.ceil(total / LIMIT);
 
   const rows = users.map((u) => [
-    <span key="id" className="text-xs text-gray-400 font-mono">{u.id}</span>,
+    <span key="id" className="text-xs text-slate-400 font-mono">{u.id}</span>,
     u.fullName,
     u.email,
     <Badge key="role" label={u.role} variant={u.role === 'admin' ? 'purple' : 'blue'} />,
     statusBadge(u.status),
-    <span key="created" className="whitespace-nowrap text-sm text-gray-600">{gio(u.createdAt) || '—'}</span>,
+    <span key="created" className="whitespace-nowrap text-sm text-slate-600">{gio(u.createdAt) || '—'}</span>,
     /* Chưa ai đăng nhập kể từ khi máy chủ bắt đầu ghi cột này, nên nói thẳng là
        "chưa đăng nhập" thay vì một dấu gạch khó hiểu. */
-    <span key="login" className="whitespace-nowrap text-sm text-gray-600">
-      {gio(u.lastLoginAt) || <i className="text-gray-400">chưa đăng nhập</i>}
+    <span key="login" className="whitespace-nowrap text-sm text-slate-600">
+      {gio(u.lastLoginAt) || <i className="text-slate-400">chưa đăng nhập</i>}
     </span>,
     <div key="actions" className="flex items-center gap-2">
-      <Link href={`/admin/users/${u.id}`} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Xem chi tiết">
+      <Link href={`/admin/users/${u.id}`} className="p-1.5 text-[#0f6f8f] hover:bg-[#eef6fa] rounded-lg" title="Xem chi tiết">
         <Eye size={16} />
       </Link>
       <button
         onClick={() => toggleStatus(u)}
-        className={`p-1.5 rounded-lg ${u.status === 'active' ? 'text-green-600 hover:bg-green-50' : 'text-gray-400 hover:bg-gray-50'}`}
+        className={`p-1.5 rounded-lg ${u.status === 'active' ? 'text-green-600 hover:bg-green-50' : 'text-slate-400 hover:bg-slate-50'}`}
         title="Bật/tắt trạng thái"
       >
         {u.status === 'active' ? <ToggleRight size={16} /> : <ToggleLeft size={16} />}
@@ -119,7 +119,7 @@ export default function UsersPage() {
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
       {loading ? (
         <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+          <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" />
         </div>
       ) : (
         <>

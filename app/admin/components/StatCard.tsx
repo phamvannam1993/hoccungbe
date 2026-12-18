@@ -7,7 +7,7 @@ interface StatCardProps {
   color?: string;
 }
 
-export default function StatCard({ icon: Icon, label, value, color = 'text-blue-600' }: StatCardProps) {
+export default function StatCard({ icon: Icon, label, value, color = 'text-[#0f6f8f]' }: StatCardProps) {
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5">
       <div className={`rounded-xl bg-[#f3f7fb] p-3 ${color}`}>

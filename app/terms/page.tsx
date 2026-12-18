@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { OWNER } from '../lib/contact';
-import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Điều khoản sử dụng',
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   },
 };
 
-const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
+const sections: LegalSection[] = [
   {
     title: 'Phạm vi áp dụng',
     content: (
@@ -81,7 +80,7 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
         <p>
           Phần lớn nội dung được dùng miễn phí. Khóa học Toán IQ và gói tài liệu in là dịch vụ trả phí; giá, thời
           hạn và nội dung từng gói được ghi tại trang giới thiệu gói.
-          {banTrenWeb && (
+          {(
             <>
               {' '}Cách đăng ký, thanh toán và kích hoạt xem tại{' '}
               <Link href="/chinh-sach-thanh-toan">Chính sách thanh toán và kích hoạt gói</Link>.
@@ -91,7 +90,7 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
         <ul>
           <li>Gói gắn với một tài khoản, có thời hạn tính từ lúc kích hoạt, không tự động gia hạn.</li>
           <li>Mã kích hoạt dùng cho một tài khoản; không chia sẻ, bán lại mã.</li>
-          {banTrenWeb && (
+          {(
             <li>
               Hoàn tiền và khiếu nại theo{' '}
               <Link href="/chinh-sach-hoan-tien">Chính sách hoàn tiền và giải quyết khiếu nại</Link>.
@@ -170,7 +169,7 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
     title: 'Liên hệ',
     content: (
       <p>
-        Website {OWNER.domain} do {OWNER.name}
+        Website {OWNER.domain} do cá nhân {OWNER.name} (mã số thuế {OWNER.taxCode}, địa chỉ {OWNER.address})
         chịu trách nhiệm quản lý, vận hành. Mọi câu hỏi về điều khoản sử dụng xin gửi qua email{' '}
         <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> hoặc điện thoại / Zalo{' '}
         <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>.
@@ -179,16 +178,15 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
   },
 ];
 
-export default async function TermsPage() {
-  const { banTrenWeb } = await layCaiDat();
+export default function TermsPage() {
   return (
     <LegalPage
       kicker="Thông tin pháp lý"
       title="Điều khoản sử dụng"
       crumb="Điều khoản sử dụng"
       intro="Khi truy cập và sử dụng Bé Hay Học, người dùng đồng ý tuân thủ các điều khoản dưới đây. Những điều khoản này được xây dựng nhằm đảm bảo trải nghiệm an toàn, minh bạch và phù hợp cho phụ huynh và trẻ em."
-      updated="11/12/2026"
-      sections={sectionsFor(banTrenWeb)}
+      updated="18/12/2026"
+      sections={sections}
       related={{ href: '/chinh-sach-bao-mat', label: 'Chính sách bảo mật' }}
     />
   );

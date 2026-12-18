@@ -2,11 +2,13 @@
 // iPhone 6 (Safari 12) bỏ qua gần hết nên trang vỡ. Hai bước sau Tailwind thêm cách viết cũ, nhắm theo "browserslist"
 // trong package.json:
 //   ./postcss/may-cu.cjs  — tách bộ chọn lạ, :where → :is, inset, translate/scale/rotate (xem đầu tệp)
+//   ./postcss/lop-rieng.cjs — file CSS riêng (*.module.css…) được nâng ưu tiên như khi còn @layer, kẻo thua preflight
 //   postcss-preset-env    — gỡ @layer, oklch/lab → rgb, :is, @media range, padding-inline…, thêm tiền tố -webkit-
 const config = {
   plugins: {
     "@tailwindcss/postcss": {},
     "./postcss/may-cu.cjs": {},
+    "./postcss/lop-rieng.cjs": {},
     "postcss-preset-env": {
       stage: 2,
       autoprefixer: { flexbox: "no-2009" },

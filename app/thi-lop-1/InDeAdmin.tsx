@@ -2,6 +2,7 @@
 // Nút In cho tài khoản admin trên trang làm từng đề /thi-lop-1…5/{slug}: in riêng tờ đề này (một trang A4, giống bản in
 // của gói đề), có thể kèm trang đáp án. Khách thường không thấy nút — muốn in thì mua gói (PackUpsell bên dưới).
 // Nhận biết admin bằng token đăng nhập trang quản trị (bhh_admin_token, chỉ lưu khi role = admin) còn hạn.
+// Trang đã được máy chủ kiểm quyền admin (đề sách /thi-lop-1/sach/n) thì truyền daKiemAdmin để luôn hiện nút.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import PhieuThi from './PhieuThi';
@@ -19,13 +20,13 @@ function laAdmin(): boolean {
   }
 }
 
-export default function InDeAdmin({ phieu }: { phieu: Phieu }) {
-  const [admin, setAdmin] = useState(false);
+export default function InDeAdmin({ phieu, daKiemAdmin = false }: { phieu: Phieu; daKiemAdmin?: boolean }) {
+  const [admin, setAdmin] = useState(daKiemAdmin);
   const [kemDapAn, setKemDapAn] = useState<boolean | null>(null); // null = không in
   const goc = useRef<HTMLDivElement>(null);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage chỉ đọc được ở trình duyệt
-  useEffect(() => setAdmin(laAdmin()), []);
+  useEffect(() => setAdmin(daKiemAdmin || laAdmin()), [daKiemAdmin]);
 
   // Dựng xong bản in rồi mới mở hộp in; đóng hộp in thì gỡ bản in đi
   useEffect(() => {

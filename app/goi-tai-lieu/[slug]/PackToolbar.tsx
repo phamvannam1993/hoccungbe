@@ -1,17 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
-import { getAccountUser } from '../../khoa-hoc-iq/lib/account';
 
-const noop = () => () => {};
-
-/** Thanh công cụ (không in): về danh sách gói, nút In / Lưu PDF; ghi email người mua ở chân trang in. */
+/** Thanh công cụ (không in): về danh sách gói, nút In / Lưu PDF. */
 export default function PackToolbar({ children }: { children?: React.ReactNode }) {
-  const buyer = useSyncExternalStore(noop, () => getAccountUser()?.email ?? '', () => '');
   return (
     <>
-      {buyer && <style>{`@page { @bottom-left { content: "Bản in dành cho: ${buyer.replace(/["\\]/g, '')}"; font: 9px sans-serif; color: #94a3b8; } }`}</style>}
       <div className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[860px] flex-wrap items-center gap-2 px-4 py-3">
           <Link href="/goi-tai-lieu" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100">

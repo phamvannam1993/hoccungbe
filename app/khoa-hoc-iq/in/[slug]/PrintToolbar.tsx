@@ -1,12 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
-import { getAccountUser } from '../../lib/account';
 
-const noop = () => () => {};
-
-/** Thanh công cụ (không in): chọn bản in, chọn bài, nút In / Tải PDF. Ghi tên người mua vào chân trang. */
+/** Thanh công cụ (không in): chọn bản in, chọn bài, nút In / Tải PDF. */
 export default function PrintToolbar({
   slug,
   lessons,
@@ -20,7 +16,6 @@ export default function PrintToolbar({
   withAnswers: boolean;
   locked: boolean;
 }) {
-  const buyer = useSyncExternalStore(noop, () => getAccountUser()?.email ?? '', () => '');
   const q = (o: { bai?: string | null; dapan?: boolean }) => {
     const p = new URLSearchParams();
     const bai = o.bai === undefined ? current : o.bai;
@@ -32,8 +27,6 @@ export default function PrintToolbar({
 
   return (
     <>
-      {/* Chân trang in: tên người mua (Chrome in theo @page; chữ này nằm trong CSS biến). */}
-      {buyer && <style>{`@page { @bottom-left { content: "Bản in dành cho: ${buyer.replace(/["\\]/g, '')}"; font: 9px sans-serif; color: #94a3b8; } }`}</style>}
       <div className="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[860px] flex-wrap items-center gap-2 px-4 py-3">
           <Link href={`/khoa-hoc-iq/${slug}`} className="rounded-xl px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100">

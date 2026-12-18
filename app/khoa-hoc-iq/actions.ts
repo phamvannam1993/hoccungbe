@@ -19,7 +19,7 @@ import {
 } from './lib/access';
 import { getCourse, slugsForPrefix } from './lib/catalog';
 import { packForPrefix } from '../goi-tai-lieu/packs';
-import { BAN_TREN_WEB, GHI_DON_LIEN_HE } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export type ActivateState = { ok: boolean; message: string; needLogin?: boolean } | null;
 
@@ -146,7 +146,8 @@ export type OrderState =
 /** Bấm "Mua": tạo đơn chờ duyệt kèm mã kích hoạt (cũng là nội dung chuyển khoản). Giá tính ở server. */
 export async function createOrder(prefix: string, token: string | null): Promise<OrderState> {
   // Server action gọi được thẳng từ trình duyệt: chưa bán trên web và tắt ghi đơn liên hệ thì không tạo đơn.
-  if (!BAN_TREN_WEB && !GHI_DON_LIEN_HE) {
+  const caiDat = await layCaiDat();
+  if (!caiDat.banTrenWeb && !caiDat.ghiDonLienHe) {
     return { ok: false, message: 'Bố mẹ nhắn Bé Hay Học qua Zalo / Messenger để đăng ký gói nhé.' };
   }
   if (!token || !tokenUserId(token.slice(0, 2048))) {
@@ -168,7 +169,7 @@ export async function taoDonLienHe(
   token: string | null,
 ): Promise<{ ok: true; code: string; status: Order['status'] } | { ok: false; needLogin?: boolean }> {
   // Tắt ghi đơn (GHI_DON_LIEN_HE) thì server cũng không tạo — không chỉ ẩn ở giao diện.
-  if (!GHI_DON_LIEN_HE) return { ok: false };
+  if (!(await layCaiDat()).ghiDonLienHe) return { ok: false };
   const r = await createOrder(prefix, token);
   if (!r.ok) return { ok: false, needLogin: r.needLogin };
   return { ok: true, code: r.order.code, status: r.order.status };

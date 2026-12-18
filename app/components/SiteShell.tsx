@@ -9,10 +9,11 @@ import Mascot from './edu/Mascot';
 import FloatingActions from './FloatingActions';
 import GiaDinhNen from './gia-dinh/GiaDinhNen';
 import DonChoThanhToan from './gia-dinh/DonChoThanhToan';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { useCaiDat } from './CaiDatProvider';
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { banTrenWeb } = useCaiDat();
   // Trang Menu của điện thoại (nút ba gạch trên header). Ghi nhớ trang đã mở menu → sang trang khác là tự đóng.
   const [menuAt, setMenuAt] = useState<string | null>(null);
   const menuOpen = menuAt === pathname;
@@ -59,7 +60,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {!isQuizPlay && <Mascot />}
       {!isQuizPlay && <FloatingActions />}
       <GiaDinhNen />
-      {!isQuizPlay && BAN_TREN_WEB && <DonChoThanhToan />}
+      {!isQuizPlay && banTrenWeb && <DonChoThanhToan />}
     </>
   );
 }

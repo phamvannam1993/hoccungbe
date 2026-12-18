@@ -8,7 +8,7 @@ import { img } from '../lib/assets';
 import { withClocks } from './Clock';
 import { useProgress } from '../lib/progress';
 import { ACCESS_LABEL, formatDate, formatVnd, useShop } from './ShopProvider';
-import { BAN_TREN_WEB } from '../../lib/banHang';
+import { useCaiDat } from '../../components/CaiDatProvider';
 import PlanPicker from './PlanPicker';
 
 export type ShopCourse = Course & { unlocked: boolean; expiresAt: number | null; lessonIds: string[]; questionCount: number };
@@ -67,6 +67,7 @@ export function ShopHeader({ title, backHref, children }: { title: string; backH
 
 export default function ShopView({ grades, activeGrade, courses, combo, typeCount }: Props) {
   const { openBuy, openActivate } = useShop();
+  const { banTrenWeb } = useCaiDat();
   const progress = useProgress();
   const totalLessons = courses.reduce((n, c) => n + c.lessonIds.length, 0);
   const gradeTitle = grades.find((g) => g.id === activeGrade)?.title ?? '';
@@ -228,7 +229,7 @@ export default function ShopView({ grades, activeGrade, courses, combo, typeCoun
                           onClick={() => buyCourse(c)}
                           className="khv-btn-buy flex-1"
                         >
-                          {BAN_TREN_WEB ? 'Mua khóa này' : 'Liên hệ mua'}
+                          {banTrenWeb ? 'Mua khóa này' : 'Liên hệ mua'}
                         </button>
                         <button type="button" onClick={openActivate} className="khv-btn-active flex-1">
                           Kích hoạt

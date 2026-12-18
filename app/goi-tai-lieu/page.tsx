@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAccess } from '../khoa-hoc-iq/lib/access';
 import { chaoBan, PACKS, packKey, type Pack } from './packs';
 import BuyPack from './[slug]/BuyPack';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Gói tài liệu in: bộ đề ôn thi học kỳ 1, 30 đề giữa kì lớp 1, card Phonics',
@@ -55,6 +55,7 @@ function PackCard({ pack, until }: { pack: Pack; until: number | null }) {
 }
 
 export default async function GoiTaiLieuPage() {
+  const { banTrenWeb } = await layCaiDat();
   const access = await getAccess();
   const phonics = PACKS.filter((p) => p.kind === 'phonics');
   const until = (p: Pack) => access[packKey(p.slug)] ?? null;
@@ -67,7 +68,7 @@ export default async function GoiTaiLieuPage() {
       <h1 className="mt-1 text-3xl font-black text-slate-800 sm:text-4xl">Gói tài liệu in cho bé</h1>
       <p className="mt-2 max-w-2xl text-slate-600">
         Mua một lần, in hoặc lưu PDF bao nhiêu lần cũng được trong 12 tháng.{' '}
-        {BAN_TREN_WEB
+        {banTrenWeb
           ? 'Thanh toán bằng QR ngân hàng, gói tự mở ngay khi tiền về.'
           : 'Bố mẹ nhắn Zalo để đăng ký, nhận mã kích hoạt rồi nhập mã là dùng được ngay.'}
       </p>

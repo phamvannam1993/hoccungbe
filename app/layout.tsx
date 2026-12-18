@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Nunito, Baloo_2, Quicksand, Andika } from 'next/font/google';
 import SiteShell from './components/SiteShell';
+import { CaiDatProvider } from './components/CaiDatProvider';
+import { layCaiDat } from './lib/caiDat';
 import PWARegister from './components/PWARegister';
 import { DEFAULT_LOGO, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absoluteUrl } from './lib/seo';
 
@@ -183,11 +185,12 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const caiDat = await layCaiDat();
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -236,16 +239,20 @@ export default function RootLayout({
         />
         {/* AdSense: thẻ <script> thật trong <head> như Google hướng dẫn. next/script afterInteractive chỉ chèn thẻ
             bằng JS sau khi tải trang → HTML gốc không có, bot xác minh AdSense báo "Không thể xác minh trang web". */}
+        {caiDat.quangCao && (
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
           crossOrigin="anonymous"
         />
+        )}
       </head>
       {/* Nền sáng thay cho teal: bản thiết kế mới là nền trắng, và nền teal chính
           là thứ lộ ra thành "vệt xanh" mỗi khi một trang con không phủ kín chiều cao. */}
       <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased">
-        <SiteShell>{children}</SiteShell>
+        <CaiDatProvider value={caiDat}>
+          <SiteShell>{children}</SiteShell>
+        </CaiDatProvider>
         <PWARegister />
 
         <Script

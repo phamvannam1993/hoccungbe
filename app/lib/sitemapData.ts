@@ -1,5 +1,5 @@
 import { SITE_URL, safeDate } from './seo';
-import { BAN_TREN_WEB } from './banHang';
+import { layCaiDat } from './caiDat';
 import { gamesData } from '../components/edu/data/gamesData';
 import { parseExamDbSlug } from './examNav';
 import { getCourseTopics, topicLastmod } from './topicSeo';
@@ -184,17 +184,17 @@ const STATIC_PATHS: [string, string][] = [
   ['/luyen-nghe', '2026-09-08'],
   ['/chinh-sach-bao-mat', '2026-12-11'],
   ['/dieu-khoan', '2026-12-11'],
-  // Trang chính sách bán hàng: chỉ khi bán trên web (lib/banHang.ts), tắt thì trang trả 404.
-  ...(BAN_TREN_WEB
-    ? ([
-        ['/chinh-sach-thanh-toan', '2026-12-11'],
-        ['/chinh-sach-hoan-tien', '2026-12-11'],
-      ] as [string, string][])
-    : []),
 ];
 
-export function staticEntries(): SitemapEntry[] {
-  const base = STATIC_PATHS.map(([path, date]) => ({ loc: `${SITE_URL}${path}`, lastmod: safeDate(date) }));
+// Trang chính sách bán hàng: chỉ khi bán trên web (admin bật ở /admin/cai-dat), tắt thì trang trả 404.
+const BAN_HANG_PATHS: [string, string][] = [
+  ['/chinh-sach-thanh-toan', '2026-12-11'],
+  ['/chinh-sach-hoan-tien', '2026-12-11'],
+];
+
+export async function staticEntries(): Promise<SitemapEntry[]> {
+  const { banTrenWeb } = await layCaiDat();
+  const base = [...STATIC_PATHS, ...(banTrenWeb ? BAN_HANG_PATHS : [])].map(([path, date]) => ({ loc: `${SITE_URL}${path}`, lastmod: safeDate(date) }));
   // Trang chủ đề từ vựng tiếng Anh (dữ liệu tĩnh trong app/lib/vocab.ts).
   const vocab = publishableVocabTopics().map((t) => ({
     loc: `${SITE_URL}/tu-vung-tieng-anh/${t.slug}`,

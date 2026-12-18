@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
 import { layCaiDat } from '../lib/caiDat';
@@ -147,7 +146,9 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
     title: 'Thông tin người bán',
     content: (
       <ul>
-        <li>Người phụ trách: {OWNER.name}</li>
+        <li>Chủ quản website: {OWNER.name} (cá nhân)</li>
+        <li>Mã số thuế: {OWNER.taxCode}</li>
+        <li>Địa chỉ: {OWNER.address}</li>
         <li>
           Điện thoại / Zalo: <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>
         </li>
@@ -160,16 +161,15 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
 ];
 
 export default async function ChinhSachThanhToanPage() {
-  // Ẩn khi chưa bán trên web (chưa được xác nhận thông báo TMĐT) — hiện lại khi admin bật Bán trên web.
+  // Luôn công khai (thông báo website TMĐT). Phần cách đăng ký đổi theo cờ Bán trên web: tắt thì mời nhắn Zalo.
   const { banTrenWeb } = await layCaiDat();
-  if (!banTrenWeb) notFound();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"
       title="Chính sách thanh toán và kích hoạt gói"
       crumb="Chính sách thanh toán"
       intro="Trang này nói rõ Bé Hay Học thu phí những gì, giá bao nhiêu, thanh toán ra sao và gói được mở như thế nào, để phụ huynh biết chính xác mình trả tiền cho điều gì trước khi đăng ký."
-      updated="11/12/2026"
+      updated="18/12/2026"
       sections={sectionsFor(banTrenWeb)}
       related={{ href: '/chinh-sach-hoan-tien', label: 'Chính sách hoàn tiền và giải quyết khiếu nại' }}
     />

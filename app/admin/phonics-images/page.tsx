@@ -98,12 +98,12 @@ export default function AdminPhonicsImagesPage() {
   };
 
   return (
-    <div className="p-6 max-w-[1440px] mx-auto">
+    <div className="max-w-[1440px] mx-auto">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-gray-900">🔉 Phonics — Ảnh minh hoạ</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Phonics — Ảnh minh hoạ</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Upload ảnh cho từng từ của trang{' '}
-          <a href="/phonics-tieng-anh" target="_blank" rel="noreferrer" className="font-semibold text-blue-600 hover:underline">
+          <a href="/phonics-tieng-anh" target="_blank" rel="noreferrer" className="font-semibold text-[#0f6f8f] hover:underline">
             Phonics tiếng Anh
           </a>{' '}
           (âm chữ cái, ghép vần CVC, họ từ, âm ghép). Có ảnh → thẻ, bông hoa, quiz và bản in hiển thị ảnh thay emoji; chưa có → dùng emoji.
@@ -111,7 +111,7 @@ export default function AdminPhonicsImagesPage() {
           upload ảnh riêng ở đây sẽ thay ảnh đó chỉ trên trang Phonics.
         </p>
         <p className="mt-1 text-sm font-semibold text-emerald-600">
-          Đã có ảnh: {own + fromVocab}/{total} từ <span className="font-medium text-gray-500">(ảnh riêng {own} · lấy từ Từ vựng {fromVocab})</span>
+          Đã có ảnh: {own + fromVocab}/{total} từ <span className="font-medium text-slate-500">(ảnh riêng {own} · lấy từ Từ vựng {fromVocab})</span>
         </p>
       </div>
 
@@ -120,7 +120,7 @@ export default function AdminPhonicsImagesPage() {
         <select
           value={section}
           onChange={(e) => resetPage(setSection)(e.target.value as PhonicsSection | 'all')}
-          className="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         >
           <option value="all">Tất cả mục ({total})</option>
           {PHONICS_SECTIONS.map((s) => (
@@ -129,7 +129,7 @@ export default function AdminPhonicsImagesPage() {
             </option>
           ))}
         </select>
-        <label className="flex items-center gap-1.5 text-sm font-medium text-gray-600">
+        <label className="flex items-center gap-1.5 text-sm font-medium text-slate-600">
           <input type="checkbox" checked={onlyMissing} onChange={(e) => resetPage(setOnlyMissing)(e.target.checked)} />
           Chỉ từ chưa có ảnh
         </label>
@@ -138,14 +138,14 @@ export default function AdminPhonicsImagesPage() {
           value={query}
           onChange={(e) => resetPage(setQuery)(e.target.value)}
           placeholder="Tìm từ, nghĩa hoặc nhóm (vd -at, sh)…"
-          className="ml-auto w-full max-w-xs rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="ml-auto w-full max-w-xs rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         />
       </div>
 
       {loading ? (
-        <p className="text-gray-500">Đang tải…</p>
+        <p className="text-slate-500">Đang tải…</p>
       ) : filtered.length === 0 ? (
-        <p className="py-10 text-center text-gray-400">Không có từ nào khớp bộ lọc.</p>
+        <p className="py-10 text-center text-slate-400">Không có từ nào khớp bộ lọc.</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -156,8 +156,8 @@ export default function AdminPhonicsImagesPage() {
               const ownImg = res?.from === 'phonics';
               const vocabTopic = res?.vocabKey ? TOPIC_NAME[res.vocabKey.split(':')[0]] : undefined;
               return (
-                <div key={item.key} className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
-                  <div className="relative mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-gray-50">
+                <div key={item.key} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                  <div className="relative mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
                     {url ? (
                       <Image src={url} alt={item.word} fill className="object-contain" unoptimized />
                     ) : (
@@ -177,17 +177,17 @@ export default function AdminPhonicsImagesPage() {
                     {hasImg && <span className="absolute bottom-1 right-1 text-2xl" title="Emoji mặc định">{item.emoji}</span>}
                   </div>
                   <div className="mt-2 text-center">
-                    <div className="font-black text-gray-900">{item.word}</div>
-                    <div className="text-xs text-gray-500">{item.vi}</div>
+                    <div className="font-black text-slate-900">{item.word}</div>
+                    <div className="text-xs text-slate-500">{item.vi}</div>
                   </div>
                   <div className="mt-2 flex flex-wrap justify-center gap-1">
                     {item.places.slice(0, 4).map((p) => (
-                      <span key={p} className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600">
+                      <span key={p} className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
                         {p}
                       </span>
                     ))}
                     {item.places.length > 4 && (
-                      <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400" title={item.places.join(', ')}>
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400" title={item.places.join(', ')}>
                         +{item.places.length - 4}
                       </span>
                     )}
@@ -197,7 +197,7 @@ export default function AdminPhonicsImagesPage() {
                       type="button"
                       disabled={busy === item.key}
                       onClick={() => inputs.current[item.key]?.click()}
-                      className="flex-1 rounded-lg bg-blue-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                      className="flex-1 rounded-lg bg-[#1ea3cf] px-2 py-1.5 text-xs font-semibold text-white hover:bg-[#0f6f8f] disabled:opacity-60"
                     >
                       {busy === item.key ? 'Đang tải…' : ownImg ? 'Đổi ảnh' : hasImg ? 'Dùng ảnh khác' : 'Chọn ảnh'}
                     </button>

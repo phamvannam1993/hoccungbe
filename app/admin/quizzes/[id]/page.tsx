@@ -39,7 +39,7 @@ export default function EditQuizPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+      <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" />
     </div>
   );
 

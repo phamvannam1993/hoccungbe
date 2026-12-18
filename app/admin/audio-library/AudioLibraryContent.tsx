@@ -18,25 +18,25 @@ export function AudioLibraryContent() {
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-sm text-gray-600 mb-4">
-        <a href="/admin/dashboard" className="hover:text-gray-900 transition-colors">
+      <nav className="flex items-center gap-2 text-sm text-slate-600 mb-4">
+        <a href="/admin/dashboard" className="hover:text-slate-900 transition-colors">
           Tổng quan
         </a>
-        <span className="text-gray-400">/</span>
-        <span className="text-gray-900 font-medium">Kho Âm Thanh</span>
+        <span className="text-slate-400">/</span>
+        <span className="text-slate-900 font-medium">Kho Âm Thanh</span>
       </nav>
 
       {/* Page Header */}
       <PageHeader title="Kho Âm Thanh" subtitle="Quản lý thư viện âm thanh hệ thống" />
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-gray-200">
+      <div className="flex gap-2 border-b border-slate-200">
         <button
           onClick={() => setActiveTab('list')}
           className={`px-4 py-3 font-medium border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'list'
-              ? 'border-blue-600 text-blue-600'
-              : 'border-transparent text-gray-600 hover:text-gray-900'
+              ? 'border-[#1ea3cf] text-[#0f6f8f]'
+              : 'border-transparent text-slate-600 hover:text-slate-900'
           }`}
         >
           Danh Sách
@@ -45,8 +45,8 @@ export function AudioLibraryContent() {
           onClick={() => setActiveTab('upload')}
           className={`px-4 py-3 font-medium border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'upload'
-              ? 'border-blue-600 text-blue-600'
-              : 'border-transparent text-gray-600 hover:text-gray-900'
+              ? 'border-[#1ea3cf] text-[#0f6f8f]'
+              : 'border-transparent text-slate-600 hover:text-slate-900'
           }`}
         >
           Tải Lên
@@ -60,7 +60,7 @@ export function AudioLibraryContent() {
             <AudioList />
           </div>
         ) : (
-          <div className="bg-white rounded-lg border border-gray-200 p-8">
+          <div className="bg-white rounded-lg border border-slate-200 p-8">
             <AudioUploadForm onSuccess={handleUploadSuccess} />
           </div>
         )}

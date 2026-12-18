@@ -100,14 +100,14 @@ export default function AdminLessons() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#1ea3cf] border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="text-3xl font-black text-slate-900 mb-8">📚 Danh sách Bài học</h1>
+    <div className="mx-auto max-w-7xl">
+      <h1 className="text-[28px] font-black text-slate-900 mb-8 leading-tight">Danh sách Bài học</h1>
 
       {editingId ? (
         <EditForm
@@ -191,7 +191,7 @@ export default function AdminLessons() {
                     </td>
                     <td className="px-4 py-3 text-center">
                       {lesson.thumbnailUrl ? (
-                        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">✓</span>
+                        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#e3f3fa] text-[#0a5670]">✓</span>
                       ) : (
                         <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">✗</span>
                       )}
@@ -200,7 +200,7 @@ export default function AdminLessons() {
                       <div className="flex gap-2 justify-center">
                         <button
                           onClick={() => setEditingId(lesson.id)}
-                          className="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700"
+                          className="px-3 py-1 rounded-lg bg-[#1ea3cf] text-white text-xs font-bold hover:bg-[#0f6f8f]"
                         >
                           ✎ Sửa
                         </button>
@@ -238,7 +238,7 @@ export default function AdminLessons() {
                     onClick={() => setCurrentPage(page)}
                     className={`px-3 py-2 rounded-lg font-bold text-sm ${
                       currentPage === page
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-[#1ea3cf] text-white'
                         : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                     }`}
                   >
@@ -374,7 +374,7 @@ function EditForm({ lesson, courses, saving, onSave, onCancel, onChange }: any) 
             onChange={(e) => setThumbnailFile(e.target.files?.[0] || null)}
             className="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm"
           />
-          {thumbnailFile && <p className="text-xs text-blue-600 mt-1">✓ {thumbnailFile.name}</p>}
+          {thumbnailFile && <p className="text-xs text-[#0f6f8f] mt-1">✓ {thumbnailFile.name}</p>}
           {lesson.thumbnailUrl && !thumbnailFile && <p className="text-xs text-green-600 mt-1">✓ Đã có ảnh</p>}
         </div>
 

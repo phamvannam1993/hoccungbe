@@ -169,64 +169,64 @@ export default function EditLessonPage() {
     }
   };
 
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" /></div>;
+  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" /></div>;
 
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/lessons" className="p-2 hover:bg-gray-100 rounded-lg"><ArrowLeft size={20} /></Link>
-        <h1 className="text-2xl font-bold text-gray-800">Sửa Bài học</h1>
+        <Link href="/admin/lessons" className="p-2 hover:bg-slate-100 rounded-lg"><ArrowLeft size={20} /></Link>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Sửa Bài học</h1>
       </div>
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 max-w-2xl">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4 max-w-2xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Khóa học</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Khóa học</label>
             <select value={form.courseId} onChange={(e) => set('courseId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Chọn khóa học --</option>
               {courses.map((c) => <option key={c.id} value={String(c.id)}>{c.title}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tiêu đề</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tiêu đề</label>
             <input type="text" required value={form.title} onChange={(e) => { const v = e.target.value; setForm((f) => ({ ...f, title: v, slug: slugify(v) })); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Slug</label>
             <input type="text" value={form.slug} onChange={(e) => set('slug', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
 
           {/* Volume & Topic dropdowns */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tập</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tập</label>
             <select value={form.volumeId} onChange={(e) => { set('volumeId', e.target.value); set('topicId', ''); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Không có --</option>
               {volumes.map((v) => <option key={v.id} value={String(v.id)}>{v.name}</option>)}
             </select>
             {form.courseId && volumes.length === 0 && (
-              <p className="mt-1 text-xs text-gray-400">Chưa có tập. <Link href="/admin/volumes" className="text-blue-500 hover:underline">Tạo tập</Link></p>
+              <p className="mt-1 text-xs text-slate-400">Chưa có tập. <Link href="/admin/volumes" className="text-[#1ea3cf] hover:underline">Tạo tập</Link></p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Chủ đề</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Chủ đề</label>
             <select value={form.topicId} onChange={(e) => set('topicId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Không có --</option>
               {topics.map((t) => <option key={t.id} value={String(t.id)}>{t.name}</option>)}
             </select>
             {form.courseId && topics.length === 0 && (
-              <p className="mt-1 text-xs text-gray-400">Chưa có chủ đề. <Link href="/admin/topics" className="text-blue-500 hover:underline">Tạo chủ đề</Link></p>
+              <p className="mt-1 text-xs text-slate-400">Chưa có chủ đề. <Link href="/admin/topics" className="text-[#1ea3cf] hover:underline">Tạo chủ đề</Link></p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Loại bài học</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Loại bài học</label>
             <select value={form.lessonType} onChange={(e) => set('lessonType', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">Chọn...</option>
               <option value="video">Video</option>
               <option value="story">Câu chuyện</option>
@@ -236,66 +236,66 @@ export default function EditLessonPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thứ tự</label>
             <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thời gian (phút)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thời gian (phút)</label>
             <input type="number" value={form.durationMinutes} onChange={(e) => set('durationMinutes', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">YouTube URL (video bài giảng)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">YouTube URL (video bài giảng)</label>
             <input type="text" value={form.videoUrl} onChange={(e) => set('videoUrl', e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">URL Audio</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">URL Audio</label>
             <input type="text" value={form.audioUrl} onChange={(e) => set('audioUrl', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">URL Thumbnail</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">URL Thumbnail</label>
             <input type="text" value={form.thumbnailUrl} onChange={(e) => set('thumbnailUrl', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nội dung</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Nội dung</label>
             <textarea rows={5} value={form.content} onChange={(e) => set('content', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.isPreview} onChange={(e) => set('isPreview', e.target.checked)} className="w-4 h-4 rounded" />
-              <span className="text-sm text-gray-700">Preview miễn phí</span>
+              <span className="text-sm text-slate-700">Preview miễn phí</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.isPublished} onChange={(e) => set('isPublished', e.target.checked)} className="w-4 h-4 rounded" />
-              <span className="text-sm text-gray-700">Xuất bản</span>
+              <span className="text-sm text-slate-700">Xuất bản</span>
             </label>
           </div>
         </div>
         <div className="flex gap-3 pt-2">
           <button type="submit" disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60">
+            className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60">
             {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
           </button>
-          <Link href="/admin/lessons" className="px-6 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50">Hủy</Link>
+          <Link href="/admin/lessons" className="px-6 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50">Hủy</Link>
         </div>
       </form>
 
       {/* Quizzes section */}
       <div className="mt-8 max-w-4xl">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-gray-800">
+          <h2 className="text-lg font-semibold text-slate-800">
             Câu hỏi bài học
-            {!quizLoading && <span className="ml-2 text-sm font-normal text-gray-500">({quizzes.length} câu)</span>}
+            {!quizLoading && <span className="ml-2 text-sm font-normal text-slate-500">({quizzes.length} câu)</span>}
           </h2>
           <Link
             href={`/admin/quizzes/new?lessonId=${id}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1ea3cf] text-white rounded-lg text-sm hover:bg-[#0f6f8f]"
           >
             <Plus size={15} /> Thêm câu hỏi
           </Link>
@@ -303,43 +303,43 @@ export default function EditLessonPage() {
 
         {quizLoading ? (
           <div className="flex items-center justify-center h-24">
-            <div className="animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-4 border-[#1ea3cf] border-t-transparent" />
           </div>
         ) : quizzes.length === 0 ? (
-          <div className="bg-white rounded-xl border border-dashed border-gray-200 p-8 text-center text-gray-400 text-sm">
-            Chưa có câu hỏi nào. <Link href={`/admin/quizzes/new?lessonId=${id}`} className="text-blue-500 hover:underline">Thêm ngay</Link>
+          <div className="bg-white rounded-xl border border-dashed border-slate-200 p-8 text-center text-slate-400 text-sm">
+            Chưa có câu hỏi nào. <Link href={`/admin/quizzes/new?lessonId=${id}`} className="text-[#1ea3cf] hover:underline">Thêm ngay</Link>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             {/* Group by difficulty */}
             {(['easy', 'medium', 'hard'] as const).map((level) => {
               const group = quizzes.filter((q) => q.difficultyLevel === level);
               if (!group.length) return null;
               const label = level === 'easy' ? 'Dễ' : level === 'medium' ? 'Trung bình' : 'Nâng cao';
-              const headerCls = level === 'easy' ? 'bg-blue-50 text-blue-700' : level === 'medium' ? 'bg-orange-50 text-orange-700' : 'bg-red-50 text-red-700';
+              const headerCls = level === 'easy' ? 'bg-[#eef6fa] text-[#0a5670]' : level === 'medium' ? 'bg-orange-50 text-orange-700' : 'bg-red-50 text-red-700';
               return (
                 <div key={level}>
                   <div className={`px-4 py-2 text-xs font-semibold uppercase tracking-wide ${headerCls}`}>
                     {label} — {group.length} câu
                   </div>
                   <table className="w-full text-sm">
-                    <tbody className="divide-y divide-gray-50">
+                    <tbody className="divide-y divide-slate-50">
                       {group.map((q, i) => (
-                        <tr key={q.id} className="hover:bg-gray-50">
-                          <td className="px-4 py-2 text-gray-400 w-8">{i + 1}</td>
-                          <td className="px-4 py-2 text-gray-700 max-w-xl">
+                        <tr key={q.id} className="hover:bg-slate-50">
+                          <td className="px-4 py-2 text-slate-400 w-8">{i + 1}</td>
+                          <td className="px-4 py-2 text-slate-700 max-w-xl">
                             <span className="line-clamp-1" title={q.questionText}>{q.questionText}</span>
                           </td>
                           <td className="px-4 py-2 whitespace-nowrap">
                             <Badge label={q.questionType || '-'} variant="gray" />
                           </td>
-                          <td className="px-4 py-2 text-gray-500 text-xs whitespace-nowrap">{q.points ?? '-'} đ</td>
+                          <td className="px-4 py-2 text-slate-500 text-xs whitespace-nowrap">{q.points ?? '-'} đ</td>
                           <td className="px-4 py-2">
                             {q.isActive ? <Badge label="✓" variant="green" /> : <Badge label="✗" variant="gray" />}
                           </td>
                           <td className="px-4 py-2 whitespace-nowrap">
                             <div className="flex items-center gap-1">
-                              <Link href={`/admin/quizzes/${q.id}`} className="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                              <Link href={`/admin/quizzes/${q.id}`} className="p-1 text-[#0f6f8f] hover:bg-[#eef6fa] rounded">
                                 <Edit size={14} />
                               </Link>
                               <button onClick={() => deleteQuiz(q)} className="p-1 text-red-500 hover:bg-red-50 rounded">

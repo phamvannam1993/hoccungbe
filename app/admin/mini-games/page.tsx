@@ -150,7 +150,7 @@ export default function MiniGamesAdminPage() {
   const homepageCount = games.filter(g => g.showOnHomepage).length;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <div className="max-w-7xl mx-auto">
       <PageHeader
         title="Quản lý Mini Game"
         subtitle={`${games.length} game · ${homepageCount} hiển thị trang chủ`}
@@ -165,46 +165,46 @@ export default function MiniGamesAdminPage() {
           placeholder="Tìm game..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="border rounded-lg px-3 py-2 text-sm w-56 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="border rounded-lg px-3 py-2 text-sm w-56 focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         />
-        <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+        <div className="flex gap-1 bg-slate-100 rounded-lg p-1">
           {(['all', 'homepage', 'inactive'] as const).map(f => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${filter === f ? 'bg-white shadow text-blue-600' : 'text-gray-600 hover:text-gray-900'}`}
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${filter === f ? 'bg-white shadow text-[#0f6f8f]' : 'text-slate-600 hover:text-slate-900'}`}
             >
               {f === 'all' ? 'Tất cả' : f === 'homepage' ? '🏠 Trang chủ' : '⏸ Tắt'}
             </button>
           ))}
         </div>
-        <button onClick={fetchGames} className="flex items-center gap-1.5 px-3 py-2 text-sm text-gray-600 border rounded-lg hover:bg-gray-50">
+        <button onClick={fetchGames} className="flex items-center gap-1.5 px-3 py-2 text-sm text-slate-600 border rounded-lg hover:bg-slate-50">
           <RefreshCw className="w-3.5 h-3.5" /> Làm mới
         </button>
       </div>
 
       {/* Homepage order hint */}
       {filter === 'homepage' && (
-        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">
+        <div className="mb-4 p-3 bg-[#eef6fa] border border-[#cdeaf6] rounded-lg text-sm text-[#0a5670]">
           💡 Kéo <GripVertical className="w-3.5 h-3.5 inline" /> để thay đổi thứ tự hiển thị trên trang chủ
         </div>
       )}
 
       {loading ? (
-        <div className="flex justify-center py-16 text-gray-400">Đang tải...</div>
+        <div className="flex justify-center py-16 text-slate-400">Đang tải...</div>
       ) : (
         <div className="bg-white rounded-xl border overflow-hidden shadow-sm">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 border-b">
+            <thead className="bg-slate-50 border-b">
               <tr>
                 {filter === 'homepage' && <th className="w-10 px-3 py-3"></th>}
-                <th className="px-4 py-3 text-left font-semibold text-gray-600">Game</th>
-                <th className="px-4 py-3 text-left font-semibold text-gray-600">Slug / Route</th>
-                <th className="px-4 py-3 text-left font-semibold text-gray-600">Nhóm</th>
-                <th className="px-4 py-3 text-left font-semibold text-gray-600">Độ khó</th>
-                <th className="px-4 py-3 text-center font-semibold text-gray-600">Trang chủ</th>
-                <th className="px-4 py-3 text-center font-semibold text-gray-600">Trạng thái</th>
-                <th className="px-4 py-3 text-center font-semibold text-gray-600">Thao tác</th>
+                <th className="px-4 py-3 text-left font-semibold text-slate-600">Game</th>
+                <th className="px-4 py-3 text-left font-semibold text-slate-600">Slug / Route</th>
+                <th className="px-4 py-3 text-left font-semibold text-slate-600">Nhóm</th>
+                <th className="px-4 py-3 text-left font-semibold text-slate-600">Độ khó</th>
+                <th className="px-4 py-3 text-center font-semibold text-slate-600">Trang chủ</th>
+                <th className="px-4 py-3 text-center font-semibold text-slate-600">Trạng thái</th>
+                <th className="px-4 py-3 text-center font-semibold text-slate-600">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -216,10 +216,10 @@ export default function MiniGamesAdminPage() {
                   onDragOver={e => handleDragOver(e, game.id)}
                   onDrop={handleDrop}
                   onDragEnd={() => setDraggingId(null)}
-                  className={`hover:bg-gray-50 transition-colors ${draggingId === game.id ? 'opacity-40' : ''}`}
+                  className={`hover:bg-slate-50 transition-colors ${draggingId === game.id ? 'opacity-40' : ''}`}
                 >
                   {filter === 'homepage' && (
-                    <td className="px-3 py-3 text-gray-400 cursor-grab">
+                    <td className="px-3 py-3 text-slate-400 cursor-grab">
                       <GripVertical className="w-4 h-4" />
                     </td>
                   )}
@@ -227,16 +227,16 @@ export default function MiniGamesAdminPage() {
                     <div className="flex items-center gap-2.5">
                       <span className="text-2xl">{game.emoji}</span>
                       <div>
-                        <div className="font-semibold text-gray-900">{game.title}</div>
-                        <div className="text-xs text-gray-400">{game.age}</div>
+                        <div className="font-semibold text-slate-900">{game.title}</div>
+                        <div className="text-xs text-slate-400">{game.age}</div>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="text-xs font-mono text-blue-600">/tro-choi/{game.slug}</div>
-                    <div className="text-xs text-gray-400 mt-0.5">{game.routeKey}</div>
+                    <div className="text-xs font-mono text-[#0f6f8f]">/tro-choi/{game.slug}</div>
+                    <div className="text-xs text-slate-400 mt-0.5">{game.routeKey}</div>
                   </td>
-                  <td className="px-4 py-3 text-gray-600 text-xs">{GROUP_LABEL[game.groupKey] || game.groupKey}</td>
+                  <td className="px-4 py-3 text-slate-600 text-xs">{GROUP_LABEL[game.groupKey] || game.groupKey}</td>
                   <td className="px-4 py-3">
                     <Badge label={game.difficulty} variant={DIFFICULTY_COLOR[game.difficulty] || 'gray'} />
                   </td>
@@ -247,7 +247,7 @@ export default function MiniGamesAdminPage() {
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
                         game.showOnHomepage
                           ? 'bg-green-100 text-green-700 hover:bg-green-200'
-                          : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                          : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
                       }`}
                     >
                       {game.showOnHomepage ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -259,7 +259,7 @@ export default function MiniGamesAdminPage() {
                       onClick={() => toggleActive(game)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
                         game.isActive
-                          ? 'bg-blue-100 text-blue-700 hover:bg-blue-200'
+                          ? 'bg-[#e3f3fa] text-[#0a5670] hover:bg-[#cdeaf6]'
                           : 'bg-red-100 text-red-600 hover:bg-red-200'
                       }`}
                     >
@@ -272,21 +272,21 @@ export default function MiniGamesAdminPage() {
                         href={`/tro-choi/${game.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-[#0a5670] hover:bg-[#eef6fa]"
                         title="Xem game"
                       >
                         <Eye className="w-4 h-4" />
                       </a>
                       <a
                         href={`/admin/mini-games/${game.id}`}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-amber-600 hover:bg-amber-50"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50"
                         title="Chỉnh sửa"
                       >
                         <Pencil className="w-4 h-4" />
                       </a>
                       <button
                         onClick={() => deleteGame(game)}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50"
                         title="Xóa"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -296,7 +296,7 @@ export default function MiniGamesAdminPage() {
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={8} className="py-12 text-center text-gray-400">Không có game nào</td></tr>
+                <tr><td colSpan={8} className="py-12 text-center text-slate-400">Không có game nào</td></tr>
               )}
             </tbody>
           </table>

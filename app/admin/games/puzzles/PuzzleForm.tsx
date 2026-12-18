@@ -164,7 +164,7 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
 
   return (
     <div className="p-8 max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8 text-gray-900">
+      <h1 className="text-[28px] font-black mb-8 text-slate-900 leading-tight">
         {puzzleId ? '✏️ Chỉnh Sửa Puzzle' : '➕ Tạo Puzzle Mới'}
       </h1>
 
@@ -176,47 +176,47 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
 
       <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-8 space-y-6">
         <div>
-          <label className="block text-sm font-bold mb-2 text-gray-900">Tiêu Đề *</label>
+          <label className="block text-sm font-bold mb-2 text-slate-900">Tiêu Đề *</label>
           <input
             type="text"
             required
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 placeholder-gray-400"
+            className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 placeholder-gray-400"
             placeholder="VD: Ghép Hình Con Vật"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-bold mb-2 text-gray-900">Mô Tả *</label>
+          <label className="block text-sm font-bold mb-2 text-slate-900">Mô Tả *</label>
           <input
             type="text"
             required
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 placeholder-gray-400"
+            className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 placeholder-gray-400"
             placeholder="VD: Ghép 9 mảnh hình sư tử"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-bold mb-2 text-gray-900">Hướng Dẫn *</label>
+          <label className="block text-sm font-bold mb-2 text-slate-900">Hướng Dẫn *</label>
           <textarea
             required
             value={formData.instruction}
             onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
-            className="w-full border border-gray-300 rounded-lg px-4 py-2 h-24 text-gray-800 placeholder-gray-400"
+            className="w-full border border-slate-300 rounded-lg px-4 py-2 h-24 text-slate-800 placeholder-gray-400"
             placeholder="Hướng dẫn cho trẻ..."
           />
         </div>
 
         <div className="grid grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-bold mb-2 text-gray-900">Loại Puzzle *</label>
+            <label className="block text-sm font-bold mb-2 text-slate-900">Loại Puzzle *</label>
             <select
               value={formData.puzzleType}
               onChange={(e) => setFormData({ ...formData, puzzleType: e.target.value, imageUrl: '' })}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 font-medium"
+              className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 font-medium"
             >
               <option value="animal">Con Vật</option>
               <option value="fruit">Trái Cây</option>
@@ -232,11 +232,11 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
           </div>
 
           <div>
-            <label className="block text-sm font-bold mb-2 text-gray-900">Độ Khó *</label>
+            <label className="block text-sm font-bold mb-2 text-slate-900">Độ Khó *</label>
             <select
               value={formData.difficulty}
               onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 font-medium"
+              className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 font-medium"
             >
               <option value="easy">Dễ</option>
               <option value="normal">Trung Bình</option>
@@ -247,10 +247,10 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
 
         {formData.puzzleType === 'image' && (
           <div className="space-y-4">
-            <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 bg-blue-50">
+            <div className="border-2 border-dashed border-[#9fd6ea] rounded-lg p-6 bg-[#eef6fa]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-bold mb-2 text-gray-900">
+                  <label className="block text-sm font-bold mb-2 text-slate-900">
                     {puzzleId ? 'Thay Thế Ảnh' : 'Tải Ảnh Puzzle'} *
                   </label>
                   <input
@@ -259,21 +259,21 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
                     accept="image/*"
                     onChange={handleImageUpload}
                     disabled={uploading}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2"
+                    className="w-full border border-slate-300 rounded-lg px-4 py-2"
                   />
-                  {uploading && <p className="text-sm text-blue-600 mt-2">⏳ Đang tải...</p>}
+                  {uploading && <p className="text-sm text-[#0f6f8f] mt-2">⏳ Đang tải...</p>}
                   {formData.imageUrl && <p className="text-sm text-green-600 mt-2">✅ Ảnh đã tải</p>}
                 </div>
 
                 <div>
                   {imagePreview && (
-                    <div className="text-sm font-bold text-gray-900 mb-2">Xem Trước:</div>
+                    <div className="text-sm font-bold text-slate-900 mb-2">Xem Trước:</div>
                   )}
                   {imagePreview && (
                     <img
                       src={imagePreview}
                       alt="Preview"
-                      className="w-full h-32 object-cover rounded-lg border border-gray-300"
+                      className="w-full h-32 object-cover rounded-lg border border-slate-300"
                     />
                   )}
                 </div>
@@ -281,11 +281,11 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
 
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <div>
-                  <label className="block text-sm font-bold mb-2 text-gray-900">Hàng (Rows) *</label>
+                  <label className="block text-sm font-bold mb-2 text-slate-900">Hàng (Rows) *</label>
                   <select
                     value={formData.gridRows}
                     onChange={(e) => setFormData({ ...formData, gridRows: parseInt(e.target.value) })}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 font-medium"
+                    className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 font-medium"
                   >
                     <option value={1}>1x2 (2 mảnh)</option>
                     <option value={2}>2x2 (4 mảnh)</option>
@@ -295,11 +295,11 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold mb-2 text-gray-900">Cột (Cols) *</label>
+                  <label className="block text-sm font-bold mb-2 text-slate-900">Cột (Cols) *</label>
                   <select
                     value={formData.gridCols}
                     onChange={(e) => setFormData({ ...formData, gridCols: parseInt(e.target.value) })}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 font-medium"
+                    className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 font-medium"
                   >
                     <option value={2}>1x2 (2 mảnh)</option>
                     <option value={2}>2x2 (4 mảnh)</option>
@@ -311,7 +311,7 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
               </div>
 
               {puzzleId && (
-                <p className="text-xs text-blue-600 mt-3 p-2 bg-blue-100 rounded">
+                <p className="text-xs text-[#0f6f8f] mt-3 p-2 bg-[#e3f3fa] rounded">
                   💡 Thay đổi grid size sẽ tự động chia lại tất cả mảnh khi bạn cập nhật
                 </p>
               )}
@@ -329,7 +329,7 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
 
         <div className="grid grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-bold mb-2 text-gray-900">Số Mảnh *</label>
+            <label className="block text-sm font-bold mb-2 text-slate-900">Số Mảnh *</label>
             <input
               type="number"
               required
@@ -345,36 +345,36 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
                 }
               }}
               disabled={formData.puzzleType === 'image'}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 placeholder-gray-400 disabled:bg-gray-100"
+              className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 placeholder-gray-400 disabled:bg-slate-100"
             />
             {formData.puzzleType === 'image' && (
-              <p className="text-xs text-gray-500 mt-1">🔒 Tự động tính từ grid size</p>
+              <p className="text-xs text-slate-500 mt-1">🔒 Tự động tính từ grid size</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-bold mb-2 text-gray-900">Điểm Thưởng *</label>
+            <label className="block text-sm font-bold mb-2 text-slate-900">Điểm Thưởng *</label>
             <input
               type="number"
               required
               min="1"
               value={formData.points}
               onChange={(e) => setFormData({ ...formData, points: parseInt(e.target.value) })}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 placeholder-gray-400"
+              className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 placeholder-gray-400"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-bold mb-2 text-gray-900">Thứ Tự Hiển Thị *</label>
+            <label className="block text-sm font-bold mb-2 text-slate-900">Thứ Tự Hiển Thị *</label>
             <input
               type="number"
               required
               min="1"
               value={formData.sortOrder}
               onChange={(e) => setFormData({ ...formData, sortOrder: parseInt(e.target.value) })}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-800 placeholder-gray-400"
+              className="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-800 placeholder-gray-400"
             />
-            <p className="text-xs text-gray-500 mt-1">📊 Số nhỏ hơn = hiển thị trước</p>
+            <p className="text-xs text-slate-500 mt-1">📊 Số nhỏ hơn = hiển thị trước</p>
           </div>
         </div>
 
@@ -389,7 +389,7 @@ export default function PuzzleForm({ puzzleId }: PuzzleFormProps) {
           <button
             type="button"
             onClick={() => router.back()}
-            className="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 font-bold"
+            className="flex-1 bg-slate-500 text-white px-6 py-3 rounded-lg hover:bg-slate-600 font-bold"
           >
             ← Hủy
           </button>

@@ -120,10 +120,10 @@ export default function AdminAudioTuVungPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] p-6">
+    <div className="mx-auto max-w-[1440px]">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold">Giọng đọc tiếng Việt (từ vựng)</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-[28px] font-black leading-tight">Giọng đọc tiếng Việt (từ vựng)</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Nghe thử từng đoạn, đọc lại bằng máy chủ giọng đọc, thay tệp khác hoặc xoá.
           Hiện có <b>{tong}</b> đoạn. Xoá xong trang web dùng giọng máy của trình duyệt.
         </p>
@@ -139,7 +139,7 @@ export default function AdminAudioTuVungPage() {
           placeholder="Tìm theo chữ, ví dụ: con mèo"
           className="w-72 rounded-lg border px-3 py-2 text-sm"
         />
-        <button type="submit" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">
+        <button type="submit" className="rounded-lg bg-[#1ea3cf] px-4 py-2 text-sm font-semibold text-white">
           Tìm
         </button>
         {tim && (
@@ -154,13 +154,13 @@ export default function AdminAudioTuVungPage() {
       </form>
 
       {loading ? (
-        <p className="py-10 text-center text-gray-500">Đang tải…</p>
+        <p className="py-10 text-center text-slate-500">Đang tải…</p>
       ) : rows.length === 0 ? (
-        <p className="py-10 text-center text-gray-500">Không có đoạn nào.</p>
+        <p className="py-10 text-center text-slate-500">Không có đoạn nào.</p>
       ) : (
         <div className="overflow-x-auto rounded-xl border bg-white">
           <table className="w-full min-w-[820px] text-sm">
-            <thead className="bg-gray-50 text-left text-xs uppercase text-gray-500">
+            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">Đoạn chữ</th>
                 <th className="px-4 py-3">Nghe</th>
@@ -176,23 +176,23 @@ export default function AdminAudioTuVungPage() {
                   <td className="px-4 py-3">
                     {d.audioUrl
                       ? <audio controls preload="none" src={d.audioUrl} className="h-9 w-56" />
-                      : <span className="text-gray-400">—</span>}
+                      : <span className="text-slate-400">—</span>}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-gray-600">{giay(d.durationMs)}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-gray-600">{kb(d.fileSize)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-600">{giay(d.durationMs)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-slate-600">{kb(d.fileSize)}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">
                       <button
                         disabled={busy === d.cacheKey}
                         onClick={() => docLai(d)}
-                        className="rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-gray-50"
+                        className="rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-slate-50"
                       >
                         Đọc lại
                       </button>
                       <button
                         disabled={busy === d.cacheKey}
                         onClick={() => inputs.current[d.cacheKey]?.click()}
-                        className="rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-gray-50"
+                        className="rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-slate-50"
                       >
                         Thay tệp
                       </button>

@@ -64,7 +64,7 @@ export default function DeSachPage() {
             key={d.n}
             title={d.title}
             onClick={() => chon(d.n)}
-            className={`h-10 w-12 rounded-lg border text-sm font-semibold ${d.n === n ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-gray-300 bg-white hover:bg-gray-50'}`}
+            className={`h-10 w-12 rounded-lg border text-sm font-semibold ${d.n === n ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white hover:bg-slate-50'}`}
           >
             {d.n}
           </button>
@@ -74,13 +74,13 @@ export default function DeSachPage() {
         <button onClick={() => chon(n)} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
           🔀 Xáo lại
         </button>
-        <button onClick={() => setMode(mode === 'lam' ? 'dap-an' : 'lam')} className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-gray-50">
+        <button onClick={() => setMode(mode === 'lam' ? 'dap-an' : 'lam')} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
           {mode === 'lam' ? '👁️ Xem đáp án' : '✏️ Làm bài'}
         </button>
-        {seed !== null && <span className="text-xs text-gray-500">Đề {n} · mã xáo {seed}</span>}
+        {seed !== null && <span className="text-xs text-slate-500">Đề {n} · mã xáo {seed}</span>}
       </div>
       {loi && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{loi}</div>}
-      {!phieu && !loi && <div className="p-6 text-sm text-gray-500">Đang tải đề…</div>}
+      {!phieu && !loi && <div className="p-6 text-sm text-slate-500">Đang tải đề…</div>}
       {phieu && <PhieuThi key={`${seed}-${mode}`} phieu={phieu} mode={mode} />}
     </div>
   );

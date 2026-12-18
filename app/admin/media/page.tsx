@@ -146,17 +146,17 @@ export default function MediaLibraryPage() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+          <h1 className="text-[28px] font-black text-slate-900 flex items-center gap-2 leading-tight">
             <ImageIcon size={24} />
             Thư viện Media
           </h1>
-          <p className="text-sm text-gray-500 mt-0.5">{total} ảnh</p>
+          <p className="text-sm text-slate-500 mt-0.5">{total} ảnh</p>
         </div>
         <button
           type="button"
           disabled={uploading}
           onClick={() => fileRef.current?.click()}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60"
+          className="flex items-center gap-2 px-4 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60"
         >
           <Upload size={16} />
           {uploading ? 'Đang tải...' : 'Upload ảnh'}
@@ -184,8 +184,8 @@ export default function MediaLibraryPage() {
         onSubmit={handleAddFromUrl}
         className="mb-5 p-4 bg-blue-50/60 border border-blue-100 rounded-xl"
       >
-        <div className="flex items-center gap-2 mb-3 text-sm font-medium text-gray-700">
-          <Link2 size={16} className="text-blue-600" />
+        <div className="flex items-center gap-2 mb-3 text-sm font-medium text-slate-700">
+          <Link2 size={16} className="text-[#0f6f8f]" />
           Thêm ảnh từ link
         </div>
         <div className="flex flex-wrap gap-2 items-start">
@@ -195,26 +195,26 @@ export default function MediaLibraryPage() {
             placeholder="Dán link ảnh (https://...)"
             value={linkUrl}
             onChange={(e) => setLinkUrl(e.target.value)}
-            className="flex-1 min-w-[220px] px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 min-w-[220px] px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
           <input
             type="text"
             placeholder="Tên (tùy chọn)"
             value={linkName}
             onChange={(e) => setLinkName(e.target.value)}
-            className="w-40 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-40 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
           <input
             type="text"
             placeholder="Folder (tùy chọn)"
             value={linkFolder}
             onChange={(e) => setLinkFolder(e.target.value)}
-            className="w-40 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-40 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
           <button
             type="submit"
             disabled={addingLink || !linkUrl.trim()}
-            className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 shrink-0"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60 shrink-0"
           >
             <Plus size={16} />
             {addingLink ? 'Đang thêm...' : 'Thêm'}
@@ -222,12 +222,12 @@ export default function MediaLibraryPage() {
         </div>
         {linkUrl.trim() && /^https?:\/\//i.test(linkUrl.trim()) && (
           <div className="mt-3 flex items-center gap-3">
-            <span className="text-xs text-gray-500">Xem trước:</span>
+            <span className="text-xs text-slate-500">Xem trước:</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={linkUrl.trim()}
               alt="preview"
-              className="h-16 w-16 object-cover rounded-lg border border-gray-200"
+              className="h-16 w-16 object-cover rounded-lg border border-slate-200"
             />
           </div>
         )}
@@ -236,13 +236,13 @@ export default function MediaLibraryPage() {
       {/* Filters */}
       <form onSubmit={handleSearch} className="flex gap-3 mb-5">
         <div className="relative flex-1 max-w-sm">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             placeholder="Tìm kiếm tên file..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-8 pr-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
         </div>
         <input
@@ -250,11 +250,11 @@ export default function MediaLibraryPage() {
           placeholder="Lọc theo folder..."
           value={folder}
           onChange={(e) => setFolder(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-48"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 w-48"
         />
         <button
           type="submit"
-          className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200"
+          className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm hover:bg-slate-200"
         >
           Tìm
         </button>
@@ -262,17 +262,17 @@ export default function MediaLibraryPage() {
 
       {/* Grid */}
       {loading ? (
-        <div className="flex items-center justify-center h-64 text-gray-400">Đang tải...</div>
+        <div className="flex items-center justify-center h-64 text-slate-400">Đang tải...</div>
       ) : items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-64 text-gray-400 border-2 border-dashed border-gray-200 rounded-xl">
+        <div className="flex flex-col items-center justify-center h-64 text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">
           <ImageIcon size={40} className="mb-2 opacity-40" />
           <p className="text-sm">Chưa có ảnh nào</p>
         </div>
       ) : (
         <div className="grid grid-cols-5 gap-4">
           {items.map((item) => (
-            <div key={item.id} className="group relative rounded-xl border border-gray-200 overflow-hidden bg-white hover:shadow-md transition-shadow">
-              <div className="aspect-square relative bg-gray-50">
+            <div key={item.id} className="group relative rounded-xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition-shadow">
+              <div className="aspect-square relative bg-slate-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.url}
@@ -281,12 +281,12 @@ export default function MediaLibraryPage() {
                 />
               </div>
               <div className="p-2">
-                <p className="text-xs text-gray-700 truncate font-medium" title={item.originalName}>
+                <p className="text-xs text-slate-700 truncate font-medium" title={item.originalName}>
                   {item.originalName}
                 </p>
-                <p className="text-xs text-gray-400">{formatSize(item.size)}</p>
+                <p className="text-xs text-slate-400">{formatSize(item.size)}</p>
                 {item.folder && (
-                  <p className="text-xs text-blue-500 truncate">{item.folder}</p>
+                  <p className="text-xs text-[#1ea3cf] truncate">{item.folder}</p>
                 )}
               </div>
               <button
@@ -309,18 +309,18 @@ export default function MediaLibraryPage() {
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((p) => p - 1)}
-            className="px-3 py-1.5 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-40"
+            className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 disabled:opacity-40"
           >
             Trước
           </button>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-slate-600">
             Trang {page} / {totalPages}
           </span>
           <button
             type="button"
             disabled={page >= totalPages}
             onClick={() => setPage((p) => p + 1)}
-            className="px-3 py-1.5 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-40"
+            className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 disabled:opacity-40"
           >
             Sau
           </button>

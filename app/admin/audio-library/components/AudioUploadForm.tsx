@@ -109,7 +109,7 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Title input */}
       <div>
-        <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">
           Tiêu đề <span className="text-red-500">*</span>
         </label>
         <input
@@ -121,8 +121,8 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
             setFormData(prev => ({ ...prev, title: e.target.value }));
             setErrors(prev => ({ ...prev, title: '' }));
           }}
-          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.title ? 'border-red-500' : 'border-gray-300'
+          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 ${
+            errors.title ? 'border-red-500' : 'border-slate-300'
           }`}
           disabled={isUploading}
         />
@@ -131,7 +131,7 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
 
       {/* Description input */}
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="description" className="block text-sm font-medium text-slate-700 mb-1">
           Mô tả
         </label>
         <textarea
@@ -140,14 +140,14 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
           value={formData.description || ''}
           onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
           rows={4}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           disabled={isUploading}
         />
       </div>
 
       {/* File upload */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm font-medium text-slate-700 mb-1">
           Tệp âm thanh <span className="text-red-500">*</span>
         </label>
         <div
@@ -157,10 +157,10 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
           onDrop={handleDrop}
           className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer ${
             dragActive
-              ? 'border-blue-500 bg-blue-50'
+              ? 'border-[#1ea3cf] bg-[#eef6fa]'
               : errors.file
               ? 'border-red-500 bg-red-50'
-              : 'border-gray-300 bg-gray-50 hover:border-gray-400'
+              : 'border-slate-300 bg-slate-50 hover:border-slate-400'
           }`}
           onClick={() => !isUploading && fileInputRef.current?.click()}
         >
@@ -176,10 +176,10 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
           <Upload
             size={32}
             className={`mx-auto mb-2 ${
-              errors.file ? 'text-red-500' : dragActive ? 'text-blue-500' : 'text-gray-400'
+              errors.file ? 'text-red-500' : dragActive ? 'text-[#1ea3cf]' : 'text-slate-400'
             }`}
           />
-          <p className="text-gray-700 font-medium">
+          <p className="text-slate-700 font-medium">
             {formData.file ? (
               <span className="text-green-600 flex items-center justify-center gap-2">
                 {formData.file.name}
@@ -188,7 +188,7 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
               <>Kéo và thả tệp hoặc nhấp để chọn</>
             )}
           </p>
-          <p className="text-gray-500 text-sm mt-1">
+          <p className="text-slate-500 text-sm mt-1">
             Hỗ trợ: MP3, WAV, M4A (tối đa 50MB)
           </p>
         </div>
@@ -211,14 +211,14 @@ export default function AudioUploadForm({ onSuccess }: AudioUploadFormProps) {
             }
           }}
           disabled={isUploading}
-          className="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="px-6 py-2 border border-slate-300 rounded-lg text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           Xóa
         </button>
         <button
           type="submit"
           disabled={isUploading}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+          className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg font-medium hover:bg-[#0f6f8f] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
         >
           {isUploading ? (
             <>

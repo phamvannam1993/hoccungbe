@@ -29,9 +29,9 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
   const to = total != null && pageSize != null ? Math.min(page * pageSize, total) : null;
 
   return (
-    <div className="flex items-center justify-between mt-5 px-1">
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 px-1">
       {/* Info */}
-      <span className="text-sm text-gray-400">
+      <span className="text-sm font-semibold text-slate-500">
         {from != null && to != null && total != null
           ? `${from}–${to} / ${total} mục`
           : `Trang ${page} / ${totalPages}`}
@@ -44,7 +44,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(1)}
           disabled={page <= 1}
           title="Trang đầu"
-          className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsLeft size={16} />
         </button>
@@ -54,7 +54,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
           title="Trang trước"
-          className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft size={16} />
         </button>
@@ -63,15 +63,15 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
         <div className="flex items-center gap-1 mx-1">
           {pages.map((p, i) =>
             p === '...' ? (
-              <span key={`ellipsis-${i}`} className="px-1 text-gray-300 text-sm select-none">…</span>
+              <span key={`ellipsis-${i}`} className="px-1 text-slate-300 text-sm select-none">…</span>
             ) : (
               <button
                 key={p}
                 onClick={() => onPageChange(p)}
-                className={`min-w-[32px] h-8 rounded-lg text-sm font-medium transition-colors ${
+                className={`h-10 min-w-[40px] rounded-xl text-sm font-extrabold transition-colors ${
                   p === page
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-gray-600 hover:bg-gray-100'
+                    ? 'bg-[#1ea3cf] text-white'
+                    : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 {p}
@@ -85,7 +85,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
           title="Trang sau"
-          className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronRight size={16} />
         </button>
@@ -95,7 +95,7 @@ export default function Pagination({ page, totalPages, onPageChange, total, page
           onClick={() => onPageChange(totalPages)}
           disabled={page >= totalPages}
           title="Trang cuối"
-          className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="grid h-10 w-10 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronsRight size={16} />
         </button>

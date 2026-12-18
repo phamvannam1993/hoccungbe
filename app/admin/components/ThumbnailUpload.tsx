@@ -36,7 +36,7 @@ export default function ThumbnailUpload({ value, onChange }: Props) {
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-60"
+          className="px-4 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] transition-colors disabled:opacity-60"
         >
           {uploading ? 'Đang upload...' : 'Chọn ảnh'}
         </button>
@@ -45,10 +45,10 @@ export default function ThumbnailUpload({ value, onChange }: Props) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Hoặc nhập URL ảnh..."
-          className="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         />
         {value && (
-          <button type="button" onClick={() => onChange('')} className="text-gray-400 hover:text-red-500 text-lg leading-none">×</button>
+          <button type="button" onClick={() => onChange('')} className="text-slate-400 hover:text-red-500 text-lg leading-none">×</button>
         )}
       </div>
 
@@ -61,7 +61,7 @@ export default function ThumbnailUpload({ value, onChange }: Props) {
       />
 
       {value && (
-        <div className="relative w-full max-w-xs h-40 rounded-lg overflow-hidden border border-gray-200">
+        <div className="relative w-full max-w-xs h-40 rounded-lg overflow-hidden border border-slate-200">
           <Image src={value} alt="thumbnail" fill className="object-cover" unoptimized />
         </div>
       )}

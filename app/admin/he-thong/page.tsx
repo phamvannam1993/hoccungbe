@@ -16,8 +16,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-const input = 'rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-sky-400 focus:outline-none';
-const btn = 'rounded-full bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700 disabled:opacity-50';
+const input = 'rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#1ea3cf] focus:outline-none';
+const btn = 'rounded-full bg-[#1ea3cf] px-4 py-2 text-sm font-bold text-white hover:bg-[#0f6f8f] disabled:opacity-50';
 
 export default function AdminHeThongPage() {
   const [skills, setSkills] = useState<Skill[]>([]);
@@ -66,8 +66,8 @@ export default function AdminHeThongPage() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-4 sm:px-6 py-8">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900">Quản trị hệ thống học</h1>
+    <section className="mx-auto max-w-4xl">
+      <h1 className="text-[28px] font-black tracking-tight text-slate-900 leading-tight">Quản trị hệ thống học</h1>
       <p className="mt-2 text-sm text-slate-500">Quản lý kỹ năng, huy hiệu và nhiệm vụ cho toàn hệ thống.</p>
 
       <div className="mt-6 grid gap-6">

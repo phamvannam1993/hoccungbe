@@ -72,8 +72,8 @@ export default function ExamQuestionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <Link href="/admin/exams" className="hover:text-gray-800 inline-flex items-center gap-1">
+      <div className="flex items-center gap-2 text-sm text-slate-500">
+        <Link href="/admin/exams" className="hover:text-slate-800 inline-flex items-center gap-1">
           <ArrowLeft size={14} /> Danh sách đề thi
         </Link>
       </div>
@@ -84,7 +84,7 @@ export default function ExamQuestionsPage() {
         actions={
           !showForm && (
             <button onClick={() => { setEditing(null); setShowForm(true); }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-semibold hover:bg-[#0f6f8f]">
               <Plus size={15} /> Thêm câu hỏi
             </button>
           )
@@ -101,21 +101,21 @@ export default function ExamQuestionsPage() {
 
       {!showForm && (
         loading && questions.length === 0 ? (
-          <div className="py-10 text-center text-gray-400">Đang tải...</div>
+          <div className="py-10 text-center text-slate-400">Đang tải...</div>
         ) : questions.length === 0 ? (
-          <div className="bg-white rounded-2xl border-2 border-dashed border-gray-200 py-16 text-center">
-            <p className="text-gray-500 mb-4">Đề thi này chưa có câu hỏi nào.</p>
+          <div className="bg-white rounded-2xl border-2 border-dashed border-slate-200 py-16 text-center">
+            <p className="text-slate-500 mb-4">Đề thi này chưa có câu hỏi nào.</p>
             <button onClick={() => setShowForm(true)}
-              className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">
+              className="inline-flex items-center gap-2 px-5 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-semibold hover:bg-[#0f6f8f]">
               <Plus size={15} /> Thêm câu đầu tiên
             </button>
           </div>
         ) : (
           <div className="space-y-3">
             {questions.map((q, idx) => (
-              <div key={q.id} className="bg-white rounded-xl border border-gray-100 p-4 hover:shadow-sm transition-shadow">
+              <div key={q.id} className="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-sm transition-shadow">
                 <div className="flex items-start gap-3">
-                  <span className="shrink-0 w-8 h-8 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center text-sm">
+                  <span className="shrink-0 w-8 h-8 rounded-full bg-[#1ea3cf] text-white font-bold flex items-center justify-center text-sm">
                     {idx + 1}
                   </span>
                   <div className="flex-1 min-w-0">
@@ -126,21 +126,21 @@ export default function ExamQuestionsPage() {
                       <span className={`px-2 py-0.5 rounded text-xs font-medium ${DIFF_COLOR[q.difficultyLevel]}`}>
                         {DIFF_LABEL[q.difficultyLevel]}
                       </span>
-                      <span className="text-xs text-gray-400">{q.points} điểm</span>
+                      <span className="text-xs text-slate-400">{q.points} điểm</span>
                     </div>
-                    <p className="text-gray-800 font-medium">{q.questionText}</p>
+                    <p className="text-slate-800 font-medium">{q.questionText}</p>
                     {q.optionsJson && q.optionsJson.length > 0 && (
-                      <p className="text-xs text-gray-500 mt-1 truncate">
+                      <p className="text-xs text-slate-500 mt-1 truncate">
                         {q.optionsJson.map((o) => `${o.key}: ${o.text}`).join(' · ')}
                       </p>
                     )}
                     {q.explanation && (
-                      <p className="text-xs text-blue-600 mt-1 italic">💡 {q.explanation}</p>
+                      <p className="text-xs text-[#0f6f8f] mt-1 italic">💡 {q.explanation}</p>
                     )}
                   </div>
                   <div className="shrink-0 flex items-center gap-1">
                     <button onClick={() => { setEditing(q); setShowForm(true); }}
-                      className="p-1.5 rounded text-blue-600 hover:bg-blue-50">
+                      className="p-1.5 rounded text-[#0f6f8f] hover:bg-[#eef6fa]">
                       <Edit size={15} />
                     </button>
                     <button onClick={() => q.id && handleDelete(q.id)}

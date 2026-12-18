@@ -41,12 +41,12 @@ export default function ProgressAdminPage() {
   if (loading) return <div className="p-8">Đang tải...</div>;
 
   return (
-    <div className="p-8 max-w-[1440px] mx-auto">
+    <div className="max-w-[1440px] mx-auto">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">📊 Tiến Độ Người Chơi</h1>
+        <h1 className="text-[28px] font-black leading-tight">Tiến độ người chơi</h1>
         <Link
           href="/admin/games/puzzles"
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-[#1ea3cf] text-white px-6 py-2 rounded-lg hover:bg-[#0f6f8f]"
         >
           ← Quay Lại
         </Link>
@@ -54,7 +54,7 @@ export default function ProgressAdminPage() {
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
         <table className="w-full text-sm">
-          <thead className="bg-gray-100 border-b">
+          <thead className="bg-slate-100 border-b">
             <tr>
               <th className="px-4 py-3 text-left">Người Chơi</th>
               <th className="px-4 py-3 text-left">Puzzle</th>
@@ -66,7 +66,7 @@ export default function ProgressAdminPage() {
           </thead>
           <tbody>
             {progress.map((p, idx) => (
-              <tr key={idx} className="border-b hover:bg-gray-50">
+              <tr key={idx} className="border-b hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium">{p.userName}</td>
                 <td className="px-4 py-3">{p.puzzleTitle}</td>
                 <td className="px-4 py-3 text-center">{p.attempts}</td>
@@ -74,7 +74,7 @@ export default function ProgressAdminPage() {
                   {p.completed ? (
                     <span className="bg-green-100 text-green-800 px-2 py-1 rounded">✅ Có</span>
                   ) : (
-                    <span className="bg-gray-100 text-gray-800 px-2 py-1 rounded">⏳ Chưa</span>
+                    <span className="bg-slate-100 text-slate-800 px-2 py-1 rounded">⏳ Chưa</span>
                   )}
                 </td>
                 <td className="px-4 py-3 text-center">{p.completionTime || '-'}</td>
@@ -86,7 +86,7 @@ export default function ProgressAdminPage() {
       </div>
 
       {progress.length === 0 && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-slate-500">
           <p>Chưa có dữ liệu tiến độ.</p>
         </div>
       )}

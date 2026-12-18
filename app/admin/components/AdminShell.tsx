@@ -1,77 +1,139 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import {
-  LayoutDashboard,
-  Users,
-  BookOpen,
-  FileText,
-  HelpCircle,
-  Gamepad2,
-  Baby,
-  TrendingUp,
-  Star,
-  CreditCard,
-  LogOut,
-  Menu,
-  X,
-  Layers,
-  Tag,
-  Newspaper,
-  MessageSquare,
-  ClipboardList,
-  File,
-  Music,
-  Image as ImageIcon,
-  Languages,
-} from 'lucide-react';
+import { BookOpen, ChevronDown, LogOut, Menu, Plus, X } from 'lucide-react';
+import { apiFetch } from '../lib/api';
 
-const navItems = [
-  { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutDashboard },
-  { href: '/admin/users', label: 'Người dùng', icon: Users },
-  { href: '/admin/courses', label: 'Khóa học', icon: BookOpen },
-  { href: '/admin/volumes', label: 'Tập (Volume)', icon: Layers },
-  { href: '/admin/topics', label: 'Chủ đề', icon: Tag },
-  { href: '/admin/lessons', label: 'Bài học', icon: FileText },
-  { href: '/admin/documents', label: '📄 Kho Tài Liệu', icon: File },
-  { href: '/admin/audio-library', label: '🎵 Kho Âm Thanh', icon: Music },
-  { href: '/admin/media', label: '🖼️ Thư viện Media', icon: ImageIcon },
-  { href: '/admin/categories', label: '🏷️ Danh Mục', icon: Tag },
-  { href: '/admin/vocabulary', label: '🔤 Từ vựng tiếng Anh', icon: Languages },
-  { href: '/admin/am-van', label: '🎡 Ảnh vòng tròn âm vần', icon: Languages },
-  { href: '/admin/phonics-images', label: '🔉 Ảnh Phonics', icon: ImageIcon },
-  { href: '/admin/iq-icons', label: '🧠 Icon Toán IQ', icon: ImageIcon },
-  { href: '/admin/iq-emoji', label: '🟥 Emoji Toán IQ', icon: ImageIcon },
-  { href: '/admin/don-hang-iq', label: '🛒 Đơn hàng Toán IQ', icon: CreditCard },
-  { href: '/admin/ma-kich-hoat', label: '🔑 Mã kích hoạt IQ', icon: CreditCard },
-  { href: '/admin/audio-tu-vung', label: '🔊 Giọng đọc từ vựng', icon: Music },
-  { href: '/admin/audio-iq', label: '🔊 Giọng đọc toán IQ', icon: Music },
-  { href: '/admin/de-sach', label: '🔒 Đề sách TV1 cuối kì 1', icon: FileText },
-  { href: '/admin/quizzes', label: 'Câu hỏi', icon: HelpCircle },
-  { href: '/admin/games', label: 'Trò chơi (Quiz)', icon: Gamepad2 },
-  { href: '/admin/mini-games', label: 'Mini Game', icon: Gamepad2 },
-  { href: '/admin/games/puzzles', label: '🧩 Puzzle Game', icon: Gamepad2 },
-  { href: '/admin/games/leaderboard', label: '🏆 Bảng Xếp Hạng', icon: TrendingUp },
-  { href: '/admin/games/progress', label: '📊 Tiến Độ Game', icon: TrendingUp },
-  { href: '/admin/children', label: 'Trẻ em', icon: Baby },
-  { href: '/admin/progress', label: 'Tiến độ', icon: TrendingUp },
-  { href: '/admin/rewards', label: 'Phần thưởng', icon: Star },
-  { href: '/admin/subscriptions', label: 'Đăng ký', icon: CreditCard },
-  { href: '/admin/articles', label: 'Bài viết', icon: Newspaper },
-  { href: '/admin/exams', label: 'Đề thi', icon: ClipboardList },
-  { href: '/admin/feedback', label: 'Góp ý', icon: MessageSquare },
+type NavItem = { href: string; label: string; badge?: 'orders' | 'feedback' };
+type NavGroup = { title: string; items: NavItem[] };
+
+// Gom các trang quản trị thành 7 nhóm theo công việc (bản vẽ "Giao diện trang admin").
+// Trang nào trước đây có trên menu vẫn có ở đây.
+const NAV: NavGroup[] = [
+  { title: '', items: [{ href: '/admin/dashboard', label: 'Tổng quan' }] },
+  {
+    title: 'Bán hàng',
+    items: [
+      { href: '/admin/don-hang-iq', label: 'Đơn hàng', badge: 'orders' },
+      { href: '/admin/ma-kich-hoat', label: 'Mã kích hoạt' },
+      { href: '/admin/subscriptions', label: 'Gói đăng ký' },
+    ],
+  },
+  {
+    title: 'Nội dung học',
+    items: [
+      { href: '/admin/courses', label: 'Khóa học' },
+      { href: '/admin/volumes', label: 'Tập' },
+      { href: '/admin/topics', label: 'Chủ đề' },
+      { href: '/admin/lessons', label: 'Bài học' },
+      { href: '/admin/quizzes', label: 'Câu hỏi' },
+      { href: '/admin/exams', label: 'Đề thi' },
+      { href: '/admin/de-sach', label: 'Đề sách TV1 cuối kì 1' },
+    ],
+  },
+  {
+    title: 'Trò chơi',
+    items: [
+      { href: '/admin/games', label: 'Trò chơi (Quiz)' },
+      { href: '/admin/mini-games', label: 'Mini game' },
+      { href: '/admin/games/puzzles', label: 'Puzzle' },
+      { href: '/admin/games/leaderboard', label: 'Bảng xếp hạng' },
+      { href: '/admin/games/progress', label: 'Tiến độ game' },
+    ],
+  },
+  {
+    title: 'Kho tư liệu',
+    items: [
+      { href: '/admin/documents', label: 'Tài liệu' },
+      { href: '/admin/media', label: 'Media' },
+      { href: '/admin/audio-library', label: 'Âm thanh' },
+      { href: '/admin/vocabulary', label: 'Từ vựng tiếng Anh' },
+      { href: '/admin/audio-tu-vung', label: 'Giọng đọc từ vựng' },
+      { href: '/admin/audio-iq', label: 'Giọng đọc Toán IQ' },
+      { href: '/admin/am-van', label: 'Ảnh vòng tròn âm vần' },
+      { href: '/admin/phonics-images', label: 'Ảnh Phonics' },
+      { href: '/admin/iq-icons', label: 'Icon Toán IQ' },
+      { href: '/admin/iq-emoji', label: 'Emoji Toán IQ' },
+    ],
+  },
+  {
+    title: 'Phụ huynh & bé',
+    items: [
+      { href: '/admin/users', label: 'Người dùng' },
+      { href: '/admin/children', label: 'Trẻ em' },
+      { href: '/admin/progress', label: 'Tiến độ học' },
+      { href: '/admin/rewards', label: 'Phần thưởng' },
+      { href: '/admin/feedback', label: 'Góp ý', badge: 'feedback' },
+    ],
+  },
+  {
+    title: 'Website',
+    items: [
+      { href: '/admin/articles', label: 'Bài viết' },
+      { href: '/admin/categories', label: 'Danh mục' },
+      { href: '/admin/seo-descriptions', label: 'Mô tả SEO' },
+      { href: '/admin/he-thong', label: 'Kỹ năng · Huy hiệu · Nhiệm vụ' },
+    ],
+  },
 ];
+
+const ALL_HREFS = NAV.flatMap((g) => g.items.map((i) => i.href));
+const CLOSED_KEY = 'bhh_admin_nav_closed';
+
+/** Mục menu khớp dài nhất, để /admin/games/puzzles không sáng luôn cả /admin/games. */
+function activeHref(pathname: string) {
+  return ALL_HREFS.filter((h) => pathname === h || pathname.startsWith(h + '/')).sort((a, b) => b.length - a.length)[0];
+}
+
+/** Số đơn chờ duyệt và góp ý chưa đọc, hiện cạnh mục menu. Lỗi thì thôi không hiện. */
+export function useAdminCounts(enabled: boolean) {
+  const [counts, setCounts] = useState<{ orders: number; feedback: number }>({ orders: 0, feedback: 0 });
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    const load = () => {
+      Promise.allSettled([
+        apiFetch<{ pending: number }>('/iq-orders?status=pending&limit=1'),
+        apiFetch<{ items: { isRead: boolean }[] }>('/feedback?page=1&limit=50'),
+      ]).then(([o, f]) => {
+        if (!alive) return;
+        setCounts({
+          orders: o.status === 'fulfilled' ? o.value.pending ?? 0 : 0,
+          feedback: f.status === 'fulfilled' ? (f.value.items ?? []).filter((x) => !x.isRead).length : 0,
+        });
+      });
+    };
+    load();
+    const t = setInterval(load, 60_000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, [enabled]);
+  return counts;
+}
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [checked, setChecked] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  // Menu chỉ hiện sau khi kiểm tra token (lần render đầu luôn là vòng quay), nên đọc localStorage ở đây không lệch hydrate.
+  const [closed, setClosed] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      return JSON.parse(localStorage.getItem(CLOSED_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const isLoginPage = pathname === '/admin/login';
+  const counts = useAdminCounts(checked && !isLoginPage);
+  const current = useMemo(() => activeHref(pathname), [pathname]);
 
   useEffect(() => {
-    const isLoginPage = pathname === '/admin/login';
     if (isLoginPage) {
       setChecked(true);
       return;
@@ -82,82 +144,116 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     } else {
       setChecked(true);
     }
-  }, [router, pathname]);
+  }, [router, isLoginPage]);
+
+  const toggleGroup = (title: string) => {
+    setClosed((prev) => {
+      const next = prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title];
+      localStorage.setItem(CLOSED_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('bhh_admin_token');
     router.replace('/admin/login');
   };
 
-  const isLoginPage = pathname === '/admin/login';
+  const font = { fontFamily: 'var(--font-nunito), Nunito, system-ui, sans-serif' };
 
   if (!checked) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gray-50">
-        <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-[#f3f7fb]">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#1ea3cf] border-t-transparent" />
       </div>
     );
   }
 
   if (isLoginPage) {
-    return <>{children}</>;
+    return <div style={font}>{children}</div>;
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      {/* Mobile overlay */}
+    <div className="flex min-h-screen bg-[#f3f7fb] text-slate-900" style={font}>
       {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-20 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 z-20 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
 
-      {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 z-30 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto ${
+        className={`fixed left-0 top-0 z-30 flex h-full w-[272px] flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:sticky lg:z-auto lg:h-screen lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
-        style={{ backgroundColor: '#1e3a5f' }}
       >
-        {/* Logo */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
-          <span className="text-white font-bold text-lg">Bé Hay Học</span>
+        <div className="flex items-center justify-between px-5 pb-3 pt-5">
+          <Link href="/admin/dashboard" className="flex items-center gap-2.5" onClick={() => setSidebarOpen(false)}>
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#1ea3cf] text-white">
+              <BookOpen size={20} strokeWidth={2.4} />
+            </span>
+            <span>
+              <span className="block text-[17px] font-black leading-tight text-slate-900">Bé Hay Học</span>
+              <span className="block text-xs font-bold text-slate-500">Quản trị</span>
+            </span>
+          </Link>
           <button
-            className="text-white lg:hidden"
+            type="button"
+            aria-label="Đóng menu"
+            className="grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           >
             <X size={20} />
           </button>
         </div>
 
-        {/* Nav */}
-        <nav className="flex-1 overflow-y-auto py-4 px-3">
-          {navItems.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || pathname.startsWith(href + '/');
+        <nav aria-label="Menu quản trị" className="flex-1 overflow-y-auto px-3 pb-4">
+          {NAV.map((g) => {
+            const hasActive = g.items.some((i) => i.href === current);
+            const open = !g.title || hasActive || !closed.includes(g.title);
             return (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg mb-1 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-white/20 text-white'
-                    : 'text-white/70 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <Icon size={18} />
-                {label}
-              </Link>
+              <div key={g.title || 'top'} className="mt-3 first:mt-1">
+                {g.title && (
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(g.title)}
+                    aria-expanded={open}
+                    className="flex min-h-[32px] w-full items-center justify-between rounded-lg px-3 text-[11px] font-black uppercase tracking-[.08em] text-slate-500 hover:text-slate-700"
+                  >
+                    {g.title}
+                    <ChevronDown size={14} className={`transition-transform ${open ? '' : '-rotate-90'}`} />
+                  </button>
+                )}
+                {open &&
+                  g.items.map((it) => {
+                    const active = it.href === current;
+                    const n = it.badge ? counts[it.badge] : 0;
+                    return (
+                      <Link
+                        key={it.href}
+                        href={it.href}
+                        onClick={() => setSidebarOpen(false)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`flex min-h-[38px] items-center justify-between gap-2 rounded-[10px] px-3 text-sm font-bold transition-colors ${
+                          active ? 'bg-[#e3f3fa] text-[#0a5670]' : 'text-slate-700 hover:bg-[#eef6fa] hover:text-[#0a5670]'
+                        }`}
+                      >
+                        <span className="truncate">{it.label}</span>
+                        {n > 0 && (
+                          <span className="shrink-0 rounded-full bg-[#fff1e6] px-2 py-0.5 text-xs font-black text-[#a33f06]">
+                            {it.badge === 'orders' ? `${n} chờ duyệt` : `${n} mới`}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+              </div>
             );
           })}
         </nav>
 
-        {/* Logout */}
-        <div className="px-3 py-4 border-t border-white/10">
+        <div className="border-t border-slate-100 px-3 py-3">
           <button
+            type="button"
             onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg text-sm font-medium text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+            className="flex min-h-[44px] w-full items-center gap-3 rounded-[10px] px-3 text-sm font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           >
             <LogOut size={18} />
             Đăng xuất
@@ -165,21 +261,33 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </aside>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Top bar (mobile) */}
-        <header className="lg:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-100 shadow-sm">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur lg:px-8">
           <button
+            type="button"
+            aria-label="Mở menu"
             onClick={() => setSidebarOpen(true)}
-            className="text-gray-600"
+            className="grid h-11 w-11 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 lg:hidden"
           >
             <Menu size={22} />
           </button>
-          <span className="font-semibold text-gray-800">Trang quản trị</span>
+          <span className="font-black text-slate-800 lg:hidden">Quản trị</span>
+          <div className="ml-auto flex items-center gap-3">
+            <Link
+              href="/admin/ma-kich-hoat"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#ffc93c] px-4 text-sm font-black text-[#4a2e00] hover:bg-[#ffbf1f]"
+            >
+              <Plus size={16} strokeWidth={3} />
+              <span className="hidden sm:inline">Tạo mã kích hoạt</span>
+              <span className="sm:hidden">Mã</span>
+            </Link>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#e3f3fa] text-sm font-black text-[#0a5670]" aria-label="Admin">
+              A
+            </span>
+          </div>
         </header>
 
-        {/* Page content */}
-        <main className="flex-1 p-6 overflow-auto">{children}</main>
+        <main className="flex-1 overflow-auto px-4 py-6 lg:px-8">{children}</main>
       </div>
     </div>
   );

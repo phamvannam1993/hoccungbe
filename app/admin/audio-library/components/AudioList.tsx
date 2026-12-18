@@ -65,7 +65,7 @@ export default function AudioList() {
     return (
       <div className="space-y-4">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="h-16 bg-gray-200 rounded-lg animate-pulse" />
+          <div key={i} className="h-16 bg-slate-200 rounded-lg animate-pulse" />
         ))}
       </div>
     );
@@ -75,7 +75,7 @@ export default function AudioList() {
   if (audios.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">Chưa có âm thanh nào. Hãy tải lên âm thanh đầu tiên!</p>
+        <p className="text-slate-500">Chưa có âm thanh nào. Hãy tải lên âm thanh đầu tiên!</p>
       </div>
     );
   }
@@ -85,7 +85,7 @@ export default function AudioList() {
       {/* Search bar */}
       <div className="flex gap-4 items-end">
         <div className="flex-1">
-          <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="search" className="block text-sm font-medium text-slate-700 mb-2">
             Tìm kiếm
           </label>
           <input
@@ -97,19 +97,19 @@ export default function AudioList() {
               setSearch(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
         </div>
 
         <div>
-          <label htmlFor="sortBy" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="sortBy" className="block text-sm font-medium text-slate-700 mb-2">
             Sắp xếp
           </label>
           <select
             id="sortBy"
             value={sortBy}
             onChange={e => setSortBy(e.target.value as 'title' | 'created_date')}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           >
             <option value="created_date">Ngày tải lên (mới nhất)</option>
             <option value="title">Tiêu đề (A-Z)</option>
@@ -118,32 +118,32 @@ export default function AudioList() {
       </div>
 
       {/* Results count */}
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-slate-600">
         Hiển thị {paginatedAudios.length} trên {filteredAudios.length} âm thanh
         {search && ` (tìm kiếm: "${search}")`}
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-100">
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+            <tr className="bg-slate-50 border-b border-slate-200">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Tiêu đề
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Thời lượng
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Kích thước
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Trạng thái
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Ngày tải lên
               </th>
-              <th className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th className="text-left px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
                 Thao tác
               </th>
             </tr>
@@ -153,7 +153,7 @@ export default function AudioList() {
               <tr>
                 <td
                   colSpan={6}
-                  className="text-center py-8 text-gray-400"
+                  className="text-center py-8 text-slate-400"
                 >
                   Không tìm thấy âm thanh nào
                 </td>
@@ -162,17 +162,17 @@ export default function AudioList() {
               paginatedAudios.map((audio, idx) => (
                 <tr
                   key={audio.id}
-                  className={`border-b border-gray-50 hover:bg-blue-50 transition-colors ${
-                    idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'
+                  className={`border-b border-slate-50 hover:bg-[#eef6fa] transition-colors ${
+                    idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50'
                   }`}
                 >
-                  <td className="px-4 py-3 text-gray-900 font-medium max-w-xs truncate">
+                  <td className="px-4 py-3 text-slate-900 font-medium max-w-xs truncate">
                     {audio.title}
                   </td>
-                  <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
+                  <td className="px-4 py-3 text-slate-700 whitespace-nowrap">
                     {formatDuration(audio.duration)}
                   </td>
-                  <td className="px-4 py-3 text-gray-700 whitespace-nowrap">
+                  <td className="px-4 py-3 text-slate-700 whitespace-nowrap">
                     {formatFileSize(audio.file_size)}
                   </td>
                   <td className="px-4 py-3">
@@ -181,7 +181,7 @@ export default function AudioList() {
                       variant={audio.status === 'active' ? 'green' : 'gray'}
                     />
                   </td>
-                  <td className="px-4 py-3 text-gray-700 whitespace-nowrap text-xs">
+                  <td className="px-4 py-3 text-slate-700 whitespace-nowrap text-xs">
                     {new Date(audio.created_at).toLocaleDateString('vi-VN')}
                   </td>
                   <td className="px-4 py-3">
@@ -195,7 +195,7 @@ export default function AudioList() {
                       </button>
                       <button
                         onClick={() => setEditAudio(audio)}
-                        className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-1.5 text-[#0f6f8f] hover:bg-[#eef6fa] rounded-lg transition-colors"
                         title="Chỉnh sửa"
                       >
                         <Edit2 size={16} />
@@ -220,14 +220,14 @@ export default function AudioList() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-4">
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-slate-600">
             Trang {currentPage} / {totalPages}
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1 || isLoading}
-              className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
+              className="p-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
             >
               <ChevronLeft size={16} />
               Trước
@@ -235,7 +235,7 @@ export default function AudioList() {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages || isLoading}
-              className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
+              className="p-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
             >
               Tiếp
               <ChevronRight size={16} />

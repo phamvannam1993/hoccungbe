@@ -40,12 +40,12 @@ export default function LeaderboardAdminPage() {
   if (loading) return <div className="p-8">Đang tải...</div>;
 
   return (
-    <div className="p-8 max-w-[1440px] mx-auto">
+    <div className="max-w-[1440px] mx-auto">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">🏆 Bảng Xếp Hạng</h1>
+        <h1 className="text-[28px] font-black leading-tight">Bảng xếp hạng</h1>
         <Link
           href="/admin/games/puzzles"
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-[#1ea3cf] text-white px-6 py-2 rounded-lg hover:bg-[#0f6f8f]"
         >
           ← Quay Lại
         </Link>
@@ -56,8 +56,8 @@ export default function LeaderboardAdminPage() {
           onClick={() => setSortBy('points')}
           className={`px-4 py-2 rounded-lg font-semibold ${
             sortBy === 'points'
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+              ? 'bg-[#1ea3cf] text-white'
+              : 'bg-slate-200 text-slate-800 hover:bg-slate-300'
           }`}
         >
           💎 Theo Điểm
@@ -66,8 +66,8 @@ export default function LeaderboardAdminPage() {
           onClick={() => setSortBy('speed')}
           className={`px-4 py-2 rounded-lg font-semibold ${
             sortBy === 'speed'
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+              ? 'bg-[#1ea3cf] text-white'
+              : 'bg-slate-200 text-slate-800 hover:bg-slate-300'
           }`}
         >
           ⚡ Theo Tốc Độ
@@ -76,8 +76,8 @@ export default function LeaderboardAdminPage() {
           onClick={() => setSortBy('completed')}
           className={`px-4 py-2 rounded-lg font-semibold ${
             sortBy === 'completed'
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+              ? 'bg-[#1ea3cf] text-white'
+              : 'bg-slate-200 text-slate-800 hover:bg-slate-300'
           }`}
         >
           ✅ Theo Hoàn Thành
@@ -86,7 +86,7 @@ export default function LeaderboardAdminPage() {
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
         <table className="w-full">
-          <thead className="bg-gray-100 border-b">
+          <thead className="bg-slate-100 border-b">
             <tr>
               <th className="px-6 py-3 text-center w-16">🏅</th>
               <th className="px-6 py-3 text-left">Tên Người Chơi</th>
@@ -98,7 +98,7 @@ export default function LeaderboardAdminPage() {
           </thead>
           <tbody>
             {entries.map((entry, index) => (
-              <tr key={entry.userId} className="border-b hover:bg-gray-50">
+              <tr key={entry.userId} className="border-b hover:bg-slate-50">
                 <td className="px-6 py-3 text-center font-bold">
                   {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
                 </td>
@@ -116,7 +116,7 @@ export default function LeaderboardAdminPage() {
       </div>
 
       {entries.length === 0 && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-slate-500">
           <p>Chưa có dữ liệu leaderboard.</p>
         </div>
       )}

@@ -116,10 +116,10 @@ export default function AdminVocabularyPage() {
   }
 
   return (
-    <div className="p-6 max-w-[1440px] mx-auto">
+    <div className="max-w-[1440px] mx-auto">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-gray-900">🔤 Từ vựng tiếng Anh — Ảnh minh hoạ</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Từ vựng tiếng Anh — Ảnh minh hoạ</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Upload ảnh cho từng từ trong {VOCAB_TOPICS.length} chủ đề. Có ảnh → trang từ vựng hiển thị ảnh thay emoji; chưa có → dùng emoji mặc định.
         </p>
         <p className="mt-1 text-sm font-semibold text-emerald-600">Đã có ảnh: {withImage}/{total} từ</p>
@@ -130,7 +130,7 @@ export default function AdminVocabularyPage() {
         <select
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         >
           <option value="all">Tất cả chủ đề ({VOCAB_TOPICS.length})</option>
           {VOCAB_TOPICS.map((t) => (
@@ -139,7 +139,7 @@ export default function AdminVocabularyPage() {
             </option>
           ))}
         </select>
-        <label className="flex items-center gap-1.5 text-sm font-medium text-gray-600">
+        <label className="flex items-center gap-1.5 text-sm font-medium text-slate-600">
           <input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />
           Chỉ từ chưa có ảnh
         </label>
@@ -148,14 +148,14 @@ export default function AdminVocabularyPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Tìm từ hoặc nghĩa…"
-          className="ml-auto w-full max-w-xs rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="ml-auto w-full max-w-xs rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         />
       </div>
 
       {loading ? (
-        <p className="text-gray-500">Đang tải…</p>
+        <p className="text-slate-500">Đang tải…</p>
       ) : filtered.length === 0 ? (
-        <p className="py-10 text-center text-gray-400">Không có từ nào khớp bộ lọc.</p>
+        <p className="py-10 text-center text-slate-400">Không có từ nào khớp bộ lọc.</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -163,8 +163,8 @@ export default function AdminVocabularyPage() {
               const url = map[item.id];
               const hasImg = isUrl(url);
               return (
-                <div key={item.id} className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
-                  <div className="relative mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-gray-50">
+                <div key={item.id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                  <div className="relative mx-auto flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-50">
                     {hasImg ? (
                       <Image src={url} alt={item.en} fill className="object-contain" unoptimized />
                     ) : (
@@ -175,20 +175,20 @@ export default function AdminVocabularyPage() {
                         Ảnh
                       </span>
                     )}
-                    <span className="absolute right-1 top-1 rounded bg-gray-900/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="absolute right-1 top-1 rounded bg-slate-900/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                       {item.topicHeading}
                     </span>
                   </div>
                   <div className="mt-2 text-center">
-                    <div className="font-black text-gray-900">{item.en}</div>
-                    <div className="text-xs text-gray-500">{item.vi}</div>
+                    <div className="font-black text-slate-900">{item.en}</div>
+                    <div className="text-xs text-slate-500">{item.vi}</div>
                   </div>
                   <div className="mt-3 flex gap-2">
                     <button
                       type="button"
                       disabled={busy === item.id}
                       onClick={() => inputs.current[item.id]?.click()}
-                      className="flex-1 rounded-lg bg-blue-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                      className="flex-1 rounded-lg bg-[#1ea3cf] px-2 py-1.5 text-xs font-semibold text-white hover:bg-[#0f6f8f] disabled:opacity-60"
                     >
                       {busy === item.id ? 'Đang tải…' : hasImg ? 'Đổi ảnh' : 'Chọn ảnh'}
                     </button>

@@ -55,7 +55,8 @@ export default function UsersPage() {
     try {
       const res = await apiFetch<ApiResponse | User[]>(`/users?page=${p}&limit=${LIMIT}`);
       if (Array.isArray(res)) {
-        setUsers(res);
+        // API cũ bỏ qua page/limit, trả cả danh sách → tự cắt đúng trang (trước đây hiện hết một lượt).
+        setUsers(res.slice((p - 1) * LIMIT, p * LIMIT));
         setTotal(res.length);
       } else {
         setUsers(res.data || []);
@@ -126,7 +127,7 @@ export default function UsersPage() {
             headers={['ID', 'Họ tên', 'Email', 'Vai trò', 'Trạng thái', 'Ngày tạo', 'Đăng nhập cuối', 'Thao tác']}
             rows={rows}
           />
-          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          <Pagination page={page} totalPages={totalPages} onPageChange={setPage} total={total} pageSize={LIMIT} />
         </>
       )}
     </div>

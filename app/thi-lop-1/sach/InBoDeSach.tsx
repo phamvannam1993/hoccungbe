@@ -1,6 +1,6 @@
 'use client';
 // In cả bộ 20 đề sách cuối kì 1 (chỉ admin): tải lần lượt từng đề qua /api/admin/de-sach (máy chủ kiểm quyền), dựng bìa +
-// 20 tờ, mỗi tờ một trang A4, kèm đáp án thì xếp sau cả bộ — như bản in các gói đề. Mỗi đề dùng seed cố định = số đề nên
+// 20 đề, mỗi đề bắt đầu trang mới, cỡ y như bản xem; kèm đáp án thì xếp sau cả bộ — như bản in các gói đề. Mỗi đề dùng seed cố định = số đề nên
 // in lại nhiều lần vẫn ra cùng một bộ.
 import { useCallback, useState } from 'react';
 import BanInPhieu from '../BanInPhieu';

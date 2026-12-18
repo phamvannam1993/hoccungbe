@@ -1,26 +1,19 @@
 'use client';
 // Bản in dựng ngoài màn hình rồi mở hộp in — dùng chung cho nút In một đề (InDeAdmin) và In cả bộ đề sách (InBoDeSach).
-// Mỗi tờ vừa một trang A4 như bản in gói đề; đáp án (nếu có) xếp sau tất cả các tờ đề. Đóng hộp in thì gọi xong() để gỡ.
-import { useEffect, useRef } from 'react';
+// In GIỐNG BẢN XEM: tờ đề rộng đúng vùng in A4 (180mm ≈ 680px, bằng tờ đề trên màn 736px trừ lề 2×32px) nên chữ, tranh,
+// khung giữ nguyên cỡ như trên màn — không ép chữ nhỏ / thu tranh / thu cả tờ cho vừa một trang (cách cũ làm bản in nhỏ hơn
+// bản xem). Đề dài thì sang trang sau, không cắt ngang một bài. Mỗi đề bắt đầu trang mới; đáp án (nếu có) xếp sau cả bộ.
+// Đóng hộp in thì gọi xong() để gỡ.
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import PhieuThi from './PhieuThi';
 import type { Phieu } from './kieu';
 
 export default function BanInPhieu({ ds, kemDapAn, bia, xong }: { ds: Phieu[]; kemDapAn: boolean; bia?: React.ReactNode; xong: () => void }) {
-  const goc = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     window.addEventListener('afterprint', xong);
-    const t = setTimeout(() => {
-      // Mỗi tờ vừa một trang A4 (cao 297 − 24mm lề, chừa chút sai số khi in): đo tờ đã dựng ngoài màn hình, dài quá thì thu nhỏ lại
-      const mm = 96 / 25.4;
-      goc.current?.querySelectorAll<HTMLElement>('.in-to > div').forEach((el) => {
-        el.style.zoom = '';
-        const cao = el.getBoundingClientRect().height;
-        if (cao > 258 * mm) el.style.zoom = String(Math.max(0.55, (258 * mm) / cao));
-      });
-      window.print();
-    }, 400 + 30 * ds.length);
+    // Chờ tranh (data: URI) giải mã xong rồi mới mở hộp in, kẻo bản in thiếu tranh
+    const t = setTimeout(() => window.print(), 400 + 30 * ds.length);
     return () => {
       clearTimeout(t);
       window.removeEventListener('afterprint', xong);
@@ -28,19 +21,21 @@ export default function BanInPhieu({ ds, kemDapAn, bia, xong }: { ds: Phieu[]; k
   }, [ds, kemDapAn, xong]);
 
   return createPortal(
-    <div id="in-de-admin" ref={goc}>
+    <div id="in-de-admin">
       <style>{`
         #in-de-admin { position: fixed; left: -10000px; top: 0; width: 180mm; visibility: hidden; background: #fff; }
         #in-de-admin .no-print { display: none !important; }
         #in-de-admin .in-to > div { width: 100% !important; max-width: 100% !important; box-sizing: border-box;
-          font-size: 12.5px !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-        #in-de-admin .in-to img { max-height: 5.5rem !important; }
+          padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
         @media print {
           @page { size: A4; margin: 12mm 15mm; }
           html, body { min-width: 0 !important; overflow: visible !important; background: #fff !important; }
           body > *:not(#in-de-admin) { display: none !important; }
           #in-de-admin { position: static; visibility: visible; margin: 0 auto; }
           #in-de-admin .in-to + .in-to { break-before: page; }
+          #in-de-admin .in-to section, #in-de-admin .in-to img { break-inside: avoid; }
+          #in-de-admin .in-to h2, #in-de-admin .in-to h3 { break-after: avoid; }
+          #in-de-admin * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
       `}</style>
       {bia ? <section className="in-to"><div>{bia}</div></section> : null}

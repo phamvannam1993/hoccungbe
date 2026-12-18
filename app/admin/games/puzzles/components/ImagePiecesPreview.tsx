@@ -152,13 +152,13 @@ export default function ImagePiecesPreview({
 
   return (
     <div className="mt-6 bg-white rounded-lg shadow p-4">
-      <h4 className="text-sm font-bold text-gray-900 mb-3">
+      <h4 className="text-sm font-bold text-slate-900 mb-3">
         🔪 Chia thành {pieces.length} mảnh ({gridRows}x{gridCols})
       </h4>
 
       {/* Full image with grid overlay */}
       <div className="mb-6">
-        <p className="text-xs text-gray-600 mb-2">Ảnh gốc với lưới chia:</p>
+        <p className="text-xs text-slate-600 mb-2">Ảnh gốc với lưới chia:</p>
         <div
           style={{
             backgroundImage: `url(${imageUrl})`,
@@ -219,7 +219,7 @@ export default function ImagePiecesPreview({
       </div>
 
       {/* Individual jigsaw pieces */}
-      <p className="text-xs text-gray-600 mb-2">🧩 Jigsaw pieces với edge patterns:</p>
+      <p className="text-xs text-slate-600 mb-2">🧩 Jigsaw pieces với edge patterns:</p>
       <div
         className="grid gap-4"
         style={{
@@ -257,10 +257,10 @@ export default function ImagePiecesPreview({
                   strokeWidth="2"
                 />
               </svg>
-              <div className="text-xs font-bold text-gray-700">
+              <div className="text-xs font-bold text-slate-700">
                 #{piece.position + 1}
               </div>
-              <div className="text-xs text-gray-600 text-center">
+              <div className="text-xs text-slate-600 text-center">
                 <span>↑{piece.edges.top}</span> <span>→{piece.edges.right}</span>
                 <br />
                 <span>↓{piece.edges.bottom}</span> <span>←{piece.edges.left}</span>

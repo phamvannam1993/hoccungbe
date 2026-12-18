@@ -87,8 +87,8 @@ export default function EmojiAdmin({ items }: { items: EmojiUsage[] }) {
     <div className="mx-auto max-w-[1440px] p-6">
       <div className="mb-5 flex flex-wrap items-end gap-3">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-gray-900">🟥 Emoji trong bài Toán IQ</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-[28px] font-black text-slate-900 leading-tight">Emoji trong bài Toán IQ</h1>
+          <p className="mt-1 text-sm text-slate-500">
             Các emoji đang dùng trong câu hỏi, đáp án và lý thuyết của khu <b>/khoa-hoc-iq</b>. Upload ảnh thì emoji đó được thay bằng ảnh ở
             mọi chỗ xuất hiện. Nên dùng ảnh vuông, nền trong suốt, tối đa 2 MB. Emoji đồng hồ đã được vẽ sẵn nên không có ở đây.
           </p>
@@ -100,7 +100,7 @@ export default function EmojiAdmin({ items }: { items: EmojiUsage[] }) {
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value as Filter)}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           >
             <option value="all">Tất cả</option>
             <option value="changed">Đã thay ảnh</option>
@@ -110,7 +110,7 @@ export default function EmojiAdmin({ items }: { items: EmojiUsage[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Dán emoji hoặc tìm theo khóa (L2K01)…"
-            className="w-72 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-72 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
         </div>
       </div>
@@ -122,41 +122,41 @@ export default function EmojiAdmin({ items }: { items: EmojiUsage[] }) {
       )}
 
       {loading ? (
-        <p className="text-gray-500">Đang tải…</p>
+        <p className="text-slate-500">Đang tải…</p>
       ) : shown.length === 0 ? (
-        <p className="text-gray-500">Không có emoji nào khớp.</p>
+        <p className="text-slate-500">Không có emoji nào khớp.</p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
           {shown.map((it) => {
             const custom = map[it.key];
             return (
-              <div key={it.key} className="flex flex-col rounded-xl border border-gray-200 bg-white p-2.5 shadow-sm">
+              <div key={it.key} className="flex flex-col rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm">
                 <div className="relative flex h-24 items-center justify-center gap-2 rounded-lg bg-[repeating-conic-gradient(#f3f4f6_0_25%,#fff_0_50%)] bg-[length:16px_16px]">
                   {custom ? (
                     <>
                       <img src={custom} alt={it.emoji} className="h-16 w-16 object-contain" />
-                      <span className="absolute bottom-1 right-1 rounded bg-white px-1 text-xl leading-none ring-1 ring-gray-200" title="Emoji gốc">
+                      <span className="absolute bottom-1 right-1 rounded bg-white px-1 text-xl leading-none ring-1 ring-slate-200" title="Emoji gốc">
                         {it.emoji}
                       </span>
                     </>
                   ) : (
                     <span className="text-5xl leading-none">{it.emoji}</span>
                   )}
-                  <span className={`absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${custom ? 'bg-emerald-500' : 'bg-gray-400'}`}>
+                  <span className={`absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${custom ? 'bg-emerald-500' : 'bg-slate-400'}`}>
                     {custom ? 'Đã thay' : 'Emoji'}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpen(open === it.key ? null : it.key)}
-                  className="mt-2 flex-1 text-left text-xs text-gray-600 hover:text-blue-600"
+                  className="mt-2 flex-1 text-left text-xs text-slate-600 hover:text-[#0a5670]"
                   title="Xem chỗ dùng"
                 >
-                  <b className="text-gray-900">{it.count} lần</b> · {it.places.length} chỗ
-                  <code className="block truncate text-[10px] text-gray-400">{it.key}</code>
+                  <b className="text-slate-900">{it.count} lần</b> · {it.places.length} chỗ
+                  <code className="block truncate text-[10px] text-slate-400">{it.key}</code>
                 </button>
                 {open === it.key && (
-                  <div className="mt-1 max-h-40 overflow-auto rounded bg-gray-50 p-1.5 text-[11px] text-gray-600">
+                  <div className="mt-1 max-h-40 overflow-auto rounded bg-slate-50 p-1.5 text-[11px] text-slate-600">
                     <p className="mb-1 italic">VD: {it.sample}</p>
                     {it.places.map((p) => (
                       <div key={p}>{p}</div>
@@ -168,7 +168,7 @@ export default function EmojiAdmin({ items }: { items: EmojiUsage[] }) {
                     type="button"
                     disabled={busy === it.key}
                     onClick={() => inputs.current[it.key]?.click()}
-                    className="flex-1 rounded-lg bg-blue-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                    className="flex-1 rounded-lg bg-[#1ea3cf] px-2 py-1.5 text-xs font-semibold text-white hover:bg-[#0f6f8f] disabled:opacity-60"
                   >
                     {busy === it.key ? 'Đang tải…' : custom ? 'Đổi ảnh' : 'Upload'}
                   </button>

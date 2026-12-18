@@ -7,15 +7,15 @@ interface StatCardProps {
   color?: string;
 }
 
-export default function StatCard({ icon: Icon, label, value, color = 'text-blue-600' }: StatCardProps) {
+export default function StatCard({ icon: Icon, label, value, color = 'text-[#0f6f8f]' }: StatCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
-      <div className={`p-3 rounded-lg bg-gray-50 ${color}`}>
+    <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+      <div className={`rounded-xl bg-[#f3f7fb] p-3 ${color}`}>
         <Icon size={24} />
       </div>
       <div>
-        <div className="text-2xl font-bold text-gray-800">{value}</div>
-        <div className="text-sm text-gray-500 mt-0.5">{label}</div>
+        <div className="text-[26px] font-black leading-tight text-slate-900">{value}</div>
+        <div className="mt-0.5 text-[13px] font-extrabold text-slate-500">{label}</div>
       </div>
     </div>
   );

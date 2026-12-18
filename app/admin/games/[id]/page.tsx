@@ -86,87 +86,87 @@ export default function EditGamePage() {
     }
   };
 
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" /></div>;
+  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" /></div>;
 
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/games" className="p-2 hover:bg-gray-100 rounded-lg"><ArrowLeft size={20} /></Link>
-        <h1 className="text-2xl font-bold text-gray-800">Sửa Game</h1>
+        <Link href="/admin/games" className="p-2 hover:bg-slate-100 rounded-lg"><ArrowLeft size={20} /></Link>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Sửa Game</h1>
       </div>
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4 max-w-2xl mb-6">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4 max-w-2xl mb-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tiêu đề</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Tiêu đề</label>
             <input type="text" required value={form.title} onChange={(e) => set('title', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Loại game</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Loại game</label>
             <select value={form.gameType} onChange={(e) => set('gameType', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Chọn loại --</option>
               {GAME_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Bài học</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Bài học</label>
             <select value={form.lessonId} onChange={(e) => set('lessonId', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="">-- Chọn bài học --</option>
               {lessons.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Mô tả</label>
             <textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Hướng dẫn</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Hướng dẫn</label>
             <textarea rows={2} value={form.instruction} onChange={(e) => set('instruction', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Giới hạn thời gian (giây)</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Giới hạn thời gian (giây)</label>
             <input type="number" value={form.timeLimit} onChange={(e) => set('timeLimit', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Điểm</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Điểm</label>
             <input type="number" value={form.points} onChange={(e) => set('points', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thứ tự</label>
             <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40" />
           </div>
           <div>
             <label className="flex items-center gap-2 cursor-pointer mt-6">
               <input type="checkbox" checked={form.isActive} onChange={(e) => set('isActive', e.target.checked)} className="w-4 h-4 rounded" />
-              <span className="text-sm text-gray-700">Kích hoạt</span>
+              <span className="text-sm text-slate-700">Kích hoạt</span>
             </label>
           </div>
         </div>
         <div className="flex gap-3 pt-2">
           <button type="submit" disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60">
+            className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60">
             {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
           </button>
-          <Link href="/admin/games" className="px-6 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50">Hủy</Link>
+          <Link href="/admin/games" className="px-6 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50">Hủy</Link>
         </div>
       </form>
 
       {/* Game Questions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="font-semibold text-gray-700 mb-4">Câu hỏi trong game ({questions.length})</h2>
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 className="font-semibold text-slate-700 mb-4">Câu hỏi trong game ({questions.length})</h2>
         <DataTable
           headers={['ID', 'Nội dung câu hỏi', 'Thứ tự', 'Số items']}
           rows={questions.map((q) => [
-            <span key="id" className="text-xs font-mono text-gray-400">{q.id}</span>,
+            <span key="id" className="text-xs font-mono text-slate-400">{q.id}</span>,
             q.questionText || '-',
             q.sortOrder ?? '-',
             <Badge key="items" label={String(q.items?.length || 0)} variant="blue" />,

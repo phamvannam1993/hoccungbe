@@ -177,13 +177,13 @@ export default function PuzzleAdminPage() {
   if (loading) return <div className="p-8">Đang tải...</div>;
 
   return (
-    <div className="p-8 max-w-[1440px] mx-auto">
+    <div className="max-w-[1440px] mx-auto">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">🎮 Quản Lý Puzzles</h1>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Puzzle</h1>
         <div className="flex gap-3">
           <button
             onClick={() => setShowTemplates(!showTemplates)}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-semibold"
+            className="bg-[#1ea3cf] text-white px-6 py-2 rounded-lg hover:bg-[#0f6f8f] font-semibold"
           >
             📋 Từ Template
           </button>
@@ -197,7 +197,7 @@ export default function PuzzleAdminPage() {
       </div>
 
       {showTemplates && (
-        <div className="mb-8 p-6 bg-blue-50 rounded-lg border-2 border-blue-300">
+        <div className="mb-8 p-6 bg-[#eef6fa] rounded-lg border-2 border-[#9fd6ea]">
           <h2 className="text-xl font-bold mb-4">📋 Chọn Template</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {PUZZLE_TEMPLATES.map((template) => (
@@ -205,13 +205,13 @@ export default function PuzzleAdminPage() {
                 key={template.id}
                 onClick={() => createFromTemplate(template.id)}
                 disabled={creatingTemplate === template.id}
-                className="p-3 bg-white border-2 border-blue-300 rounded-lg hover:bg-blue-100 text-left text-sm font-medium transition"
+                className="p-3 bg-white border-2 border-[#9fd6ea] rounded-lg hover:bg-[#e3f3fa] text-left text-sm font-medium transition"
               >
-                <div className="font-bold text-gray-900">{template.title}</div>
-                <div className="text-xs text-gray-600 mt-1">
+                <div className="font-bold text-slate-900">{template.title}</div>
+                <div className="text-xs text-slate-600 mt-1">
                   {template.gridRows}×{template.gridCols} ({template.pieceCount}m) • {template.difficulty}
                 </div>
-                {creatingTemplate === template.id && <div className="text-xs text-blue-600 mt-1">⏳ Đang tạo...</div>}
+                {creatingTemplate === template.id && <div className="text-xs text-[#0f6f8f] mt-1">⏳ Đang tạo...</div>}
               </button>
             ))}
           </div>
@@ -220,24 +220,24 @@ export default function PuzzleAdminPage() {
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
         <table className="w-full">
-          <thead className="bg-gray-200 border-b border-gray-300">
+          <thead className="bg-slate-200 border-b border-slate-300">
             <tr>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">ID</th>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">Tiêu Đề</th>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">Loại</th>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">Độ Khó</th>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">Mảnh</th>
-              <th className="px-6 py-3 text-left font-bold text-gray-900">Điểm</th>
-              <th className="px-6 py-3 text-center font-bold text-gray-900">Thứ Tự</th>
-              <th className="px-6 py-3 text-center font-bold text-gray-900">Hành Động</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">ID</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">Tiêu Đề</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">Loại</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">Độ Khó</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">Mảnh</th>
+              <th className="px-6 py-3 text-left font-bold text-slate-900">Điểm</th>
+              <th className="px-6 py-3 text-center font-bold text-slate-900">Thứ Tự</th>
+              <th className="px-6 py-3 text-center font-bold text-slate-900">Hành Động</th>
             </tr>
           </thead>
           <tbody>
             {puzzles.map((puzzle) => (
-              <tr key={puzzle.id} className="border-b hover:bg-gray-50">
-                <td className="px-6 py-3 text-gray-800 font-medium">{puzzle.id}</td>
-                <td className="px-6 py-3 font-bold text-gray-900">{puzzle.title}</td>
-                <td className="px-6 py-3 text-gray-800 font-medium">{puzzle.puzzleType}</td>
+              <tr key={puzzle.id} className="border-b hover:bg-slate-50">
+                <td className="px-6 py-3 text-slate-800 font-medium">{puzzle.id}</td>
+                <td className="px-6 py-3 font-bold text-slate-900">{puzzle.title}</td>
+                <td className="px-6 py-3 text-slate-800 font-medium">{puzzle.puzzleType}</td>
                 <td className="px-6 py-3">
                   <span
                     className={`px-3 py-1 rounded-full text-white text-sm font-bold ${
@@ -251,8 +251,8 @@ export default function PuzzleAdminPage() {
                     {puzzle.difficulty}
                   </span>
                 </td>
-                <td className="px-6 py-3 text-gray-800 font-bold">{puzzle.pieceCount}</td>
-                <td className="px-6 py-3 text-gray-900 font-bold">{puzzle.points} pts</td>
+                <td className="px-6 py-3 text-slate-800 font-bold">{puzzle.pieceCount}</td>
+                <td className="px-6 py-3 text-slate-900 font-bold">{puzzle.points} pts</td>
                 <td className="px-6 py-3 text-center">
                   {editingId === puzzle.id ? (
                     <div className="flex gap-2 justify-center">
@@ -261,7 +261,7 @@ export default function PuzzleAdminPage() {
                         min="1"
                         value={editOrder}
                         onChange={(e) => setEditOrder(parseInt(e.target.value) || 0)}
-                        className="w-16 px-2 py-1 border border-gray-300 rounded text-gray-800"
+                        className="w-16 px-2 py-1 border border-slate-300 rounded text-slate-800"
                       />
                       <button
                         onClick={() => updateSortOrder(puzzle.id, editOrder)}
@@ -271,7 +271,7 @@ export default function PuzzleAdminPage() {
                       </button>
                       <button
                         onClick={() => setEditingId(null)}
-                        className="bg-gray-400 text-white px-2 py-1 rounded text-xs hover:bg-gray-500"
+                        className="bg-slate-400 text-white px-2 py-1 rounded text-xs hover:bg-slate-500"
                       >
                         ✕
                       </button>
@@ -282,7 +282,7 @@ export default function PuzzleAdminPage() {
                         setEditingId(puzzle.id);
                         setEditOrder(puzzle.sortOrder);
                       }}
-                      className="font-bold text-blue-600 hover:underline"
+                      className="font-bold text-[#0f6f8f] hover:underline"
                     >
                       #{puzzle.sortOrder} 📝
                     </button>
@@ -292,7 +292,7 @@ export default function PuzzleAdminPage() {
                   <div className="flex gap-2 justify-center">
                     <Link
                       href={`/admin/games/puzzles/${puzzle.id}/edit`}
-                      className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 text-sm"
+                      className="bg-[#1ea3cf] text-white px-3 py-1 rounded hover:bg-[#0f6f8f] text-sm"
                     >
                       ✏️ Sửa
                     </Link>
@@ -311,7 +311,7 @@ export default function PuzzleAdminPage() {
       </div>
 
       {puzzles.length === 0 && (
-        <div className="text-center py-12 text-gray-600">
+        <div className="text-center py-12 text-slate-600">
           <p className="text-lg font-medium">Chưa có puzzle nào. Tạo puzzle mới để bắt đầu!</p>
         </div>
       )}

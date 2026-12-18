@@ -15,7 +15,7 @@ export default async function EditPage({ params }: EditPageProps) {
   if (isNaN(puzzleId)) {
     return (
       <div className="p-8 text-center">
-        <h1 className="text-2xl font-bold text-red-600">❌ ID Puzzle không hợp lệ</h1>
+        <h1 className="text-2xl font-bold text-red-600">ID Puzzle không hợp lệ</h1>
       </div>
     );
   }

@@ -55,14 +55,14 @@ export default function AdminSeoDescriptions() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#1ea3cf] border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-black text-slate-900 mb-8">📝 Quản lý SEO Bài học</h1>
+    <div className="mx-auto max-w-5xl">
+      <h1 className="text-[28px] font-black text-slate-900 mb-8 leading-tight">Quản lý SEO Bài học</h1>
 
       {/* Search */}
       <div className="mb-6">
@@ -71,15 +71,15 @@ export default function AdminSeoDescriptions() {
           placeholder="Tìm kiếm bài học..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#1ea3cf] focus:ring-2 focus:ring-[#1ea3cf]/20"
         />
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-8">
-        <div className="bg-blue-50 rounded-2xl p-4 ring-1 ring-blue-200">
-          <p className="text-sm text-blue-600 font-bold">Tổng bài học</p>
-          <p className="text-2xl font-black text-blue-900">{lessons.length}</p>
+        <div className="bg-[#eef6fa] rounded-2xl p-4 ring-1 ring-[#cdeaf6]">
+          <p className="text-sm text-[#0f6f8f] font-bold">Tổng bài học</p>
+          <p className="text-2xl font-black text-[#0a5670]">{lessons.length}</p>
         </div>
         <div className="bg-green-50 rounded-2xl p-4 ring-1 ring-green-200">
           <p className="text-sm text-green-600 font-bold">Có SEO</p>
@@ -129,7 +129,7 @@ export default function AdminSeoDescriptions() {
                     defaultValue={lesson.seoDescription || ''}
                     id={`seo-${lesson.id}`}
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-blue-300 bg-blue-50 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    className="w-full px-4 py-3 rounded-xl border border-[#9fd6ea] bg-[#eef6fa] text-sm focus:border-[#1ea3cf] focus:ring-2 focus:ring-[#1ea3cf]/20"
                     placeholder="Nhập mô tả SEO cho bài học..."
                   />
                   <div className="flex gap-2">
@@ -142,7 +142,7 @@ export default function AdminSeoDescriptions() {
                         }
                       }}
                       disabled={saving[lesson.id]}
-                      className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-[#1ea3cf] text-white text-sm font-bold hover:bg-[#0f6f8f] disabled:opacity-50"
                     >
                       {saving[lesson.id] ? '⏳ Đang lưu...' : '💾 Lưu'}
                     </button>
@@ -163,7 +163,7 @@ export default function AdminSeoDescriptions() {
                   )}
                   <button
                     onClick={() => setEditing(lesson.id)}
-                    className="text-sm font-bold text-blue-600 hover:text-blue-700"
+                    className="text-sm font-bold text-[#0f6f8f] hover:text-[#0a5670]"
                   >
                     ✎ Chỉnh sửa
                   </button>

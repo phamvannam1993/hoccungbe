@@ -138,7 +138,7 @@ export default function ArticlesPage() {
     a.viewCount,
     new Date(a.createdAt).toLocaleDateString('vi-VN'),
     <div key="actions" className="flex items-center gap-2">
-      <Link href={`/admin/articles/${a.id}`} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Sửa">
+      <Link href={`/admin/articles/${a.id}`} className="p-1.5 text-[#0f6f8f] hover:bg-[#eef6fa] rounded-lg" title="Sửa">
         <Edit size={16} />
       </Link>
       <button onClick={() => togglePublish(a)} className="p-1.5 text-yellow-600 hover:bg-yellow-50 rounded-lg" title="Toggle xuất bản">
@@ -153,7 +153,7 @@ export default function ArticlesPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Quản lý Bài viết</h1>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Quản lý Bài viết</h1>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowGenModal(true)}
@@ -161,7 +161,7 @@ export default function ArticlesPage() {
           >
             <Sparkles size={16} /> Tạo bài tự động
           </button>
-          <Link href="/admin/articles/new" className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+          <Link href="/admin/articles/new" className="inline-flex items-center gap-2 px-4 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] transition-colors">
             + Thêm mới
           </Link>
         </div>
@@ -170,38 +170,38 @@ export default function ArticlesPage() {
       {showGenModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-lg p-6 relative">
-            <button onClick={() => setShowGenModal(false)} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><X size={20} /></button>
-            <h2 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2"><Sparkles size={18} className="text-purple-600" /> Tạo bài viết tự động</h2>
+            <button onClick={() => setShowGenModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2"><Sparkles size={18} className="text-purple-600" /> Tạo bài viết tự động</h2>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">Chọn bộ chủ đề có sẵn</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Chọn bộ chủ đề có sẵn</label>
               <div className="flex flex-wrap gap-2">
                 {PRESET_TOPICS.map((p) => (
                   <button key={p.category}
                     onClick={() => { setGenCategory(p.category); setGenTopics(p.topics.join('\n')); }}
-                    className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${genCategory === p.category ? 'bg-purple-600 text-white border-purple-600' : 'border-gray-200 hover:bg-gray-50'}`}
+                    className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${genCategory === p.category ? 'bg-purple-600 text-white border-purple-600' : 'border-slate-200 hover:bg-slate-50'}`}
                   >{p.label}</button>
                 ))}
               </div>
             </div>
 
             <div className="mb-3">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Danh mục</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Danh mục</label>
               <input
                 type="text" value={genCategory} onChange={(e) => setGenCategory(e.target.value)}
                 placeholder="vd: toan-lop-1"
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
               />
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Tiêu đề các bài (mỗi dòng 1 bài)</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Tiêu đề các bài (mỗi dòng 1 bài)</label>
               <textarea
                 rows={6} value={genTopics} onChange={(e) => setGenTopics(e.target.value)}
                 placeholder="Mẹo dạy trẻ học bảng cộng trừ&#10;Cách giải toán có lời văn lớp 1&#10;..."
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
               />
-              <p className="text-xs text-gray-400 mt-1">{genTopics.split('\n').filter(Boolean).length} bài sẽ được tạo</p>
+              <p className="text-xs text-slate-400 mt-1">{genTopics.split('\n').filter(Boolean).length} bài sẽ được tạo</p>
             </div>
 
             <div className="flex gap-3">
@@ -211,7 +211,7 @@ export default function ArticlesPage() {
               >
                 {generating ? 'Đang tạo...' : 'Tạo bài viết'}
               </button>
-              <button onClick={() => setShowGenModal(false)} className="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50">Hủy</button>
+              <button onClick={() => setShowGenModal(false)} className="px-4 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50">Hủy</button>
             </div>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function ArticlesPage() {
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
       {loading ? (
         <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+          <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" />
         </div>
       ) : (
         <DataTable

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { BookOpen } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -9,6 +10,7 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('bhh_admin_token');
@@ -45,48 +47,65 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-800">Trang quản trị</h1>
-          <p className="text-gray-500 text-sm mt-1">Bé Hay Học</p>
+    <div className="flex min-h-screen flex-wrap bg-[#f3f7fb] text-slate-900">
+      <div className="flex flex-[1_1_480px] flex-col justify-between gap-8 bg-[#0f6f8f] p-8 text-white sm:p-14">
+        <div className="flex items-center gap-3">
+          <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-[#ffc93c] text-[#4a2e00]">
+            <BookOpen size={24} strokeWidth={2.4} />
+          </span>
+          <span className="text-[22px] font-black">Bé Hay Học · Quản trị</span>
         </div>
+        <div className="max-w-[440px]">
+          <h1 className="text-[32px] font-black leading-[1.15] sm:text-[40px]">Một chỗ quản lý bài học, đơn hàng và phụ huynh.</h1>
+          <p className="mt-4 text-[17px] font-semibold leading-relaxed text-[#d4eef8]">Chỉ dành cho tài khoản được cấp quyền quản trị.</p>
+        </div>
+        <div className="text-sm font-bold text-[#9fd6ea]">behayhoc.com/admin</div>
+      </div>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
-            {error}
-          </div>
-        )}
+      <div className="grid flex-[1_1_480px] place-items-center p-6 sm:p-10">
+        <form onSubmit={handleSubmit} className="flex w-full max-w-[400px] flex-col gap-4 rounded-[20px] border border-slate-200 bg-white p-8">
+          <h2 className="text-[26px] font-black">Đăng nhập</h2>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <label className="flex flex-col gap-1.5 text-sm font-extrabold text-slate-700">
+            Email
             <input
               type="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="admin@example.com"
+              className="min-h-[48px] rounded-xl border border-slate-200 bg-white px-3.5 text-base font-semibold text-slate-900 focus:border-[#1ea3cf] focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/30"
+              placeholder="admin@behayhoc.com"
             />
-          </div>
+          </label>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
+          <label className="flex flex-col gap-1.5 text-sm font-extrabold text-slate-700">
+            Mật khẩu
             <input
-              type="password"
+              type={show ? 'text' : 'password'}
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="••••••••"
+              className="min-h-[48px] rounded-xl border border-slate-200 bg-white px-3.5 text-base font-semibold text-slate-900 focus:border-[#1ea3cf] focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/30"
             />
-          </div>
+          </label>
+
+          <label className="flex min-h-[44px] items-center gap-2 text-sm font-bold text-slate-700">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="h-5 w-5 accent-[#1ea3cf]" />
+            Hiện mật khẩu
+          </label>
+
+          {error && (
+            <div role="alert" className="rounded-[10px] bg-[#fef3f2] px-3 py-2.5 text-sm font-bold text-[#b42318]">
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors disabled:opacity-60"
+            className="min-h-[52px] rounded-[14px] bg-[#ffc93c] text-base font-black text-[#4a2e00] transition-colors hover:bg-[#ffbf1f] disabled:opacity-60"
           >
             {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>

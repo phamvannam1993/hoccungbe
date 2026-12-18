@@ -151,10 +151,10 @@ export default function AdminAmVanPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] p-6">
+    <div className="mx-auto max-w-[1440px]">
       <div className="mb-5">
-        <h1 className="text-2xl font-bold">Ảnh cho Vòng tròn âm vần</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-[28px] font-black leading-tight">Ảnh cho Vòng tròn âm vần</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Từ nào có ảnh thì hiển thị ảnh, chưa có thì dùng emoji. Đã có{' '}
           <b>{coAnh}</b>/{MOI_TU.length} từ. Ảnh vuông, nền trong hoặc nền trắng, tối đa 10MB.
         </p>
@@ -215,7 +215,7 @@ export default function AdminAmVanPage() {
       })()}
 
       {loading ? (
-        <p className="py-10 text-center text-gray-400">Đang tải…</p>
+        <p className="py-10 text-center text-slate-400">Đang tải…</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -224,13 +224,13 @@ export default function AdminAmVanPage() {
               const dangBan = busy === w.khoa;
               return (
                 <div key={w.khoa} className="rounded-xl border bg-white p-3">
-                  <div className="grid h-28 place-items-center overflow-hidden rounded-lg bg-gray-50">
+                  <div className="grid h-28 place-items-center overflow-hidden rounded-lg bg-slate-50">
                     {isUrl(url)
                       ? <Image src={url} alt={w.tu} width={112} height={112} className="h-28 w-auto object-contain" />
                       : <span className="text-5xl" aria-hidden>{w.emoji}</span>}
                   </div>
                   <p className="mt-2 truncate font-bold">{w.tu}</p>
-                  <p className="truncate text-xs text-gray-400">vòng {w.vongDs.join(', ')}</p>
+                  <p className="truncate text-xs text-slate-400">vòng {w.vongDs.join(', ')}</p>
 
                   <input
                     ref={(el) => { inputs.current[w.khoa] = el; }}
@@ -241,7 +241,7 @@ export default function AdminAmVanPage() {
                     <button
                       onClick={() => inputs.current[w.khoa]?.click()}
                       disabled={dangBan}
-                      className="flex-1 rounded bg-blue-600 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+                      className="flex-1 rounded bg-[#1ea3cf] py-1.5 text-xs font-semibold text-white disabled:opacity-50"
                     >
                       {dangBan ? 'Đang tải…' : isUrl(url) ? 'Đổi ảnh' : 'Tải ảnh'}
                     </button>
@@ -258,7 +258,7 @@ export default function AdminAmVanPage() {
               );
             })}
           </div>
-          {!loc.length && <p className="py-10 text-center text-gray-400">Không có từ nào khớp.</p>}
+          {!loc.length && <p className="py-10 text-center text-slate-400">Không có từ nào khớp.</p>}
           <Pagination page={trang} totalPages={soTrang} onPageChange={setPage} total={loc.length} pageSize={PAGE_SIZE} />
         </>
       )}

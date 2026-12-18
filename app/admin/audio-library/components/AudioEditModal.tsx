@@ -69,15 +69,15 @@ export default function AudioEditModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-xl font-bold text-gray-800">Chỉnh sửa âm thanh</h2>
+        <div className="flex items-center justify-between p-6 border-b border-slate-200">
+          <h2 className="text-xl font-bold text-slate-800">Chỉnh sửa âm thanh</h2>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-1 hover:bg-slate-100 rounded-lg transition-colors"
             disabled={isLoading || isDeleting}
             aria-label="Close"
           >
-            <X size={20} className="text-gray-600" />
+            <X size={20} className="text-slate-600" />
           </button>
         </div>
 
@@ -85,7 +85,7 @@ export default function AudioEditModal({
         <div className="p-6 space-y-6">
           {/* Title input */}
           <div>
-            <label htmlFor="edit-title" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="edit-title" className="block text-sm font-medium text-slate-700 mb-1">
               Tiêu đề <span className="text-red-500">*</span>
             </label>
             <input
@@ -96,8 +96,8 @@ export default function AudioEditModal({
                 setFormData(prev => ({ ...prev, title: e.target.value }));
                 setErrors(prev => ({ ...prev, title: '' }));
               }}
-              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-                errors.title ? 'border-red-500' : 'border-gray-300'
+              className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 ${
+                errors.title ? 'border-red-500' : 'border-slate-300'
               }`}
               disabled={isLoading || isDeleting}
             />
@@ -108,7 +108,7 @@ export default function AudioEditModal({
           <div>
             <label
               htmlFor="edit-description"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-slate-700 mb-1"
             >
               Mô tả
             </label>
@@ -117,34 +117,34 @@ export default function AudioEditModal({
               value={formData.description}
               onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
               rows={4}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               disabled={isLoading || isDeleting}
             />
           </div>
 
           {/* File info (read-only) */}
-          <div className="bg-gray-50 rounded-lg p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-gray-700">Thông tin tệp</h3>
+          <div className="bg-slate-50 rounded-lg p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-slate-700">Thông tin tệp</h3>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs text-gray-500 uppercase font-semibold">Thời lượng</p>
-                <p className="text-gray-800 mt-1">{formatDuration(audio.duration)}</p>
+                <p className="text-xs text-slate-500 uppercase font-semibold">Thời lượng</p>
+                <p className="text-slate-800 mt-1">{formatDuration(audio.duration)}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 uppercase font-semibold">Kích thước</p>
-                <p className="text-gray-800 mt-1">{formatFileSize(audio.file_size)}</p>
+                <p className="text-xs text-slate-500 uppercase font-semibold">Kích thước</p>
+                <p className="text-slate-800 mt-1">{formatFileSize(audio.file_size)}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 uppercase font-semibold">Định dạng</p>
-                <p className="text-gray-800 mt-1 uppercase">{audio.mime_type.split('/')[1]}</p>
+                <p className="text-xs text-slate-500 uppercase font-semibold">Định dạng</p>
+                <p className="text-slate-800 mt-1 uppercase">{audio.mime_type.split('/')[1]}</p>
               </div>
               <div>
-                <p className="text-xs text-gray-500 uppercase font-semibold">Trạng thái</p>
+                <p className="text-xs text-slate-500 uppercase font-semibold">Trạng thái</p>
                 <span
                   className={`inline-block text-xs font-medium mt-1 px-2 py-1 rounded ${
                     audio.status === 'active'
                       ? 'bg-green-100 text-green-700'
-                      : 'bg-gray-100 text-gray-600'
+                      : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   {audio.status === 'active' ? 'Hoạt động' : 'Đã xóa'}
@@ -154,7 +154,7 @@ export default function AudioEditModal({
           </div>
 
           {/* Delete section */}
-          <div className="border-t border-gray-200 pt-6">
+          <div className="border-t border-slate-200 pt-6">
             <div className="bg-red-50 rounded-lg p-4">
               <div className="flex items-start gap-3">
                 <div className="flex-1">
@@ -182,7 +182,7 @@ export default function AudioEditModal({
                       type="checkbox"
                       checked={confirmDelete}
                       onChange={e => setConfirmDelete(e.target.checked)}
-                      className="w-4 h-4 border border-gray-300 rounded cursor-pointer"
+                      className="w-4 h-4 border border-slate-300 rounded cursor-pointer"
                       disabled={isDeleting}
                     />
                     <span className="text-red-700">
@@ -194,7 +194,7 @@ export default function AudioEditModal({
                       type="button"
                       onClick={() => setConfirmDelete(false)}
                       disabled={isDeleting}
-                      className="flex-1 px-3 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 disabled:opacity-50 transition-colors"
+                      className="flex-1 px-3 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 disabled:opacity-50 transition-colors"
                     >
                       Hủy
                     </button>
@@ -224,18 +224,18 @@ export default function AudioEditModal({
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 p-6 border-t border-gray-200 bg-gray-50">
+        <div className="flex gap-3 p-6 border-t border-slate-200 bg-slate-50">
           <button
             onClick={onClose}
             disabled={isLoading || isDeleting}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-slate-700 font-medium hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Hủy
           </button>
           <button
             onClick={handleSave}
             disabled={isLoading || isDeleting || confirmDelete}
-            className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="flex-1 px-4 py-2 bg-[#1ea3cf] text-white rounded-lg font-medium hover:bg-[#0f6f8f] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <>

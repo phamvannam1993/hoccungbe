@@ -84,75 +84,75 @@ export default function UserDetailPage() {
     }
   };
 
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" /></div>;
+  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" /></div>;
   if (error) return <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600">{error}</div>;
   if (!user) return null;
 
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/users" className="p-2 hover:bg-gray-100 rounded-lg">
+        <Link href="/admin/users" className="p-2 hover:bg-slate-100 rounded-lg">
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-2xl font-bold text-gray-800">Chi tiết User</h1>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">Chi tiết User</h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Info */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-700 mb-4">Thông tin hiện tại</h2>
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+          <h2 className="font-semibold text-slate-700 mb-4">Thông tin hiện tại</h2>
           <dl className="space-y-3 text-sm">
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">ID:</dt><dd className="font-mono text-xs">{user.id}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Họ tên:</dt><dd className="font-medium">{user.fullName}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Email:</dt><dd>{user.email}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Điện thoại:</dt><dd>{user.phone || '-'}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Vai trò:</dt><dd>{user.role}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Số trẻ:</dt><dd>{children.length}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Trạng thái:</dt><dd>{statusBadge(user.status)}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Tạo lúc:</dt><dd>{user.createdAt ? new Date(user.createdAt).toLocaleString('vi-VN') : '-'}</dd></div>
-            <div className="flex gap-2"><dt className="text-gray-500 w-32">Đăng nhập cuối:</dt><dd>{user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('vi-VN') : '-'}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">ID:</dt><dd className="font-mono text-xs">{user.id}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Họ tên:</dt><dd className="font-medium">{user.fullName}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Email:</dt><dd>{user.email}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Điện thoại:</dt><dd>{user.phone || '-'}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Vai trò:</dt><dd>{user.role}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Số trẻ:</dt><dd>{children.length}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Trạng thái:</dt><dd>{statusBadge(user.status)}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Tạo lúc:</dt><dd>{user.createdAt ? new Date(user.createdAt).toLocaleString('vi-VN') : '-'}</dd></div>
+            <div className="flex gap-2"><dt className="text-slate-500 w-32">Đăng nhập cuối:</dt><dd>{user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('vi-VN') : '-'}</dd></div>
           </dl>
         </div>
 
         {/* Edit form */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-700 mb-4">Chỉnh sửa</h2>
+        <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+          <h2 className="font-semibold text-slate-700 mb-4">Chỉnh sửa</h2>
           <form onSubmit={handleSave} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Họ tên</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Họ tên</label>
               <input
                 type="text"
                 value={form.fullName}
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Số điện thoại</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Số điện thoại</label>
               <input
                 type="text"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Role</label>
               <select
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               >
                 <option value="parent">parent</option>
                 <option value="admin">admin</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Trạng thái</label>
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               >
                 <option value="active">active</option>
                 <option value="inactive">inactive</option>
@@ -162,7 +162,7 @@ export default function UserDetailPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-60"
+              className="w-full py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] transition-colors disabled:opacity-60"
             >
               {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
             </button>
@@ -171,27 +171,27 @@ export default function UserDetailPage() {
       </div>
 
       {/* Children list */}
-      <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="font-semibold text-gray-700 mb-4">Danh sách trẻ em ({children.length})</h2>
+      <div className="mt-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 className="font-semibold text-slate-700 mb-4">Danh sách trẻ em ({children.length})</h2>
         <DataTable
           headers={['ID', 'Họ tên', 'Biệt danh', 'Tuổi', 'Giới tính', 'Level', 'Trạng thái', '']}
           rows={children.map((c) => [
-            <span key="id" className="text-xs font-mono text-gray-400">{c.id}</span>,
-            <Link key="n" href={`/admin/children/${c.id}`} className="font-medium text-blue-600 hover:underline">{c.fullName}</Link>,
+            <span key="id" className="text-xs font-mono text-slate-400">{c.id}</span>,
+            <Link key="n" href={`/admin/children/${c.id}`} className="font-medium text-[#0f6f8f] hover:underline">{c.fullName}</Link>,
             c.nickname || '-',
             c.age ?? '-',
             c.gender === 'male' ? 'Bé trai' : c.gender === 'female' ? 'Bé gái' : c.gender || '-',
             c.currentLevel || '-',
             statusBadge(c.status || 'active'),
-            <Link key="x" href={`/admin/children/${c.id}`} title="Xem chi tiết" className="inline-flex p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><Eye size={16} /></Link>,
+            <Link key="x" href={`/admin/children/${c.id}`} title="Xem chi tiết" className="inline-flex p-1.5 text-slate-500 hover:text-[#0a5670] hover:bg-[#eef6fa] rounded-lg"><Eye size={16} /></Link>,
           ])}
           emptyMessage="Không có trẻ em nào"
         />
       </div>
 
       {/* Gói đăng ký */}
-      <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <h2 className="font-semibold text-gray-700 mb-4">Gói đăng ký ({subs.length})</h2>
+      <div className="mt-6 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 className="font-semibold text-slate-700 mb-4">Gói đăng ký ({subs.length})</h2>
         <DataTable
           headers={['Gói', 'Trạng thái', 'Bắt đầu', 'Kết thúc', 'Số tiền']}
           rows={subs.map((s) => [

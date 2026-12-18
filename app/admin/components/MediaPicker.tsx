@@ -104,7 +104,7 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
             <img
               src={value}
               alt="preview"
-              className="rounded-lg border border-gray-200 object-cover w-20 h-20 hover:opacity-80 transition-opacity"
+              className="rounded-lg border border-slate-200 object-cover w-20 h-20 hover:opacity-80 transition-opacity"
             />
           </button>
           <button
@@ -119,7 +119,7 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
         <button
           type="button"
           onClick={() => { setOpen(true); setTab('upload'); }}
-          className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-gray-300 rounded-lg text-xs text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-slate-300 rounded-lg text-xs text-slate-500 hover:border-[#1ea3cf] hover:text-[#0a5670] transition-colors"
         >
           <CloudUpload size={13} />
           Chọn ảnh
@@ -135,15 +135,15 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <h2 className="text-lg font-semibold text-gray-800">Chọn ảnh</h2>
-              <button type="button" onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-700 transition-colors">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+              <h2 className="text-lg font-semibold text-slate-800">Chọn ảnh</h2>
+              <button type="button" onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-700 transition-colors">
                 <X size={20} />
               </button>
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-gray-100 px-6">
+            <div className="flex border-b border-slate-200 px-6">
               {(['upload', 'library'] as const).map((t) => (
                 <button
                   key={t}
@@ -151,8 +151,8 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
                   onClick={() => setTab(t)}
                   className={`py-3 px-1 mr-6 text-sm font-medium border-b-2 transition-colors ${
                     tab === t
-                      ? 'border-blue-600 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                      ? 'border-[#1ea3cf] text-[#0f6f8f]'
+                      : 'border-transparent text-slate-500 hover:text-slate-700'
                   }`}
                 >
                   {t === 'upload' ? 'Tải lên từ máy tính' : 'Thư viện ảnh'}
@@ -169,7 +169,7 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
                     onDragLeave={() => setDragging(false)}
                     onDrop={onDrop}
                     className={`flex flex-col items-center justify-center gap-4 border-2 border-dashed rounded-xl cursor-pointer transition-colors ${
-                      dragging ? 'border-blue-400 bg-blue-50' : 'border-gray-300 bg-gray-50 hover:border-blue-400 hover:bg-blue-50'
+                      dragging ? 'border-[#1ea3cf] bg-[#eef6fa]' : 'border-slate-300 bg-slate-50 hover:border-[#1ea3cf] hover:bg-[#eef6fa]'
                     }`}
                     style={{ minHeight: 280 }}
                   >
@@ -185,14 +185,14 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
                       }}
                     />
                     {uploading ? (
-                      <div className="flex flex-col items-center gap-3 text-blue-500">
-                        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                      <div className="flex flex-col items-center gap-3 text-[#1ea3cf]">
+                        <div className="w-10 h-10 border-4 border-[#1ea3cf] border-t-transparent rounded-full animate-spin" />
                         <span className="text-sm font-medium">Đang tải lên...</span>
                       </div>
                     ) : (
                       <>
-                        <CloudUpload size={48} className="text-gray-400" strokeWidth={1.5} />
-                        <span className="text-sm text-gray-500">Bấm để chọn ảnh hoặc kéo thả vào đây</span>
+                        <CloudUpload size={48} className="text-slate-400" strokeWidth={1.5} />
+                        <span className="text-sm text-slate-500">Bấm để chọn ảnh hoặc kéo thả vào đây</span>
                       </>
                     )}
                   </label>
@@ -207,9 +207,9 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
               {tab === 'library' && (
                 <>
                   {loading && items.length === 0 ? (
-                    <div className="flex items-center justify-center h-48 text-gray-400 text-sm">Đang tải...</div>
+                    <div className="flex items-center justify-center h-48 text-slate-400 text-sm">Đang tải...</div>
                   ) : items.length === 0 ? (
-                    <div className="flex items-center justify-center h-48 text-gray-400 text-sm">Chưa có ảnh nào</div>
+                    <div className="flex items-center justify-center h-48 text-slate-400 text-sm">Chưa có ảnh nào</div>
                   ) : (
                     <>
                       <div className="grid grid-cols-4 gap-3">
@@ -218,7 +218,7 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
                             key={item.id}
                             type="button"
                             onClick={() => { onChange(item.url); setOpen(false); }}
-                            className="group relative aspect-square rounded-xl border-2 border-transparent hover:border-blue-500 overflow-hidden bg-gray-100 transition-all"
+                            className="group relative aspect-square rounded-xl border-2 border-transparent hover:border-[#1ea3cf] overflow-hidden bg-slate-100 transition-all"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -236,7 +236,7 @@ export default function MediaPicker({ value, folder = 'quizzes', onChange }: Pro
                           type="button"
                           disabled={loading}
                           onClick={() => fetchMedia(page + 1, true)}
-                          className="mt-4 w-full py-3 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-60 transition-colors"
+                          className="mt-4 w-full py-3 rounded-xl border border-slate-200 text-sm text-slate-600 hover:bg-slate-50 disabled:opacity-60 transition-colors"
                         >
                           {loading ? 'Đang tải...' : 'Tải thêm'}
                         </button>

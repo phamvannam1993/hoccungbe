@@ -238,23 +238,23 @@ export default function QuizzesPage() {
       onChange={() => toggleSelectQuiz(q.id)}
       className="w-4 h-4 rounded cursor-pointer"
     />,
-    <span key="idx" className="text-gray-400 text-xs">{(page - 1) * pageSize + i + 1}</span>,
+    <span key="idx" className="text-slate-400 text-xs">{(page - 1) * pageSize + i + 1}</span>,
     <span key="qt" className="max-w-xs truncate block" title={q.questionText}>{q.questionText?.substring(0, 60) || '-'}{(q.questionText?.length || 0) > 60 ? '...' : ''}</span>,
-    <span key="lesson" className="text-xs text-gray-500 max-w-[140px] truncate block">{q.lesson?.title || '-'}</span>,
+    <span key="lesson" className="text-xs text-slate-500 max-w-[140px] truncate block">{q.lesson?.title || '-'}</span>,
     <input
       key="exercise"
       type="number"
       min="1"
       value={q.exerciseNumber || 1}
       onChange={(e) => updateExerciseNumber(q, parseInt(e.target.value) || 1)}
-      className="w-16 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-16 px-2 py-1 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
     />,
     q.questionType ? <Badge key="type" label={q.questionType} variant="blue" /> : '-',
     <select
       key="diff"
       value={q.difficultyLevel || 'easy'}
       onChange={(e) => updateDifficulty(q, e.target.value)}
-      className="px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="px-2 py-1 border border-slate-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
     >
       <option value="easy">Dễ</option>
       <option value="medium">Trung bình</option>
@@ -267,13 +267,13 @@ export default function QuizzesPage() {
       className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
         q.isActive
           ? 'bg-green-100 text-green-700 hover:bg-green-200'
-          : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+          : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
       }`}
     >
       {q.isActive ? '✓ Bật' : '✕ Tắt'}
     </button>,
     <div key="actions" className="flex items-center gap-2">
-      <Link href={`/admin/quizzes/${q.id}`} className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg">
+      <Link href={`/admin/quizzes/${q.id}`} className="p-1.5 text-[#0f6f8f] hover:bg-[#eef6fa] rounded-lg">
         <Edit size={16} />
       </Link>
       <button onClick={() => deleteQuiz(q)} className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg">
@@ -288,20 +288,20 @@ export default function QuizzesPage() {
 
       <div className="mb-4 flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-48">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             placeholder="Tìm kiếm câu hỏi..."
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="pl-9 pr-3 py-2 border border-slate-200 rounded-lg text-sm w-full focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
         </div>
 
         <select
           value={courseId}
           onChange={(e) => handleCourseChange(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-48"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 min-w-48"
         >
           <option value="">-- Tất cả khóa học --</option>
           {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
@@ -310,7 +310,7 @@ export default function QuizzesPage() {
         <select
           value={lessonId}
           onChange={(e) => handleLessonChange(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-48"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 min-w-48"
         >
           <option value="">-- Tất cả bài học --</option>
           {filteredLessons.map((l) => <option key={l.id} value={l.id}>{l.title}</option>)}
@@ -319,7 +319,7 @@ export default function QuizzesPage() {
         <select
           value={questionType}
           onChange={(e) => handleTypeChange(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
         >
           <option value="">-- Tất cả loại --</option>
           <option value="single_choice">Trắc nghiệm 1 đáp án</option>
@@ -345,7 +345,7 @@ export default function QuizzesPage() {
         <select
           value={exerciseNumber}
           onChange={(e) => handleExerciseChange(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           title="Lọc theo bài tập"
         >
           <option value="">-- Tất cả bài tập --</option>
@@ -357,7 +357,7 @@ export default function QuizzesPage() {
         <select
           value={activeFilter}
           onChange={(e) => handleActiveChange(e.target.value)}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           title="Lọc theo trạng thái"
         >
           <option value="">-- Tất cả trạng thái --</option>
@@ -368,7 +368,7 @@ export default function QuizzesPage() {
         <select
           value={pageSize}
           onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-          className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ml-auto"
+          className="px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 ml-auto"
           title="Số câu hiển thị mỗi trang"
         >
           {PAGE_SIZE_OPTIONS.map((n) => (
@@ -377,21 +377,21 @@ export default function QuizzesPage() {
         </select>
 
         {!loading && (
-          <span className="text-sm text-gray-500">{total} câu hỏi</span>
+          <span className="text-sm text-slate-500">{total} câu hỏi</span>
         )}
       </div>
 
       {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">{error}</div>}
 
       {selectedIds.size > 0 && (
-        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
-          <span className="text-sm font-bold text-blue-900">
+        <div className="mb-4 p-3 bg-[#eef6fa] border border-[#cdeaf6] rounded-lg flex items-center justify-between">
+          <span className="text-sm font-bold text-[#0a5670]">
             Đã chọn: {selectedIds.size}/{quizzes.length} câu hỏi
           </span>
           <div className="flex gap-2">
             <button
               onClick={() => setSelectedIds(new Set())}
-              className="px-3 py-1.5 text-sm rounded-lg bg-white border border-blue-300 text-blue-700 hover:bg-blue-50"
+              className="px-3 py-1.5 text-sm rounded-lg bg-white border border-[#9fd6ea] text-[#0a5670] hover:bg-[#eef6fa]"
             >
               Bỏ chọn
             </button>
@@ -408,18 +408,18 @@ export default function QuizzesPage() {
 
       {loading ? (
         <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-600 border-t-transparent" />
+          <div className="animate-spin rounded-full h-10 w-10 border-4 border-[#1ea3cf] border-t-transparent" />
         </div>
       ) : (
         <>
-          <div className="mb-2 flex items-center gap-2 px-3 py-2 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="mb-2 flex items-center gap-2 px-3 py-2 bg-slate-50 rounded-lg border border-slate-200">
             <input
               type="checkbox"
               checked={selectedIds.size === quizzes.length && quizzes.length > 0}
               onChange={toggleSelectAll}
               className="w-4 h-4 rounded cursor-pointer"
             />
-            <span className="text-xs text-gray-600 font-medium">
+            <span className="text-xs text-slate-600 font-medium">
               Chọn tất cả ({quizzes.length})
             </span>
           </div>

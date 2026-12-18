@@ -6,12 +6,12 @@ interface DataTableProps {
 
 export default function DataTable({ headers, rows, emptyMessage = 'Không có dữ liệu' }: DataTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
+    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-gray-50 border-b border-gray-100">
+          <tr className="border-b border-slate-200 bg-[#f7fafc]">
             {headers.map((h, i) => (
-              <th key={i} className="text-left px-4 py-3 font-semibold text-gray-700 whitespace-nowrap">
+              <th key={i} scope="col" className="whitespace-nowrap px-4 py-3 text-left text-xs font-extrabold uppercase tracking-[.04em] text-slate-500">
                 {h}
               </th>
             ))}
@@ -20,7 +20,7 @@ export default function DataTable({ headers, rows, emptyMessage = 'Không có d�
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={headers.length} className="text-center py-10 text-gray-400">
+              <td colSpan={headers.length} className="py-10 text-center font-semibold text-slate-400">
                 {emptyMessage}
               </td>
             </tr>
@@ -28,10 +28,10 @@ export default function DataTable({ headers, rows, emptyMessage = 'Không có d�
             rows.map((row, ri) => (
               <tr
                 key={ri}
-                className={`border-b border-gray-50 hover:bg-blue-50 transition-colors ${ri % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}
+                className="border-b border-[#e6edf3] transition-colors last:border-b-0 hover:bg-[#f3f9fc]"
               >
                 {row.map((cell, ci) => (
-                  <td key={ci} className="px-4 py-3 text-gray-900">
+                  <td key={ci} className="px-4 py-3 align-middle text-slate-800">
                     {cell}
                   </td>
                 ))}

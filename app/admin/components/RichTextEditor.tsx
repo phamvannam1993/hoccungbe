@@ -190,8 +190,8 @@ function RichTextEditor({ value, onChange, placeholder, height = 320 }: RichText
   }, [mode, localValue]);
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
-      <div className="flex justify-end border-b border-gray-200 bg-gray-50">
+    <div className="border border-slate-300 rounded-lg overflow-hidden bg-white">
+      <div className="flex justify-end border-b border-slate-200 bg-slate-50">
         {(['visual', 'code'] as const).map((tab) => (
           <button
             key={tab}
@@ -199,8 +199,8 @@ function RichTextEditor({ value, onChange, placeholder, height = 320 }: RichText
             onClick={() => setMode(tab)}
             className={`px-4 py-1.5 text-xs font-medium border-b-2 transition-colors ${
               mode === tab
-                ? 'border-blue-600 text-blue-700 bg-white'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                ? 'border-[#1ea3cf] text-[#0a5670] bg-white'
+                : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
             {tab === 'visual' ? 'Trực quan' : 'HTML'}
@@ -239,7 +239,7 @@ function RichTextEditor({ value, onChange, placeholder, height = 320 }: RichText
           onChange={handleCodeChange}
           placeholder={placeholder}
           style={{ height: `${height + 42}px` }}
-          className="w-full p-3 font-mono text-xs text-gray-700 bg-gray-50 resize-y outline-none leading-relaxed"
+          className="w-full p-3 font-mono text-xs text-slate-700 bg-slate-50 resize-y outline-none leading-relaxed"
         />
       )}
     </div>

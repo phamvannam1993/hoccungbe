@@ -604,7 +604,7 @@ export default function ImportQuestionsPage() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#1ea3cf] border-t-transparent" />
       </div>
     );
   }
@@ -621,12 +621,12 @@ export default function ImportQuestionsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl">
       <div className="mb-8">
-        <button onClick={() => router.back()} className="text-blue-600 font-bold mb-4">
+        <button onClick={() => router.back()} className="text-[#0f6f8f] font-bold mb-4">
           ← Quay lại
         </button>
-        <h1 className="text-3xl font-black text-slate-900 mb-2">📥 Import Câu Hỏi</h1>
+        <h1 className="text-[28px] font-black text-slate-900 mb-2 leading-tight">Nhập câu hỏi</h1>
         <p className="text-slate-600">Bài học: <span className="font-bold">{lesson.title}</span></p>
       </div>
 
@@ -703,7 +703,7 @@ export default function ImportQuestionsPage() {
                 key={idx}
                 className={`p-3 rounded-lg border flex gap-3 cursor-pointer transition ${
                   selectedIndexes.has(idx)
-                    ? 'bg-blue-50 border-blue-300'
+                    ? 'bg-[#eef6fa] border-[#9fd6ea]'
                     : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -759,9 +759,9 @@ export default function ImportQuestionsPage() {
         </div>
       )}
 
-      <div className="bg-blue-50 border border-blue-300 rounded-lg px-4 py-3">
-        <p className="text-blue-900 font-bold mb-2">💡 Hướng dẫn:</p>
-        <ul className="text-blue-800 text-sm space-y-1">
+      <div className="bg-[#eef6fa] border border-[#9fd6ea] rounded-lg px-4 py-3">
+        <p className="text-[#0a5670] font-bold mb-2">💡 Hướng dẫn:</p>
+        <ul className="text-[#0a5670] text-sm space-y-1">
           <li>✓ Copy từ Google Sheets hoặc upload file CSV/Excel</li>
           <li>✓ <strong>Cột bắt buộc:</strong> Loại câu hỏi, Mục độ, Nội dung câu hỏi, Phương án A/B/C/D, Đáp án</li>
           <li>✓ <strong>Loại câu hỏi:</strong> Trắc nghiệm 1 đáp án, Đúng/Sai, Chọn theo hình ảnh, Điền vào, Ghép, Đếm, Tô màu</li>

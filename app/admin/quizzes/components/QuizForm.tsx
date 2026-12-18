@@ -96,7 +96,7 @@ function AudioUploader({
 
   return (
     <div className="mt-1.5">
-      <span className="text-xs text-gray-500">{label}</span>
+      <span className="text-xs text-slate-500">{label}</span>
       <div className="flex items-center gap-2 mt-1">
         {value ? (
           <>
@@ -104,7 +104,7 @@ function AudioUploader({
             <button
               type="button"
               onClick={() => onChange('')}
-              className="shrink-0 p-1 text-gray-400 hover:text-red-500"
+              className="shrink-0 p-1 text-slate-400 hover:text-red-500"
               title="Xóa audio"
             >
               <X size={14} />
@@ -115,7 +115,7 @@ function AudioUploader({
             type="button"
             disabled={uploading}
             onClick={() => ref.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-gray-300 rounded-lg text-xs text-gray-500 hover:border-blue-400 hover:text-blue-600 disabled:opacity-60"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-slate-300 rounded-lg text-xs text-slate-500 hover:border-[#1ea3cf] hover:text-[#0a5670] disabled:opacity-60"
           >
             <Upload size={13} />
             {uploading ? 'Đang upload...' : 'Tải lên audio'}
@@ -168,7 +168,7 @@ function ImageUploader({
 
   return (
     <div className="mt-1.5">
-      <span className="text-xs text-gray-500">{label}</span>
+      <span className="text-xs text-slate-500">{label}</span>
       <div className="mt-1">
         {value ? (
           <div className="relative inline-block">
@@ -177,7 +177,7 @@ function ImageUploader({
               alt="preview"
               width={160}
               height={120}
-              className="rounded-lg border border-gray-200 object-cover"
+              className="rounded-lg border border-slate-200 object-cover"
             />
             <button
               type="button"
@@ -192,7 +192,7 @@ function ImageUploader({
             type="button"
             disabled={uploading}
             onClick={() => ref.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-gray-300 rounded-lg text-xs text-gray-500 hover:border-blue-400 hover:text-blue-600 disabled:opacity-60"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-dashed border-slate-300 rounded-lg text-xs text-slate-500 hover:border-[#1ea3cf] hover:text-[#0a5670] disabled:opacity-60"
           >
             <ImageIcon size={13} />
             {uploading ? 'Đang upload...' : 'Tải lên ảnh'}
@@ -302,10 +302,10 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/admin/quizzes" className="p-2 hover:bg-gray-100 rounded-lg">
+        <Link href="/admin/quizzes" className="p-2 hover:bg-slate-100 rounded-lg">
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-2xl font-bold text-gray-800">{title}</h1>
+        <h1 className="text-[28px] font-black text-slate-900 leading-tight">{title}</h1>
       </div>
 
       {error && (
@@ -316,18 +316,18 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-5 max-w-2xl"
+        className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-5 max-w-2xl"
       >
         {/* Bài học */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-slate-700 mb-1">
             Bài học <span className="text-red-500">*</span>
           </label>
           <select
             required
             value={form.lessonId}
             onChange={(e) => set('lessonId', e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           >
             <option value="">-- Chọn bài học --</option>
             {lessons.map((l) => (
@@ -340,7 +340,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
 
         {/* Nội dung câu hỏi + audio */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-slate-700 mb-1">
             Nội dung câu hỏi <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -349,10 +349,10 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
             value={form.questionText}
             onChange={(e) => set('questionText', e.target.value)}
             placeholder="Nhập nội dung câu hỏi..."
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
           <div className="mt-1.5">
-            <span className="text-xs text-gray-500 flex items-center gap-1 mb-1">
+            <span className="text-xs text-slate-500 flex items-center gap-1 mb-1">
               <Volume2 size={12} /> Audio đọc câu hỏi
             </span>
             <div className="flex items-center gap-2">
@@ -362,7 +362,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                   <button
                     type="button"
                     onClick={() => set('questionAudioUrl', '')}
-                    className="shrink-0 p-1 text-gray-400 hover:text-red-500"
+                    className="shrink-0 p-1 text-slate-400 hover:text-red-500"
                     title="Xóa audio"
                   >
                     <X size={14} />
@@ -372,7 +372,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
               <button
                 type="button"
                 onClick={() => openAudioSelector('question')}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-300 rounded-lg text-xs text-blue-600 hover:bg-blue-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-[#9fd6ea] rounded-lg text-xs text-[#0f6f8f] hover:bg-[#eef6fa]"
               >
                 <Volume2 size={13} />
                 {form.questionAudioUrl ? 'Đổi audio' : 'Chọn audio'}
@@ -384,7 +384,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
         {/* Loại câu hỏi + ảnh */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Loại câu hỏi</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Loại câu hỏi</label>
             <select
               value={form.questionType}
               onChange={(e) => {
@@ -392,7 +392,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                 set('correctKeys', []);
                 if (e.target.value === 'true_false' || e.target.value === 'matching') set('options', []);
               }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             >
               {QUESTION_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>
@@ -402,16 +402,16 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Trình độ</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Trình độ</label>
             <select value={form.difficultyLevel} onChange={(e) => set('difficultyLevel', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40">
               <option value="easy">Dễ</option>
               <option value="medium">Trung bình</option>
               <option value="hard">Nâng cao</option>
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Bài tập số</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Bài tập số</label>
             <div className="flex flex-wrap gap-1.5 pt-0.5">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
                 const isActive = form.exerciseNumber === String(n);
@@ -441,7 +441,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
 
         {/* Ảnh minh họa */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">Ảnh minh họa câu hỏi</label>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">Ảnh minh họa câu hỏi</label>
           <MediaPicker
             value={form.questionImageUrl}
             folder="quizzes/images"
@@ -452,7 +452,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
         {/* Đáp án — Đúng/Sai */}
         {isTrueFalse && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Đáp án đúng</label>
+            <label className="block text-sm font-medium text-slate-700 mb-2">Đáp án đúng</label>
             <div className="flex gap-3">
               {[true, false].map((val) => (
                 <button
@@ -464,7 +464,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                       ? val
                         ? 'border-green-500 bg-green-50 text-green-700'
                         : 'border-red-500 bg-red-50 text-red-700'
-                      : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                      : 'border-slate-200 text-slate-600 hover:border-slate-300'
                   }`}
                 >
                   {val ? '✅ Đúng' : '❌ Sai'}
@@ -478,26 +478,26 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
         {isChoiceType && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-700">
                 Các đáp án
                 {form.questionType === 'multiple_choice' && (
-                  <span className="ml-1 text-xs text-gray-400">(chọn nhiều đáp án đúng)</span>
+                  <span className="ml-1 text-xs text-slate-400">(chọn nhiều đáp án đúng)</span>
                 )}
                 {(form.questionType === 'drag_drop' || form.questionType === 'sorting') && (
-                  <span className="ml-1 text-xs text-blue-500">(bấm A/B/C… lần lượt theo THỨ TỰ đúng)</span>
+                  <span className="ml-1 text-xs text-[#1ea3cf]">(bấm A/B/C… lần lượt theo THỨ TỰ đúng)</span>
                 )}
               </label>
               <button
                 type="button"
                 onClick={addOption}
-                className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700"
+                className="flex items-center gap-1 text-xs text-[#0f6f8f] hover:text-[#0a5670]"
               >
                 <Plus size={14} /> Thêm đáp án
               </button>
             </div>
 
             {form.options.length === 0 && (
-              <div className="text-sm text-gray-400 italic py-3 text-center border border-dashed border-gray-200 rounded-lg">
+              <div className="text-sm text-slate-400 italic py-3 text-center border border-dashed border-slate-200 rounded-lg">
                 Nhấn &quot;Thêm đáp án&quot; để bắt đầu
               </div>
             )}
@@ -511,7 +511,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                   <div
                     key={idx}
                     className={`p-2 rounded-lg border transition-colors ${
-                      isCorrect ? 'border-green-300 bg-green-50' : 'border-gray-200'
+                      isCorrect ? 'border-green-300 bg-green-50' : 'border-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -521,7 +521,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                         className={`shrink-0 w-8 h-8 rounded-full border-2 font-bold text-xs transition-colors ${
                           isCorrect
                             ? 'border-green-500 bg-green-500 text-white'
-                            : 'border-gray-300 text-gray-400 hover:border-blue-400'
+                            : 'border-slate-300 text-slate-400 hover:border-[#1ea3cf]'
                         }`}
                         title={
                           isOrdered
@@ -550,7 +550,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                       <button
                         type="button"
                         onClick={() => removeOption(idx)}
-                        className="shrink-0 p-1 text-gray-400 hover:text-red-500"
+                        className="shrink-0 p-1 text-slate-400 hover:text-red-500"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -558,7 +558,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                     {/* Ảnh + Audio đáp án */}
                     <div className="pl-11 mt-1 flex flex-wrap items-start gap-4">
                       <div className="flex flex-col gap-1">
-                        <span className="text-xs text-gray-500">Ảnh đáp án {opt.key}</span>
+                        <span className="text-xs text-slate-500">Ảnh đáp án {opt.key}</span>
                         <MediaPicker
                           value={opt.imageUrl ?? ''}
                           folder="quizzes/answers"
@@ -566,7 +566,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="text-xs text-gray-500 flex items-center gap-1 mb-1">
+                        <span className="text-xs text-slate-500 flex items-center gap-1 mb-1">
                           <Volume2 size={11} /> Audio đáp án {opt.key}
                         </span>
                         <div className="flex items-center gap-2">
@@ -576,7 +576,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                               <button
                                 type="button"
                                 onClick={() => updateOption(idx, { audioUrl: '' })}
-                                className="shrink-0 p-1 text-gray-400 hover:text-red-500"
+                                className="shrink-0 p-1 text-slate-400 hover:text-red-500"
                                 title="Xóa audio"
                               >
                                 <X size={12} />
@@ -586,7 +586,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                           <button
                             type="button"
                             onClick={() => openAudioSelector({ type: 'option', index: idx })}
-                            className="flex items-center gap-1.5 px-2 py-1 border border-blue-300 rounded text-xs text-blue-600 hover:bg-blue-50 shrink-0"
+                            className="flex items-center gap-1.5 px-2 py-1 border border-[#9fd6ea] rounded text-xs text-[#0f6f8f] hover:bg-[#eef6fa] shrink-0"
                           >
                             <Volume2 size={11} />
                             {opt.audioUrl ? 'Đổi' : 'Thêm'}
@@ -628,28 +628,28 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
         {isMatching && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-slate-700">
                 Các cặp câu nối
-                <span className="ml-1 text-xs text-gray-400">(cột trái — cột phải)</span>
+                <span className="ml-1 text-xs text-slate-400">(cột trái — cột phải)</span>
               </label>
               <button
                 type="button"
                 onClick={addOption}
-                className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700"
+                className="flex items-center gap-1 text-xs text-[#0f6f8f] hover:text-[#0a5670]"
               >
                 <Plus size={14} /> Thêm cặp
               </button>
             </div>
             {form.options.length === 0 && (
-              <div className="text-sm text-gray-400 italic py-3 text-center border border-dashed border-gray-200 rounded-lg">
+              <div className="text-sm text-slate-400 italic py-3 text-center border border-dashed border-slate-200 rounded-lg">
                 Nhấn &quot;Thêm cặp&quot; để bắt đầu
               </div>
             )}
             <div className="space-y-3">
               {form.options.map((opt, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-gray-200 bg-gray-50">
+                <div key={idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50">
                   <div className="flex items-start gap-2">
-                    <span className="w-7 h-7 mt-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 mt-1.5 rounded-full bg-[#e3f3fa] text-[#0a5670] text-xs font-bold flex items-center justify-center shrink-0">
                       {opt.key}
                     </span>
                     {/* Cột trái */}
@@ -659,7 +659,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                         value={opt.text}
                         placeholder="Cột trái..."
                         onChange={(e) => updateOption(idx, { text: e.target.value })}
-                        className="w-full px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                        className="w-full px-2 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 bg-white"
                       />
                       <MediaPicker
                         value={opt.imageUrl ?? ''}
@@ -667,7 +667,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                         onChange={(url) => updateOption(idx, { imageUrl: url })}
                       />
                     </div>
-                    <span className="text-gray-400 text-lg shrink-0 mt-1.5">↔</span>
+                    <span className="text-slate-400 text-lg shrink-0 mt-1.5">↔</span>
                     {/* Cột phải */}
                     <div className="flex-1 flex flex-col gap-1.5">
                       <input
@@ -675,7 +675,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                         value={opt.pair ?? ''}
                         placeholder="Cột phải..."
                         onChange={(e) => updateOption(idx, { pair: e.target.value })}
-                        className="w-full px-2 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                        className="w-full px-2 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40 bg-white"
                       />
                       <MediaPicker
                         value={opt.pairImageUrl ?? ''}
@@ -686,7 +686,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                     <button
                       type="button"
                       onClick={() => removeOption(idx)}
-                      className="shrink-0 p-1 text-gray-400 hover:text-red-500 mt-1.5"
+                      className="shrink-0 p-1 text-slate-400 hover:text-red-500 mt-1.5"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -699,19 +699,19 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
 
         {/* Điền vào chỗ trống */}
         {isFillBlank && (
-          <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700 space-y-1.5">
+          <div className="p-3 bg-[#eef6fa] border border-[#cdeaf6] rounded-lg text-sm text-[#0a5670] space-y-1.5">
             <p className="font-medium">Cú pháp điền chỗ trống:</p>
-            <p>• Dùng <code className="bg-blue-100 px-1 rounded">[b1]</code>, <code className="bg-blue-100 px-1 rounded">[b2]</code>... trong câu hỏi để đánh dấu ô trống</p>
-            <p>• Ví dụ: <code className="bg-blue-100 px-1 rounded">3 [b1] 5 = 8</code></p>
-            <p>• Đáp án đúng nhập vào ô <strong>Đáp án đúng (JSON)</strong> bên dưới dạng: <code className="bg-blue-100 px-1 rounded">{'{\"b1\":\"+\"}'}</code></p>
+            <p>• Dùng <code className="bg-[#e3f3fa] px-1 rounded">[b1]</code>, <code className="bg-[#e3f3fa] px-1 rounded">[b2]</code>... trong câu hỏi để đánh dấu ô trống</p>
+            <p>• Ví dụ: <code className="bg-[#e3f3fa] px-1 rounded">3 [b1] 5 = 8</code></p>
+            <p>• Đáp án đúng nhập vào ô <strong>Đáp án đúng (JSON)</strong> bên dưới dạng: <code className="bg-[#e3f3fa] px-1 rounded">{'{\"b1\":\"+\"}'}</code></p>
             <div className="mt-2">
-              <label className="block text-xs font-medium text-blue-800 mb-1">Đáp án đúng (JSON)</label>
+              <label className="block text-xs font-medium text-[#0a5670] mb-1">Đáp án đúng (JSON)</label>
               <input
                 type="text"
                 value={typeof form.correctKeys[0] === 'string' ? form.correctKeys[0] : ''}
                 placeholder='{"b1": "+", "b2": "="}'
                 onChange={(e) => set('correctKeys', [e.target.value])}
-                className="w-full px-3 py-2 border border-blue-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-[#9fd6ea] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
               />
             </div>
           </div>
@@ -787,16 +787,16 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
 
         {/* Giải thích + audio */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Giải thích đáp án</label>
+          <label className="block text-sm font-medium text-slate-700 mb-1">Giải thích đáp án</label>
           <textarea
             rows={2}
             value={form.explanation}
             onChange={(e) => set('explanation', e.target.value)}
             placeholder="Giải thích tại sao đây là đáp án đúng..."
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
           />
           <div className="mt-1.5">
-            <span className="text-xs text-gray-500 flex items-center gap-1 mb-1">
+            <span className="text-xs text-slate-500 flex items-center gap-1 mb-1">
               <Volume2 size={12} /> Audio giải thích đáp án
             </span>
             <div className="flex items-center gap-2">
@@ -806,7 +806,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                   <button
                     type="button"
                     onClick={() => set('explanationAudioUrl', '')}
-                    className="shrink-0 p-1 text-gray-400 hover:text-red-500"
+                    className="shrink-0 p-1 text-slate-400 hover:text-red-500"
                     title="Xóa audio"
                   >
                     <X size={14} />
@@ -816,7 +816,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
               <button
                 type="button"
                 onClick={() => openAudioSelector('explanation')}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-300 rounded-lg text-xs text-blue-600 hover:bg-blue-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-[#9fd6ea] rounded-lg text-xs text-[#0f6f8f] hover:bg-[#eef6fa]"
               >
                 <Volume2 size={13} />
                 {form.explanationAudioUrl ? 'Đổi audio' : 'Chọn audio'}
@@ -828,23 +828,23 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
         {/* Điểm & Thứ tự */}
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Điểm</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Điểm</label>
             <input
               type="number"
               min={0}
               value={form.points}
               onChange={(e) => set('points', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Thứ tự</label>
             <input
               type="number"
               min={1}
               value={form.sortOrder}
               onChange={(e) => set('sortOrder', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1ea3cf]/40"
             />
           </div>
           <div className="flex items-end pb-1">
@@ -855,7 +855,7 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
                 onChange={(e) => set('isActive', e.target.checked)}
                 className="w-4 h-4 rounded"
               />
-              <span className="text-sm text-gray-700">Kích hoạt</span>
+              <span className="text-sm text-slate-700">Kích hoạt</span>
             </label>
           </div>
         </div>
@@ -864,13 +864,13 @@ export default function QuizForm({ title, lessons, initial, saving, error, onSub
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60"
+            className="px-6 py-2 bg-[#1ea3cf] text-white rounded-lg text-sm font-medium hover:bg-[#0f6f8f] disabled:opacity-60"
           >
             {saving ? 'Đang lưu...' : 'Lưu'}
           </button>
           <Link
             href="/admin/quizzes"
-            className="px-6 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50"
+            className="px-6 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50"
           >
             Hủy
           </Link>

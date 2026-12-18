@@ -11,19 +11,19 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, subtitle, addHref, addLabel = 'Thêm mới', actions }: PageHeaderProps) {
   return (
-    <div className="flex items-center justify-between mb-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold text-gray-800">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+        <h1 className="text-[28px] font-black leading-tight text-slate-900">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm font-semibold text-slate-500">{subtitle}</p>}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {actions}
         {addHref && (
           <Link
             href={addHref}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#ffc93c] px-4 text-sm font-black text-[#4a2e00] transition-colors hover:bg-[#ffbf1f]"
           >
-            <Plus size={16} />
+            <Plus size={16} strokeWidth={3} />
             {addLabel}
           </Link>
         )}

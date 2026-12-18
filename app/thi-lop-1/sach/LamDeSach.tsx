@@ -1,12 +1,13 @@
 'use client';
 // Làm đề sách số n như các đề /thi-lop-1 khác (điền, nối, nộp bài, chấm điểm), chỉ admin.
 // Nội dung lấy từ /api/admin/de-sach sau khi máy chủ kiểm quyền — không nằm trong mã trang.
-// Nút In giống các đề khác: in đúng tờ đang xáo trên màn (một trang A4), có thể kèm đáp án.
+// Nút In cả bộ 20 đề (InBoDeSach) + nút In đề này như các đề khác (in đúng tờ đang xáo trên màn), đều có thể kèm đáp án.
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import InDeAdmin from '../InDeAdmin';
 import PhieuThi from '../PhieuThi';
 import type { Phieu } from '../kieu';
+import InBoDeSach from './InBoDeSach';
 import { goiDeSach } from './token';
 
 export default function LamDeSach({ n }: { n: number }) {
@@ -66,6 +67,7 @@ export default function LamDeSach({ n }: { n: number }) {
             🔀 Xáo đề, làm lại
           </button>
         </div>
+        <InBoDeSach className="mt-3" />
       </section>
       {trang === 'tai' || !phieu ? (
         <p className="py-16 text-center text-sm text-slate-500">Đang tải đề…</p>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { apiFetch } from '../lib/api';
+import type { TongQuan } from '../lib/hoat-dong';
 
 type Order = {
   id: number;
@@ -21,7 +22,6 @@ type Order = {
 };
 type OrderList = { items: Order[]; total: number; pending: number };
 type Feedback = { id: number; name: string; message: string; topic?: string; isRead: boolean; createdAt: string };
-type Countable = { data?: unknown[]; total?: number; items?: unknown[] } | unknown[];
 
 const RANGES = [
   { days: 7, label: '7 ngày' },
@@ -47,15 +47,6 @@ function ago(s: string) {
   return d === 1 ? 'hôm qua' : `${d} ngày trước`;
 }
 
-function count(v: Countable | undefined) {
-  if (!v) return null;
-  if (Array.isArray(v)) return v.length;
-  if (typeof v.total === 'number') return v.total;
-  if (Array.isArray(v.data)) return v.data.length;
-  if (Array.isArray(v.items)) return v.items.length;
-  return null;
-}
-
 function errMsg(e: unknown) {
   if (!(e instanceof Error)) return '';
   try {
@@ -73,7 +64,7 @@ export default function DashboardPage() {
   const [approved, setApproved] = useState<Order[]>([]);
   const [feedback, setFeedback] = useState<Feedback[]>([]);
   const [unreadTotal, setUnreadTotal] = useState<number | null>(null);
-  const [totals, setTotals] = useState<{ users: number | null; children: number | null }>({ users: null, children: null });
+  const [hd, setHd] = useState<TongQuan | null>(null);
   const [days, setDays] = useState(7);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<number | null>(null);
@@ -85,18 +76,14 @@ export default function DashboardPage() {
       apiFetch<OrderList>('/iq-orders?status=pending&limit=5'),
       apiFetch<OrderList>('/iq-orders?status=approved&limit=200'),
       apiFetch<{ items: Feedback[]; unread?: number }>('/feedback?page=1&limit=50'),
-      apiFetch<Countable>('/users?page=1&limit=1'),
-      apiFetch<Countable>('/children?page=1&limit=1'),
-    ]).then(([p, a, f, u, c]) => {
+      apiFetch<TongQuan>('/admin/hoat-dong/tong-quan'),
+    ]).then(([p, a, f, h]) => {
       if (!alive) return;
       setPending(p.status === 'fulfilled' ? p.value : null);
       setApproved(a.status === 'fulfilled' ? a.value.items ?? [] : []);
       setFeedback(f.status === 'fulfilled' ? f.value.items ?? [] : []);
       setUnreadTotal(f.status === 'fulfilled' ? f.value.unread ?? null : null);
-      setTotals({
-        users: u.status === 'fulfilled' ? count(u.value) : null,
-        children: c.status === 'fulfilled' ? count(c.value) : null,
-      });
+      setHd(h.status === 'fulfilled' ? h.value : null);
       setLoading(false);
     });
     return () => {
@@ -207,16 +194,20 @@ export default function DashboardPage() {
           <div className="mt-1 text-[26px] font-black">{stats.orders}</div>
           <div className="text-sm font-bold text-slate-400">Đơn Toán IQ, gói in</div>
         </div>
-        <div className={`${card} p-5`}>
-          <div className="text-[13px] font-extrabold text-slate-500">Phụ huynh</div>
-          <div className="mt-1 text-[26px] font-black">{totals.users?.toLocaleString('vi-VN') ?? '—'}</div>
-          <div className="text-sm font-bold text-slate-400">Tổng tài khoản</div>
-        </div>
-        <div className={`${card} p-5`}>
-          <div className="text-[13px] font-extrabold text-slate-500">Trẻ em</div>
-          <div className="mt-1 text-[26px] font-black">{totals.children?.toLocaleString('vi-VN') ?? '—'}</div>
-          <div className="text-sm font-bold text-slate-400">Hồ sơ bé đã tạo</div>
-        </div>
+        <Link href="/admin/dang-dung" className={`${card} p-5 hover:border-[#9fd6ea]`}>
+          <div className="text-[13px] font-extrabold text-slate-500">Bé học hôm nay</div>
+          <div className="mt-1 text-[26px] font-black">{hd ? hd.tre.hoatDong.homNay.toLocaleString('vi-VN') : '—'}</div>
+          <div className="text-sm font-bold text-slate-400">
+            {hd ? `${hd.tre.hoatDong.d7.toLocaleString('vi-VN')} bé trong 7 ngày · ${hd.tre.tong.toLocaleString('vi-VN')} hồ sơ` : 'Chưa tải được'}
+          </div>
+        </Link>
+        <Link href="/admin/dang-dung" className={`${card} p-5 hover:border-[#9fd6ea]`}>
+          <div className="text-[13px] font-extrabold text-slate-500">Phụ huynh dùng 7 ngày</div>
+          <div className="mt-1 text-[26px] font-black">{hd ? hd.taiKhoan.hoatDong.d7.toLocaleString('vi-VN') : '—'}</div>
+          <div className="text-sm font-bold text-slate-400">
+            {hd ? `trên ${hd.taiKhoan.tong.toLocaleString('vi-VN')} tài khoản · ${hd.taiKhoan.moi7} mới` : 'Chưa tải được'}
+          </div>
+        </Link>
       </section>
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">

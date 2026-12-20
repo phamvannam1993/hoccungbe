@@ -62,7 +62,8 @@ const NAV: NavGroup[] = [
   {
     title: 'Phụ huynh & bé',
     items: [
-      { href: '/admin/users', label: 'Người dùng' },
+      { href: '/admin/dang-dung', label: 'Đang dùng' },
+      { href: '/admin/users', label: 'Tài khoản đăng nhập' },
       { href: '/admin/children', label: 'Trẻ em' },
       { href: '/admin/progress', label: 'Tiến độ học' },
       { href: '/admin/rewards', label: 'Phần thưởng' },

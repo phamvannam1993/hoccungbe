@@ -7,6 +7,7 @@ import { ALL_GRADES, type CatalogItem, type Grade } from '../../lib/catalog';
 import { examSummary, queryCatalog, upcomingTerm } from '../../lib/catalogFull';
 import HomeSoLieu, { type SoLieu } from './HomeSoLieu';
 import HomeXemBeHoc from './HomeXemBeHoc';
+import HomNayDauTrang from './HomNayDauTrang';
 
 interface Article {
   id: number; title: string; slug: string;
@@ -174,6 +175,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomNayDauTrang />
 
       <HomeSoLieu items={soLieu(courses)} />
 

@@ -55,7 +55,7 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
     key: 'toan-hoc-ki-1',
     title: 'Toán – Kiểm tra cuối học kì 1 (30 đề)',
     icon: '🏆',
-    desc: 'Đề 10 câu, 10 điểm: số đến 10, nhiều hơn – ít hơn, so sánh, mấy và mấy, cộng trừ trong phạm vi 10, hình phẳng, khối lập phương – khối hộp chữ nhật, vị trí; viết phép tính theo tranh và tình huống.',
+    desc: 'Đề 35 phút, 10 điểm: trắc nghiệm 6 câu (3 điểm) và tự luận 5 bài (7 điểm) — đếm, mấy và mấy, so sánh, cộng trừ trong phạm vi 10, hình phẳng, hình khối, vị trí, viết phép tính theo tình huống, bài vận dụng. Có đáp án và lời giải.',
     items: THI_LOP_1.filter(toanHk1),
   },
   {

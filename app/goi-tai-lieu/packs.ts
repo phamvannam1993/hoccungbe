@@ -99,6 +99,24 @@ export const PACKS: Pack[] = [
     subjects: ['toan'],
   },
   {
+    // Bản in riêng 30 đề Kiểm tra cuối học kì 1 Toán lớp 1 (chỉ bộ đề, không kèm phiếu ôn tập / Tiếng Việt / Tiếng Anh)
+    slug: 'de-hoc-ki-1-toan-lop-1',
+    codePrefix: 'DLHKTL1',
+    kind: 'thi-lop-1',
+    title: 'Bộ 30 đề kiểm tra học kì 1 Toán lớp 1',
+    subtitle: '30 đề kiểm tra cuối học kì 1 môn Toán lớp 1 (35 phút: trắc nghiệm 6 câu, tự luận 5 bài), in A4 như đề thật, có hình vẽ, kèm đáp án và lời giải',
+    price: 29000,
+    oldPrice: 199000,
+    emoji: '🏆',
+    bullets: [
+      '30 đề kiểm tra cuối học kì 1 môn Toán lớp 1 (Đề 1 → Đề 30): trắc nghiệm 3 điểm, tự luận 7 điểm',
+      'Đếm, mấy và mấy, so sánh, cộng trừ trong phạm vi 10, hình phẳng, hình khối, vị trí, viết phép tính theo tình huống, bài vận dụng',
+      'Phần đáp án và lời giải ở cuối bộ, in bao nhiêu lần cũng được trong 12 tháng',
+    ],
+    grade: 1,
+    subjects: ['toan'],
+  },
+  {
     // Bản in phiếu ôn tập học kì 1 của khu /thi-lop-1
     slug: 'on-thi-hoc-ki-1-lop-1',
     codePrefix: 'DLONHK1L1',

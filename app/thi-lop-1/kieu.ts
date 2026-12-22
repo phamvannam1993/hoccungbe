@@ -8,7 +8,7 @@ export type Seg = string | { b: string };
 export type Tpl = Seg[];
 /** Ô nối: chữ, ảnh (`img`) hoặc hình emoji (`emoji`, vd. '🐟' — vẽ bằng SVG, in ra vẫn rõ). */
 export type Item = { text?: string; img?: string; emoji?: string };
-/** Tranh ghép: `n` hình emoji `icon` (vd. '🍎'), `gach` hình cuối bị gạch chéo. */
+/** Tranh ghép: `n` hình `icon` — emoji (vd. '🍎') hoặc đường ảnh trong public (vd. '/assets/icons/meo_con.jpg'); `gach` hình cuối bị gạch chéo. */
 export type Nhom = { icon: string; n: number; gach?: number };
 /** Hình học tự vẽ (SVG): tròn, vuông, tam giác, chữ nhật; khối lập phương, khối hộp chữ nhật. */
 export type HinhKind = 'tron' | 'vuong' | 'tamgiac' | 'chunhat' | 'lapphuong' | 'hop';
@@ -35,15 +35,21 @@ export type RawBlock =
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
   | { t: 'nhom'; nhom: Nhom[] }
   /** Đếm hình: vẽ rời từng hình — đúng `n` hình mỗi loại, xếp lẫn theo `seed`; `w` bề rộng tối đa (px). */
-  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number }
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number; nhan?: boolean }
   /**
    * Bài nghe (đề Tiếng Anh): `loi` là lời đọc, mỗi dòng "K: …" (người dẫn), "F: …" (giọng nữ / bạn gái),
    * "M: …" (giọng nam / bạn trai). scripts/tao-nghe-tieng-anh.ts đọc thành mp3 (mỗi đoạn đọc 2 lần);
    * bản in có mã QR mở file nghe, bản đáp án in lời đọc. `src`: URL file nghe trên S3 (ta.ts gắn từ kho-tieng-anh/nghe.json).
    */
-  | { t: 'nghe'; loi: string[]; src?: string };
+  | { t: 'nghe'; loi: string[]; src?: string }
+  /**
+   * Hình vẽ do code soạn đề sinh ra (đồng hồ, đường gấp khúc, hình chữ nhật, hình thang, hình tròn…): chuỗi `<svg …>…</svg>`
+   * đầy đủ, có viewBox; `w` bề rộng tối đa (px). Chỉ dùng chuỗi do file đề tự dựng, không lấy từ người dùng.
+   */
+  | { t: 'svg'; svg: string; w?: number };
 
-export type RawBai = { title: string; diem?: number; blocks: RawBlock[] };
+/** `giai`: lời giải ngắn, chỉ hiện ở bản đáp án. */
+export type RawBai = { title: string; diem?: number; blocks: RawBlock[]; giai?: string };
 export type Kieu = 'giua-ki' | 'on-tap' | 'ct-gh' | 'ct' | 'tv-phieu' | 'tv-hk1' | 'ta';
 export type RawPhieu = {
   slug: string;
@@ -79,15 +85,16 @@ export type Block =
   /** Phần viết tự do (tập chép, viết câu): ô li để viết tay, không chấm trên máy. `mau`: chữ mẫu. */
   | { t: 'viet'; dong: number; mau?: string; cursive?: boolean }
   | { t: 'nhom'; nhom: Nhom[] }
-  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number }
+  | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number; nhan?: boolean }
   /** `src`: file mp3 trên S3 để phát; `qr`: đường ngắn trên site (chuyển tiếp sang S3) để in mã QR. */
-  | { t: 'nghe'; src: string; qr: string; loi: string[] };
+  | { t: 'nghe'; src: string; qr: string; loi: string[] }
+  | { t: 'svg'; svg: string; w?: number };
 
 /** Đường ngắn của file nghe thứ `k` (từ 1) của tờ đề `slug` — app/thi-tieng-anh/nghe/[ten] chuyển tiếp sang S3. */
 export const fileNghe = (slug: string, k: number) => `/thi-tieng-anh/nghe/${slug}-${k}.mp3`;
 
 /** `coO`: bài có ô máy chấm (bài đọc / viết tay thì không — bố mẹ chấm). */
-export type Bai = { title: string; diem: number; blocks: Block[]; coO: boolean };
+export type Bai = { title: string; diem: number; blocks: Block[]; coO: boolean; giai?: string };
 export type Phieu = Omit<RawPhieu, 'bai'> & { bai: Bai[]; blanks: Record<string, Blank>; soO: number };
 
 const OPTS: Record<string, string[]> = { c: ['>', '<', '='], s: ['+', '−'], d: ['Đ', 'S'] };
@@ -204,6 +211,9 @@ export function compile(raw: RawPhieu): Phieu {
         const qr = fileNghe(raw.slug, ++nghe);
         return { t: 'nghe', src: r.src ?? qr, qr, loi: r.loi };
       }
+      case 'svg':
+        if (!/^<svg[\s>][\s\S]*<\/svg>$/.test(r.svg.trim()) || /<script|\son\w+=/i.test(r.svg)) throw new Error('Khối svg phải là một thẻ <svg> thuần, không script');
+        return r;
       case 'img':
       case 'nhom':
       case 'hinh':
@@ -235,7 +245,7 @@ export function compile(raw: RawPhieu): Phieu {
     bai = i;
     const blocks = b.blocks.map(block);
     const title = quyDoi ? b.title.replace(DIEM_RE, `(${soVN(diem[i])} điểm)`) : b.title;
-    return { title, diem: diem[i], blocks, coO: Object.values(blanks).some((x) => x.bai === i) };
+    return { title, diem: diem[i], blocks, coO: Object.values(blanks).some((x) => x.bai === i), ...(b.giai ? { giai: b.giai } : {}) };
   });
   return { ...raw, bai: bais, blanks, soO: n };
 }
@@ -352,6 +362,9 @@ function bangGiaTri(a: string, v: string): boolean {
   return false;
 }
 
+/** Số nguyên bé gõ có phân cách hàng nghìn ("6,831", "6.831", "6 831") → bỏ phân cách; dạng khác giữ nguyên. */
+const boNghin = (v: string) => (/^\d{1,3}([.,\s]\d{3})+$/.test(v.trim()) ? v.replace(/[.,\s]/g, '') : v);
+
 /** Ô `b` với câu trả lời `v` có đúng không. */
 export function dungO(b: Blank, v: string | undefined): boolean {
   if (v === undefined || v === '') return false;
@@ -367,7 +380,12 @@ export function dungO(b: Blank, v: string | undefined): boolean {
   if (b.kind === 't' || b.kind === 'c' || b.kind === 'd' || b.kind === 's') return b.ans.includes(v);
   // Ô chữ tự do: "~x" = câu trả lời chứa x (vd. "tưới cây", "đang tưới hoa")
   if (b.kind === 'w') return b.ans.some((a) => (a.startsWith('~') ? chuan(v).includes(chuan(a.slice(1))) : chuan(a) === chuan(v)));
-  // Ô số: lớp 5 có số thập phân "3,5"; đáp án số nguyên thì dấu phẩy/chấm bé gõ là phân cách hàng nghìn → bỏ
-  if (b.kind === 'n') return b.ans.some((a) => chuan(a) === chuan(a.includes(',') ? v : v.replace(/,/g, '')) || bangGiaTri(a, v));
+  // Ô số: lớp 5 có số thập phân "3,5" — bé gõ dấu chấm thập phân ("3.5", bàn phím không có dấu phẩy) cũng nhận.
+  // Đáp án số nguyên: chỉ bỏ dấu khi đúng là phân cách hàng nghìn ("6,831", "6.831"); "7,14" thì giữ nguyên → sai.
+  if (b.kind === 'n')
+    return b.ans.some((a) => {
+      const vv = a.includes(',') ? v.replace(/\./g, ',') : boNghin(v);
+      return chuan(a) === chuan(vv) || bangGiaTri(a, a.includes('/') ? v : vv);
+    });
   return b.ans.some((a) => chuan(a) === chuan(v));
 }

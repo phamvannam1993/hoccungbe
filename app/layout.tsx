@@ -221,6 +221,24 @@ export default async function RootLayout({
   return (
     <html lang="vi" className={`${nunito.variable} ${baloo2.variable} ${quicksand.variable} ${andika.variable}`}>
       <head>
+        {/* <head> CHỈ để thẻ AdSense: adsbygoogle.js tự chèn thêm <script show_ads_impl…> lên đầu <head>, nhiều khi trước khi
+            React hydrate xong → React so nhầm thẻ đó với script của mình trong <head> và báo "A tree hydrated but some
+            attributes … didn't match". Script cài app và JSON-LD vì vậy đặt ở đầu <body> (Next vẫn tự đưa beforeInteractive lên chạy sớm;
+            Google đọc JSON-LD ở đâu cũng được).
+            AdSense: thẻ <script> thật trong <head> như Google hướng dẫn. next/script afterInteractive chỉ chèn thẻ
+            bằng JS sau khi tải trang → HTML gốc không có, bot xác minh AdSense báo "Không thể xác minh trang web". */}
+        {/* Bật / tắt ở /admin/cai-dat (cài đặt "Quảng cáo AdSense") */}
+        {caiDat.quangCao && (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
+      {/* Nền sáng thay cho teal: bản thiết kế mới là nền trắng, và nền teal chính
+          là thứ lộ ra thành "vệt xanh" mỗi khi một trang con không phủ kín chiều cao. */}
+      <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased">
         {/* Bắt sớm sự kiện cài app của Chrome/Android: nó thường bắn TRƯỚC khi React chạy xong,
             nếu chỉ nghe trong PWARegister thì hay bị lỡ → nút "Cài App" không cài thẳng được.
             Dùng next/script beforeInteractive: thẻ <script> thường trong component làm React báo lỗi
@@ -237,19 +255,6 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        {/* AdSense: thẻ <script> thật trong <head> như Google hướng dẫn. next/script afterInteractive chỉ chèn thẻ
-            bằng JS sau khi tải trang → HTML gốc không có, bot xác minh AdSense báo "Không thể xác minh trang web". */}
-        {caiDat.quangCao && (
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7120599053969205"
-          crossOrigin="anonymous"
-        />
-        )}
-      </head>
-      {/* Nền sáng thay cho teal: bản thiết kế mới là nền trắng, và nền teal chính
-          là thứ lộ ra thành "vệt xanh" mỗi khi một trang con không phủ kín chiều cao. */}
-      <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased">
         <CaiDatProvider value={caiDat}>
           <SiteShell>{children}</SiteShell>
         </CaiDatProvider>

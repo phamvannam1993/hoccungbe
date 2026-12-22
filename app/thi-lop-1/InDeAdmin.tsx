@@ -1,6 +1,6 @@
 'use client';
-// Nút In cho tài khoản admin trên trang làm từng đề /thi-lop-1…5/{slug}: in riêng tờ đề này (một trang A4, giống bản in
-// của gói đề), có thể kèm trang đáp án. Khách thường không thấy nút — muốn in thì mua gói (PackUpsell bên dưới).
+// Nút In cho tài khoản admin trên trang làm từng đề /thi-lop-1…5/{slug}: in riêng tờ đề này, cỡ y như bản xem trên màn
+// (xem BanInPhieu), có thể kèm trang đáp án. Khách thường không thấy nút — muốn in thì mua gói (PackUpsell bên dưới).
 // Nhận biết admin bằng token đăng nhập trang quản trị (bhh_admin_token, chỉ lưu khi role = admin) còn hạn.
 // Trang đã được máy chủ kiểm quyền admin (đề sách /thi-lop-1/sach/n) thì truyền daKiemAdmin để luôn hiện nút.
 import { useCallback, useEffect, useMemo, useState } from 'react';

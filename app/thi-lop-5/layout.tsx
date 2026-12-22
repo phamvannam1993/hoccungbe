@@ -7,11 +7,11 @@ export const metadata: Metadata = {
     default: 'Thi thử lớp 5 – Đề Toán giữa kì 1 và học kì 1 có chấm điểm',
     template: '%s | Bé Hay Học',
   },
-  description: '15 đề giữa kì 1 và 17 đề kiểm tra học kì 1 môn Toán lớp 5 — làm trực tuyến như đề giấy, chấm điểm và xem đáp án ngay.',
+  description: '15 đề giữa kì 1 và 20 đề kiểm tra học kì 1 môn Toán lớp 5 — làm trực tuyến như đề giấy, chấm điểm và xem đáp án ngay.',
   alternates: { canonical: `${SITE}/thi-lop-5` },
   openGraph: {
     title: 'Thi thử lớp 5 – Đề Toán giữa kì 1 và học kì 1 có chấm điểm | Bé Hay Học',
-    description: '15 đề giữa kì 1 và 17 đề kiểm tra học kì 1 môn Toán lớp 5 — làm trực tuyến như đề giấy, chấm điểm và xem đáp án ngay.',
+    description: '15 đề giữa kì 1 và 20 đề kiểm tra học kì 1 môn Toán lớp 5 — làm trực tuyến như đề giấy, chấm điểm và xem đáp án ngay.',
     url: `${SITE}/thi-lop-5`,
     type: 'website',
     siteName: 'Bé Hay Học',

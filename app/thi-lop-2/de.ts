@@ -2,10 +2,11 @@
 import { compile, type Phieu } from '../thi-lop-1/kieu';
 import { nhomTA } from '../thi-lop-1/ta';
 import { DE_TA_L2 } from './de-tieng-anh';
-import { DE_GK, DE_HK } from './de-toan';
+import { DE_GK } from './de-toan';
+import { DE_TOAN_HK1_L2 } from './de-toan-hk1';
 import { DE_TV_L2 } from './de-tv';
 
-export const THI_LOP_2: Phieu[] = [...DE_GK, ...DE_HK, ...DE_TV_L2, ...DE_TA_L2].map(compile);
+export const THI_LOP_2: Phieu[] = [...DE_GK, ...DE_TOAN_HK1_L2, ...DE_TV_L2, ...DE_TA_L2].map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_2.find((e) => e.slug === slug) ?? null;
 
@@ -26,9 +27,9 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
   },
   {
     key: 'hoc-ki-1',
-    title: 'Toán – Kiểm tra học kì 1 (20 đề)',
+    title: 'Toán – Kiểm tra cuối học kì 1 (20 đề)',
     icon: '🧮',
-    desc: 'Trắc nghiệm và tự luận: đặt tính, tìm x, xem lịch – đồng hồ, đếm hình tam giác – tứ giác, bài toán có lời văn.',
+    desc: '40 phút: 6 câu trắc nghiệm (3 điểm) và 5 bài tự luận (7 điểm) — đặt tính cộng trừ có nhớ, xem đồng hồ – lịch, kg – lít – dm, đường gấp khúc, đếm hình, bài toán có lời văn, bài vận dụng. Có đáp án và lời giải.',
     items: TO_THEO_GOI_L2['de-hoc-ki-1-toan-lop-2'],
   },
   {

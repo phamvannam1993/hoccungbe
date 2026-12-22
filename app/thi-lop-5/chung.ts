@@ -1,4 +1,4 @@
-// Hàm soạn đề Toán lớp 5 dùng chung cho các file đề (de-gk-*.ts, de-hk-*.ts).
+// Hàm soạn đề Toán lớp 5 dùng chung cho các file đề giữa kì (de-gk-*.ts). Đề cuối kì 1 tự sinh ở de-toan-hk1.ts.
 // Số thập phân viết kiểu Việt Nam "12,5"; phân số trong chữ viết `{3/4}` (PhieuThi vẽ xếp chồng), hỗn số `2{3/4}`.
 
 import type { RawBai, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
@@ -120,17 +120,5 @@ export const gk = (n: number, desc: string, tn: RawBai[], tl: RawBai[], diemTn?:
   head: ['ĐỀ KIỂM TRA GIỮA HỌC KÌ I – TOÁN 5', `ĐỀ SỐ ${n}`, ' 5'],
   thoiGian: 40,
   phan: tn.length ? { 0: 'I. Trắc nghiệm', [tn.length]: 'II. Tự luận' } : undefined,
-  bai: [...tn.map((b) => ({ ...b, diem: b.diem ?? diemTn })), ...tl],
-});
-/** Đề kiểm tra học kì 1. Đề không chia phần thì để `tn` rỗng, mọi câu vào `tl`. */
-export const hk = (n: number, desc: string, tn: RawBai[], tl: RawBai[], diemTn?: number): RawPhieu => ({
-  slug: `toan-lop-5-hoc-ki-1-de-${n}`,
-  title: `Kiểm tra học kì 1 – Toán lớp 5 – Đề ${n}`,
-  description: desc,
-  mon: 'toan',
-  kieu: 'giua-ki',
-  head: ['ĐỀ KIỂM TRA HỌC KÌ I – TOÁN 5', `ĐỀ SỐ ${n}`, ' 5'],
-  thoiGian: 40,
-  phan: tn.length ? { 0: 'I. Phần trắc nghiệm', [tn.length]: 'II. Phần tự luận' } : undefined,
   bai: [...tn.map((b) => ({ ...b, diem: b.diem ?? diemTn })), ...tl],
 });

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { speakText, stopSpeaking } from "@/app/components/edu/utils/speech";
 import { generateQuestion } from "./data";
 import styles from "./SeaBubbleMathGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 type Status = "idle" | "playing" | "correct" | "wrong" | "done";
 
@@ -12,6 +13,7 @@ export default function SeaBubbleMathGame() {
   const [displayedQuestionNumber, setDisplayedQuestionNumber] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [status, setStatus] = useState<Status>("idle");
+  useThuongSao(status === "done");
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [showNotification, setShowNotification] = useState(false);

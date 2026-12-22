@@ -8,6 +8,7 @@ import {
   type GameMode, type GameQuestion, type GameSession, type SkillAnalysis, type LeaderRow,
 } from '../lib/millionaire';
 import { getCurrentChildId, listChildren, type Child } from '../lib/childData';
+import { thuongSao } from '../lib/stars';
 import { ChildAvatar } from '../components/edu/KidIcon';
 import { speakSequence, stopSpeaking, unlockAudio } from '../components/edu/utils/speech';
 import { splitForSpeech } from '../lib/skillSpeech';
@@ -344,6 +345,8 @@ export default function TrieuPhuClient() {
     setPrize(finalPrize);
     setScreen('result');
     earn(Math.round(finalPrize / 1000));
+    // Sao chung (xây Làng của bé): 1 sao mỗi câu đúng, thắng cả thang thêm 5.
+    if (correct > 0) thuongSao(getCurrentChildId(), 'trieu-phu', correct + (ending === 'win' ? 5 : 0), { lyDo: 'Triệu phú nhí' });
 
     try {
       await finishRun({

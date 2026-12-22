@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { WS_LEVELS, WS_TOPICS, buildGrid, type WsLevel } from './data';
 import { confetti, playCorrect, playWin, playWrong } from '../../lib/celebrate';
-import { addStars, starsForScore } from '../../lib/stars';
+import { starsForScore, thuongSao } from '../../lib/stars';
 import { getCurrentChildId } from '../../lib/childData';
 import { speakEnglish, speakText, stopSpeaking, unlockAudio } from '../../components/edu/utils/speech';
 
@@ -147,8 +147,9 @@ export default function WordSearchGame() {
       const score = sec <= placed.length * 20 ? 100 : sec <= placed.length * 40 ? 85 : 70;
       const stars = starsForScore(score);
       const id = getCurrentChildId();
-      if (id) addStars(id, stars);
-      setReward({ stars, saved: !!id });
+      // Chung trần sao ngày với các trò khác (hết trần thì vẫn chơi, chỉ không cộng thêm).
+      const nhan = id ? thuongSao(id, 'tro-choi', stars, { lyDo: 'Tìm chữ' }) : 0;
+      setReward({ stars: id ? nhan : stars, saved: !!id });
       playWin();
       confetti('big');
     } else {
@@ -278,7 +279,7 @@ export default function WordSearchGame() {
           <div className="text-5xl" aria-hidden>🏆</div>
           <p className="kid-display mt-1 text-2xl font-black text-slate-800">Bé tìm đủ {placed.length} từ rồi!</p>
           <p className="mt-1 font-bold text-slate-600">Thời gian: {fmt(elapsed)} · Chủ đề {topic.label}</p>
-          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-lg font-black text-amber-600">⭐ +{reward.stars} sao</p>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-lg font-black text-amber-600">{reward.stars > 0 ? `⭐ +${reward.stars} sao` : 'Hôm nay đã nhận đủ sao'}</p>
           {!reward.saved && <p className="mt-2 text-xs font-semibold text-slate-400">Chọn hồ sơ của bé để lưu sao vào ví nhé.</p>}
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={() => reset({ roundNo: roundNo + 1 })} className="kid-btn-3d" style={btn3d('#FF6B9D', '#c8457a')}>🔁 Chơi lại</button>

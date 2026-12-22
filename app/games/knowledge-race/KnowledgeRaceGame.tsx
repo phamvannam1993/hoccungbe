@@ -24,6 +24,7 @@ import {
   type RaceQuestion,
 } from './data';
 import styles from './KnowledgeRaceGame.module.css';
+import { useThuongSao } from '../../lib/useThuongSao';
 
 const PhaserRaceCanvas = dynamic(() => import('./PhaserRaceCanvas'), {
   ssr: false,
@@ -130,6 +131,7 @@ const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLa
 
 export default function KnowledgeRaceGame() {
   const [status, setStatus] = useState<GameStatus>('intro');
+  useThuongSao(status === 'finished');
   const [courses, setCourses] = useState<RaceCourse[]>([]);
   const [lessons, setLessons] = useState<RaceLesson[]>([]);
   const [courseId, setCourseId] = useState<number | ''>('');

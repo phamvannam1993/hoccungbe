@@ -13,6 +13,7 @@
     "lint": "eslint",
     "kiem:danh-van": "tsc --target es2020 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-danh-van.ts && node .tmp-kiem/scripts/kiem-danh-van.js",
     "kiem:viet": "node scripts/kiem-luyen-viet.cjs",
+    "kiem:sao": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-sao.ts && node .tmp-kiem/scripts/kiem-sao.js",
     "kiem:gia-dinh": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-gia-dinh.ts && node .tmp-kiem/scripts/kiem-gia-dinh.js",
     "kiem:bang-cong": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-bang-cong.ts && node .tmp-kiem/scripts/kiem-bang-cong.js",
     "kiem:vuon-mam": "tsc --target es2022 --module commonjs --esModuleInterop --skipLibCheck --outDir .tmp-kiem scripts/kiem-vuon-mam.ts && node .tmp-kiem/scripts/kiem-vuon-mam.js",

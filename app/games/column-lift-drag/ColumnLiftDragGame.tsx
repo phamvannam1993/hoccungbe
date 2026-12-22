@@ -4,6 +4,7 @@ import { PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { generateColumnLevel } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./ColumnLiftDragGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 export default function ColumnLiftDragGame() {
   const [round, setRound] = useState(0);
@@ -13,6 +14,7 @@ export default function ColumnLiftDragGame() {
   const [status, setStatus] = useState<"playing" | "correct" | "wrong">("playing");
   const [isDragging, setIsDragging] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
 
   const lastSpokenRound = useRef(-1);

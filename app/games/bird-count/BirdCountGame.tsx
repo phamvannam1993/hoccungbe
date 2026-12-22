@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { generateQuestion } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./BirdCountGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 type BirdProps = {
   top: number;
@@ -40,6 +41,7 @@ export default function BirdCountGame() {
   const [message, setMessage] = useState("Quan sát chim bay qua màn hình rồi chọn đáp án.");
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
 
   const question = useMemo(() => generateQuestion(round, prevBirdCount), [round, prevBirdCount]);
   const isAnswered = selectedAnswer !== null;

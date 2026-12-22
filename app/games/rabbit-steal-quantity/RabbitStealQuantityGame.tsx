@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLevel, allCarrotPositions } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./RabbitStealQuantityGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 type Position = { x: number; y: number };
 
@@ -22,6 +23,7 @@ export default function RabbitStealQuantityGame() {
   const [status, setStatus] = useState<"idle" | "correct" | "wrong">("idle");
   const [carrying, setCarrying] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const [sceneScale, setSceneScale] = useState(1);
   const boardRef = useRef<HTMLDivElement | null>(null);   // scene container

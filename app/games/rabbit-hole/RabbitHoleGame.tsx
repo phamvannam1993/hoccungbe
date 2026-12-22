@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLevel, getHolePositions } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./RabbitHoleGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 type Position = { x: number; y: number };
 
@@ -18,6 +19,7 @@ export default function RabbitHoleGame() {
   const [message, setMessage] = useState("Kéo chú thỏ vào đúng hang nhé.");
   const [status, setStatus] = useState<"idle" | "correct" | "wrong">("idle");
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const boardRef = useRef<HTMLDivElement | null>(null);
   const lastSpokenRound = useRef<number>(-1);

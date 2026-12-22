@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLevel } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./BirdSubtractionGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 export default function BirdSubtractionGame() {
   const [round, setRound] = useState(0);
@@ -13,6 +14,7 @@ export default function BirdSubtractionGame() {
   const [phase, setPhase] = useState<"watch" | "answer" | "correct" | "wrong">("watch");
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const lastSpokenRound = useRef<number>(-1);
   const sceneRef = useRef<HTMLDivElement>(null);

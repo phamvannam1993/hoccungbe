@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { LEVELS, WORDS_PER_ROUND, WORD_GUESS_ITEMS, buildRound, levelOf, type WordGuessLevel, type WordGuessQuestion } from './data';
 import { playCorrect, playWin, playWrong, confetti } from '../../lib/celebrate';
-import { addStars, starsForScore } from '../../lib/stars';
+import { starsForScore, thuongSao } from '../../lib/stars';
 import { getCurrentChildId } from '../../lib/childData';
 import { speakText, stopSpeaking, unlockAudio } from '../../components/edu/utils/speech';
 
@@ -73,8 +73,9 @@ export default function WordGuessGame() {
     const pct = Math.round((finalScore / max) * 100);
     const stars = starsForScore(pct);
     const id = getCurrentChildId();
-    if (id) addStars(id, stars);
-    setReward({ stars, saved: !!id });
+    // Chung trần sao ngày với các trò khác (hết trần thì vẫn chơi, chỉ không cộng thêm).
+    const nhan = id ? thuongSao(id, 'tro-choi', stars, { lyDo: 'Đoán chữ' }) : 0;
+    setReward({ stars: id ? nhan : stars, saved: !!id });
     if (pct >= 60) {
       playWin();
       confetti('big');
@@ -216,7 +217,7 @@ export default function WordGuessGame() {
         </p>
         {reward && (
           <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-lg font-black text-amber-600">
-            ⭐ +{reward.stars} sao
+            {reward.stars > 0 ? `⭐ +${reward.stars} sao` : 'Hôm nay đã nhận đủ sao'}
           </p>
         )}
         {reward && !reward.saved && <p className="mt-2 text-xs font-semibold text-slate-400">Chọn hồ sơ của bé để lưu sao vào ví nhé.</p>}

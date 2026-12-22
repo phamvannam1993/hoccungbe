@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateTrainLevel, getTrainAnswer } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./TrainCompleteLessonsGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 const VW = 1000;
 
@@ -16,6 +17,7 @@ export default function TrainCompleteLessonsGame() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [pickedCars, setPickedCars] = useState<number[]>([]);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
 
   const lastSpokenRound = useRef(-1);

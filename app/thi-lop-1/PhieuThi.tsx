@@ -8,6 +8,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 import { ghiLamBai } from './ghiLamBai';
+import { thuongSao } from '../lib/stars';
+import { getCurrentChildId } from '../lib/childData';
 import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 import MoiNhomZalo from '../components/MoiNhomZalo';
 
@@ -1138,7 +1140,16 @@ export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu;
                   onClick={() => {
                     setNop(true);
                     onNop?.(ketQua);
-                    if (mode === 'lam') ghiLamBai(ketQua, { daLam, soO: phieu.soO, batDau });
+                    if (mode === 'lam' && !window.location.pathname.startsWith('/admin')) {
+                      ghiLamBai(ketQua, { daLam, soO: phieu.soO, batDau });
+                      // Lộ trình ôn thi (có onNop) tự cộng sao theo ngày; đề lẻ thì cộng ở đây, mỗi đề một lần.
+                      if (!onNop && daLam > 0 && ketQua.max > 0)
+                        // Theo điểm (thang 10) + 3 sao hoàn thành nếu làm từ nửa số ô (điền một ô rồi nộp thì không có).
+                        thuongSao(getCurrentChildId(), 'de-thi', Math.round((ketQua.diem / ketQua.max) * 10) + (daLam * 2 >= phieu.soO ? 3 : 0), {
+                          khoa: `de:${window.location.pathname}`,
+                          lyDo: 'nộp đề',
+                        });
+                    }
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-2 font-black text-white">

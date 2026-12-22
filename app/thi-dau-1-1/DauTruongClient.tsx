@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getCurrentChildId, listChildren } from '../lib/childData';
+import { thuongSao } from '../lib/stars';
 import { anhMacDinh, docThanhTich, ghiKetQua, hangDau, layTran, type CauDau, type ThanhTichDau, type TranDau } from '../lib/thiDau';
 import { speakSequence, stopSpeaking, unlockAudio } from '../components/edu/utils/speech';
 import { cacMauDoc } from '../components/edu/utils/tachGiong';
@@ -172,6 +173,8 @@ export default function DauTruongClient({ monDau, lopDau }: { monDau: string; lo
     setBuocBan(dungBan);
     setKetQuaTran({ thang, dungBan });
     setTt(ghiKetQua(childId, thang));
+    // Sao chung: 1 sao mỗi câu đúng, thắng thêm 3 (trần ngày của 'thi-dau').
+    if (dungCuoi > 0) thuongSao(childId, 'thi-dau', dungCuoi + (thang ? 3 : 0), { lyDo: thang ? 'thắng trận' : 'thi đấu' });
     phatAm(thang ? 'correct' : 'wrong');
     setPha('xong');
   }, [tran, childId]);

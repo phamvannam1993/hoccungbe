@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { generateLevel, getAnswer } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./ApplePickingCompleteGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 const appleSlots = [
   { x: 360, y: 142 }, { x: 455, y: 104 }, { x: 555, y: 142 },
@@ -21,6 +22,7 @@ export default function ApplePickingCompleteGame() {
   const [pickedIds, setPickedIds] = useState<number[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
 
   const lastSpokenRound = useRef(-1);

@@ -8,6 +8,7 @@ import MobileMenu from './edu/MobileMenu';
 import Mascot from './edu/Mascot';
 import FloatingActions from './FloatingActions';
 import GiaDinhNen from './gia-dinh/GiaDinhNen';
+import SaoBayLen from './edu/SaoBayLen';
 import DonChoThanhToan from './gia-dinh/DonChoThanhToan';
 import { useCaiDat } from './CaiDatProvider';
 
@@ -60,6 +61,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {!isQuizPlay && <Mascot />}
       {!isQuizPlay && <FloatingActions />}
       <GiaDinhNen />
+      <SaoBayLen />
       {!isQuizPlay && banTrenWeb && <DonChoThanhToan />}
     </>
   );

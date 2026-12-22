@@ -7,6 +7,7 @@ import { Apple, ArrowLeft, AudioLines, BookOpen, BookText, ChevronRight, Heart, 
 import { speakText, stopSpeaking, unlockAudio } from '@/app/components/edu/utils/speech';
 import { TOTAL_CURRICULUM_LESSONS, TOTAL_CURRICULUM_QUESTIONS, VIETNAMESE_GRADE_ONE_CURRICULUM, type CurriculumQuestion, type CurriculumTopic } from './curriculum';
 import styles from './VietnameseFirstGradeGame.module.css';
+import { useThuongSao } from '../../lib/useThuongSao';
 
 const TOPIC_ICONS = {
   letters: Type,
@@ -39,6 +40,7 @@ const FAVORITES_KEY = 'bhh-vietnamese-first-grade-favorites';
 
 export default function VietnameseFirstGradeGame() {
   const [screen, setScreen] = useState<Screen>('home');
+  useThuongSao(screen === 'result');
   const [topic, setTopic] = useState<CurriculumTopic | null>(null);
   const [lessonIndex, setLessonIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);

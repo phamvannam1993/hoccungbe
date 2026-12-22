@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { generateSequenceLevel, keypadValues } from "./data";
 import { speakText, stopSpeaking } from "../../components/edu/utils/speech";
 import styles from "./NumberSequenceGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 export default function NumberSequenceGame() {
   const [round, setRound] = useState(0);
@@ -12,6 +13,7 @@ export default function NumberSequenceGame() {
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<"answer" | "correct" | "wrong">("answer");
   const [gameOver, setGameOver] = useState(false);
+  useThuongSao(gameOver);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
 
   const level = useMemo(() => generateSequenceLevel(round, prevAnswer), [round, prevAnswer]);

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { missingLetterLevels, Question } from "./data";
 import { speakText } from "@/app/components/edu/utils/speech";
 import styles from "./MissingLetterGame.module.css";
+import { useThuongSao } from '../../lib/useThuongSao';
 
 type Status = "playing" | "correct" | "wrong" | "done";
 
@@ -11,6 +12,7 @@ export default function MissingLetterGame() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("playing");
+  useThuongSao(status === "done");
   const [score, setScore] = useState(0);
 
   // Flatten all questions from all levels into one array

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { speakText, stopSpeaking } from '../../components/edu/utils/speech';
 import styles from './PuzzleGame.module.css';
+import { useThuongSao } from '../../lib/useThuongSao';
 
 interface Card {
   id: string;
@@ -32,6 +33,7 @@ export default function MemoryGame() {
   const [score, setScore] = useState(0);
   const [moves, setMoves] = useState(0);
   const [gameWon, setGameWon] = useState(false);
+  useThuongSao(gameWon);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
   const [round, setRound] = useState(0);
   const [isChecking, setIsChecking] = useState(false);

@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Eye, Search } from 'lucide-react';
+import { BellRing, BookOpenCheck, Eye, Moon, Search, Sun } from 'lucide-react';
 import DataTable from '../components/DataTable';
 import Pagination from '../components/Pagination';
 import PageHeader from '../components/PageHeader';
-import { cheEmail } from '../lib/nguoi-dung';
+import { Avatar, DuongNho, OSo, cheEmail, so } from '../lib/nguoi-dung';
+import type { TongQuan } from '../lib/hoat-dong';
 import { apiFetch } from '../lib/api';
 import { ChonMuc, DongTre, NhanMuc, Trang, docLoc, ghiLoc, gio, loiApi, o, truoc } from '../lib/hoat-dong';
 
@@ -24,8 +25,20 @@ export default function ChildrenPage() {
   const [kq, setKq] = useState<Trang<DongTre> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [tq, setTq] = useState<TongQuan | null>(null);
+  useEffect(() => {
+    apiFetch<TongQuan>('/admin/hoat-dong/tong-quan')
+      .then(setTq)
+      .catch(() => {});
+  }, []);
+  const tre = tq?.tre;
+  const loc1 = (hd: string) => () => setLoc((l) => ({ ...l, hd, page: 1 }));
+  const nutXem = (hd: string) => (
+    <button type="button" onClick={loc1(hd)} className="mt-2 min-h-[32px] text-sm font-extrabold text-[#0f6f8f] hover:underline">
+      Lọc danh sách →
+    </button>
+  );
   const luot = useRef(0);
-
 
   const tai = useCallback(async (l: typeof loc) => {
     const so = ++luot.current;
@@ -50,7 +63,6 @@ export default function ChildrenPage() {
     tai(loc);
   }, [loc, tai]);
 
-
   // Gõ tìm: đợi ngừng gõ 300ms mới gọi API.
   useEffect(() => {
     const t = setTimeout(() => setLoc((l) => (l.q === go.trim() ? l : { ...l, q: go.trim(), page: 1 })), 300);
@@ -58,15 +70,22 @@ export default function ChildrenPage() {
   }, [go]);
 
   const rows = (kq?.data ?? []).map((c) => [
-    <div key="ten">
-      <Link href={`/admin/children/${c.id}`} className="font-extrabold text-[#0f6f8f] hover:underline">
-        {c.fullName}
-      </Link>
-      <div className="text-xs font-semibold text-slate-500">
-        {[c.nickname, c.age != null ? `${c.age} tuổi` : null].filter(Boolean).join(' · ') || '—'}
+    <div key="ten" className="flex items-center gap-3">
+      <Avatar ten={c.nickname || c.fullName} id={c.id} />
+      <div className="min-w-0">
+        <Link href={`/admin/children/${c.id}`} className="font-extrabold text-[#0f6f8f] hover:underline">
+          {c.fullName}
+        </Link>
+        <div className="text-xs font-semibold text-slate-500">{[c.nickname, c.age != null ? `${c.age} tuổi` : null].filter(Boolean).join(' · ') || '—'}</div>
       </div>
     </div>,
-    c.lop ? `Lớp ${c.lop}` : <i key="l" className="text-slate-400">chưa chọn</i>,
+    c.lop ? (
+      `Lớp ${c.lop}`
+    ) : (
+      <i key="l" className="text-slate-400">
+        chưa chọn
+      </i>
+    ),
     c.phuHuynh ? (
       <Link key="ph" href={`/admin/users/${c.phuHuynh.id}`} className="block hover:text-[#0f6f8f]">
         <div className="font-bold">{c.phuHuynh.fullName}</div>
@@ -83,7 +102,9 @@ export default function ChildrenPage() {
         </span>
       )}
     </div>,
-    <span key="n" className="font-extrabold">{c.soNgay30}</span>,
+    <span key="n" className="font-extrabold">
+      {c.soNgay30}
+    </span>,
     c.chuoi ? `${c.chuoi} ngày` : '—',
     c.soBai.toLocaleString('vi-VN'),
     <Link
@@ -110,28 +131,42 @@ export default function ChildrenPage() {
         }
       />
 
+      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <OSo icon={<Sun size={17} />} nhan="Học hôm nay" gt={tre ? so(tre.hoatDong.homNay) : '…'} phu={tre ? `${so(tre.dangDung)} bé đang học ngay lúc này` : ''} them={nutXem('hom-nay')} />
+        <OSo
+          icon={<BookOpenCheck size={17} />}
+          nhan="Học trong 7 ngày"
+          gt={tre ? so(tre.hoatDong.d7) : '…'}
+          phu={tre ? `trên ${so(tre.tong)} hồ sơ · ${so(tre.luotLamBai7)} lượt làm bài` : ''}
+          them={tq && <DuongNho so={tq.theoNgay.slice(-14).map((x) => x.tre)} nhan="Số bé học mỗi ngày, 14 ngày qua" />}
+        />
+        <OSo icon={<Moon size={17} />} nhan="Tạo hồ sơ nhưng chưa học" gt={tre ? so(tre.chuaHoc) : '…'} phu="nên gửi hướng dẫn bắt đầu" them={nutXem('chua')} />
+        <OSo
+          canhBao
+          icon={<BellRing size={17} />}
+          nhan="Cần nhắc"
+          gt={tre ? so(tre.canNhac) : '…'}
+          phu={`đã học, nay nghỉ trên ${tre?.ngayNghi ?? 14} ngày`}
+          them={
+            <button type="button" onClick={loc1('nghi')} className="mt-2 min-h-[32px] text-sm font-extrabold text-[#a33f06] hover:underline">
+              Lọc danh sách →
+            </button>
+          }
+        />
+      </div>
+
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <label className="relative min-w-[240px] flex-1">
           <span className="sr-only">Tìm bé hoặc phụ huynh</span>
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            id="tim-tre"
-            value={go}
-            onChange={(e) => setGo(e.target.value)}
-            placeholder="Tên bé, biệt danh, email / tên / SĐT phụ huynh"
-            className={`${o} w-full pl-9`}
-          />
+          <input id="tim-tre" value={go} onChange={(e) => setGo(e.target.value)} placeholder="Tên bé, biệt danh, email / tên / SĐT phụ huynh" className={`${o} w-full pl-9`} />
         </label>
-        <select
-          id="loc-lop"
-          aria-label="Lớp"
-          value={loc.lop}
-          onChange={(e) => setLoc((l) => ({ ...l, lop: e.target.value, page: 1 }))}
-          className={o}
-        >
+        <select id="loc-lop" aria-label="Lớp" value={loc.lop} onChange={(e) => setLoc((l) => ({ ...l, lop: e.target.value, page: 1 }))} className={o}>
           <option value="">Mọi lớp</option>
           {LOP.map((x) => (
-            <option key={x} value={x}>Lớp {x}</option>
+            <option key={x} value={x}>
+              Lớp {x}
+            </option>
           ))}
           <option value="?">Chưa chọn lớp</option>
         </select>
@@ -146,13 +181,7 @@ export default function ChildrenPage() {
           emptyMessage={loading ? 'Đang tải…' : 'Không có bé nào khớp bộ lọc'}
         />
       </div>
-      <Pagination
-        page={loc.page}
-        totalPages={Math.ceil(total / LIMIT)}
-        onPageChange={(p) => setLoc((l) => ({ ...l, page: p }))}
-        total={total}
-        pageSize={LIMIT}
-      />
+      <Pagination page={loc.page} totalPages={Math.ceil(total / LIMIT)} onPageChange={(p) => setLoc((l) => ({ ...l, page: p }))} total={total} pageSize={LIMIT} />
     </div>
   );
 }

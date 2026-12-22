@@ -7,22 +7,16 @@ import Link from 'next/link';
 import { ArrowLeft, Gift, KeyRound, Lock, Pencil, Unlock } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { gio, homNayVN, loiApi, o } from '../../lib/hoat-dong';
-import {
-  type ChiTietPhuHuynh,
-  Nhan,
-  cheEmail,
-  cheSdt,
-  chuDau,
-  lucNgan,
-  nutDo,
-  nutPhu,
-  so,
-  soNgayTu,
-  the,
-  thapPhan,
-} from '../../lib/nguoi-dung';
+import { type ChiTietPhuHuynh, Avatar, Nhan, gopNhatKy, cheEmail, cheSdt, lucNgan, nutDo, nutPhu, so, soNgayTu, the, thapPhan } from '../../lib/nguoi-dung';
 
-type Subscription = { id: string; planName?: string; status?: string; startDate?: string; endDate?: string; amount?: number | string };
+type Subscription = {
+  id: string;
+  planName?: string;
+  status?: string;
+  startDate?: string;
+  endDate?: string;
+  amount?: number | string;
+};
 
 const TRANG_THAI_DON: Record<string, { nhan: string; mau: 'la' | 'vang' | 'cam' | 'xam' }> = {
   approved: { nhan: 'Đã duyệt', mau: 'la' },
@@ -54,7 +48,11 @@ export default function UserDetailPage() {
     apiFetch<ChiTietPhuHuynh>(`/admin/hoat-dong/phu-huynh/${id}`)
       .then((r) => {
         setD(r);
-        setForm({ fullName: r.taiKhoan.fullName ?? '', phone: r.taiKhoan.phone ?? '', role: r.taiKhoan.role });
+        setForm({
+          fullName: r.taiKhoan.fullName ?? '',
+          phone: r.taiKhoan.phone ?? '',
+          role: r.taiKhoan.role,
+        });
       })
       .catch((e) => setError(loiApi(e)));
   }, [id]);
@@ -62,7 +60,9 @@ export default function UserDetailPage() {
   useEffect(() => {
     tai();
     // Gói đăng ký là khối phụ: lỗi ở đây không được chặn trang hồ sơ.
-    apiFetch<Subscription[]>(`/subscriptions/user/${id}`).then((r) => setSubs(r || [])).catch(() => {});
+    apiFetch<Subscription[]>(`/subscriptions/user/${id}`)
+      .then((r) => setSubs(r || []))
+      .catch(() => {});
   }, [id, tai]);
 
   if (error) return <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-600">{error}</div>;
@@ -80,7 +80,10 @@ export default function UserDetailPage() {
     if (!window.confirm(`Gửi email đặt lại mật khẩu tới ${u.email}?\n\nPhụ huynh bấm link trong thư để tự đặt mật khẩu mới (link dùng một lần).`)) return;
     setBan(true);
     try {
-      await apiFetch('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email: u.email }) });
+      await apiFetch('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: u.email }),
+      });
       toast.success(`Đã gửi link đặt lại mật khẩu tới ${u.email}`);
     } catch (e) {
       toast.error(loiApi(e));
@@ -90,13 +93,14 @@ export default function UserDetailPage() {
   };
 
   const khoa = async () => {
-    const hoi = moKhoa
-      ? `Mở khoá ${u.email}? Tài khoản đăng nhập lại được ngay.`
-      : `Khoá ${u.email}?\n\nTài khoản bị đăng xuất ngay trên mọi máy và không đăng nhập lại được cho tới khi mở khoá.`;
+    const hoi = moKhoa ? `Mở khoá ${u.email}? Tài khoản đăng nhập lại được ngay.` : `Khoá ${u.email}?\n\nTài khoản bị đăng xuất ngay trên mọi máy và không đăng nhập lại được cho tới khi mở khoá.`;
     if (!window.confirm(hoi)) return;
     setBan(true);
     try {
-      await apiFetch(`/users/${u.id}`, { method: 'PATCH', body: JSON.stringify({ status: moKhoa ? 'active' : 'inactive' }) });
+      await apiFetch(`/users/${u.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: moKhoa ? 'active' : 'inactive' }),
+      });
       toast.success(moKhoa ? 'Đã mở khoá' : 'Đã khoá tài khoản');
       tai();
     } catch (e) {
@@ -110,7 +114,10 @@ export default function UserDetailPage() {
     e.preventDefault();
     setBan(true);
     try {
-      await apiFetch(`/users/${u.id}`, { method: 'PATCH', body: JSON.stringify(form) });
+      await apiFetch(`/users/${u.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(form),
+      });
       toast.success('Đã lưu thông tin');
       setSua(false);
       tai();
@@ -129,9 +136,7 @@ export default function UserDetailPage() {
 
       <section aria-label="Thông tin phụ huynh" className={`${the} flex flex-wrap items-start justify-between gap-5 p-6`}>
         <div className="flex min-w-0 items-start gap-4">
-          <div aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[#e3f3fa] text-xl font-black text-[#0a5670]">
-            {chuDau(u.fullName)}
-          </div>
+          <Avatar ten={u.fullName} id={u.id} lon />
           <div className="min-w-0">
             <h1 className="text-[28px] font-black leading-tight text-[#0a5670]">{u.fullName || '(chưa đặt tên)'}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[15px] font-semibold text-[#4a6572]">
@@ -190,9 +195,7 @@ export default function UserDetailPage() {
       <section aria-label="Các bé">
         <h2 className="mb-3 text-xl font-black text-[#0a5670]">Các bé ({d.cacBe.length})</h2>
         {d.cacBe.length === 0 ? (
-          <div className={`${the} p-6 text-[15px] font-semibold text-[#4a6572]`}>
-            Nhà này chưa tạo hồ sơ bé — chưa lưu được kết quả học. Có thể gửi hướng dẫn tạo hồ sơ bé cho phụ huynh.
-          </div>
+          <div className={`${the} p-6 text-[15px] font-semibold text-[#4a6572]`}>Nhà này chưa tạo hồ sơ bé — chưa lưu được kết quả học. Có thể gửi hướng dẫn tạo hồ sơ bé cho phụ huynh.</div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {d.cacBe.map((b) => {
@@ -201,21 +204,23 @@ export default function UserDetailPage() {
               return (
                 <Link key={b.id} href={`/admin/children/${b.id}`} className={`${the} group block p-5 transition hover:border-[#9fd6ea] hover:shadow-md`}>
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-xl font-black text-[#13323f]">{ten}</div>
-                      <div className="text-sm font-semibold text-[#4a6572]">
-                        {[b.nickname && b.nickname !== b.fullName ? b.fullName : '', b.age ? `${b.age} tuổi` : '', b.lop ? `lớp ${b.lop}` : 'chưa chọn lớp', b.mucTieu ? `mục tiêu: ${b.mucTieu}` : '']
-                          .filter(Boolean)
-                          .join(' · ')}
+                    <div className="flex min-w-0 items-center gap-3">
+                      <Avatar ten={ten} id={b.id} />
+                      <div className="min-w-0">
+                        <div className="text-xl font-black text-[#13323f]">{ten}</div>
+                        <div className="text-sm font-semibold text-[#4a6572]">
+                          {[
+                            b.nickname && b.nickname !== b.fullName ? b.fullName : '',
+                            b.age ? `${b.age} tuổi` : '',
+                            b.lop ? `lớp ${b.lop}` : 'chưa chọn lớp',
+                            b.mucTieu ? `mục tiêu: ${b.mucTieu}` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
                       </div>
                     </div>
-                    {b.ngay7 > 0 ? (
-                      <Nhan mau="la">Học {b.ngay7}/7 ngày</Nhan>
-                    ) : nghi != null ? (
-                      <Nhan mau={nghi > 14 ? 'cam' : 'vang'}>Nghỉ {nghi} ngày</Nhan>
-                    ) : (
-                      <Nhan mau="xam">Chưa học</Nhan>
-                    )}
+                    {b.ngay7 > 0 ? <Nhan mau="la">Học {b.ngay7}/7 ngày</Nhan> : nghi != null ? <Nhan mau={nghi > 14 ? 'cam' : 'vang'}>Nghỉ {nghi} ngày</Nhan> : <Nhan mau="xam">Chưa học</Nhan>}
                   </div>
                   <div className="mt-4 grid grid-cols-3 gap-2">
                     {[
@@ -230,8 +235,7 @@ export default function UserDetailPage() {
                     ))}
                   </div>
                   <div className="mt-3 text-sm font-semibold text-[#13323f]">
-                    <strong className="font-extrabold">Gần nhất:</strong>{' '}
-                    {b.ganNhat ? `${b.ganNhat.tieuDe} · ${b.ganNhat.diem} · ${lucNgan(b.ganNhat.luc).toLowerCase()}` : 'chưa có lượt làm bài'}
+                    <strong className="font-extrabold">Gần nhất:</strong> {b.ganNhat ? `${b.ganNhat.tieuDe} · ${b.ganNhat.diem} · ${lucNgan(b.ganNhat.luc).toLowerCase()}` : 'chưa có lượt làm bài'}
                   </div>
                   <div className="mt-3 text-sm font-extrabold text-[#0f6f8f] group-hover:underline">Xem hoạt động của {ten} →</div>
                 </Link>
@@ -248,24 +252,39 @@ export default function UserDetailPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-y border-[#d6e7ef] bg-[#f6fbfd] text-left text-xs font-extrabold uppercase tracking-[.04em] text-[#4a6572]">
-                  <th scope="col" className="px-5 py-2.5">Gói</th>
-                  <th scope="col" className="px-3 py-2.5">Ngày</th>
-                  <th scope="col" className="px-3 py-2.5">Số tiền</th>
-                  <th scope="col" className="px-5 py-2.5">Trạng thái</th>
+                  <th scope="col" className="px-5 py-2.5">
+                    Gói
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Ngày
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Số tiền
+                  </th>
+                  <th scope="col" className="px-5 py-2.5">
+                    Trạng thái
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {d.donHang.map((x) => {
-                  const t = TRANG_THAI_DON[x.status] ?? { nhan: x.status, mau: 'xam' as const };
+                  const t = TRANG_THAI_DON[x.status] ?? {
+                    nhan: x.status,
+                    mau: 'xam' as const,
+                  };
                   return (
                     <tr key={`d${x.id}`} className="border-b border-[#e6f0f5] last:border-0">
                       <th scope="row" className="px-5 py-3 text-left font-extrabold text-[#13323f]">
                         {x.title}
                         <div className="font-mono text-xs font-semibold text-slate-400">{x.code}</div>
                       </th>
-                      <td className="whitespace-nowrap px-3 py-3" title={gio(x.createdAt)}>{ngay(x.paidAt ?? x.createdAt)}</td>
+                      <td className="whitespace-nowrap px-3 py-3" title={gio(x.createdAt)}>
+                        {ngay(x.paidAt ?? x.createdAt)}
+                      </td>
                       <td className="whitespace-nowrap px-3 py-3 font-bold">{so(x.amount)}đ</td>
-                      <td className="px-5 py-3"><Nhan mau={t.mau}>{t.nhan}</Nhan></td>
+                      <td className="px-5 py-3">
+                        <Nhan mau={t.mau}>{t.nhan}</Nhan>
+                      </td>
                     </tr>
                   );
                 })}
@@ -277,12 +296,16 @@ export default function UserDetailPage() {
                     </th>
                     <td className="whitespace-nowrap px-3 py-3">{ngay(s.startDate)}</td>
                     <td className="whitespace-nowrap px-3 py-3 font-bold">{s.amount != null ? `${Number(s.amount).toLocaleString('vi-VN')}đ` : '—'}</td>
-                    <td className="px-5 py-3"><Nhan mau={s.status === 'active' ? 'la' : 'xam'}>{s.status === 'active' ? 'Còn hạn' : s.status || '—'}</Nhan></td>
+                    <td className="px-5 py-3">
+                      <Nhan mau={s.status === 'active' ? 'la' : 'xam'}>{s.status === 'active' ? 'Còn hạn' : s.status || '—'}</Nhan>
+                    </td>
                   </tr>
                 ))}
                 {!d.donHang.length && !subs.length && (
                   <tr>
-                    <td colSpan={4} className="px-5 py-8 text-center font-semibold text-slate-400">Chưa mua gói nào</td>
+                    <td colSpan={4} className="px-5 py-8 text-center font-semibold text-slate-400">
+                      Chưa mua gói nào
+                    </td>
                   </tr>
                 )}
               </tbody>
@@ -293,13 +316,15 @@ export default function UserDetailPage() {
         <section aria-label="Nhật ký" className={`${the} p-5`}>
           <h2 className="text-lg font-black text-[#0a5670]">Nhật ký tài khoản</h2>
           <ol className="mt-3 space-y-3">
-            {d.nhatKy.map((n, i) => (
+            {gopNhatKy(d.nhatKy).map((n, i) => (
               <li key={i} className="flex gap-3">
                 <span aria-hidden="true" className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${MAU_NHAT_KY[n.loai] ?? 'bg-slate-300'}`} />
                 <div className="min-w-0 text-sm">
                   <strong className="font-extrabold text-[#13323f]">{n.tieuDe}</strong>
                   {n.chiTiet && <span className="font-semibold text-[#4a6572]"> · {n.chiTiet}</span>}
-                  <div className="text-xs font-semibold text-slate-400" title={gio(n.luc)}>{lucNgan(n.luc)}</div>
+                  <div className="text-xs font-semibold text-slate-400" title={gio(n.luc)}>
+                    {lucNgan(n.luc)}
+                  </div>
                 </div>
               </li>
             ))}

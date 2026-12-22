@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Clock3, Flame, Info, ListChecks, Medal, Target } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { gio, loiApi } from '../../lib/hoat-dong';
-import { type ChiTietBe, type LuotHoc, Nhan, OSo, lucNgan, nutPhu, so, the, thapPhan, thoiLuong } from '../../lib/nguoi-dung';
+import { type ChiTietBe, type LuotHoc, Avatar, Nhan, OSo, lucNgan, nhanXetBe, nutPhu, so, the, thapPhan, thoiLuong } from '../../lib/nguoi-dung';
 
 const THU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
@@ -52,6 +52,7 @@ export default function ChildDetailPage() {
   const chenh = kpi.giayTuanNay - kpi.giayTuanTruoc;
   const soNgayHoc = d.lich.filter((x) => (x.soLan ?? 0) > 0).length;
   const luot = tatCa ?? d.ganDay;
+  const nhanXet = nhanXetBe(d);
   const xemTatCa = () =>
     apiFetch<LuotHoc[]>(`/admin/hoat-dong/be/${id}/luot`)
       .then(setTatCa)
@@ -70,19 +71,20 @@ export default function ChildDetailPage() {
       )}
 
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[30px] font-black leading-tight text-[#0a5670]">
-            {[ten, be.age ? `${be.age} tuổi` : '', be.lop ? `lớp ${be.lop}` : ''].filter(Boolean).join(' · ')}
-          </h1>
-          <p className="mt-1 text-[15px] font-semibold text-[#4a6572]">
-            {[
-              ten !== be.fullName ? be.fullName : '',
-              be.mucTieu ? `Mục tiêu: ${be.mucTieu}` : '',
-              be.batDauHoc ? `Bắt đầu học ${new Date(be.batDauHoc).toLocaleDateString('vi-VN')}` : 'Chưa thấy học',
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+        <div className="flex items-center gap-4">
+          <Avatar ten={ten} id={be.id} lon />
+          <div>
+            <h1 className="text-[30px] font-black leading-tight text-[#0a5670]">{[ten, be.age ? `${be.age} tuổi` : '', be.lop ? `lớp ${be.lop}` : ''].filter(Boolean).join(' · ')}</h1>
+            <p className="mt-1 text-[15px] font-semibold text-[#4a6572]">
+              {[
+                ten !== be.fullName ? be.fullName : '',
+                be.mucTieu ? `Mục tiêu: ${be.mucTieu}` : '',
+                be.batDauHoc ? `Bắt đầu học ${new Date(be.batDauHoc).toLocaleDateString('vi-VN')}` : 'Chưa thấy học',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </div>
         </div>
         {be.phuHuynh && (
           <Link href={`/admin/users/${be.phuHuynh.id}`} className={nutPhu}>
@@ -91,16 +93,38 @@ export default function ChildDetailPage() {
         )}
       </div>
 
+      <section aria-label="Nhận xét nhanh" className={`${the} flex flex-col gap-2 p-4 sm:flex-row sm:flex-wrap sm:items-center`}>
+        <h2 className="mr-2 text-sm font-black uppercase tracking-[.06em] text-[#4a6572]">Nhận xét nhanh</h2>
+        {nhanXet.map((x) => (
+          <span
+            key={x.chu}
+            className={`inline-flex items-start gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold ${
+              x.mau === 'tot' ? 'bg-emerald-50 text-emerald-800' : x.mau === 'chu-y' ? 'bg-[#fff1e6] text-[#a33f06]' : 'bg-[#eef6fa] text-[#0a5670]'
+            }`}
+          >
+            {x.mau === 'tot' ? (
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
+            ) : x.mau === 'chu-y' ? (
+              <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            ) : (
+              <Info size={16} className="mt-0.5 shrink-0" />
+            )}
+            {x.chu}
+          </span>
+        ))}
+      </section>
+
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <OSo
+          icon={<Clock3 size={17} />}
           nhan="Thời gian học tuần này"
           gt={kpi.giayTuanNay ? thoiLuong(kpi.giayTuanNay) : '0'}
           phu={chenh === 0 ? 'bằng tuần trước' : `${chenh > 0 ? '+' : '−'}${thoiLuong(Math.abs(chenh))} so tuần trước`}
         />
-        <OSo nhan="Lượt làm bài 7 ngày" gt={so(kpi.luot7)} phu={`${so(kpi.de7)} đề thi · ${so(kpi.bai7)} bài học`} />
-        <OSo nhan="Điểm trung bình" gt={thapPhan(kpi.diemTB30)} phu="thang 10 · 30 ngày" />
-        <OSo nhan="Chuỗi ngày học" gt={`${so(kpi.chuoi)} ngày`} phu={`dài nhất ${so(kpi.chuoiDaiNhat)} ngày`} />
-        <OSo nhan="Huy hiệu" gt={so(kpi.huyHieu)} phu={kpi.huyHieuMoi ? `mới: ${kpi.huyHieuMoi}` : 'chưa có'} />
+        <OSo icon={<ListChecks size={17} />} nhan="Lượt làm bài 7 ngày" gt={so(kpi.luot7)} phu={`${so(kpi.de7)} đề thi · ${so(kpi.bai7)} bài học`} />
+        <OSo icon={<Target size={17} />} nhan="Điểm trung bình" gt={thapPhan(kpi.diemTB30)} phu="thang 10 · 30 ngày" />
+        <OSo icon={<Flame size={17} />} nhan="Chuỗi ngày học" gt={`${so(kpi.chuoi)} ngày`} phu={`dài nhất ${so(kpi.chuoiDaiNhat)} ngày`} />
+        <OSo icon={<Medal size={17} />} nhan="Huy hiệu" gt={so(kpi.huyHieu)} phu={kpi.huyHieuMoi ? `mới: ${kpi.huyHieuMoi}` : 'chưa có'} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
@@ -109,18 +133,14 @@ export default function ChildDetailPage() {
             <h2 className="text-lg font-black text-[#0a5670]">Lịch học 8 tuần gần đây</h2>
             <span className="text-xs font-semibold text-[#4a6572]">mỗi ô là một ngày · đậm = học nhiều lần</span>
           </div>
-          <div className="mt-4 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-w-[340px]">
+          <div className="mt-4 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-w-[300px]">
             {THU.map((t) => (
               <span key={t} aria-hidden="true" className="text-center text-xs font-extrabold text-[#4a6572]">
                 {t}
               </span>
             ))}
           </div>
-          <div
-            role="img"
-            aria-label={`${ten} học ${soNgayHoc} trên 56 ngày gần đây`}
-            className="mt-1.5 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-w-[340px]"
-          >
+          <div role="img" aria-label={`${ten} học ${soNgayHoc} trên 56 ngày gần đây`} className="mt-1.5 grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-w-[300px]">
             {d.lich.map((x) => (
               <span
                 key={x.ngay}
@@ -188,11 +208,21 @@ export default function ChildDetailPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-y border-[#d6e7ef] bg-[#f6fbfd] text-left text-xs font-extrabold uppercase tracking-[.04em] text-[#4a6572]">
-                <th scope="col" className="px-5 py-2.5">Lúc</th>
-                <th scope="col" className="px-3 py-2.5">Bài</th>
-                <th scope="col" className="px-3 py-2.5">Điểm</th>
-                <th scope="col" className="px-3 py-2.5">Thời gian</th>
-                <th scope="col" className="px-5 py-2.5">Sai ở</th>
+                <th scope="col" className="px-5 py-2.5">
+                  Lúc
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Bài
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Điểm
+                </th>
+                <th scope="col" className="px-3 py-2.5">
+                  Thời gian
+                </th>
+                <th scope="col" className="px-5 py-2.5">
+                  Sai ở
+                </th>
               </tr>
             </thead>
             <tbody>

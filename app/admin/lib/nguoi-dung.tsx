@@ -151,12 +151,20 @@ export const nutDo =
   'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#f3c9b0] bg-white px-4 text-sm font-extrabold text-[#a33f06] hover:bg-[#fff1e6] disabled:opacity-50';
 
 /** Ô số liệu trên cùng: nhãn, số lớn, dòng phụ. `nhan` màu cam cho ô cần chú ý. */
-export function OSo({ nhan, gt, phu, canhBao }: { nhan: string; gt: ReactNode; phu?: ReactNode; canhBao?: boolean }) {
+export function OSo({ nhan, gt, phu, canhBao, icon, them }: { nhan: string; gt: ReactNode; phu?: ReactNode; canhBao?: boolean; icon?: ReactNode; them?: ReactNode }) {
   return (
     <div className={`${the} p-4 ${canhBao ? 'border-[#f3c9b0] bg-[#fffaf6]' : ''}`}>
-      <div className={`text-[13px] font-extrabold ${canhBao ? 'text-[#a33f06]' : 'text-[#4a6572]'}`}>{nhan}</div>
-      <div className={`mt-1 text-[30px] font-black leading-none ${canhBao ? 'text-[#a33f06]' : 'text-[#0a5670]'}`}>{gt}</div>
+      <div className="flex items-center gap-2">
+        {icon && (
+          <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${canhBao ? 'bg-[#fff1e6] text-[#a33f06]' : 'bg-[#e3f3fa] text-[#0f6f8f]'}`}>
+            {icon}
+          </span>
+        )}
+        <div className={`text-[13px] font-extrabold ${canhBao ? 'text-[#a33f06]' : 'text-[#4a6572]'}`}>{nhan}</div>
+      </div>
+      <div className={`mt-2 text-[30px] font-black leading-none ${canhBao ? 'text-[#a33f06]' : 'text-[#0a5670]'}`}>{gt}</div>
       {phu != null && <div className="mt-1.5 text-[13px] font-semibold text-[#4a6572]">{phu}</div>}
+      {them}
     </div>
   );
 }
@@ -187,7 +195,96 @@ export function BayNgay({ ngay }: { ngay: boolean[] }) {
 
 /** Chữ cái đầu cho ô tròn đại diện. */
 export function chuDau(ten: string | null | undefined): string {
-  const t = (ten ?? '').trim().split(/\s+/).filter(Boolean);
+  // Bỏ phần số / ký hiệu ("Nam 1993" → N, không phải N1).
+  const t = (ten ?? '').trim().split(/\s+/).filter((w) => /^\p{L}/u.test(w));
   if (!t.length) return '?';
   return ((t.length > 1 ? t[t.length - 2][0] : '') + t[t.length - 1][0]).toUpperCase();
+}
+
+const MAU_AVATAR = [
+  'bg-[#e3f3fa] text-[#0a5670]',
+  'bg-[#fff1e6] text-[#a33f06]',
+  'bg-emerald-50 text-emerald-800',
+  'bg-[#fff6d6] text-[#7a5300]',
+  'bg-violet-50 text-violet-800',
+  'bg-rose-50 text-rose-800',
+];
+
+/** Ô tròn chữ cái đầu, màu cố định theo id để cùng một người luôn cùng màu. */
+export function Avatar({ ten, id, lon }: { ten: string | null | undefined; id: number; lon?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid shrink-0 place-items-center font-black ${MAU_AVATAR[Math.abs(id) % MAU_AVATAR.length]} ${
+        lon ? 'h-16 w-16 rounded-2xl text-xl' : 'h-9 w-9 rounded-full text-[13px]'
+      }`}
+    >
+      {chuDau(ten)}
+    </span>
+  );
+}
+
+/** Đường xu hướng nhỏ (không trục) cho ô số liệu. */
+export function DuongNho({ so: ds, nhan }: { so: number[]; nhan: string }) {
+  if (ds.length < 2) return null;
+  const max = Math.max(1, ...ds);
+  const w = 120;
+  const h = 32;
+  const pts = ds.map((v, i) => `${((i / (ds.length - 1)) * w).toFixed(1)},${(h - 2 - (v / max) * (h - 4)).toFixed(1)}`);
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-8 w-full max-w-[140px]" role="img" aria-label={nhan}>
+      <polygon points={`0,${h} ${pts.join(' ')} ${w},${h}`} className="fill-[#1ea3cf]/15" />
+      <polyline points={pts.join(' ')} fill="none" className="stroke-[#1ea3cf]" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export type NhanXet = { mau: 'tot' | 'chu-y' | 'thuong'; chu: string };
+const THU_DAY = ['thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy', 'Chủ nhật'];
+
+/** Vài câu nhận xét nhanh từ số liệu của bé, để admin không phải tự đọc lịch và bảng. */
+export function nhanXetBe(d: ChiTietBe): NhanXet[] {
+  const ten = d.be.nickname || d.be.fullName;
+  const ra: NhanXet[] = [];
+  const daQua = d.lich.filter((x) => x.soLan != null);
+  const coHoc = daQua.filter((x) => (x.soLan ?? 0) > 0);
+  if (!coHoc.length) {
+    ra.push({ mau: 'chu-y', chu: `${ten} chưa học buổi nào trong 8 tuần qua — nên nhắc phụ huynh cho bé bắt đầu.` });
+    return ra;
+  }
+  const cuoi = coHoc[coHoc.length - 1].ngay;
+  const nghi = Math.round((Date.parse(daQua[daQua.length - 1].ngay) - Date.parse(cuoi)) / 86_400_000);
+  const tuanNay = daQua.slice(-7).filter((x) => (x.soLan ?? 0) > 0).length;
+  if (nghi >= 4) ra.push({ mau: 'chu-y', chu: `Đã nghỉ ${nghi} ngày (học lần cuối ${new Date(cuoi).toLocaleDateString('vi-VN')}) — nên nhắc học.` });
+  else if (tuanNay >= 4) ra.push({ mau: 'tot', chu: `Học đều: ${tuanNay}/7 ngày gần nhất có học.` });
+  else ra.push({ mau: 'thuong', chu: `${tuanNay}/7 ngày gần nhất có học, ${coHoc.length}/56 ngày trong 8 tuần.` });
+
+  const theoThu = Array(7).fill(0);
+  d.lich.forEach((x, i) => {
+    if ((x.soLan ?? 0) > 0) theoThu[i % 7]++;
+  });
+  const thu = theoThu.indexOf(Math.max(...theoThu));
+  if (coHoc.length >= 4 && theoThu[thu] >= 2) ra.push({ mau: 'thuong', chu: `Hay học nhất vào ${THU_DAY[thu]} — hợp để gửi nhắc vào ngày này.` });
+
+  if (d.kpi.chuoi >= 3) ra.push({ mau: 'tot', chu: `Đang giữ chuỗi ${d.kpi.chuoi} ngày liền.` });
+  const manh = [...d.theoMon].filter((m) => m.luot >= 2).sort((a, b) => b.phanTram - a.phanTram)[0];
+  if (manh && manh.phanTram >= 80) ra.push({ mau: 'tot', chu: `${manh.mon} làm tốt: đúng ${manh.phanTram}% sau ${manh.luot} lượt.` });
+  const yeu = d.dangYeu[0];
+  if (yeu) ra.push({ mau: 'chu-y', chu: `Cần ôn ${yeu.ten}: mới đúng ${yeu.phanTram}% số ô.` });
+  return ra.slice(0, 4);
+}
+
+/** Gộp các mốc nhật ký liền nhau cùng một bài học ("… · bài tập 9", "… · bài tập 8") thành một dòng. */
+export function gopNhatKy<T extends { loai: string; tieuDe: string; chiTiet?: string; luc: string }>(ds: T[]): (T & { soLan: number })[] {
+  const goc = (t: string) => t.replace(/ · bài tập \d+$/, '');
+  const ra: (T & { soLan: number })[] = [];
+  for (const x of ds) {
+    const truoc = ra[ra.length - 1];
+    if (truoc && x.loai === 'hoc' && truoc.loai === 'hoc' && goc(truoc.tieuDe) === goc(x.tieuDe) && goc(x.tieuDe) !== x.tieuDe) {
+      truoc.soLan++;
+      continue;
+    }
+    ra.push({ ...x, soLan: 1 });
+  }
+  return ra.map((x) => (x.soLan > 1 ? { ...x, tieuDe: `${goc(x.tieuDe)} · ${x.soLan} bài tập`, chiTiet: undefined } : x));
 }

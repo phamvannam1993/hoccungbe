@@ -3,13 +3,13 @@ import { toast } from 'sonner';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { KeyRound, Lock, Search, Unlock } from 'lucide-react';
+import { BellRing, BookOpenCheck, KeyRound, Lock, LogIn, Search, Smile, Unlock, Users } from 'lucide-react';
 import DataTable from '../components/DataTable';
 import Pagination from '../components/Pagination';
 import PageHeader from '../components/PageHeader';
 import { apiFetch } from '../lib/api';
 import { DongTaiKhoan, TongQuan, Trang, docLoc, ghiLoc, gio, homNayVN, loiApi, o, truoc } from '../lib/hoat-dong';
-import { BayNgay, Nhan, OSo, cheEmail, cheSdt, nutPhu, so, soNgayTu } from '../lib/nguoi-dung';
+import { Avatar, BayNgay, DuongNho, Nhan, OSo, cheEmail, cheSdt, nutPhu, so, soNgayTu } from '../lib/nguoi-dung';
 
 const LIMIT = 20;
 const ngayNgan = (iso: string) => {
@@ -38,7 +38,14 @@ export default function UsersPage() {
   // AdminShell chỉ dựng trang sau khi kiểm token (phía máy), nên đọc bộ lọc từ URL ngay lúc khởi tạo được.
   const [loc, setLoc] = useState(() => {
     const l = docLoc(['q', 'hd', 'loc', 'trangThai', 'vaiTro', 'page']);
-    return { q: l.q, hd: l.hd, loc: l.loc, trangThai: l.trangThai, vaiTro: l.vaiTro, page: Math.max(1, Number(l.page) || 1) };
+    return {
+      q: l.q,
+      hd: l.hd,
+      loc: l.loc,
+      trangThai: l.trangThai,
+      vaiTro: l.vaiTro,
+      page: Math.max(1, Number(l.page) || 1),
+    };
   });
   const [go, setGo] = useState(loc.q);
   const [kq, setKq] = useState<Trang<DongTaiKhoan> | null>(null);
@@ -50,14 +57,19 @@ export default function UsersPage() {
   const homNay = homNayVN();
 
   useEffect(() => {
-    apiFetch<TongQuan>('/admin/hoat-dong/tong-quan').then(setTq).catch(() => {});
+    apiFetch<TongQuan>('/admin/hoat-dong/tong-quan')
+      .then(setTq)
+      .catch(() => {});
   }, []);
 
   const tai = useCallback(async (l: typeof loc) => {
     const lan = ++luot.current;
     setLoading(true);
     setError('');
-    const p = new URLSearchParams({ page: String(l.page), limit: String(LIMIT) });
+    const p = new URLSearchParams({
+      page: String(l.page),
+      limit: String(LIMIT),
+    });
     for (const k of ['q', 'hd', 'loc', 'trangThai', 'vaiTro'] as const) if (l[k]) p.set(k, l[k]);
     try {
       const r = await apiFetch<Trang<DongTaiKhoan>>(`/admin/hoat-dong/tai-khoan?${p}`);
@@ -81,13 +93,14 @@ export default function UsersPage() {
 
   const khoa = async (u: DongTaiKhoan) => {
     const moKhoa = u.status !== 'active';
-    const hoi = moKhoa
-      ? `Mở khoá ${u.email}? Tài khoản đăng nhập lại được ngay.`
-      : `Khoá ${u.email}?\n\nTài khoản bị đăng xuất ngay trên mọi máy và không đăng nhập lại được cho tới khi mở khoá.`;
+    const hoi = moKhoa ? `Mở khoá ${u.email}? Tài khoản đăng nhập lại được ngay.` : `Khoá ${u.email}?\n\nTài khoản bị đăng xuất ngay trên mọi máy và không đăng nhập lại được cho tới khi mở khoá.`;
     if (!window.confirm(hoi)) return;
     setBan(u.id);
     try {
-      await apiFetch(`/users/${u.id}`, { method: 'PATCH', body: JSON.stringify({ status: moKhoa ? 'active' : 'inactive' }) });
+      await apiFetch(`/users/${u.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status: moKhoa ? 'active' : 'inactive' }),
+      });
       toast.success(moKhoa ? `Đã mở khoá ${u.email}` : `Đã khoá ${u.email}`);
       tai(loc);
     } catch (e) {
@@ -101,7 +114,10 @@ export default function UsersPage() {
     if (!window.confirm(`Gửi email đặt lại mật khẩu tới ${u.email}?\n\nPhụ huynh bấm link trong thư để tự đặt mật khẩu mới (link dùng một lần).`)) return;
     setBan(u.id);
     try {
-      await apiFetch('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email: u.email }) });
+      await apiFetch('/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: u.email }),
+      });
       toast.success(`Đã gửi link đặt lại mật khẩu tới ${u.email}`);
     } catch (e) {
       toast.error(loiApi(e));
@@ -114,15 +130,18 @@ export default function UsersPage() {
     const nghi = soNgayTu(u.ngayCuoi, homNay);
     const cacBe = u.cacBe ?? [];
     return [
-      <div key="ten" className="min-w-[200px]">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Link href={`/admin/users/${u.id}`} className="text-[15px] font-extrabold text-[#0f6f8f] hover:underline">
-            {u.fullName || '(chưa đặt tên)'}
-          </Link>
-          {u.role === 'admin' && <Nhan mau="xam">Quản trị</Nhan>}
-          {u.status !== 'active' && <Nhan mau="cam">Đã khoá</Nhan>}
+      <div key="ten" className="flex min-w-[220px] items-center gap-3">
+        <Avatar ten={u.fullName} id={u.id} />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Link href={`/admin/users/${u.id}`} className="text-[15px] font-extrabold text-[#0f6f8f] hover:underline">
+              {u.fullName || '(chưa đặt tên)'}
+            </Link>
+            {u.role === 'admin' && <Nhan mau="xam">Quản trị</Nhan>}
+            {u.status !== 'active' && <Nhan mau="cam">Đã khoá</Nhan>}
+          </div>
+          <div className="text-xs font-semibold text-[#4a6572]">{[cheEmail(u.email), cheSdt(u.phone)].filter(Boolean).join(' · ')}</div>
         </div>
-        <div className="text-xs font-semibold text-[#4a6572]">{[cheEmail(u.email), cheSdt(u.phone)].filter(Boolean).join(' · ')}</div>
       </div>,
       cacBe.length ? (
         <div key="be" className="flex max-w-[220px] flex-wrap gap-1">
@@ -134,22 +153,32 @@ export default function UsersPage() {
           ))}
         </div>
       ) : (
-        <Nhan key="be" mau="vang">Chưa tạo hồ sơ bé</Nhan>
+        <Nhan key="be" mau="vang">
+          Chưa tạo hồ sơ bé
+        </Nhan>
       ),
       nghi != null && nghi > 14 ? (
-        <Nhan key="hd" mau="cam">Nghỉ {nghi} ngày</Nhan>
+        <Nhan key="hd" mau={nghi > 30 ? 'cam' : 'vang'}>
+          Nghỉ {nghi} ngày
+        </Nhan>
       ) : u.ngay7 ? (
         <BayNgay key="hd" ngay={u.ngay7} />
       ) : (
-        <span key="hd" className="text-slate-400">—</span>
+        <span key="hd" className="text-slate-400">
+          —
+        </span>
       ),
       u.goi?.length ? (
         <div key="goi" className="flex max-w-[240px] flex-col gap-1">
-          <span className="line-clamp-2 text-xs font-extrabold text-[#0a5670]" title={u.goi.join('\n')}>{u.goi[0]}</span>
+          <span className="line-clamp-2 text-xs font-extrabold text-[#0a5670]" title={u.goi.join('\n')}>
+            {u.goi[0]}
+          </span>
           {u.goi.length > 1 && <span className="text-xs font-semibold text-[#4a6572]">+{u.goi.length - 1} gói khác</span>}
         </div>
       ) : (
-        <span key="goi" className="text-slate-400">—</span>
+        <span key="goi" className="text-slate-400">
+          —
+        </span>
       ),
       <div key="cuoi" className="whitespace-nowrap text-sm">
         <div className="font-bold text-[#13323f]" title={gio(u.lanCuoi)}>
@@ -205,11 +234,34 @@ export default function UsersPage() {
       />
 
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        <OSo nhan="Phụ huynh" gt={tk ? so(tk.tong) : '…'} phu={tk ? `+${so(tk.moi7)} trong 7 ngày` : ''} />
-        <OSo nhan="Đăng nhập 7 ngày" gt={tk ? so(tk.dangNhap7) : '…'} phu={tk ? `${pt(tk.dangNhap7 ?? 0, tk.tong)} số phụ huynh` : ''} />
-        <OSo nhan="Hồ sơ bé" gt={tre ? so(tre.tong) : '…'} phu={tk ? `${so(tk.chuaCoBe)} nhà chưa tạo hồ sơ bé` : ''} />
-        <OSo nhan="Bé học trong 7 ngày" gt={tre ? so(tre.hoatDong.d7) : '…'} phu={tre ? `${so(tre.luotLamBai7)} lượt làm bài` : ''} />
-        <OSo canhBao nhan="Cần nhắc" gt={tre ? so(tre.canNhac) : '…'} phu={`Bé đã học, nay nghỉ trên ${tre?.ngayNghi ?? 14} ngày`} />
+        <OSo icon={<Users size={17} />} nhan="Phụ huynh" gt={tk ? so(tk.tong) : '…'} phu={tk ? `+${so(tk.moi7)} trong 7 ngày · +${so(tk.moi30)} trong 30 ngày` : ''} />
+        <OSo
+          icon={<LogIn size={17} />}
+          nhan="Dùng trong 7 ngày"
+          gt={tk ? so(tk.hoatDong.d7) : '…'}
+          phu={tk ? `${pt(tk.hoatDong.d7, tk.tong)} số phụ huynh · ${so(tk.dangNhap7)} đăng nhập lại` : ''}
+          them={tq && <DuongNho so={tq.theoNgay.slice(-14).map((x) => x.taiKhoan)} nhan="Số nhà có dùng mỗi ngày, 14 ngày qua" />}
+        />
+        <OSo icon={<Smile size={17} />} nhan="Hồ sơ bé" gt={tre ? so(tre.tong) : '…'} phu={tk ? `${so(tk.chuaCoBe)} nhà chưa tạo hồ sơ bé` : ''} />
+        <OSo
+          icon={<BookOpenCheck size={17} />}
+          nhan="Bé học trong 7 ngày"
+          gt={tre ? so(tre.hoatDong.d7) : '…'}
+          phu={tre ? `${so(tre.luotLamBai7)} lượt làm bài` : ''}
+          them={tq && <DuongNho so={tq.theoNgay.slice(-14).map((x) => x.tre)} nhan="Số bé học mỗi ngày, 14 ngày qua" />}
+        />
+        <OSo
+          canhBao
+          icon={<BellRing size={17} />}
+          nhan="Cần nhắc"
+          gt={tre ? so(tre.canNhac) : '…'}
+          phu={`Bé đã học, nay nghỉ trên ${tre?.ngayNghi ?? 14} ngày`}
+          them={
+            <button type="button" onClick={() => setLoc((l) => ({ ...l, hd: 'nghi', loc: '', page: 1 }))} className="mt-2 min-h-[32px] text-sm font-extrabold text-[#a33f06] hover:underline">
+              Xem danh sách →
+            </button>
+          }
+        />
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -249,11 +301,7 @@ export default function UsersPage() {
 
       {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">{error}</div>}
       <div className={loading ? 'opacity-60 transition-opacity' : ''} aria-busy={loading}>
-        <DataTable
-          headers={['Phụ huynh', 'Các bé', 'Học 7 ngày qua', 'Gói đã mua', 'Lần cuối', 'Thao tác']}
-          rows={rows}
-          emptyMessage={loading ? 'Đang tải…' : 'Không có ai khớp bộ lọc'}
-        />
+        <DataTable headers={['Phụ huynh', 'Các bé', 'Học 7 ngày qua', 'Gói đã mua', 'Lần cuối', 'Thao tác']} rows={rows} emptyMessage={loading ? 'Đang tải…' : 'Không có ai khớp bộ lọc'} />
       </div>
       <Pagination page={loc.page} totalPages={Math.ceil(total / LIMIT)} onPageChange={(p) => setLoc((l) => ({ ...l, page: p }))} total={total} pageSize={LIMIT} />
       <p className="mt-3 text-xs font-semibold text-[#4a6572]">

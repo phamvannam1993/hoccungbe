@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { apiFetch } from '../lib/api';
 
@@ -59,10 +60,24 @@ function errMsg(e: unknown) {
   }
 }
 
+// Ô tìm kiếm chung mở /admin/don-hang-iq?q=MÃ: hiện thẳng đơn đó (mọi trạng thái).
 export default function IqOrdersAdminPage() {
-  const [status, setStatus] = useState<OrderStatus | ''>('pending');
-  const [q, setQ] = useState('');
-  const [search, setSearch] = useState('');
+  return (
+    <Suspense>
+      <TheoUrl />
+    </Suspense>
+  );
+}
+
+function TheoUrl() {
+  const q = useSearchParams().get('q')?.slice(0, 100) ?? '';
+  return <IqOrdersAdmin key={q} initialQ={q} />;
+}
+
+function IqOrdersAdmin({ initialQ }: { initialQ: string }) {
+  const [status, setStatus] = useState<OrderStatus | ''>(initialQ ? '' : 'pending');
+  const [q, setQ] = useState(initialQ);
+  const [search, setSearch] = useState(initialQ);
   const [page, setPage] = useState(1);
   const [list, setList] = useState<ListResult | null>(null);
   const [loading, setLoading] = useState(true);

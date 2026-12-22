@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Mail, MapPin, Users } from 'lucide-react';
 import { CONTACT, OWNER } from '../../lib/contact';
-import { BAN_TREN_WEB } from '../../lib/banHang';
 import { PARENT_LINKS } from './navData';
 import { ALL_GRADES, gradeHref, gradeName } from '../../lib/catalog';
 
@@ -73,13 +72,9 @@ const legalLinks = [
   { label: 'Sơ đồ trang', href: '/so-do-trang' },
   { label: 'Chính sách bảo mật', href: '/chinh-sach-bao-mat' },
   { label: 'Điều khoản sử dụng', href: '/dieu-khoan' },
-  // Trang chính sách bán hàng chỉ hiện khi bán trên web (lib/banHang.ts).
-  ...(BAN_TREN_WEB
-    ? [
-        { label: 'Thanh toán', href: '/chinh-sach-thanh-toan' },
-        { label: 'Hoàn tiền & khiếu nại', href: '/chinh-sach-hoan-tien' },
-      ]
-    : []),
+  // Chính sách bán hàng: luôn công khai (thông báo website TMĐT, NĐ 248/2026).
+  { label: 'Thanh toán', href: '/chinh-sach-thanh-toan' },
+  { label: 'Hoàn tiền & khiếu nại', href: '/chinh-sach-hoan-tien' },
 ];
 
 export default function Footer() {
@@ -228,9 +223,9 @@ export default function Footer() {
               <Link href="/ho-tro" className="transition hover:text-white">Hỗ trợ</Link>
             </div>
           </div>
-          {/* Người phụ trách + liên hệ. Khi nộp thông báo TMĐT thì thêm tên hộ KD, MST, địa chỉ (xem OWNER ở lib/contact.ts). */}
+          {/* Thông tin chủ quản — bắt buộc công khai (Luật TMĐT 122/2025, NĐ 248/2026 Điều 4), khớp tờ khai thông báo. */}
           <p className="mt-3 text-[12px] leading-5 text-white/80 sm:text-[13px]">
-            Người phụ trách: {OWNER.name} · Điện thoại / Zalo:{' '}
+            Chủ quản website: {OWNER.name} · MST: {OWNER.taxCode} · Địa chỉ: {OWNER.address} · Điện thoại / Zalo:{' '}
             <a href={`tel:${OWNER.phone}`} className="hover:text-white">
               {OWNER.phoneDisplay}
             </a>{' '}

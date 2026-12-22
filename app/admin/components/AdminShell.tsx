@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { BookOpen, ChevronDown, LogOut, Menu, Plus, X } from 'lucide-react';
 import { apiFetch } from '../lib/api';
+import TimKiem from './TimKiem';
 
 type NavItem = { href: string; label: string; badge?: 'orders' | 'feedback' };
 type NavGroup = { title: string; items: NavItem[] };
@@ -75,6 +76,7 @@ const NAV: NavGroup[] = [
       { href: '/admin/categories', label: 'Danh mục' },
       { href: '/admin/seo-descriptions', label: 'Mô tả SEO' },
       { href: '/admin/he-thong', label: 'Kỹ năng · Huy hiệu · Nhiệm vụ' },
+      { href: '/admin/cai-dat', label: 'Cài đặt bán hàng · quảng cáo' },
     ],
   },
 ];
@@ -96,12 +98,12 @@ export function useAdminCounts(enabled: boolean) {
     const load = () => {
       Promise.allSettled([
         apiFetch<{ pending: number }>('/iq-orders?status=pending&limit=1'),
-        apiFetch<{ items: { isRead: boolean }[] }>('/feedback?page=1&limit=50'),
+        apiFetch<{ items: { isRead: boolean }[]; unread?: number }>('/feedback?page=1&limit=50'),
       ]).then(([o, f]) => {
         if (!alive) return;
         setCounts({
           orders: o.status === 'fulfilled' ? o.value.pending ?? 0 : 0,
-          feedback: f.status === 'fulfilled' ? (f.value.items ?? []).filter((x) => !x.isRead).length : 0,
+          feedback: f.status === 'fulfilled' ? f.value.unread ?? (f.value.items ?? []).filter((x) => !x.isRead).length : 0,
         });
       });
     };
@@ -271,8 +273,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           >
             <Menu size={22} />
           </button>
-          <span className="font-black text-slate-800 lg:hidden">Quản trị</span>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <TimKiem />
+          </div>
+          <div className="flex items-center gap-3">
             <Link
               href="/admin/ma-kich-hoat"
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#ffc93c] px-4 text-sm font-black text-[#4a2e00] hover:bg-[#ffbf1f]"

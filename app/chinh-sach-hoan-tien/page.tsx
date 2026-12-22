@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { CONTACT, OWNER, zaloLink } from '../lib/contact';
-import { BAN_TREN_WEB } from '../lib/banHang';
 
 export const metadata: Metadata = {
   title: 'Chính sách hoàn tiền và giải quyết khiếu nại',
@@ -131,7 +129,9 @@ const sections: LegalSection[] = [
     title: 'Thông tin người bán',
     content: (
       <ul>
-        <li>Người phụ trách: {OWNER.name}</li>
+        <li>Chủ quản website: {OWNER.name} (cá nhân)</li>
+        <li>Mã số thuế: {OWNER.taxCode}</li>
+        <li>Địa chỉ: {OWNER.address}</li>
         <li>
           Điện thoại / Zalo: <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>
         </li>
@@ -144,15 +144,13 @@ const sections: LegalSection[] = [
 ];
 
 export default function ChinhSachHoanTienPage() {
-  // Tạm ẩn khi chưa bán trên web (chưa nộp được thông báo TMĐT) — bật lại cùng cờ BAN_TREN_WEB.
-  if (!BAN_TREN_WEB) notFound();
   return (
     <LegalPage
       kicker="Thông tin pháp lý"
       title="Chính sách hoàn tiền và giải quyết khiếu nại"
       crumb="Chính sách hoàn tiền"
       intro="Bé Hay Học muốn phụ huynh yên tâm khi đăng ký: được học thử trước, được hoàn tiền khi khóa học không phù hợp, và mọi phản ánh đều được trả lời trong thời hạn rõ ràng."
-      updated="11/12/2026"
+      updated="18/12/2026"
       sections={sections}
       related={{ href: '/chinh-sach-thanh-toan', label: 'Chính sách thanh toán và kích hoạt gói' }}
     />

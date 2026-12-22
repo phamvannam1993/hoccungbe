@@ -149,7 +149,7 @@ const sections: LegalSection[] = [
     content: (
       <p>
         Bên kiểm soát và xử lý dữ liệu cá nhân: {OWNER.name}, chủ quản website{' '}
-        {OWNER.domain}. Mọi câu
+        {OWNER.domain} (mã số thuế {OWNER.taxCode}, địa chỉ {OWNER.address}). Mọi câu
         hỏi, yêu cầu về dữ liệu cá nhân xin gửi qua email{' '}
         <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a> hoặc điện thoại / Zalo{' '}
         <a href={`tel:${OWNER.phone}`}>{OWNER.phoneDisplay}</a>.
@@ -165,7 +165,7 @@ export default function PrivacyPolicyPage() {
       title="Chính sách bảo mật"
       crumb="Chính sách bảo mật"
       intro="Bé Hay Học cam kết tôn trọng và bảo vệ thông tin cá nhân của người dùng. Chính sách này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo mật thông tin khi bạn truy cập hoặc sử dụng nền tảng."
-      updated="11/12/2026"
+      updated="18/12/2026"
       sections={sections}
       related={{ href: '/dieu-khoan', label: 'Điều khoản sử dụng' }}
     />

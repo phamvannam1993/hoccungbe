@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, Brain, ChevronDown, Sparkles } from 'lucide-react';
 import InstallAppCard from './InstallAppCard';
 import { CONTACT, zaloLink } from '../lib/contact';
-import { BAN_TREN_WEB } from '../lib/banHang';
+import { layCaiDat } from '../lib/caiDat';
 
 export const metadata: Metadata = {
   title: 'Cách bắt đầu cho bé học tại nhà',
@@ -119,7 +119,7 @@ const tips = [
   { icon: '/icons/khao_sat/11_chat_info.webp', text: 'Ngồi cùng bé vài phút đầu, hỏi "con làm thế nào?" để bé tự giải thích.' },
 ];
 
-const faqs = [
+const faqsFor = (banTrenWeb: boolean) => [
   {
     q: 'Bé Hay Học có miễn phí không?',
     a: 'Phần lớn bài học, trò chơi và đề ôn đều miễn phí. Riêng các khóa Toán IQ là khóa nâng cao có phí theo tháng; mỗi khóa luôn có bài học thử miễn phí.',
@@ -134,7 +134,7 @@ const faqs = [
   },
   {
     q: 'Mua khóa Toán IQ như thế nào?',
-    a: BAN_TREN_WEB
+    a: banTrenWeb
       ? 'Đăng nhập, bấm "Mua" ở khóa muốn học rồi chuyển khoản theo mã QR (nội dung là mã kích hoạt). Bé Hay Học xác nhận xong, khóa tự mở trên tài khoản, học 1 tháng tính từ lúc kích hoạt.'
       : `Bố mẹ nhắn Zalo ${CONTACT.zaloDisplay} để được tư vấn và đăng ký. Bé Hay Học gửi mã kích hoạt; đăng nhập, bấm "Nhập mã" là khóa mở trên tài khoản, học 1 tháng tính từ lúc kích hoạt.`,
   },
@@ -262,7 +262,8 @@ function SectionTitle({ eyebrow, title, mau, children }: { eyebrow: string; titl
   );
 }
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const { banTrenWeb } = await layCaiDat();
   return (
     <main className="kid-bg overflow-hidden pb-16">
       {/* ── Hero: cùng nền trời với hero trang chủ và trang giới thiệu. */}
@@ -440,7 +441,7 @@ export default function HowItWorksPage() {
       <section className="mx-auto max-w-3xl px-4 pt-14 sm:px-6">
         <SectionTitle eyebrow="Hỏi nhanh" title="Câu hỏi thường gặp" mau="#2563eb" />
         <div className="mt-8 space-y-3">
-          {faqs.map((f) => (
+          {faqsFor(banTrenWeb).map((f) => (
             <details key={f.q} className="group rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 open:ring-2 open:ring-sky-200">
               <summary className="kid-display flex cursor-pointer list-none items-center justify-between gap-4 font-black text-slate-900">
                 {f.q}

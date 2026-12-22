@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Trash2, Mail, MailOpen, RefreshCw } from 'lucide-react';
+import { toast } from 'sonner';
 import { apiFetch } from '../lib/api';
 import PageHeader from '../components/PageHeader';
 
@@ -13,6 +14,7 @@ interface FeedbackItem {
   topic?: string;
   isRead: boolean;
   createdAt: string;
+  replies?: { id: number; message: string; sentBy: string | null; createdAt: string }[];
 }
 
 interface FeedbackResponse {
@@ -20,6 +22,7 @@ interface FeedbackResponse {
   total: number;
   page: number;
   totalPages: number;
+  unread?: number;
 }
 
 const TOPIC_LABELS: Record<string, string> = {
@@ -49,6 +52,7 @@ export default function FeedbackPage() {
   const [reply, setReply] = useState('');
   // Góp ý vừa mở trong tab Chưa đọc: vẫn giữ trong danh sách tới khi đổi tab.
   const [keep, setKeep] = useState<number[]>([]);
+  const [sending, setSending] = useState(false);
 
   const load = async (p = page) => {
     setLoading(true);
@@ -79,10 +83,38 @@ export default function FeedbackPage() {
   };
 
   const items = data?.items ?? [];
-  const unreadCount = items.filter((i) => !i.isRead).length;
+  const unreadCount = data?.unread ?? items.filter((i) => !i.isRead).length;
   const shown = items.filter((i) => (loc === 'all' ? true : loc === 'unread' ? !i.isRead || keep.includes(i.id) : i.isRead));
   const current = items.find((i) => i.id === selected) ?? shown[0] ?? null;
   const totalPages = data?.totalPages ?? 1;
+
+  const sendReply = async (it: FeedbackItem) => {
+    const message = reply.trim();
+    if (!message) return;
+    if (!confirm(`Gửi thư trả lời tới ${it.email}?`)) return;
+    setSending(true);
+    try {
+      const r = await apiFetch<NonNullable<FeedbackItem['replies']>[number]>(`/feedback/${it.id}/reply`, {
+        method: 'POST',
+        body: JSON.stringify({ message }),
+      });
+      setData((prev) =>
+        prev
+          ? { ...prev, items: prev.items.map((i) => (i.id === it.id ? { ...i, isRead: true, replies: [...(i.replies ?? []), r] } : i)) }
+          : prev,
+      );
+      setReply('');
+      toast.success(`Đã gửi trả lời tới ${it.email}`);
+    } catch (e) {
+      let msg = e instanceof Error ? e.message : '';
+      try {
+        msg = JSON.parse(msg).message ?? msg;
+      } catch {}
+      toast.error(`Chưa gửi được: ${msg || 'lỗi không rõ'}`);
+    } finally {
+      setSending(false);
+    }
+  };
 
   const mailto = (it: FeedbackItem) =>
     `mailto:${it.email}?subject=${encodeURIComponent('Bé Hay Học trả lời góp ý của bố mẹ')}&body=${encodeURIComponent(
@@ -197,8 +229,16 @@ export default function FeedbackPage() {
                   </button>
                 </div>
                 <div className="whitespace-pre-wrap rounded-xl bg-[#f7fafc] p-4 text-[15px] leading-relaxed text-slate-800">{current.message}</div>
+                {current.replies?.map((r) => (
+                  <div key={r.id} className="rounded-xl border border-[#cdeaf6] bg-[#eef6fa] p-4">
+                    <div className="text-xs font-black uppercase tracking-[.04em] text-[#0a5670]">
+                      Đã trả lời · {r.sentBy ?? 'Admin'} · {new Date(r.createdAt).toLocaleString('vi-VN')}
+                    </div>
+                    <div className="mt-1 whitespace-pre-wrap text-sm font-semibold text-slate-700">{r.message}</div>
+                  </div>
+                ))}
                 <label className="flex flex-col gap-1.5 text-sm font-extrabold text-slate-700">
-                  Trả lời phụ huynh (mở ứng dụng email của anh)
+                  Trả lời phụ huynh (gửi email tới {current.email})
                   <textarea
                     rows={4}
                     value={reply}
@@ -220,10 +260,18 @@ export default function FeedbackPage() {
                   <a
                     href={mailto(current)}
                     onClick={() => { if (!current.isRead) handleRead(current.id); }}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#ffc93c] px-4 text-sm font-black text-[#4a2e00] hover:bg-[#ffbf1f]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-[#0f6f8f] hover:bg-[#eef6fa]"
                   >
-                    <Mail size={16} /> Trả lời qua email
+                    Mở bằng ứng dụng email
                   </a>
+                  <button
+                    type="button"
+                    disabled={sending || !reply.trim()}
+                    onClick={() => sendReply(current)}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#ffc93c] px-4 text-sm font-black text-[#4a2e00] hover:bg-[#ffbf1f] disabled:opacity-50"
+                  >
+                    <Mail size={16} /> {sending ? 'Đang gửi…' : 'Gửi trả lời'}
+                  </button>
                 </div>
               </div>
             )}

@@ -2,9 +2,10 @@
 import { compile, type Phieu } from '../thi-lop-1/kieu';
 import { nhomTA } from '../thi-lop-1/ta';
 import { DE_TA_L4 } from './de-tieng-anh';
-import { DE_GK4, DE_HK4 } from './de-toan';
+import { DE_GK4 } from './de-toan';
+import { DE_TOAN_HK1_L4 } from './de-toan-hk1';
 
-export const THI_LOP_4: Phieu[] = [...DE_GK4, ...DE_HK4, ...DE_TA_L4].map(compile);
+export const THI_LOP_4: Phieu[] = [...DE_GK4, ...DE_TOAN_HK1_L4, ...DE_TA_L4].map(compile);
 
 export const deTheoSlug = (slug: string) => THI_LOP_4.find((e) => e.slug === slug) ?? null;
 
@@ -24,9 +25,9 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
   },
   {
     key: 'hoc-ki-1',
-    title: 'Toán – Kiểm tra học kì 1 (20 đề)',
+    title: 'Toán – Kiểm tra cuối học kì 1 (20 đề)',
     icon: '🧮',
-    desc: 'Cộng trừ nhân chia số nhiều chữ số, tìm x, dấu hiệu chia hết, tính thuận tiện, đổi đơn vị diện tích, hai đường thẳng song song – vuông góc, tổng – hiệu, trung bình cộng.',
+    desc: 'Đề 40 phút: 6 câu trắc nghiệm + 5 bài tự luận, có đáp án và lời giải. Số đến lớp triệu, làm tròn, chẵn – lẻ, biểu thức chứa chữ, đặt tính cộng trừ, tính thuận tiện, tổng – hiệu, bài toán ba bước, yến – tạ – tấn, giây, thế kỉ, dm² – m² – mm², góc, song song – vuông góc, hình bình hành, hình thoi.',
     items: TO_THEO_GOI_L4['de-hoc-ki-1-toan-lop-4'],
   },
   ...nhomTA(THI_LOP_4, 4),

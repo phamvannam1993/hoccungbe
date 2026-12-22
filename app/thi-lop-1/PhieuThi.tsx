@@ -838,6 +838,9 @@ function BlockView({ b }: { b: Block }) {
       );
     case 'nghe':
       return <Nghe b={b} />;
+    case 'svg':
+      // Hình do file đề tự dựng (kieu.ts đã chặn script / on…=) — co theo bề rộng ô
+      return <div className="mx-auto py-1 [&>svg]:h-auto [&>svg]:w-full" style={{ maxWidth: `${b.w ?? 260}px` }} dangerouslySetInnerHTML={{ __html: b.svg }} />;
     case 'img':
       return <img src={IMG(b.src)} alt="" className="mx-auto object-contain" style={{ maxWidth: b.w ? `${b.w}px` : '100%', width: '100%' }} />;
     case 'row':

@@ -41,7 +41,12 @@ export type RawBlock =
    * "M: …" (giọng nam / bạn trai). scripts/tao-nghe-tieng-anh.ts đọc thành mp3 (mỗi đoạn đọc 2 lần);
    * bản in có mã QR mở file nghe, bản đáp án in lời đọc. `src`: URL file nghe trên S3 (ta.ts gắn từ kho-tieng-anh/nghe.json).
    */
-  | { t: 'nghe'; loi: string[]; src?: string };
+  | { t: 'nghe'; loi: string[]; src?: string }
+  /**
+   * Hình vẽ do code soạn đề sinh ra (đồng hồ, đường gấp khúc, hình chữ nhật, hình thang, hình tròn…): chuỗi `<svg …>…</svg>`
+   * đầy đủ, có viewBox; `w` bề rộng tối đa (px). Chỉ dùng chuỗi do file đề tự dựng, không lấy từ người dùng.
+   */
+  | { t: 'svg'; svg: string; w?: number };
 
 /** `giai`: lời giải ngắn, chỉ hiện ở bản đáp án. */
 export type RawBai = { title: string; diem?: number; blocks: RawBlock[]; giai?: string };
@@ -82,7 +87,8 @@ export type Block =
   | { t: 'nhom'; nhom: Nhom[] }
   | { t: 'hinh'; items: { kind: HinhKind; n: number }[]; seed?: number; w?: number; nhan?: boolean }
   /** `src`: file mp3 trên S3 để phát; `qr`: đường ngắn trên site (chuyển tiếp sang S3) để in mã QR. */
-  | { t: 'nghe'; src: string; qr: string; loi: string[] };
+  | { t: 'nghe'; src: string; qr: string; loi: string[] }
+  | { t: 'svg'; svg: string; w?: number };
 
 /** Đường ngắn của file nghe thứ `k` (từ 1) của tờ đề `slug` — app/thi-tieng-anh/nghe/[ten] chuyển tiếp sang S3. */
 export const fileNghe = (slug: string, k: number) => `/thi-tieng-anh/nghe/${slug}-${k}.mp3`;
@@ -205,6 +211,9 @@ export function compile(raw: RawPhieu): Phieu {
         const qr = fileNghe(raw.slug, ++nghe);
         return { t: 'nghe', src: r.src ?? qr, qr, loi: r.loi };
       }
+      case 'svg':
+        if (!/^<svg[\s>][\s\S]*<\/svg>$/.test(r.svg.trim()) || /<script|\son\w+=/i.test(r.svg)) throw new Error('Khối svg phải là một thẻ <svg> thuần, không script');
+        return r;
       case 'img':
       case 'nhom':
       case 'hinh':

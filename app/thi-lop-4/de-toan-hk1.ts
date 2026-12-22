@@ -235,7 +235,7 @@ function cau3(r: R, n: number): Ra {
     }
     case 1: {
       const [a, b] = [int(r, 45, 95), int(r, 25, 90)];
-      const c = int(r, 20, a + b - 10);
+      const c = thu(() => { const c = int(r, 20, a + b - 10); if (c === a || c === b) throw new Error('trùng'); return c; });
       const ans = a + b - c;
       return cau(3, 'giá trị biểu thức chứa ba chữ', `Với a = ${a}, b = ${b} và c = ${c}, giá trị của biểu thức a + b − c là:`,
         [mcN(r, ans, [a + b + c, a - b + c, ans + 10, a + c - b].filter((x) => x > 0))],
@@ -509,8 +509,8 @@ const TONG_HIEU = [
 ];
 const TUOI = [
   { a: 'ông', b: 'cháu', h: [52, 64], c: [5, 14] },
-  { a: 'mẹ', b: 'con', h: [23, 33], c: [3, 14] },
-  { a: 'bố', b: 'con', h: [26, 36], c: [2, 13] },
+  { a: 'mẹ', b: 'con', h: [23, 33], c: [5, 14] },
+  { a: 'bố', b: 'con', h: [26, 36], c: [5, 13] },
   { a: 'bà', b: 'cháu', h: [55, 66], c: [4, 12] },
 ];
 const HCN = [
@@ -546,8 +546,9 @@ function bai3(r: R, n: number): Ra {
       const de = c.de.replace('{T}', f(T)).replace('{H}', String(H)).replace('{ss}', lon ? 'nhiều hơn' : 'ít hơn');
       const dv = c.dv;
       const bt = 'bt' in c && c.bt ? c.bt : c.b; // giữa câu: viết thường (tên riêng Bác Tư, Đội Hai giữ hoa)
+      const at = 'bt' in c && c.bt ? c.a[0].toLowerCase() + c.a.slice(1) : c.a; // sau "Đáp số:" trong lời giải: viết thường như chiều dài, bố…
       return B3('tìm hai số khi biết tổng và hiệu', de, `${c.a}: ${ov(xa)} ${dv}; ${bt}: ${ov(xb)} ${dv}.`,
-        `${lon ? c.a : c.b} (số lớn) là: (${f(T)} + ${H}) : 2 = ${f(L)} (${dv}). ${lon ? c.b : c.a} (số bé) là: ${f(L)} − ${H} = ${f(S)} (${dv}). Đáp số: ${c.a} ${f(xa)} ${dv}; ${bt} ${f(xb)} ${dv}.`);
+        `${lon ? c.a : c.b} (số lớn) là: (${f(T)} + ${H}) : 2 = ${f(L)} (${dv}). ${lon ? c.b : c.a} (số bé) là: ${f(L)} − ${H} = ${f(S)} (${dv}). Đáp số: ${at} ${f(xa)} ${dv}; ${bt} ${f(xb)} ${dv}.`);
     }
     case 1: {
       const c = TUOI[Math.floor(n / 5) % TUOI.length];
@@ -703,17 +704,12 @@ function bai5(r: R, n: number): Ra {
         `trước hết tìm tuổi hiện nay bằng cách tìm hai số khi biết tổng và hiệu, rồi mỗi người thêm ${k} tuổi. Tuổi ${c.a} hiện nay: (${T} + ${H}) : 2 = ${con + H} (tuổi); tuổi ${c.b}: ${con + H} − ${H} = ${con} (tuổi). ${k} năm nữa: ${c.a} ${con + H} + ${k} = ${con + H + k} tuổi; ${c.b} ${con} + ${k} = ${con + k} tuổi.`);
     }
     case 3: {
-      // Số cặp ≤ 9 để chỉ cần nhân với số có một chữ số (HK1 lớp 4)
-      if (lan) {
-        const k = 2 * int(r, 5, 9); // 2 + 4 + … + 2k: k số hạng, k : 2 cặp
-        const ans = (k / 2) * (2 * k + 2);
-        return vd('tính nhanh tổng dãy số cách đều', `Tính nhanh tổng: 2 + 4 + 6 + … + ${2 * k}.`, ov(ans),
-          `các số chẵn từ 2 đến ${2 * k} là 2 × 1, 2 × 2, …, 2 × ${k} nên dãy có ${k} số hạng. Ghép số đầu với số cuối: (2 + ${2 * k}) + (4 + ${2 * k - 2}) + …, mỗi cặp đều bằng ${2 * k + 2}. ${k} số hạng ghép được ${k / 2} cặp. Tổng: ${2 * k + 2} × ${k / 2} = ${ans}.`);
-      }
-      const N = pick(r, [12, 14, 16, 18]);
+      // Như mức MathX (1 + … + 20 → 21 × 10): N chia hết cho 20 nên số cặp N : 2 là số tròn chục,
+      // chỉ cần nhân với số tròn chục. Đề 3: N = 60; đề 13: N = 80 (không trùng số của MathX).
+      const N = lan ? 80 : 60;
       const ans = (N * (N + 1)) / 2;
       return vd('tính nhanh tổng dãy số liên tiếp', `Tính nhanh tổng: 1 + 2 + 3 + … + ${N}.`, ov(ans),
-        `ghép số đầu với số cuối: (1 + ${N}) + (2 + ${N - 1}) + …, mỗi cặp đều bằng ${N + 1}. Có ${N} số nên ghép được ${N / 2} cặp. Tổng: ${N + 1} × ${N / 2} = ${f(ans)}.`);
+        `ghép số đầu với số cuối: 1 + ${N} = 2 + ${N - 1} = 3 + ${N - 2} = … = ${N + 1}. Có ${N} số nên ghép được ${N} : 2 = ${N / 2} cặp, mỗi cặp có tổng bằng ${N + 1}. Tổng: ${N + 1} × ${N / 2} = ${f(ans)}.`);
     }
     case 4: {
       const chan = lan === 0;

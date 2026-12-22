@@ -218,7 +218,7 @@ function cau3(r: R, n: number): RawBai {
   const k = int(r, 3, 9);
   switch (n % 4) {
     case 0: {
-      const a = int(r, 11, Math.floor(400 / k));
+      const a = int(r, 11, Math.floor(150 / k)); // nhẩm được trong trắc nghiệm (đề mẫu: gấp 11 lên 5 lần)
       return cau(3, `Gấp ${a} lên ${k} lần được:`, [mcN(r, a * k, [a + k, a * (k - 1), a * k + 10, a * k - a + k])], `Gấp lên ${k} lần thì lấy nhân với ${k}: ${a} × ${k} = ${a * k}.`);
     }
     case 1: {
@@ -307,8 +307,8 @@ function cau5(r: R, n: number): RawBai {
         return { e: `${a} - ${p} : ${b}`, sai: [Number.isInteger((a - p) / b) ? (a - p) / b : a - c + b], giai: `Chia trước, trừ sau: ${p} : ${b} = ${c}; ${a} − ${c} = ${a - c}.` };
       }
       default: {
-        const a = int(r, 12, 40);
-        const d = int(r, 10, a * b - 1);
+        const a = int(r, 11, 25);
+        const d = int(r, 10, Math.min(99, a * b - 1));
         return { e: `${a} * ${b} - ${d}`, sai: [a * (b - d) >= 0 ? a * (b - d) : a * b + d], giai: `Nhân trước, trừ sau: ${a} × ${b} = ${a * b}; ${a * b} − ${d} = ${a * b - d}.` };
       }
     }
@@ -571,11 +571,11 @@ function bai5(r: R, n: number): RawBai {
     case 1: {
       const [lon, nho] = pick(r, [['ông', 'cháu'], ['bố', 'con'], ['bà', 'cháu'], ['cô giáo', 'Hà']] as const);
       const gia = lon === 'ông' || lon === 'bà';
-      // Tuổi ông / bà từ 55 tới 90; bố / cô giáo từ 25 tới 50.
+      // Tuổi ông / bà từ 55 tới 90; bố / cô giáo từ 28 tới 50 (hơn con, cháu ít nhất 22 tuổi).
       const [a, k] = thu(() => {
         const a = int(r, 5, 11);
         const k = gia ? int(r, 6, 9) : int(r, 4, 5);
-        if (gia ? a * k < 55 || a * k > 90 : a * k < 25 || a * k > 50) throw new Error('tuổi không hợp lí');
+        if (gia ? a * k < 55 || a * k > 90 : a * k < 28 || a * k > 50) throw new Error('tuổi không hợp lí');
         return [a, k];
       });
       return coLoi(`Năm nay ${nho} ${a} tuổi, tuổi ${lon} gấp ${k} lần tuổi ${nho}. Hỏi ${lon} hơn ${nho} bao nhiêu tuổi?`, a * k - a, 'tuổi',
@@ -615,31 +615,14 @@ function bai5(r: R, n: number): RawBai {
         `Phân tích: ${cat} thành ${s} đoạn chỉ cần ${s} − 1 = ${s - 1} lần ${cat} (lần cuối tách ra 2 đoạn). Thời gian: ${s - 1} × ${t} = ${(s - 1) * t} (phút). Đáp số: ${(s - 1) * t} phút.`);
     }
     case 6: {
-      if (n % 20 === 6) {
-        // Bài toán hai bước: nhân rồi chia đều.
-        const [vat, hop] = pick(r, [['cái bút chì', 'hộp'], ['quyển vở', 'chồng'], ['cái kẹo', 'túi']] as const);
-        const { h, k, m } = thu(() => {
-          const h = int(r, 3, 9);
-          const k = int(r, 6, 12);
-          const m = int(r, 3, 9);
-          if ((h * k) % m || (h * k) / m < 3 || m === h || m === k) throw new Error('không chia hết');
-          return { h, k, m };
-        });
-        const T = h * k;
-        return coLoi(`Mỗi ${hop} có ${k} ${vat}. Cô giáo mua ${h} ${hop} như thế rồi chia đều cho ${m} bạn. Hỏi mỗi bạn được bao nhiêu ${vat}?`, T / m, vat,
-          `Phân tích: tìm số ${vat} cô mua trước rồi chia đều. Số ${vat}: ${k} × ${h} = ${T} (${vat}). Mỗi bạn được: ${T} : ${m} = ${T / m} (${vat}). Đáp số: ${T / m} ${vat}.`);
-      }
-      // Tìm số: gấp lên rồi giảm đi (đi ngược: gấp lên số lần đã giảm, rồi giảm đi số lần đã gấp).
-      const { x, k, m } = thu(() => {
-        const k = int(r, 3, 9);
-        const m = int(r, 2, 6);
-        const x = int(r, 6, 60);
-        if (m === k || (x * k) % m || x * k > 999) throw new Error('không chia hết');
-        return { x, k, m };
-      });
-      const v = (x * k) / m;
-      return coLoi(`Tìm một số, biết rằng gấp số đó lên ${k} lần rồi giảm đi ${m} lần thì được ${v}.`, x, '',
-        `Phân tích: đi ngược từ kết quả. Trước khi giảm đi ${m} lần: ${v} × ${m} = ${v * m}. Trước khi gấp lên ${k} lần: ${v * m} : ${k} = ${x}. Đáp số: ${x}.`);
+      // Tính bằng cách thuận tiện (dạng có ở đề cuối kì I lớp 3): hai thừa số đầu – cuối nhân ra số tròn chục,
+      // thừa số giữa một chữ số. Đề 6: cặp 2 và 5 (tròn chục 10); đề 16: cặp 4 và 5 hoặc 8 và 5 (20, 40 — nhân số tròn chục với số có một chữ số).
+      const capSo: [number, number][] = n % 20 === 6 ? [[2, 5], [5, 2]] : [[4, 5], [5, 4], [5, 8], [8, 5]];
+      const [a, c] = pick(r, capSo);
+      const b = pick(r, (n % 20 === 6 ? [3, 7, 9] : [3, 6, 7, 9]).filter((x) => x !== a && x !== c));
+      const tich = a * c;
+      return vd(`Tính bằng cách thuận tiện: ${a} × ${b} × ${c}`, [oLi(2), { t: 'text', text: `${a} × ${b} × ${c} = ${a} × ${c} × ${b} = [[N:${tich}]] × ${b} = [[N:${tich * b}]]` }],
+        `Phân tích: đổi chỗ hai thừa số ${b} và ${c} (tích không đổi) để nhân ${a} × ${c} = ${tich} trước — được số tròn chục, nhân tiếp dễ hơn: ${tich} × ${b} = ${tich * b}. Vậy ${a} × ${b} × ${c} = ${tich * b}.`);
     }
     case 7: {
       const ten = pick(r, TEN);
@@ -681,7 +664,7 @@ const TEN_C4 = ['đổi m – cm', 'đổi cm – mm', 'đổi kg – g', 'đổ
 const TEN_C6 = ['đếm hình tam giác', 'đếm hình tứ giác', 'đường kính hình tròn', 'trung điểm', 'góc vuông'];
 const TEN_B3 = ['bài toán gấp lên một số lần', 'bài toán hai bước (gấp lần rồi tính tổng)', 'bài toán chia đều', 'bài toán chia theo nhóm', 'bài toán một phần mấy', 'bài toán chia có dư'];
 const TEN_B4 = ['đổi đơn vị đo', 'hình tròn – trung điểm', 'đổi đơn vị đo', 'đếm hình tam giác, tứ giác'];
-const TEN_B5 = ['tìm số theo cách đi ngược', 'bài toán tuổi', 'số dư lớn nhất', 'tích khi thay đổi thừa số', 'viết số từ ba chữ số', 'bài toán cắt đoạn', 'bài toán hai bước (gấp, giảm, chia đều)', 'bài toán xếp hàng', 'chia lại theo phần mới', 'bán hàng hai buổi'];
+const TEN_B5 = ['tìm số theo cách đi ngược', 'bài toán tuổi', 'số dư lớn nhất', 'tích khi thay đổi thừa số', 'viết số từ ba chữ số', 'bài toán cắt đoạn', 'tính bằng cách thuận tiện', 'bài toán xếp hàng', 'chia lại theo phần mới', 'bán hàng hai buổi'];
 
 /**
  * "Chữ ký" một câu / bài để dò trùng giữa các đề: đề bài + hình + đáp án (bỏ thứ tự phương án trắc nghiệm);
@@ -721,7 +704,7 @@ function deHk1(n: number, daDung: Set<string>): RawPhieu {
   return {
     slug: `toan-lop-3-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 3 – Đề ${n}`,
-    description: `Đề cuối kì 1 Toán 3 (40 phút, 10 điểm): trắc nghiệm 6 câu (${TEN_C1[n % 4]}, ${['bảng nhân', 'bảng chia', 'chia có dư'][n % 3]}, ${TEN_C3[n % 4]}, ${TEN_C4[n % 6]}, biểu thức, ${TEN_C6[n % 5]}); tự luận 5 bài — đặt tính, ${n % 2 ? 'tính giá trị biểu thức' : 'tìm thành phần chưa biết'}, ${TEN_B3[n % 6]}, ${b4}, ${n % 10 === 6 ? (n % 20 === 6 ? 'bài toán hai bước (nhân rồi chia đều)' : 'tìm số khi gấp lên rồi giảm đi') : TEN_B5[n % 10]}. Có đáp án và lời giải.`,
+    description: `Đề cuối kì 1 Toán 3 (40 phút, 10 điểm): trắc nghiệm 6 câu (${TEN_C1[n % 4]}, ${['bảng nhân', 'bảng chia', 'chia có dư'][n % 3]}, ${TEN_C3[n % 4]}, ${TEN_C4[n % 6]}, biểu thức, ${TEN_C6[n % 5]}); tự luận 5 bài — đặt tính, ${n % 2 ? 'tính giá trị biểu thức' : 'tìm thành phần chưa biết'}, ${TEN_B3[n % 6]}, ${b4}, ${TEN_B5[n % 10]}. Có đáp án và lời giải.`,
     mon: 'toan',
     kieu: 'giua-ki',
     head: ['ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TOÁN LỚP 3', `ĐỀ SỐ ${n} – Thời gian làm bài: 40 phút`, ' 3'],

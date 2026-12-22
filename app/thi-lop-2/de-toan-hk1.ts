@@ -350,11 +350,30 @@ function cau4(r: R, n: number): RawBai {
       return cau(4, hoi, [mcSo(r, ans, nhieu)], giai);
     }
     default: {
-      // đề 3, 7, 11, 15, 19 lấy 5 câu khác nhau
+      // đề 3, 7, 11, 15, 19 lấy 5 câu khác nhau. Chỉ hỏi số ngày của tháng 12 (tháng đang học, như đề mẫu);
+      // số ngày các tháng khác phải thuộc lòng — chưa học ở lớp 2 — nên các đề còn lại hỏi xem lịch tháng 12.
       const j = Math.floor(n / 4) % 5;
-      if (j === 4) return cau(4, 'Ngày cuối cùng của tháng 11 là ngày:', [mc(r, 'ngày 30', ['ngày 31', 'ngày 29', 'ngày 28', 'ngày 1'])], 'Tháng 11 có 30 ngày nên ngày cuối cùng của tháng 11 là ngày 30.');
-      const [thang, ngay] = ([[12, 31], [11, 30], [10, 31], [9, 30]] as const)[j];
-      return cau(4, `Tháng ${thang} có bao nhiêu ngày?`, [mcSo(r, ngay, [28, 29, 30, 31, 7])], `Xem tờ lịch tháng ${thang}: ngày cuối cùng là ngày ${ngay}, vậy tháng ${thang} có ${ngay} ngày.`);
+      if (j === 0) return cau(4, 'Tháng 12 có bao nhiêu ngày?', [mcSo(r, 31, [28, 29, 30, 7])], 'Xem tờ lịch tháng 12: ngày cuối cùng là ngày 31, vậy tháng 12 có 31 ngày.');
+      const d = int(r, 4, 27);
+      const X = thuNgay(d);
+      if (j === 2 || j === 3) {
+        // ngày mai / hôm qua: chọn đúng cả thứ lẫn ngày
+        const mai = j === 2;
+        const d2 = mai ? d + 1 : d - 1;
+        const dSai = mai ? d - 1 : d + 1;
+        const tDung = thuNgay(d2);
+        const tSai = thuNgay(dSai);
+        const g = (t: string, x: number) => `${t}, ngày ${x} tháng 12`;
+        return cau(4, `Hôm nay là ${X} ngày ${d} tháng 12. ${mai ? 'Ngày mai' : 'Hôm qua'} là:`, [mc(r, g(tDung, d2), [g(tDung, dSai), g(tSai, d2), g(tSai, dSai)], 1)],
+          `${mai ? 'Ngày mai' : 'Hôm qua'} là ngày ${mai ? 'liền sau' : 'liền trước'} hôm nay: ${d} ${mai ? '+' : '−'} 1 = ${d2}; thứ ${mai ? 'liền sau' : 'liền trước'} ${X} là ${tDung}. Vậy ${mai ? 'ngày mai' : 'hôm qua'} là ${g(tDung, d2)}.`);
+      }
+      // j = 1: đếm tiếp trên lịch · j = 4: đếm lùi
+      const tien = j === 1;
+      const k = int(r, 2, 3);
+      const ds = Array.from({ length: k + 1 }, (_, i) => (tien ? d + i : d - i));
+      const d2 = ds[k];
+      return cau(4, `Ngày ${d} tháng 12 là ${X}. Ngày ${d2} tháng 12 là:`, [mc(r, thuNgay(d2), [-1, 1, 2, -2, 3].map((x) => thuNgay(d2 + x)))],
+        `Đếm ${tien ? 'tiếp' : 'lùi'} trên lịch: ${ds.map((x) => `ngày ${x} là ${thuNgay(x)}`).join(', ')}. Vậy ngày ${d2} tháng 12 là ${thuNgay(d2)}.`);
     }
   }
 }
@@ -422,7 +441,7 @@ function cau6(r: R, n: number): RawBai {
       const dv = c.dv;
       return cau(6, `${c.a} ${c.hoi} ${a} ${dv}, ${c.b} ${it ? c.it : c.nhieu} ${thuong(c.a)} ${k} ${dv}. ${viHoa(c.b)} ${c.hoi}:`,
         [mc(r, `${ans} ${dv}`, [it ? a + k : a - k, ans + 10, ans - 10, ans + 1].map((x) => `${x} ${dv}`))],
-        `${it ? 'Ít hơn thì làm phép trừ' : 'Nhiều hơn thì làm phép cộng'}: ${a} ${it ? '−' : '+'} ${k} = ${ans} (${dv}).`);
+        `${viHoa((it ? c.it : c.nhieu).replace(/^(chứa|đựng) /, ''))} thì làm phép ${it ? 'trừ' : 'cộng'}: ${a} ${it ? '−' : '+'} ${k} = ${ans} (${dv}).`);
     }
     case 2: {
       // đề 2, 7, 12, 17 lấy số khác nhau
@@ -505,7 +524,7 @@ function bai2(r: R, n: number): RawBai {
         const b = int(r, 13, 49);
         const c = int(r, 4, 9);
         const d = int(r, 3, 9);
-        can(a % 10 + (b % 10) >= 10 && (a + b) % 10 < c && a + b <= 99 && a + b - c + d <= 100);
+        can(a % 10 + (b % 10) >= 10 && (a + b) % 10 < c && c !== d && a + b <= 99 && a + b - c + d <= 100); // c ≠ d: tránh −c rồi +c về lại số cũ
         const v = [a, a + b, a + b - c, a + b - c + d];
         return { s: `${a} +${b} _ -${c} _ +${d} _`, giai: `${a} + ${b} = ${v[1]}; ${v[1]} − ${c} = ${v[2]}; ${v[2]} + ${d} = ${v[3]}. Các số cần điền: ${v.slice(1).join(', ')}.` };
       });
@@ -559,7 +578,7 @@ function bai3(r: R, n: number): RawBai {
   const kieu = n % 5;
   const ds = [NHIEU, IT, GOP, BOT, PHAN][kieu];
   const lv = ds[Math.floor(n / 5) % ds.length]; // 4 đề cùng dạng lấy 4 mẫu văn khác nhau
-  const [a, b] = kieu === 0 ? thu(() => { const [a, b] = cong(r); can(a <= 79 && b <= 29); return [a, b]; }) : kieu === 2 ? cong(r) : thu(() => { const [a, b] = tru(r); can(a >= 40 && a - b >= 10 && (kieu !== 1 || b <= 29)); return [a, b]; });
+  const [a, b] = kieu === 0 ? thu(() => { const [a, b] = cong(r); can(a <= 79 && b <= 29); return [a, b]; }) : kieu === 2 ? thu(() => { const [a, b] = cong(r); can(a !== b); return [a, b]; }) : thu(() => { const [a, b] = tru(r); can(a >= 40 && a - b >= 10 && (kieu !== 1 || b <= 29)); return [a, b]; });
   const cong_ = kieu === 0 || kieu === 2;
   const ans = cong_ ? a + b : a - b;
   return bai(3, 2, lv.de(a, b), [{ t: 'text', text: 'Bài giải', italic: true }, { t: 'viet', dong: 3 }, { t: 'text', text: `Đáp số: ${o(ans)} ${lv.dv}` }],
@@ -745,7 +764,7 @@ function bai5(r: R, n: number): RawBai {
 /* ─────────── 20 đề ─────────── */
 
 const TEN_C3 = ['giờ buổi chiều, buổi tối', 'xem đồng hồ', 'xem đồng hồ'];
-const TEN_C4 = ['xem lịch', 'xem lịch', 'ngày – giờ, giờ – phút', 'số ngày trong tháng'];
+const TEN_C4 = ['xem lịch', 'xem lịch', 'ngày – giờ, giờ – phút', 'xem lịch'];
 const TEN_C5 = ['độ dài đường gấp khúc', 'đếm đoạn thẳng', 'đếm hình tam giác', 'đếm hình tứ giác', 'ba điểm thẳng hàng'];
 const TEN_C6 = ['ki-lô-gam, lít', 'ki-lô-gam, lít', 'đề-xi-mét – xăng-ti-mét', 'đề-xi-mét – xăng-ti-mét', 'đề-xi-mét – xăng-ti-mét'];
 const TEN_B2 = ['so sánh', 'tính hai phép liên tiếp', 'chuỗi phép tính', 'tìm thành phần chưa biết'];
@@ -760,7 +779,7 @@ function deHk1(n: number): RawPhieu {
   return {
     slug: `toan-lop-2-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 2 – Đề ${n}`,
-    description: `Đề cuối kì 1 Toán lớp 2 (40 phút, 10 điểm): 6 câu trắc nghiệm, 5 bài tự luận — đặt tính cộng trừ có nhớ trong phạm vi 100, ${[...new Set([TEN_B2[n % 4], TEN_C3[n % 3], TEN_C4[n % 4], TEN_C5[n % 5], TEN_C6[n % 5], TEN_B4[n % 4], TEN_B3[n % 5], TEN_B5[n % 10]])].join(', ')}. Có đáp án và lời giải.`,
+    description: `Đề cuối kì 1 Toán lớp 2 (40 phút, 10 điểm): 6 câu trắc nghiệm, 5 bài tự luận — đặt tính cộng trừ có nhớ trong phạm vi 100, ${[...new Set([TEN_B2[n % 4], TEN_C3[n % 3], n === 3 ? 'số ngày trong tháng' : TEN_C4[n % 4], TEN_C5[n % 5], TEN_C6[n % 5], TEN_B4[n % 4], TEN_B3[n % 5], TEN_B5[n % 10]])].join(', ')}. Có đáp án và lời giải.`,
     mon: 'toan',
     kieu: 'giua-ki',
     head: ['ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TOÁN LỚP 2', `ĐỀ SỐ ${n} – Thời gian làm bài: 40 phút`, ' 2'],

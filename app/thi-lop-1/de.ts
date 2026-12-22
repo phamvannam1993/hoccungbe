@@ -25,12 +25,14 @@ export const giuaKi = (p: Phieu) => /^toan-giua-ki-1-de-\d+$/.test(p.slug);
 /** Bộ đề Tiếng Việt riêng (gói in riêng) — không lẫn vào phiếu ôn tập / chính tả. */
 const tvHk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-hk1-');
 const tvCk1 = (p: Phieu) => p.slug.startsWith('tieng-viet-cuoi-ki-1-');
-/** 30 đề Toán cuối học kì 1 tự soạn — in trong gói Ôn thi học kỳ 1 lớp 1. */
+/** 30 đề Toán cuối học kì 1 tự soạn — gói in riêng (chỉ bộ đề), vẫn nằm trong gói Ôn thi học kỳ 1 lớp 1. */
 const toanHk1 = (p: Phieu) => p.slug.startsWith('toan-hoc-ki-1-');
 /** Bộ đề luyện cuối kì 1 tự soạn — miễn phí, không thuộc gói in nào. */
 const tvLuyen = (p: Phieu) => p.slug.startsWith('tieng-viet-luyen-cuoi-ki-1-');
+// Thứ tự khoá quan trọng: tờ thuộc nhiều gói thì nút "In bộ này" lấy gói đứng trước (30 đề HK1 → gói chỉ có bộ đề).
 export const TO_THEO_GOI: Record<string, Phieu[]> = {
   'thi-giua-ki-1-lop-1': THI_LOP_1.filter(giuaKi),
+  'de-hoc-ki-1-toan-lop-1': THI_LOP_1.filter(toanHk1),
   'on-thi-hoc-ki-1-lop-1': THI_LOP_1.filter((p) => !giuaKi(p) && !tvHk1(p) && !tvCk1(p) && !tvLuyen(p)),
   'de-tieng-viet-hk1-lop-1': THI_LOP_1.filter(tvHk1),
   'de-tieng-viet-cuoi-ki-1-lop-1': THI_LOP_1.filter(tvCk1),

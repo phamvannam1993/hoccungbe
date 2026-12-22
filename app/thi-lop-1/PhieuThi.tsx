@@ -156,7 +156,19 @@ function HinhDon({ g, size = '2.4em' }: { g: Nhom; size?: string }) {
     <div className="grid w-full justify-center justify-items-center gap-1" style={{ gridTemplateColumns: `repeat(${perRow}, minmax(0, ${size}))` }}>
       {Array.from({ length: g.n }, (_, i) => (
         <span key={i} className="relative aspect-square w-full">
-          <Emoji e={g.icon} gach={!!g.gach && i >= g.n - g.gach} />
+          {g.icon.startsWith('/') ? (
+            // Ảnh sẵn có trong public (con vật…): bo góc, gạch chéo vẽ đè như emoji
+            <>
+              <img src={IMG(g.icon)} alt="" className="h-full w-full rounded-md object-cover" />
+              {g.gach && i >= g.n - g.gach ? (
+                <svg viewBox="0 0 10 10" className="absolute inset-0 h-full w-full" aria-hidden>
+                  <path d="M1 1L9 9M9 1L1 9" stroke="#222" strokeWidth="0.7" />
+                </svg>
+              ) : null}
+            </>
+          ) : (
+            <Emoji e={g.icon} gach={!!g.gach && i >= g.n - g.gach} />
+          )}
         </span>
       ))}
     </div>
@@ -216,7 +228,8 @@ function xaoHinh(b: Extract<Block, { t: 'hinh' }>) {
   const ds = b.items.flatMap((it) => Array.from({ length: it.n }, () => it.kind));
   let a = (b.seed ?? 7) >>> 0;
   const r = () => ((a = (Math.imul(a, 1103515245) + 12345) >>> 0) >>> 8) / 16777216;
-  for (let i = ds.length - 1; i > 0; i--) {
+  // Hình có nhãn A, B, C, D: giữ đúng thứ tự đề soạn (đáp án theo chữ)
+  if (!b.nhan) for (let i = ds.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));
     [ds[i], ds[j]] = [ds[j], ds[i]];
   }
@@ -226,12 +239,21 @@ function xaoHinh(b: Extract<Block, { t: 'hinh' }>) {
 /** Đếm hình: đúng `n` hình mỗi loại, vẽ rời nhau trên lưới, thứ tự xáo theo `seed` (cố định khi tải lại). */
 function HinhVe({ b }: { b: Extract<Block, { t: 'hinh' }> }) {
   const ds = xaoHinh(b);
-  const cot = ds.length <= 4 ? ds.length : Math.min(6, Math.ceil(ds.length / 2));
+  const cot = b.nhan ? ds.length : ds.length <= 4 ? ds.length : Math.min(6, Math.ceil(ds.length / 2));
   const hang = Math.ceil(ds.length / cot);
+  // `nhan`: một hàng hình, chữ A, B, C, D dưới mỗi hình (dòng chữ cao 16)
+  const cao = b.nhan ? 50 + 16 : 50;
   return (
-    <svg viewBox={`0 0 ${cot * 50} ${hang * 50}`} className="mx-auto block py-1" style={{ width: '100%', maxWidth: `${b.w ?? cot * 42}px` }} role="img" aria-label="Hình để đếm">
+    <svg viewBox={`0 0 ${cot * 50} ${hang * cao}`} className="mx-auto block py-1" style={{ width: '100%', maxWidth: `${b.w ?? cot * 42}px` }} role="img" aria-label={b.nhan ? 'Các hình có nhãn chữ' : 'Hình để đếm'}>
       {ds.map(({ k, v }, i) => (
-        <VeHinh key={i} kind={k} v={v} x={(i % cot) * 50} y={Math.floor(i / cot) * 50} />
+        <g key={i}>
+          <VeHinh kind={k} v={b.nhan ? 0 : v} x={(i % cot) * 50} y={Math.floor(i / cot) * cao} />
+          {b.nhan ? (
+            <text x={(i % cot) * 50 + 25} y={Math.floor(i / cot) * cao + 62} textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="inherit">
+              {'ABCDEFG'[i]}
+            </text>
+          ) : null}
+        </g>
       ))}
     </svg>
   );
@@ -239,12 +261,15 @@ function HinhVe({ b }: { b: Extract<Block, { t: 'hinh' }> }) {
 
 /** Nhóm tranh cho bài viết phép tính: [nhóm 1] + [nhóm 2] trong khung như Đề 4, hoặc một hàng có hình gạch. */
 function NhomTranh({ nhom }: { nhom: Nhom[] }) {
-  if (nhom.length === 1)
+  if (nhom.length === 1) {
+    // Ảnh con vật (đếm trong tranh) cần to hơn emoji mới nhìn rõ
+    const anh = nhom[0].icon.startsWith('/');
     return (
-      <div style={{ width: `${Math.min(nhom[0].n, 5) * 2.4}em`, maxWidth: '100%' }}>
-        <HinhDon g={nhom[0]} size="2.2em" />
+      <div style={{ width: `${Math.min(nhom[0].n, 5) * (anh ? 3.3 : 2.4)}em`, maxWidth: '100%' }}>
+        <HinhDon g={nhom[0]} size={anh ? '3.1em' : '2.2em'} />
       </div>
     );
+  }
   return (
     <div className="flex items-center gap-2">
       {nhom.map((g, i) => (
@@ -880,8 +905,20 @@ function BaiView({ bai: b0, kieu }: { bai: Bai; kieu: Phieu['kieu'] }) {
         {bai.blocks.map((b, i) => (
           <BlockView key={i} b={b} />
         ))}
+        {bai.giai ? <LoiGiai giai={bai.giai} /> : null}
       </div>
     </section>
+  );
+}
+
+/** Lời giải ngắn của bài — chỉ hiện ở bản đáp án (in kèm đáp án / xem đáp án), không lộ khi bé đang làm. */
+function LoiGiai({ giai }: { giai: string }) {
+  const { mode } = useC();
+  if (mode !== 'dap-an') return null;
+  return (
+    <p className="mt-1 rounded border-l-4 border-emerald-500 bg-emerald-50 px-2 py-1 text-[0.92em] italic text-emerald-900 print:bg-transparent">
+      <b className="not-italic">Lời giải:</b> {lien(giai)}
+    </p>
   );
 }
 

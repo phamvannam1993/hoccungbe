@@ -110,10 +110,10 @@ export const PACKS: Pack[] = [
     emoji: '📚',
     bullets: [
       '10 phiếu Ôn tập học kì 1 môn Toán: tính, tìm số, điền dấu, viết phép tính theo tranh',
-      '30 đề Kiểm tra cuối học kì 1 môn Toán (10 câu, 10 điểm): trắc nghiệm và tự luận, có hình phẳng, hình khối, vị trí',
+      '30 đề Kiểm tra cuối học kì 1 môn Toán (35 phút, 10 điểm): trắc nghiệm 6 câu, tự luận 5 bài có ô li trình bày, có hình phẳng, hình khối, vị trí',
       '4 phiếu Tiếng Việt: chính tả g/gh, x/s, ua/ưa, ch/tr và phiếu ôn giữa kì',
       'Trình bày rõ ràng, có hình minh hoạ',
-      'Phần đáp án ở cuối bộ, in bao nhiêu lần cũng được trong 12 tháng',
+      'Phần đáp án ở cuối bộ, có lời giải ngắn từng câu; in bao nhiêu lần cũng được trong 12 tháng',
     ],
     grade: 1,
     subjects: ['toan', 'tieng-viet'],

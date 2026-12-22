@@ -11,16 +11,16 @@ export const SO_NGAY = 14;
 /** Ngày cuối cùng còn là ngày luyện ngắn; từ ngày sau là đề trọn vẹn. */
 export const NGAY_LUYEN = 11;
 
-/** 3 câu Toán mỗi ngày (chỉ số bài 0…9 trong đề 10 câu): xoay vòng để ngày nào cũng có trắc nghiệm lẫn tự luận. */
+/** 3 câu Toán mỗi ngày (chỉ số bài 0…10 trong đề: 6 câu trắc nghiệm rồi 5 bài tự luận): xoay vòng để ngày nào cũng có trắc nghiệm lẫn tự luận. */
 export const CAU_TOAN: number[][] = [
-  [0, 1, 4], [2, 5, 8], [3, 6, 7], [1, 5, 9], [0, 2, 6],
-  [3, 4, 8], [1, 7, 9], [2, 4, 5], [0, 3, 8], [5, 6, 9], [1, 2, 7],
+  [0, 1, 6], [2, 3, 7], [4, 5, 8], [1, 3, 9], [0, 2, 10],
+  [3, 5, 6], [1, 4, 9], [2, 5, 7], [0, 4, 8], [3, 6, 10], [1, 5, 9],
 ];
 /** Phần máy chấm được của đề Tiếng Việt cuối kì 1: đọc hiểu (có bài đọc), nối, chọn tiếng viết đúng. */
 export const CAU_TV = [2, 3, 4];
 
-/** Dạng bài của 10 câu đề Toán cuối học kì 1 (thống kê "con hay sai dạng nào"). */
-const DANG_TOAN = ['Số và thứ tự', 'Kết quả phép tính', 'Số điền chỗ chấm', 'Hình, khối, vị trí', 'Tính', 'So sánh, điền dấu', 'Số? (tách – gộp, đếm)', 'Viết phép tính theo tranh', 'Phép tính theo tình huống', 'Câu vận dụng'];
+/** Dạng bài của 11 câu / bài đề Toán cuối học kì 1 (thống kê "con hay sai dạng nào"). */
+const DANG_TOAN = ['Đếm, số trong dãy', 'Phép tính có kết quả cho trước', 'Mấy và mấy', 'Hình, khối, vị trí', 'Kết quả phép tính', 'Liền trước, liền sau, lớn nhất', 'Tính', 'So sánh, điền dấu', 'Số?', 'Phép tính theo tình huống', 'Bài vận dụng'];
 const DANG_TV: Record<number, string> = { 2: 'Đọc hiểu', 3: 'Nối theo bài đọc', 4: 'Chọn tiếng viết đúng' };
 
 export type MaViec = 'toan' | 'tv' | 'de' | 'sai-toan' | 'sai-tv';

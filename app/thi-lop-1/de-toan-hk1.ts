@@ -256,7 +256,8 @@ function bai5(r: R, n: number): RawBai {
     }
     case 1: {
       const [con, chan] = pick(r, [['con gà', 2], ['con vịt', 2], ['con chó', 4], ['con mèo', 4]] as const);
-      const k = chan === 2 ? int(r, 2, 5) : 2;
+      // Lớp 1 HK1 chỉ cộng tối đa 3 số trong phạm vi 10: 2 chân → 2–3 con (2 + 2 + 2), 4 chân → 2 con (4 + 4)
+      const k = chan === 2 ? int(r, 2, 3) : 2;
       const cong = Array.from({ length: k }, () => chan).join(' + ');
       return vd(`Một ${con} có ${chan} chân. Hỏi ${k} ${con} có tất cả bao nhiêu chân?`, k * chan, 'chân',
         `Mỗi ${con} có ${chan} chân, ${k} ${con} có: ${cong} = ${k * chan} (chân).`);

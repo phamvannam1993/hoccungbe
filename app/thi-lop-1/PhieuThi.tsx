@@ -7,6 +7,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import QRCode from 'qrcode';
+import { ghiLamBai } from './ghiLamBai';
 import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 import MoiNhomZalo from '../components/MoiNhomZalo';
 
@@ -947,6 +948,7 @@ function dapAnMau(phieu: Phieu): Record<string, string> {
 export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu; mode?: Mode; onNop?: (kq: KetQua) => void }) {
   const [ans, setAns] = useState<Record<string, string>>(() => (mode === 'dap-an' ? dapAnMau(phieu) : {}));
   const [nop, setNop] = useState(mode === 'dap-an');
+  const [batDau, setBatDau] = useState(() => Date.now());
   const set = useCallback((id: string, v: string) => setAns((a) => ({ ...a, [id]: v })), []);
 
   const ketQua = useMemo(() => chamPhieu(phieu, ans), [ans, phieu]);
@@ -1120,6 +1122,7 @@ export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu;
                 onClick={() => {
                   setAns({});
                   setNop(false);
+                  setBatDau(Date.now());
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="rounded-full bg-gradient-to-r from-sky-400 to-violet-500 px-5 py-2 font-black text-white">
@@ -1135,6 +1138,7 @@ export default function PhieuThi({ phieu, mode = 'lam', onNop }: { phieu: Phieu;
                   onClick={() => {
                     setNop(true);
                     onNop?.(ketQua);
+                    if (mode === 'lam') ghiLamBai(ketQua, { daLam, soO: phieu.soO, batDau });
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-2 font-black text-white">

@@ -10,15 +10,16 @@ import { getStarState, STARS_EVENT, type StarState } from '../lib/stars';
  * Làng của bé: mỗi công trình mọc lên khi TỔNG sao từng kiếm đạt mốc — sao chỉ có từ việc học,
  * làng không tiêu sao (bộ sưu tập vẫn tiêu riêng) và không có gì để mua bằng tiền.
  */
+// Ảnh lấy từ kho ảnh từ vựng (vocab_images: dia-diem, thien-nhien, phuong-tien), cắt vuông, lưu ở public/lang-cua-be.
 export const CONG_TRINH = [
-  { ma: 'nha', ten: 'Nhà của bé', can: 0, mau: 'bg-amber-200', mai: 'bg-orange-700', x: 6, w: 22, h: 22 },
-  { ma: 'toan', ten: 'Nhà sách · Toán', can: 30, mau: 'bg-violet-200', mai: 'bg-violet-700', x: 32, w: 18, h: 30 },
-  { ma: 'tv', ten: 'Tháp chữ · TV', can: 60, mau: 'bg-pink-200', mai: 'bg-pink-700', x: 54, w: 14, h: 40 },
-  { ma: 'ta', ten: 'Vườn Anh ngữ', can: 100, mau: 'bg-teal-200', mai: 'bg-teal-700', x: 72, w: 22, h: 18 },
-  { ma: 'ho', ten: 'Hồ cá', can: 150, mau: 'bg-sky-300', mai: '', x: 10, w: 26, h: 8 },
-  { ma: 'san', ten: 'Sân chơi', can: 220, mau: 'bg-lime-300', mai: '', x: 40, w: 20, h: 8 },
-  { ma: 'sao', ten: 'Đài ngắm sao', can: 300, mau: 'bg-indigo-200', mai: 'bg-indigo-700', x: 64, w: 12, h: 46 },
-  { ma: 'cau', ten: 'Cầu vồng', can: 400, mau: 'bg-rose-200', mai: '', x: 78, w: 18, h: 8 },
+  { ma: 'nha', ten: 'Nhà của bé', can: 0, nen: 'bg-amber-100' },
+  { ma: 'toan', ten: 'Thư viện Toán', can: 30, nen: 'bg-violet-100' },
+  { ma: 'tv', ten: 'Trường Tiếng Việt', can: 60, nen: 'bg-pink-100' },
+  { ma: 'ta', ten: 'Vườn Anh ngữ', can: 100, nen: 'bg-teal-100' },
+  { ma: 'ho', ten: 'Hồ cá', can: 150, nen: 'bg-sky-100' },
+  { ma: 'san', ten: 'Sân chơi', can: 220, nen: 'bg-lime-100' },
+  { ma: 'sao', ten: 'Tàu ngắm sao', can: 300, nen: 'bg-indigo-100' },
+  { ma: 'cau', ten: 'Khinh khí cầu', can: 400, nen: 'bg-rose-100' },
 ] as const;
 
 export default function LangCuaBeClient() {
@@ -67,40 +68,45 @@ export default function LangCuaBeClient() {
   const loiHo = tiep ? `Thêm ${tiep.can - vi.earned} sao nữa là ${tiep.ten} mọc lên!` : 'Làng đã đủ hết rồi, giỏi quá!';
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-5">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-5">
       <header className="flex items-center justify-between gap-3">
         <h1 className="kid-display text-3xl font-black text-slate-900">Làng của {ten}</h1>
         <span className="kid-display rounded-xl border border-amber-200 bg-amber-50 px-3 py-1 text-base font-black text-amber-800">★ {vi.balance} sao</span>
       </header>
 
-      <div className="relative h-72 overflow-hidden rounded-[22px] border border-green-200 bg-sky-200" role="img" aria-label={`Làng có ${da.length} công trình: ${da.map((c) => c.ten).join(', ')}. ${loiHo}`}>
-        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-green-300" />
+      <div className="flex items-end gap-2">
+        <img src="/icons/06_ho_con_doc_sach.png" alt="" className="h-20 w-20 shrink-0 object-contain" />
+        <p className="kid-display relative mb-3 rounded-2xl rounded-bl-none border-2 border-amber-200 bg-white px-3 py-2 text-base font-black leading-snug text-slate-800">{loiHo}</p>
+      </div>
+
+      <ul className="grid grid-cols-2 gap-3 rounded-[22px] bg-gradient-to-b from-sky-100 via-sky-50 to-green-100 p-3 sm:grid-cols-4" aria-label={`Làng có ${da.length}/${CONG_TRINH.length} công trình`}>
         {CONG_TRINH.map((c) => {
           const co = vi.earned >= c.can;
-          const nen = c.h <= 8; // hồ, sân, cầu: nằm trên mặt đất
+          const ke = c === tiep;
+          const truoc = da.at(-1)?.can ?? 0; // tiep luôn đứng ngay sau công trình cuối đã mở
+          const pct = ke ? Math.round(((vi.earned - truoc) / (c.can - truoc)) * 100) : 0;
           return (
-            <div key={c.ma} className="absolute" style={{ left: `${c.x}%`, width: `${c.w}%`, bottom: nen ? '12%' : '38%' }}>
-              {co ? (
-                <div className="flex flex-col items-center">
-                  {c.mai && <div className={`h-6 w-[120%] ${c.mai}`} style={{ clipPath: 'polygon(50% 0, 100% 100%, 0 100%)' }} />}
-                  <div className={`w-full rounded-md ${c.mau}`} style={{ height: `${c.h * 2.4}px` }} />
-                  {!nen && <span className="mt-1 w-[130%] text-center text-[10px] font-extrabold leading-tight text-green-900">{c.ten}</span>}
-                </div>
-              ) : c === tiep ? (
-                <div className="flex aspect-square w-full items-center justify-center rounded-lg border-[3px] border-dashed border-green-700 p-1 text-center text-[11px] font-extrabold leading-tight text-green-800">
-                  {c.ten}
-                  <br />
-                  còn {c.can - vi.earned} sao
-                </div>
-              ) : null}
-            </div>
+            <li key={c.ma} className={`relative flex flex-col overflow-hidden rounded-2xl ${co ? `${c.nen} shadow-[0_3px_0_rgba(0,0,0,0.08)]` : ke ? 'border-[3px] border-dashed border-green-600 bg-white' : 'bg-white/60'}`}>
+              <div className="relative aspect-square">
+                <img src={`/lang-cua-be/${c.ma}.webp`} alt={co ? c.ten : ''} loading="lazy" className={`h-full w-full object-cover ${co ? '' : ke ? 'opacity-40 grayscale' : 'opacity-20 blur-[2px] grayscale'}`} />
+                {!co && (
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span className={`kid-display flex items-center gap-1 rounded-full px-3 py-1 text-sm font-black ${ke ? 'bg-green-600 text-white' : 'bg-white/90 text-slate-500'}`}>
+                      <img src="/icons/11_ngoi_sao_lon.png" alt="" className="h-4 w-4" /> {ke ? `còn ${c.can - vi.earned}` : c.can}
+                    </span>
+                  </span>
+                )}
+              </div>
+              <span className={`px-2 py-1.5 text-center text-xs font-extrabold leading-tight ${co ? 'text-slate-800' : 'text-slate-500'}`}>{c.ten}</span>
+              {ke && (
+                <span className="mx-2 mb-2 block h-2 overflow-hidden rounded-full bg-green-100" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Tiến độ ${c.ten}`}>
+                  <span className="block h-full rounded-full bg-green-500" style={{ width: `${Math.max(4, pct)}%` }} />
+                </span>
+              )}
+            </li>
           );
         })}
-        <div className="absolute bottom-[4%] left-[36%] flex items-end gap-2">
-          <span className="kid-display grid h-16 w-16 place-items-center rounded-full border-[3px] border-white bg-orange-200 text-sm font-black text-orange-700">Hổ Con</span>
-          <span className="mb-6 max-w-[150px] rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold leading-snug">{loiHo}</span>
-        </div>
-      </div>
+      </ul>
       <p className="text-sm leading-relaxed text-slate-600">Làng chỉ lớn lên khi bé học. Không bán vật phẩm, không mua bằng tiền.</p>
 
       <section className="flex flex-col gap-3 rounded-[18px] border border-pink-200 bg-white p-4">

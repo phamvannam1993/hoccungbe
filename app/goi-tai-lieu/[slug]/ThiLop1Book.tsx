@@ -32,13 +32,17 @@ export default function ThiLop1Book({ pack, unlocked, locked }: { pack: Pack; un
         .tl1-to[data-kieu="tv-phieu"] > div { zoom: 0.8; }
         .tl1-to[data-kieu="tv-hk1"] > div { zoom: 0.82; }
         .tl1-to[data-kieu="tv-phieu"] img { max-height: 4.5rem !important; }
+        /* Đề cuối HK1 Toán lớp 1 dài hơn một trang chút → co cho mỗi đề đúng 1 trang */
+        .tl1-to[data-co="de-l1"] > div { zoom: 0.84; }
+        /* Đáp án + lời giải lớp 4–5 có tờ tràn vài dòng sang trang thứ 3 → co nhẹ cho vừa 2 trang */
+        .tl1-to[data-co="da-l45"] > div { zoom: 0.92; }
       }`}</style>
       <BiaGioiThieu pack={pack} dem={dem} />
 
       {!unlocked ? <div className="no-print">{locked}</div> : null}
 
       {to.map((p) => (
-        <section key={p.slug} className="tl1-to" data-kieu={p.kieu}>
+        <section key={p.slug} className="tl1-to" data-kieu={p.kieu} data-co={coIn(p.slug, 'in')}>
           <PhieuThi phieu={p} mode="in" />
         </section>
       ))}
@@ -50,7 +54,7 @@ export default function ThiLop1Book({ pack, unlocked, locked }: { pack: Pack; un
             <p className="mt-2 text-slate-600">Ô có nhiều đáp án đúng (vd. “8 &gt; …”) ghi một đáp án mẫu; câu viết phép tính theo tranh ghi một phép tính mẫu.</p>
           </section>
           {tatCa.map((p) => (
-            <section key={`da-${p.slug}`} className="tl1-to" data-kieu={p.kieu}>
+            <section key={`da-${p.slug}`} className="tl1-to" data-kieu={p.kieu} data-co={coIn(p.slug, 'dap-an')}>
               <PhieuThi phieu={p} mode="dap-an" />
             </section>
           ))}
@@ -59,6 +63,10 @@ export default function ThiLop1Book({ pack, unlocked, locked }: { pack: Pack; un
     </div>
   );
 }
+
+/** Tờ cần co thêm khi in để không tràn vài dòng sang trang mới (đo bằng bản in A4). */
+const coIn = (slug: string, mode: 'in' | 'dap-an') =>
+  mode === 'in' && slug.startsWith('toan-hoc-ki-1-') ? 'de-l1' : mode === 'dap-an' && /^toan-lop-[45]-hoc-ki-1-/.test(slug) ? 'da-l45' : undefined;
 
 const XANH = '#0f6f8f';
 

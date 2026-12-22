@@ -5,7 +5,7 @@ import DanhSachDe from '../thi-lop-1/DanhSachDe';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com';
 
-/** Khu thi riêng cho lớp 5: 15 đề Toán giữa kì 1 và 17 đề kiểm tra học kì 1 — chấm điểm ngay trên trang. */
+/** Khu thi riêng cho lớp 5: 15 đề Toán giữa kì 1 và 20 đề kiểm tra học kì 1 — chấm điểm ngay trên trang. */
 export default function ThiLop5Page() {
   const soToan = THI_LOP_5.filter((e) => e.mon === 'toan').length;
   const itemListLd = {
@@ -41,7 +41,7 @@ export default function ThiLop5Page() {
             </h1>
           </div>
           <p className="mt-2 text-sm font-medium leading-6 text-purple-700/90">
-            <strong>{soToan} đề Toán lớp 5</strong>: 15 đề kiểm tra giữa kì 1 và 17 đề kiểm tra học kì 1 — trình bày như tờ đề giấy. Bé làm thẳng trên tờ đề, nộp bài là có điểm và đáp án từng ô.
+            <strong>{soToan} đề Toán lớp 5</strong>: 15 đề kiểm tra giữa kì 1 và 20 đề kiểm tra học kì 1 — trình bày như tờ đề giấy. Bé làm thẳng trên tờ đề, nộp bài là có điểm và đáp án từng ô.
           </p>
         </div>
 

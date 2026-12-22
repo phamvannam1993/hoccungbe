@@ -1,5 +1,5 @@
-// Toán lớp 5 — 17 đề Kiểm tra cuối học kì 1, tự soạn theo sách Toán 5 tập 1 — Kết nối tri thức với cuộc sống:
-//   Số và phép tính: ôn phân số, hỗn số, tìm phân số của một số; số thập phân — đọc, viết,
+// Toán lớp 5 — 20 đề Kiểm tra cuối học kì 1, tự soạn theo sách Toán 5 tập 1 — Kết nối tri thức với cuộc sống:
+//   Số và phép tính: ôn phân số, hỗn số, tìm phân số của một số, tìm hai số khi biết tổng (hiệu) và tỉ số; số thập phân — đọc, viết,
 //     so sánh, làm tròn; cộng, trừ, nhân, chia số thập phân; nhân, chia nhẩm với 10, 100, 1000 và 0,1; 0,01…
 //   Đo lường: viết số đo độ dài, khối lượng, diện tích dưới dạng số thập phân; ki-lô-mét vuông, héc-ta.
 //   Hình học: tam giác, hình thang và diện tích; đường tròn, chu vi và diện tích hình tròn (π = 3,14).
@@ -12,7 +12,7 @@
 //     Bài 1 Đặt tính rồi tính (2 đ) · Bài 2 Tính thuận tiện / Tìm x (1,5 đ) · Bài 3 Bài toán có lời văn (1,5 đ) ·
 //     Bài 4 Số? / hình học (1 đ) · Bài 5 Vận dụng (1 đ)
 // Mỗi câu / bài có lời giải ngắn (`giai`, chỉ hiện ở bản đáp án); bài vận dụng có phần phân tích.
-// Đề thứ n lấy dạng theo n nên 17 đề phủ đủ các dạng; số liệu sinh theo hạt giống riêng từng đề (cố định).
+// Đề thứ n lấy dạng theo n nên 20 đề phủ đủ các dạng; số liệu sinh theo hạt giống riêng từng đề (cố định).
 // Mọi phép tính làm bằng số nguyên theo đơn vị nhỏ nhất (số nguyên x hiểu là x / 10^k) — không lỗi dấu phẩy động.
 // Hình vẽ: SVG tự dựng (nét #222, chữ serif), không emoji; kích thước vẽ theo đúng tỉ lệ số liệu.
 // Không có hai câu trùng nhau giữa các đề (xem `DA_DUNG`).
@@ -516,16 +516,17 @@ function bai2(r: R, n: number): RawBai {
 }
 
 /** Bài 3 — bài toán có lời văn. */
-const RUT_VE = [
-  { vat: 'bao gạo', dv: 'kg', dong: 'nặng', hoi: 'bao nhiêu ki-lô-gam', u0: [255, 499] },
-  { vat: 'thùng dầu', dv: 'l', dong: 'chứa', hoi: 'bao nhiêu lít dầu', u0: [155, 299] },
-  { vat: 'cuộn dây điện', dv: 'm', dong: 'dài', hoi: 'bao nhiêu mét', u0: [205, 499] },
-  { vat: 'can nước mắm', dv: 'l', dong: 'chứa', hoi: 'bao nhiêu lít nước mắm', u0: [25, 99] },
+const TONG_TI = [
+  { de: (S: number, p: number, q: number) => `Hai kho chứa tất cả ${S} tấn thóc. Số thóc ở kho thứ nhất bằng ${ps(p, q)} số thóc ở kho thứ hai. Hỏi mỗi kho chứa bao nhiêu tấn thóc?`, a: 'Kho thứ nhất', b: 'Kho thứ hai', dv: 'tấn' },
+  { de: (S: number, p: number, q: number) => `Hai đội trồng được tất cả ${S} cây. Số cây đội Một trồng được bằng ${ps(p, q)} số cây đội Hai. Hỏi mỗi đội trồng được bao nhiêu cây?`, a: 'Đội Một', b: 'Đội Hai', dv: 'cây' },
+  { de: (S: number, p: number, q: number) => `Hai bể chứa tất cả ${S} l nước. Lượng nước ở bể nhỏ bằng ${ps(p, q)} lượng nước ở bể lớn. Hỏi mỗi bể chứa bao nhiêu lít nước?`, a: 'Bể nhỏ', b: 'Bể lớn', dv: 'l' },
+  { de: (S: number, p: number, q: number) => `Lớp 5A và lớp 5B thu gom được ${S} kg giấy vụn. Số giấy của lớp 5A bằng ${ps(p, q)} số giấy của lớp 5B. Hỏi mỗi lớp thu gom được bao nhiêu ki-lô-gam giấy vụn?`, a: 'Lớp 5A', b: 'Lớp 5B', dv: 'kg' },
 ];
-const TRUNG_BINH = [
-  { de: (x: string, d: string, z: string) => `Một cửa hàng ngày thứ nhất bán được ${x} m vải, ngày thứ hai bán được nhiều hơn ngày thứ nhất ${d} m, ngày thứ ba bán được ${z} m vải. Hỏi trung bình mỗi ngày cửa hàng bán được bao nhiêu mét vải?`, dv: 'm', sau: 'Ngày thứ hai bán được', moi: 'ngày', x0: [205, 599], d0: [12, 99] },
-  { de: (x: string, d: string, z: string) => `Một xe tải chuyến thứ nhất chở được ${x} tấn hàng, chuyến thứ hai chở được nhiều hơn chuyến thứ nhất ${d} tấn, chuyến thứ ba chở được ${z} tấn hàng. Hỏi trung bình mỗi chuyến xe tải chở được bao nhiêu tấn hàng?`, dv: 'tấn', sau: 'Chuyến thứ hai chở được', moi: 'chuyến', x0: [25, 79], d0: [3, 19] },
-  { de: (x: string, d: string, z: string) => `Một người đi xe đạp, giờ thứ nhất đi được ${x} km, giờ thứ hai đi được nhiều hơn giờ thứ nhất ${d} km, giờ thứ ba đi được ${z} km. Hỏi trung bình mỗi giờ người đó đi được bao nhiêu ki-lô-mét?`, dv: 'km', sau: 'Giờ thứ hai đi được', moi: 'giờ', x0: [105, 149], d0: [5, 29] },
+const HIEU_TI = [
+  { de: (D: number, p: number, q: number) => `Bố hơn con ${D} tuổi. Tuổi con bằng ${ps(p, q)} tuổi bố. Tính tuổi của mỗi người.`, be: 'Con', lon: 'Bố', dv: 'tuổi', be0: [4, 14], lon0: [26, 48] },
+  { de: (D: number, p: number, q: number) => `Năm nay ông hơn cháu ${D} tuổi. Tuổi cháu bằng ${ps(p, q)} tuổi ông. Tính tuổi của mỗi người.`, be: 'Cháu', lon: 'Ông', dv: 'tuổi', be0: [6, 14], lon0: [56, 80] },
+  { de: (D: number, p: number, q: number) => `Tấm vải xanh dài hơn tấm vải đỏ ${D} m. Chiều dài tấm vải đỏ bằng ${ps(p, q)} chiều dài tấm vải xanh. Hỏi mỗi tấm vải dài bao nhiêu mét?`, be: 'Vải đỏ', lon: 'Vải xanh', dv: 'm', be0: [8, 60], lon0: [15, 99] },
+  { de: (D: number, p: number, q: number) => `Thư viện có số truyện tranh nhiều hơn số sách khoa học ${D} quyển. Số sách khoa học bằng ${ps(p, q)} số truyện tranh. Hỏi thư viện có bao nhiêu quyển mỗi loại?`, be: 'Sách khoa học', lon: 'Truyện tranh', dv: 'quyển', be0: [40, 300], lon0: [60, 500] },
 ];
 /** Giá một ki-lô-gam, nghìn đồng. */
 const CHO = [
@@ -570,29 +571,24 @@ function bai3(r: R, n: number): RawBai {
   const b3 = (de: string, dapSo: string, giai: string) => bai(3, 1.5, de, loiGiaiVan(dapSo), giai);
   switch (n % 7) {
     case 0: {
-      const t = pick(r, RUT_VE);
-      const u = le0(r, t.u0[0], t.u0[1]);
-      const a = int(r, 3, 8);
-      const b = thu(() => {
-        const b = int(r, 4, 12);
-        if (b === a || b === 10) throw new Error('trùng hoặc nhân nhẩm');
-        return b;
-      });
-      return b3(`Có ${a} ${t.vat} như nhau ${t.dong} tất cả ${so(a * u, 1)} ${t.dv}. Hỏi ${b} ${t.vat} như thế ${t.dong} ${t.hoi}?`, `${o(b * u, 1)} ${t.dv}`,
-        `Mỗi ${t.vat} ${t.dong}: ${so(a * u, 1)} : ${a} = ${so(u, 1)} (${t.dv}). ${b} ${t.vat} ${t.dong}: ${so(u, 1)} × ${b} = ${so(b * u, 1)} (${t.dv}).`);
+      const t = pick(r, TONG_TI);
+      const { p, q } = tiSo(r);
+      const u = int(r, 6, 30);
+      const S = (p + q) * u;
+      return b3(t.de(S, p, q), `${t.a}: ${o(p * u)} ${t.dv}; ${t.b}: ${o(q * u)} ${t.dv}`,
+        `Tổng số phần bằng nhau: ${p} + ${q} = ${p + q} (phần). Giá trị một phần: ${S} : ${p + q} = ${u}. ${t.a}: ${u} × ${p} = ${p * u} (${t.dv}). ${t.b}: ${S} − ${p * u} = ${q * u} (${t.dv}).`);
     }
     case 1: {
-      const t = pick(r, TRUNG_BINH);
-      const { x, d, z, M } = thu(() => {
-        const x = le0(r, t.x0[0], t.x0[1]);
-        const d = le0(r, t.d0[0], t.d0[1]);
-        const M = le0(r, Math.round(x * 0.9), Math.round(x * 1.3));
-        const z = 3 * M - 2 * x - d;
-        if (z < x * 0.6 || z > x * 1.5 || z % 10 === 0 || (x + d) % 10 === 0) throw new Error('không hợp lí');
-        return { x, d, z, M };
+      const t = pick(r, HIEU_TI);
+      const { p, q, u } = thu(() => {
+        const { p, q } = tiSo(r, 9);
+        const u = int(r, 1, 60);
+        if (p * u < t.be0[0] || p * u > t.be0[1] || q * u < t.lon0[0] || q * u > t.lon0[1]) throw new Error('không hợp lí');
+        return { p, q, u };
       });
-      return b3(t.de(so(x, 1), so(d, 1), so(z, 1)), `${o(M, 1)} ${t.dv}`,
-        `${t.sau}: ${so(x, 1)} + ${so(d, 1)} = ${so(x + d, 1)} (${t.dv}). Tổng ba ${t.moi}: ${so(x, 1)} + ${so(x + d, 1)} + ${so(z, 1)} = ${so(3 * M, 1)} (${t.dv}). Trung bình mỗi ${t.moi}: ${so(3 * M, 1)} : 3 = ${so(M, 1)} (${t.dv}).`);
+      const D = (q - p) * u;
+      return b3(t.de(D, p, q), `${t.be}: ${o(p * u)} ${t.dv}; ${t.lon}: ${o(q * u)} ${t.dv}`,
+        `Hiệu số phần bằng nhau: ${q} − ${p} = ${q - p} (phần). Giá trị một phần: ${D} : ${q - p} = ${u}. ${t.be}: ${u} × ${p} = ${p * u} (${t.dv}). ${t.lon}: ${p * u} + ${D} = ${q * u} (${t.dv}).`);
     }
     case 2: {
       const [h1, h2] = tron(r, CHO).slice(0, 2);
@@ -800,11 +796,11 @@ function bai5(r: R, n: number): RawBai {
   }
 }
 
-/* ─────────── 17 đề ─────────── */
+/* ─────────── 20 đề ─────────── */
 
 const TEN_C6 = ['diện tích tam giác', 'diện tích hình thang', 'diện tích hình thang với số đo thập phân', 'chu vi hình tròn', 'diện tích hình tròn'];
 const TEN_B2 = ['tính bằng cách thuận tiện', 'tìm x'];
-const TEN_B3 = ['bài toán rút về đơn vị với số thập phân', 'trung bình cộng với số thập phân', 'bài toán mua bán với số thập phân', 'bài toán rút về đơn vị', 'hình chữ nhật (tìm phân số của một số)', 'bài toán nhiều hơn, ít hơn với số thập phân', 'ruộng hình thang và năng suất'];
+const TEN_B3 = ['tìm hai số khi biết tổng và tỉ số', 'tìm hai số khi biết hiệu và tỉ số', 'bài toán mua bán với số thập phân', 'bài toán rút về đơn vị', 'hình chữ nhật (tìm phân số của một số)', 'bài toán nhiều hơn, ít hơn với số thập phân', 'ruộng hình thang và năng suất'];
 const TEN_B4 = ['đổi đơn vị đo', 'chu vi và diện tích hình tròn', 'tam giác trong hình chữ nhật', 'diện tích hình thang vuông'];
 const TEN_B5 = ['tính sai vì quên dấu phẩy', 'tính nhanh', 'trung bình cộng', 'tấm bìa cắt hình tròn', 'tìm hai số theo tổng', 'số tự nhiên xen giữa hai số thập phân', 'phần diện tích còn lại', 'chia nhẩm cho 0,5 và 0,25'];
 
@@ -825,5 +821,5 @@ function deHk1(n: number): RawPhieu {
   };
 }
 
-export const SO_DE_HK1_L5 = 17;
+export const SO_DE_HK1_L5 = 20;
 export const DE_TOAN_HK1_L5: RawPhieu[] = Array.from({ length: SO_DE_HK1_L5 }, (_, i) => deHk1(i + 1));

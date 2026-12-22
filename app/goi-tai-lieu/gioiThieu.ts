@@ -62,10 +62,10 @@ export const GIOI_THIEU: Record<string, GioiThieu> = {
     huongDan: huongDan40(4),
   },
   'de-hoc-ki-1-toan-lop-5': {
-    ten: 'BỘ 17 ĐỀ KIỂM TRA CUỐI HỌC KÌ 1',
+    ten: 'BỘ 20 ĐỀ KIỂM TRA CUỐI HỌC KÌ 1',
     phu: 'Môn Toán lớp 5 – Sách Kết nối tri thức với cuộc sống',
     moTa:
-      'Bộ tài liệu gồm 17 đề kiểm tra cuối học kì I môn Toán lớp 5 do Bé Hay Học biên soạn theo chương trình sách Kết nối tri thức với cuộc sống, bám sát cấu trúc đề kiểm tra định kì ở tiểu học. Mỗi đề làm trong 40 phút, gồm Phần I. Trắc nghiệm (6 câu, 3 điểm) và Phần II. Tự luận (5 bài, 7 điểm), có phần kẻ ô li để con trình bày bài làm. Phần cuối tài liệu có đáp án và lời giải ngắn cho từng câu; các bài vận dụng có phần phân tích để con hiểu vì sao làm như vậy.',
+      'Bộ tài liệu gồm 20 đề kiểm tra cuối học kì I môn Toán lớp 5 do Bé Hay Học biên soạn theo chương trình sách Kết nối tri thức với cuộc sống, bám sát cấu trúc đề kiểm tra định kì ở tiểu học. Mỗi đề làm trong 40 phút, gồm Phần I. Trắc nghiệm (6 câu, 3 điểm) và Phần II. Tự luận (5 bài, 7 điểm), có phần kẻ ô li để con trình bày bài làm. Phần cuối tài liệu có đáp án và lời giải ngắn cho từng câu; các bài vận dụng có phần phân tích để con hiểu vì sao làm như vậy.',
     kienThuc: [
       { nhom: 'Số và phép tính', noiDung: 'Phân số, hỗn số; tìm hai số khi biết tổng (hiệu) và tỉ số; số thập phân: đọc, viết, so sánh, làm tròn; cộng, trừ, nhân, chia số thập phân; nhân, chia nhẩm với 10, 100, 1000 và 0,1; 0,01; …' },
       { nhom: 'Đo lường', noiDung: 'Viết số đo độ dài, khối lượng, diện tích dưới dạng số thập phân; ki-lô-mét vuông, héc-ta.' },

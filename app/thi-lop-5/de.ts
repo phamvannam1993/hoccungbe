@@ -26,7 +26,7 @@ export const NHOM_DE: { key: string; title: string; icon: string; desc: string; 
   },
   {
     key: 'hoc-ki-1',
-    title: 'Toán – Kiểm tra cuối học kì 1 (17 đề)',
+    title: 'Toán – Kiểm tra cuối học kì 1 (20 đề)',
     icon: '🧮',
     desc: 'Mỗi đề 40 phút: 6 câu trắc nghiệm + 5 bài tự luận, có đáp án và lời giải. Số thập phân (cấu tạo, so sánh, làm tròn, bốn phép tính, nhân chia nhẩm), phân số – hỗn số, đổi đơn vị đo, km² – ha, tổng – tỉ, hiệu – tỉ, diện tích tam giác, hình thang, chu vi và diện tích hình tròn.',
     items: TO_THEO_GOI_L5['de-hoc-ki-1-toan-lop-5'],

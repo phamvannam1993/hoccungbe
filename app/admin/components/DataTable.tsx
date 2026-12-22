@@ -6,12 +6,12 @@ interface DataTableProps {
 
 export default function DataTable({ headers, rows, emptyMessage = 'Không có dữ liệu' }: DataTableProps) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-[#d6e7ef] bg-white shadow-[0_1px_2px_rgba(15,111,143,.06)]">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-slate-200 bg-[#f7fafc]">
+          <tr className="border-b border-[#d6e7ef] bg-[#f6fbfd]">
             {headers.map((h, i) => (
-              <th key={i} scope="col" className="whitespace-nowrap px-4 py-3 text-left text-xs font-extrabold uppercase tracking-[.04em] text-slate-500">
+              <th key={i} scope="col" className="whitespace-nowrap px-4 py-3 text-left text-xs font-extrabold uppercase tracking-[.04em] text-[#4a6572]">
                 {h}
               </th>
             ))}
@@ -28,7 +28,7 @@ export default function DataTable({ headers, rows, emptyMessage = 'Không có d�
             rows.map((row, ri) => (
               <tr
                 key={ri}
-                className="border-b border-[#e6edf3] transition-colors last:border-b-0 hover:bg-[#f3f9fc]"
+                className="border-b border-[#e6f0f5] transition-colors last:border-b-0 hover:bg-[#f3f9fc]"
               >
                 {row.map((cell, ci) => (
                   <td key={ci} className="px-4 py-3 align-middle text-slate-800">

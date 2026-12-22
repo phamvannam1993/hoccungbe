@@ -6,6 +6,7 @@ import { Eye, Search } from 'lucide-react';
 import DataTable from '../components/DataTable';
 import Pagination from '../components/Pagination';
 import PageHeader from '../components/PageHeader';
+import { cheEmail } from '../lib/nguoi-dung';
 import { apiFetch } from '../lib/api';
 import { ChonMuc, DongTre, NhanMuc, Trang, docLoc, ghiLoc, gio, loiApi, o, truoc } from '../lib/hoat-dong';
 
@@ -58,7 +59,9 @@ export default function ChildrenPage() {
 
   const rows = (kq?.data ?? []).map((c) => [
     <div key="ten">
-      <div className="font-extrabold">{c.fullName}</div>
+      <Link href={`/admin/children/${c.id}`} className="font-extrabold text-[#0f6f8f] hover:underline">
+        {c.fullName}
+      </Link>
       <div className="text-xs font-semibold text-slate-500">
         {[c.nickname, c.age != null ? `${c.age} tuổi` : null].filter(Boolean).join(' · ') || '—'}
       </div>
@@ -67,7 +70,7 @@ export default function ChildrenPage() {
     c.phuHuynh ? (
       <Link key="ph" href={`/admin/users/${c.phuHuynh.id}`} className="block hover:text-[#0f6f8f]">
         <div className="font-bold">{c.phuHuynh.fullName}</div>
-        <div className="text-xs font-semibold text-slate-500">{c.phuHuynh.email}</div>
+        <div className="text-xs font-semibold text-slate-500">{cheEmail(c.phuHuynh.email)}</div>
       </Link>
     ) : (
       '—'
@@ -98,7 +101,7 @@ export default function ChildrenPage() {
   return (
     <div>
       <PageHeader
-        title="Quản lý trẻ"
+        title="Hoạt động của bé"
         subtitle={loading && !kq ? 'Đang tải…' : `${total.toLocaleString('vi-VN')} bé${loc.hd || loc.q || loc.lop ? ' khớp bộ lọc' : ''} · bé học gần nhất lên đầu`}
         actions={
           <Link href="/admin/dang-dung" className="inline-flex min-h-[44px] items-center rounded-xl px-4 text-sm font-extrabold text-[#0f6f8f] ring-1 ring-slate-200 hover:bg-white">

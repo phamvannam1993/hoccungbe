@@ -15,6 +15,17 @@ type NavGroup = { title: string; items: NavItem[] };
 const NAV: NavGroup[] = [
   { title: '', items: [{ href: '/admin/dashboard', label: 'Tổng quan' }] },
   {
+    title: 'Phụ huynh & bé',
+    items: [
+      { href: '/admin/users', label: 'Người dùng' },
+      { href: '/admin/children', label: 'Hoạt động của bé' },
+      { href: '/admin/dang-dung', label: 'Thống kê đang dùng' },
+      { href: '/admin/progress', label: 'Tiến độ học' },
+      { href: '/admin/rewards', label: 'Phần thưởng' },
+      { href: '/admin/feedback', label: 'Góp ý', badge: 'feedback' },
+    ],
+  },
+  {
     title: 'Bán hàng',
     items: [
       { href: '/admin/don-hang-iq', label: 'Đơn hàng', badge: 'orders' },
@@ -57,17 +68,6 @@ const NAV: NavGroup[] = [
       { href: '/admin/phonics-images', label: 'Ảnh Phonics' },
       { href: '/admin/iq-icons', label: 'Icon Toán IQ' },
       { href: '/admin/iq-emoji', label: 'Emoji Toán IQ' },
-    ],
-  },
-  {
-    title: 'Phụ huynh & bé',
-    items: [
-      { href: '/admin/dang-dung', label: 'Đang dùng' },
-      { href: '/admin/users', label: 'Tài khoản đăng nhập' },
-      { href: '/admin/children', label: 'Trẻ em' },
-      { href: '/admin/progress', label: 'Tiến độ học' },
-      { href: '/admin/rewards', label: 'Phần thưởng' },
-      { href: '/admin/feedback', label: 'Góp ý', badge: 'feedback' },
     ],
   },
   {
@@ -166,7 +166,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   if (!checked) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f3f7fb]">
+      <div className="flex min-h-screen items-center justify-center bg-[#eef6fa]">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#1ea3cf] border-t-transparent" />
       </div>
     );
@@ -177,37 +177,37 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f3f7fb] text-slate-900" style={font}>
+    <div className="flex min-h-screen bg-[#eef6fa] text-[#13323f]" style={font}>
       {sidebarOpen && (
         <div className="fixed inset-0 z-20 bg-slate-900/40 lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
 
       <aside
-        className={`fixed left-0 top-0 z-30 flex h-full w-[272px] flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:sticky lg:z-auto lg:h-screen lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-30 flex h-full w-[260px] flex-col bg-[#0f6f8f] text-white transition-transform duration-300 lg:sticky lg:z-auto lg:h-screen lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex items-center justify-between px-5 pb-3 pt-5">
           <Link href="/admin/dashboard" className="flex items-center gap-2.5" onClick={() => setSidebarOpen(false)}>
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#1ea3cf] text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-[#0f6f8f] shadow-sm">
               <BookOpen size={20} strokeWidth={2.4} />
             </span>
             <span>
-              <span className="block text-[17px] font-black leading-tight text-slate-900">Bé Hay Học</span>
-              <span className="block text-xs font-bold text-slate-500">Quản trị</span>
+              <span className="block text-[18px] font-black leading-tight text-white">Bé Hay Học</span>
+              <span className="block text-xs font-bold text-[#cfe9f3]">Quản trị</span>
             </span>
           </Link>
           <button
             type="button"
             aria-label="Đóng menu"
-            className="grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-slate-100 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-xl text-[#cfe9f3] hover:bg-white/10 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           >
             <X size={20} />
           </button>
         </div>
 
-        <nav aria-label="Menu quản trị" className="flex-1 overflow-y-auto px-3 pb-4">
+        <nav aria-label="Menu quản trị" className="admin-nav flex-1 overflow-y-auto px-3 pb-4">
           {NAV.map((g) => {
             const hasActive = g.items.some((i) => i.href === current);
             const open = !g.title || hasActive || !closed.includes(g.title);
@@ -218,7 +218,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                     type="button"
                     onClick={() => toggleGroup(g.title)}
                     aria-expanded={open}
-                    className="flex min-h-[32px] w-full items-center justify-between rounded-lg px-3 text-[11px] font-black uppercase tracking-[.08em] text-slate-500 hover:text-slate-700"
+                    className="flex min-h-[32px] w-full items-center justify-between rounded-lg px-3 text-[11px] font-black uppercase tracking-[.08em] text-[#9fd3e6] hover:text-white"
                   >
                     {g.title}
                     <ChevronDown size={14} className={`transition-transform ${open ? '' : '-rotate-90'}`} />
@@ -235,12 +235,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                         onClick={() => setSidebarOpen(false)}
                         aria-current={active ? 'page' : undefined}
                         className={`flex min-h-[38px] items-center justify-between gap-2 rounded-[10px] px-3 text-sm font-bold transition-colors ${
-                          active ? 'bg-[#e3f3fa] text-[#0a5670]' : 'text-slate-700 hover:bg-[#eef6fa] hover:text-[#0a5670]'
+                          active ? 'bg-[#1ea3cf] font-extrabold text-white shadow-sm' : 'text-[#e3f3fa] hover:bg-white/10 hover:text-white'
                         }`}
                       >
                         <span className="truncate">{it.label}</span>
                         {n > 0 && (
-                          <span className="shrink-0 rounded-full bg-[#fff1e6] px-2 py-0.5 text-xs font-black text-[#a33f06]">
+                          <span className="shrink-0 rounded-full bg-[#ffc93c] px-2 py-0.5 text-xs font-black text-[#4a2e00]">
                             {it.badge === 'orders' ? `${n} chờ duyệt` : `${n} mới`}
                           </span>
                         )}
@@ -252,11 +252,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           })}
         </nav>
 
-        <div className="border-t border-slate-100 px-3 py-3">
+        <div className="border-t border-white/15 px-3 py-3">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex min-h-[44px] w-full items-center gap-3 rounded-[10px] px-3 text-sm font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            className="flex min-h-[44px] w-full items-center gap-3 rounded-[10px] px-3 text-sm font-bold text-[#cfe9f3] hover:bg-white/10 hover:text-white"
           >
             <LogOut size={18} />
             Đăng xuất
@@ -265,7 +265,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur lg:px-8">
+        <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-[#d6e7ef] bg-white/90 px-4 py-2.5 backdrop-blur lg:px-8">
           <button
             type="button"
             aria-label="Mở menu"
@@ -292,7 +292,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="flex-1 overflow-auto px-4 py-6 lg:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1400px] flex-1 overflow-auto px-4 py-7 lg:px-8">{children}</main>
       </div>
     </div>
   );

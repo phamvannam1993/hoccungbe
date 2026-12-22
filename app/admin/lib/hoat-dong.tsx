@@ -3,13 +3,14 @@
 /* Dùng chung cho các màn "ai đang dùng": Tổng quan, Đang dùng, Trẻ em, Tài khoản.
  * Số liệu lấy từ API /admin/hoat-dong/* — mỗi ngày (giờ VN) một dòng cho mỗi bé / tài khoản có dùng. */
 
-export type MucHoatDong = 'hom-nay' | '7' | '30' | 'lau' | 'chua';
+export type MucHoatDong = 'hom-nay' | '7' | '30' | 'lau' | 'nghi' | 'chua';
 
 export const MUC: { v: MucHoatDong | ''; nhan: string }[] = [
   { v: '', nhan: 'Tất cả' },
   { v: 'hom-nay', nhan: 'Hôm nay' },
   { v: '7', nhan: '7 ngày' },
   { v: '30', nhan: '30 ngày' },
+  { v: 'nghi', nhan: 'Nghỉ > 14 ngày' },
   { v: 'lau', nhan: 'Lâu không dùng' },
   { v: 'chua', nhan: 'Chưa thấy dùng' },
 ];
@@ -23,12 +24,17 @@ export type TongQuan = {
     moi7: number;
     moi30: number;
     biKhoa: number;
+    chuaCoBe?: number;
+    dangNhap7?: number;
     hoatDong: { homNay: number; d7: number; d30: number };
   };
   tre: {
     tong: number;
     dangDung: number;
     chuaHoc: number;
+    canNhac?: number;
+    ngayNghi?: number;
+    luotLamBai7?: number;
     hoatDong: { homNay: number; d7: number; d30: number };
   };
   theoNgay: { ngay: string; tre: number; taiKhoan: number }[];
@@ -68,6 +74,10 @@ export type DongTaiKhoan = {
   lanCuoi: string | null;
   soNgay30: number;
   soBe: number;
+  cacBe?: { id: number; ten: string; lop: string | null }[];
+  /** 7 ngày gần nhất (cũ → hôm nay), ngày nào nhà này có dùng. */
+  ngay7?: boolean[];
+  goi?: string[];
 };
 
 /** Ngày hôm nay theo giờ VN, dạng YYYY-MM-DD (khớp cột `ngay` của API). */

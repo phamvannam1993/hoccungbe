@@ -18,7 +18,7 @@
 import { calc, cmp, kq, o } from './giai';
 import type { RawBai, RawBlock, RawPhieu } from './kieu';
 import { int, khacNhau, mcSo, pick, rngOf, tron, type R } from './de-toan-them';
-import { hinhBlock, khac, m, phep2, phep3, ra, thapMoi, thu } from './de-toan';
+import { hinhBlock, khac, m, phep2, phep3, thapMoi, thu } from './de-toan';
 
 const hat = (n: number) => rngOf(n * 104729 + 9001);
 const CHU = 'abcdef';
@@ -38,12 +38,54 @@ const CON_VAT = [
   { img: '/assets/icons/khung_long.jpg', ten: 'khủng long', loai: 'con khủng long' },
   { img: '/assets/icons/cao_nho.jpg', ten: 'cáo nhỏ', loai: 'con cáo' },
 ];
+/** Câu / bài cùng dạng không lặp hệt nhau giữa 30 đề: nhớ khoá đã dùng theo từng loại, trùng thì sinh lại
+ *  (đề sinh lần lượt 1 → 30 nên vẫn xác định). */
+const DA_DUNG = new Map<string, Set<string>>();
+const khoaMacDinh = (b: RawBai) => `${b.title}|${b.giai ?? ''}`;
+function moi(loai: string, sinh: () => RawBai, khoa = khoaMacDinh): RawBai {
+  const da = DA_DUNG.get(loai) ?? new Set<string>();
+  DA_DUNG.set(loai, da);
+  for (let lap = 0; ; lap++) {
+    const b = sinh();
+    const k = khoa(b);
+    if (!da.has(k) || lap > 500) {
+      da.add(k);
+      return b;
+    }
+  }
+}
+/** Các số hạng / số bị trừ… trong biểu thức "7 - 0 + 3" → [7, 0, 3]. */
+const soCua = (e: string) => e.split(' ').filter((_, i) => i % 2 === 0).map(Number);
+/** Phép ba số của đề cuối kì: như phep3 nhưng không quá một số 0 (tính cả kết quả bước giữa, vd. "4 − 4 + 0"). */
+function phep3Hk1(r: R): string {
+  return thu(() => {
+    const e = phep3(r);
+    const so = soCua(e);
+    const giua = kq(`${so[0]} ${e.split(' ')[1]} ${so[1]}`);
+    if ([...so, giua].filter((x) => x === 0).length > 1) throw new Error('nhiều số 0');
+    return e;
+  });
+}
+/** Phép hai số khác 0 có kết quả v (phương án đúng của Câu 2 không "lộ" vì có số 0). */
+function raKhac0(r: R, v: number): string {
+  if (v === 10 || r() < 0.6) {
+    const a = int(r, 1, v - 1);
+    return `${a} + ${v - a}`;
+  }
+  const a = int(r, v + 1, 10);
+  return `${a} - ${a - v}`;
+}
+const coSo0 = (e: string) => soCua(e).includes(0);
+
 const hangConVat = (hang: typeof CON_VAT): RawBlock => ({ t: 'cards', cols: hang.length, items: hang.map((x) => ({ img: x.img, word: x.ten })) });
 
 /* ─────────── PHẦN I. TRẮC NGHIỆM ─────────── */
 
 /** Câu 1 — đếm con vật trong tranh · số còn thiếu trong dãy. */
 function cau1(r: R, n: number): RawBai {
+  return moi('c1', () => cau1Sinh(r, n));
+}
+function cau1Sinh(r: R, n: number): RawBai {
   if (n % 2) {
     const v = pick(r, CON_VAT);
     const a = int(r, 4, 9);
@@ -64,11 +106,15 @@ function cau1(r: R, n: number): RawBai {
 
 /** Câu 2 — phép tính có kết quả bằng v. */
 function cau2(r: R): RawBai {
+  return moi('c2', () => cau2Sinh(r));
+}
+function cau2Sinh(r: R): RawBai {
   const v = int(r, 3, 10);
-  const dung = ra(r, v);
+  const dung = raKhac0(r, v);
+  // Phương án sai cũng không có số 0 để số 0 không thành dấu hiệu loại trừ
   const sai = khac(3, () => thu(() => {
     const e = phep2(r);
-    if (kq(e) === v || e === dung) throw new Error('trùng');
+    if (kq(e) === v || e === dung || coSo0(e)) throw new Error('trùng');
     return e;
   }));
   const opts = tron(r, [dung, ...sai]).map(m);
@@ -77,6 +123,9 @@ function cau2(r: R): RawBai {
 
 /** Câu 3 — mấy và mấy (tách số) · số điền chỗ chấm. */
 function cau3(r: R, n: number): RawBai {
+  return moi('c3', () => cau3Sinh(r, n));
+}
+function cau3Sinh(r: R, n: number): RawBai {
   const t = int(r, 4, 10);
   const a = int(r, 1, t - 1);
   if (n % 2) return cau(3, `${t} gồm ${a} và mấy?`, [{ t: 'mc', ...mcSo(r, t - a) }], `${t} = ${a} + ${t - a}, vậy ${t} gồm ${a} và ${t - a}.`);
@@ -87,6 +136,10 @@ function cau3(r: R, n: number): RawBai {
 /** Câu 4 — hình phẳng / hình khối có nhãn A–D · đếm hình · vị trí. */
 const TEN = { tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hop: 'khối hộp chữ nhật' } as const;
 function cau4(r: R, n: number): RawBai {
+  return moi('c4', () => cau4Sinh(r, n));
+}
+const hoaDau = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+function cau4Sinh(r: R, n: number): RawBai {
   const nhanMc = (kinds: (keyof typeof TEN)[], hoi: keyof typeof TEN, chu: string): RawBai => {
     const i = kinds.indexOf(hoi);
     return cau(4, `Trong các hình bên, ${TEN[hoi]} là hình được đánh dấu bằng chữ:`, [
@@ -117,7 +170,7 @@ function cau4(r: R, n: number): RawBai {
       return cau(4, `Con vật ở giữa ${hang[k - 1].ten} và ${hang[k + 1].ten} là:`, [
         hangConVat(hang),
         { t: 'mc', opts: tron(r, [hang[k], ...nhieu]).map((x) => x.ten), ans: hang[k].ten, cols: 4 },
-      ], `${hang[k].ten} đứng giữa ${hang[k - 1].ten} và ${hang[k + 1].ten}.`);
+      ], `${hoaDau(hang[k].ten)} đứng giữa ${hang[k - 1].ten} và ${hang[k + 1].ten}.`);
     }
     default: {
       const hang = tron(r, CON_VAT).slice(0, 5);
@@ -135,12 +188,18 @@ function cau4(r: R, n: number): RawBai {
 
 /** Câu 5 — kết quả phép tính (đề thứ ba có phép ba số). */
 function cau5(r: R, n: number): RawBai {
-  const e = n % 3 === 2 ? phep3(r) : phep2(r, n % 3 === 0 ? 'cong' : 'tru');
+  return moi('c5', () => cau5Sinh(r, n));
+}
+function cau5Sinh(r: R, n: number): RawBai {
+  const e = n % 3 === 2 ? phep3Hk1(r) : phep2(r, n % 3 === 0 ? 'cong' : 'tru');
   return cau(5, `Kết quả của phép tính ${m(e)} là:`, [{ t: 'mc', ...mcSo(r, kq(e), Math.max(0, kq(e) - 3), Math.min(10, kq(e) + 3)) }], `${bang(e)}.`);
 }
 
 /** Câu 6 — số liền sau / liền trước / lớn nhất / bé nhất. */
 function cau6(r: R, n: number): RawBai {
+  return moi('c6', () => cau6Sinh(r, n));
+}
+function cau6Sinh(r: R, n: number): RawBai {
   switch (n % 4) {
     case 0: {
       const x = int(r, 0, 9);
@@ -167,19 +226,29 @@ const danhChu = (items: string[]) => items.map((s, i) => `${CHU[i]}) ${s}`);
 
 /** Bài 1 — Tính: 3 phép cộng, 3 phép trừ (đề chẵn có một phép ba số). */
 function bai1(r: R, n: number): RawBai {
-  const xs = khac(6, (i) => (n % 2 === 0 && i === 5 ? phep3(r) : phep2(r, i % 2 ? 'tru' : 'cong')));
+  const xs = khac(6, (i) => (n % 2 === 0 && i === 5 ? phep3Hk1(r) : phep2(r, i % 2 ? 'tru' : 'cong')));
   return bai(1, 2, 'Tính:', [{ t: 'lines', cols: 3, items: danhChu(xs.map((e) => calc(`${e} = ?`))) }]);
 }
 
 /** Bài 2 — Điền dấu >, <, =: hai cặp số, hai cặp phép tính – số. */
 function bai2(r: R): RawBai {
-  const so = khac(2, () => {
-    const a = int(r, 0, 10);
-    return `${a} ? ${r() < 0.2 ? a : int(r, 0, 10)}`;
-  });
-  const bt = khac(2, () => {
-    const e = phep2(r);
-    return `${e} ? ${Math.max(0, Math.min(10, kq(e) + pick(r, [-1, 0, 0, 1])))}`;
+  // Tối đa một ô "=" trong cả bài, còn lại là > hoặc <
+  const { so, bt } = thu(() => {
+    const so = khac(2, () => {
+      const a = int(r, 0, 10);
+      return `${a} ? ${r() < 0.2 ? a : int(r, 0, 10)}`;
+    });
+    const bt = khac(2, () => {
+      const e = phep2(r);
+      return `${e} ? ${Math.max(0, Math.min(10, kq(e) + pick(r, [-1, 0, 1, 1, -1])))}`;
+    });
+    const dau = [...so, ...bt].map((s) => {
+      const [l, p] = s.split(' ? ');
+      return kq(l) === Number(p) ? '=' : kq(l) < Number(p) ? '<' : '>';
+    });
+    // Có cả > và <, không quá một ô =
+    if (dau.filter((d) => d === '=').length > 1 || !dau.includes('<') || !dau.includes('>')) throw new Error('dấu lệch');
+    return { so, bt };
   });
   const giai = bt.map((s, i) => {
     const [l, p] = s.split(' ? ');
@@ -204,7 +273,7 @@ function bai3(r: R): RawBai {
 /** Bài 4 — Viết phép tính thích hợp với tình huống (5 ô: số, dấu, số, =, kết quả). */
 const CHUYEN = [
   { cho: 'Trên cành', vat: 'con chim', them: 'bay đến', bot: 'bay đi' },
-  { cho: 'Trong bể', vat: 'con cá', them: 'được thả thêm vào', bot: 'được vớt ra' },
+  { cho: 'Trong bể', vat: 'con cá', them: 'được thả vào', bot: 'được vớt ra' },
   { cho: 'Trong chuồng', vat: 'con gà', them: 'chạy vào', bot: 'chạy ra vườn' },
   { cho: 'Trên bàn', vat: 'quả cam', them: 'mẹ để thêm', bot: 'bé đã ăn' },
   { cho: 'Dưới ao', vat: 'con vịt', them: 'bơi đến', bot: 'lên bờ' },
@@ -221,7 +290,7 @@ function bai4(r: R, n: number): RawBai {
     const cau1 = motSo ? `${c.cho} có ${a} ${c.vat}, ${c.them} ${b} ${c.vat}.` : `${c.cho} có ${a} ${c.vat}, có thêm ${b} ${c.vat} ${c.them}.`;
     return bai(4, 1, tieuDe, [
       { t: 'text', text: `${cau1} Hỏi ${c.cho.toLowerCase()} có tất cả bao nhiêu ${c.vat}?` },
-      { t: 'eq', items: [{ ans: [`${a}+${b}=${a + b}`, `${b}+${a}=${a + b}`] }] },
+      { t: 'eq', items: [{ ans: a === b ? [`${a}+${b}=${a + b}`] : [`${a}+${b}=${a + b}`, `${b}+${a}=${a + b}`] }] },
     ], `${a} + ${b} = ${a + b}.`);
   }
   const a = int(r, 5, 10);
@@ -238,21 +307,27 @@ function bai4(r: R, n: number): RawBai {
 const TEN_BAN = ['Mai', 'Lan', 'Nam', 'Hà', 'Minh', 'Tú', 'Na', 'Khoa'];
 const oLi: RawBlock = { t: 'viet', dong: 2 };
 function bai5(r: R, n: number): RawBai {
+  // "Viết tiếp … có kết quả bằng S" chỉ 3 đề dùng: khoá theo S để mỗi đề một tổng khác
+  return moi('b5', () => bai5Sinh(r, n), (b) => (n % 8 === 7 ? b.title : `${b.title}|${JSON.stringify(b.blocks)}`));
+}
+const DO_VAT = [['quyển vở', 'có'], ['bông hoa', 'hái được'], ['cái thuyền giấy', 'gấp được'], ['ngôi sao', 'cắt được']] as const;
+function bai5Sinh(r: R, n: number): RawBai {
   const vd = (de: string, dapSo: number, donVi: string, giai: string) =>
     bai(5, 1, de, [oLi, { t: 'text', text: `Đáp số: ${o(dapSo)}${donVi ? ` ${donVi}` : ''}` }], giai);
   switch (n % 8) {
     case 0: {
-      // Tìm số: x + a − b = c → đi ngược lại
-      const { x, a, b } = thu(() => {
-        const x = int(r, 0, 6);
-        const a = int(r, 1, 10 - x);
-        const b = int(r, 1, x + a);
-        if (x + a - b === x) throw new Error('trùng');
-        return { x, a, b };
+      // Ba bạn có tất cả: cộng ba số trong phạm vi 10
+      const [x, y, z] = tron(r, TEN_BAN).slice(0, 3);
+      const [vat, lam] = pick(r, DO_VAT);
+      const { a, b, c } = thu(() => {
+        const a = int(r, 1, 6);
+        const b = int(r, 1, 6);
+        const c = int(r, 1, 6);
+        if (a + b + c > 10 || (a === b && b === c)) throw new Error('quá 10');
+        return { a, b, c };
       });
-      const c = x + a - b;
-      return vd(`Tìm một số, biết rằng lấy số đó cộng với ${a} rồi trừ đi ${b} thì được ${c}.`, x, '',
-        `Phân tích: đi ngược lại. Trước khi trừ ${b} là ${c} + ${b} = ${c + b}; trước khi cộng ${a} là ${c + b} − ${a} = ${x}. Đáp số: ${x}.`);
+      return vd(`${x} ${lam} ${a} ${vat}, ${y} ${lam} ${b} ${vat}, ${z} ${lam} ${c} ${vat}. Hỏi cả ba bạn ${lam} tất cả bao nhiêu ${vat}?`, a + b + c, vat,
+        `Hỏi "tất cả" thì gộp lại, làm phép cộng: ${a} + ${b} + ${c} = ${a + b + c} (${vat}).`);
     }
     case 1: {
       const [con, chan] = pick(r, [['con gà', 2], ['con vịt', 2], ['con chó', 4], ['con mèo', 4]] as const);
@@ -278,7 +353,7 @@ function bai5(r: R, n: number): RawBai {
         if (a - b + c > 10) throw new Error('quá 10');
         return { a, b, c };
       });
-      return vd(`${ten} có ${a} cái kẹo, ${ten} cho em ${b} cái kẹo, mẹ lại cho ${ten} thêm ${c} cái kẹo. Hỏi ${ten} có bao nhiêu cái kẹo?`, a - b + c, 'cái kẹo',
+      return vd(`${ten} có ${a} cái kẹo, ${ten} cho em ${b} cái kẹo, mẹ lại cho ${ten} thêm ${c} cái kẹo. Hỏi lúc này ${ten} có bao nhiêu cái kẹo?`, a - b + c, 'cái kẹo',
         `Cho em thì bớt đi, mẹ cho thì thêm vào: ${a} − ${b} + ${c} = ${a - b + c} (cái kẹo).`);
     }
     case 4: {
@@ -309,7 +384,7 @@ function bai5(r: R, n: number): RawBai {
 /* ─────────── 30 đề ─────────── */
 
 const TEN_C4 = ['nhận biết hình phẳng', 'khối lập phương, khối hộp chữ nhật', 'đếm hình', 'vị trí ở giữa', 'vị trí bên trái, bên phải'];
-const TEN_B5 = ['tìm số theo cách đi ngược', 'đếm số chân con vật', 'xếp hàng', 'thêm – bớt liên tiếp', 'hai số giống nhau', 'tìm số đã cho đi', 'tháp số', 'các phép cộng có cùng kết quả'];
+const TEN_B5 = ['ba bạn có tất cả', 'đếm số chân con vật', 'xếp hàng', 'thêm – bớt liên tiếp', 'hai số giống nhau', 'tìm số đã cho đi', 'tháp số', 'các phép cộng có cùng kết quả'];
 
 function deHk1(n: number): RawPhieu {
   const r = hat(n);

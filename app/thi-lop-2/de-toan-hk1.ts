@@ -232,7 +232,7 @@ function cau1(r: R, n: number): RawBai {
         ['Số chẵn lớn nhất có hai chữ số là:', 98, [99, 90, 88], 'Số chẵn có chữ số hàng đơn vị là 0, 2, 4, 6, 8; số chẵn lớn nhất có hai chữ số là 98.'],
         ['Số lẻ bé nhất có hai chữ số là:', 11, [10, 13, 1], 'Số có hai chữ số bé nhất là 10 (số chẵn), số lẻ liền sau là 11.'],
       ];
-      const [hoi, ans, nhieu, giai] = DAC_BIET[(n * 3 + int(r, 0, 7)) % DAC_BIET.length];
+      const [hoi, ans, nhieu, giai] = DAC_BIET[(Math.floor(n / 5) * 3 + 1) % DAC_BIET.length];
       return cau(1, hoi, [mcSo(r, ans, nhieu)], giai);
     }
     default: {
@@ -258,7 +258,7 @@ function cau2(r: R, n: number): RawBai {
       return cau(2, `Hiệu của ${a} và ${b} là:`, [mcSo(r, a - b, [a + b, a - b + 10, a - b - 10, a - b + 1])], `Hiệu của ${a} và ${b}: ${a} − ${b} = ${a - b}.`);
     }
     case 1: {
-      const lon = n % 2 === 1;
+      const lon = Math.floor(n / 4) % 2 === 0;
       const es = thu(() => {
         const ds = [cong(r), tru(r), cong(r, true), tru(r)].map((p, i) => (i % 2 ? pt(p[0], '-', p[1]) : pt(p[0], '+', p[1])));
         const vs = ds.map(kq);
@@ -287,7 +287,7 @@ function cau2(r: R, n: number): RawBai {
       return cau(2, `Số thích hợp điền vào ô trống: ☐ − ${b} = ${c}`, [mcSo(r, x, [c - b >= 0 ? c - b : x - 1, x + 10, x - 10, x + 1])], `Số bị trừ = hiệu + số trừ: ${c} + ${b} = ${x}.`);
     }
     default: {
-      if (n % 2) {
+      if (Math.floor(n / 4) % 2) {
         const [a, b] = cong(r);
         return cau(2, `Trong phép cộng có hai số hạng là ${a} và ${b}. Tổng của phép cộng đó là:`, [mcSo(r, a + b, [a + b - 10, a + b + 10, a + b + 1, Math.abs(a - b)])], `Tổng = số hạng + số hạng: ${a} + ${b} = ${a + b}.`);
       }
@@ -299,16 +299,23 @@ function cau2(r: R, n: number): RawBai {
 
 /** Câu 3 — xem đồng hồ (giờ đúng, giờ rưỡi, 15 phút) · giờ buổi chiều, buổi tối. */
 const docGio = (h: number, p: number) => (p ? `${h} giờ ${p} phút` : `${h} giờ`);
-function cau3(r: R, n: number): RawBai {
+/** Buổi của giờ từ 13 đến 23: chiều 13–17, tối 18–21, đêm 22–23. */
+const buoi = (x: number) => (x <= 17 ? 'chiều' : x <= 21 ? 'tối' : 'đêm');
+const goiGio = (x: number) => `${x - 12} giờ ${buoi(x)}`;
+/** `gio`: nhận giờ – phút của mặt đồng hồ (nếu có) để Bài 4 không vẽ lại cùng giờ. */
+function cau3(r: R, n: number, gio: number[]): RawBai {
   if (n % 3 === 0) {
-    const h = int(r, 13, 21);
-    const buoi = (x: number) => (x <= 18 ? 'chiều' : 'tối');
+    // đề 3, 6, …, 18 lấy giờ khác nhau; tránh 17, 18 giờ (lúc chuyển chiều – tối, sách gọi được cả hai cách)
+    const h = [19, 14, 20, 15, 21, 16][(n / 3 - 1) % 6];
     const k = h - 12;
-    return cau(3, `${h} giờ còn gọi là:`, [mc(r, `${k} giờ ${buoi(h)}`, [`${k} giờ sáng`, `${k + 2} giờ ${buoi(h + 2)}`, `${k > 2 ? k - 2 : k + 1} giờ ${buoi(k > 2 ? h - 2 : h + 1)}`, `${(h % 10) || 10} giờ ${buoi(h)}`])],
-      `Bớt đi 12 giờ: ${h} − 12 = ${k}. Vậy ${h} giờ còn gọi là ${k} giờ ${buoi(h)}.`);
+    // nhiễu: đúng số nhưng sai buổi (sáng) · giờ khác gọi đúng buổi (mọi phương án đều là giờ có thật)
+    const khacGio = [h + 2, h - 2, h + 1, h - 1].filter((x) => x >= 13 && x <= 23).map(goiGio);
+    return cau(3, `${h} giờ còn gọi là:`, [mc(r, goiGio(h), [`${k} giờ sáng`, ...khacGio])],
+      `Bớt đi 12 giờ: ${h} − 12 = ${k}. Vậy ${h} giờ còn gọi là ${goiGio(h)}.`);
   }
   const h = int(r, 1, 12);
   const p = pick(r, n % 3 === 1 ? [0, 30] : [15, 30]);
+  gio.push(h, p);
   const so = p / 5; // số kim phút chỉ
   const h2 = (h % 12) + 1;
   const nhieu = [docGio(h, p === 30 ? 15 : 30), docGio(h2, p), docGio(so || 12, h * 5 < 60 ? h * 5 : 0), docGio(h === 1 ? 12 : h - 1, p), docGio(h, p ? 0 : 30)];
@@ -335,12 +342,18 @@ function cau4(r: R, n: number): RawBai {
         ['1 giờ = … phút. Số thích hợp điền vào chỗ chấm là:', 60, [100, 30, 24], '1 giờ = 60 phút.'],
         ['Một ngày có bao nhiêu giờ?', 24, [12, 60, 7], 'Một ngày có 24 giờ, tính từ 12 giờ đêm hôm trước đến 12 giờ đêm hôm sau.'],
         ['Một tuần lễ có bao nhiêu ngày?', 7, [5, 6, 10], 'Một tuần lễ có 7 ngày: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật.'],
+        ['Kim giờ quay hết một vòng mặt đồng hồ là bao nhiêu giờ?', 12, [24, 60, 10], 'Mặt đồng hồ có 12 số; kim giờ đi từ số này sang số tiếp theo hết 1 giờ nên quay hết một vòng là 12 giờ.'],
+        ['Kim phút quay hết một vòng mặt đồng hồ là bao nhiêu phút?', 60, [12, 24, 100], 'Kim phút quay hết một vòng thì kim giờ đi được 1 giờ; 1 giờ = 60 phút.'],
       ];
-      const [hoi, ans, nhieu, giai] = DV[Math.floor(n / 4) % 3];
+      // đề 2, 6, 10, 14, 18 lấy 5 câu khác nhau
+      const [hoi, ans, nhieu, giai] = DV[Math.floor(n / 4) % DV.length];
       return cau(4, hoi, [mcSo(r, ans, nhieu)], giai);
     }
     default: {
-      const [thang, ngay] = pick(r, [[12, 31], [11, 30], [10, 31]] as const);
+      // đề 3, 7, 11, 15, 19 lấy 5 câu khác nhau
+      const j = Math.floor(n / 4) % 5;
+      if (j === 4) return cau(4, 'Ngày cuối cùng của tháng 11 là ngày:', [mc(r, 'ngày 30', ['ngày 31', 'ngày 29', 'ngày 28', 'ngày 1'])], 'Tháng 11 có 30 ngày nên ngày cuối cùng của tháng 11 là ngày 30.');
+      const [thang, ngay] = ([[12, 31], [11, 30], [10, 31], [9, 30]] as const)[j];
       return cau(4, `Tháng ${thang} có bao nhiêu ngày?`, [mcSo(r, ngay, [28, 29, 30, 31, 7])], `Xem tờ lịch tháng ${thang}: ngày cuối cùng là ngày ${ngay}, vậy tháng ${thang} có ${ngay} ngày.`);
     }
   }
@@ -412,16 +425,17 @@ function cau6(r: R, n: number): RawBai {
         `${it ? 'Ít hơn thì làm phép trừ' : 'Nhiều hơn thì làm phép cộng'}: ${a} ${it ? '−' : '+'} ${k} = ${ans} (${dv}).`);
     }
     case 2: {
-      const a = int(r, 2, 9);
+      // đề 2, 7, 12, 17 lấy số khác nhau
+      const a = [4, 6, 3, 8][Math.floor(n / 5) % 4];
       return cau(6, `${a} dm = … cm. Số thích hợp điền vào chỗ chấm là:`, [mcSo(r, a * 10, [a, a * 100 > 100 ? a + 10 : a * 100, a * 10 + 1, a * 10 - 10])], `1 dm = 10 cm nên ${a} dm = ${a * 10} cm.`);
     }
     case 3: {
-      const a = int(r, 2, 9);
+      const a = [3, 5, 7, 2][Math.floor(n / 5) % 4];
       const b = int(r, 1, 9);
       return cau(6, `${a} dm ${b} cm = … cm. Số thích hợp điền vào chỗ chấm là:`, [mcSo(r, a * 10 + b, [a + b, b * 10 + a, a * 10, a * 10 + b - 10, a * 100 + b])], `${a} dm = ${a * 10} cm; ${a * 10} cm + ${b} cm = ${a * 10 + b} cm.`);
     }
     default: {
-      const a = int(r, 2, 9);
+      const a = [6, 4, 9, 5][Math.floor(n / 5) % 4];
       return cau(6, `${a * 10} cm = … dm. Số thích hợp điền vào chỗ chấm là:`, [mcSo(r, a, [a * 10, a * 100, a + 1, 10])], `10 cm = 1 dm nên ${a * 10} cm = ${a} dm.`);
     }
   }
@@ -447,12 +461,15 @@ function bai1(r: R, n: number): RawBai {
 function bai2(r: R, n: number): RawBai {
   switch (n % 4) {
     case 0: {
-      const xs = khac(4, (i) => {
-        const [a, b] = i % 2 ? tru(r) : cong(r);
-        const e = pt(a, i % 2 ? '-' : '+', b);
-        const v = kq(e);
-        return `${e} ? ${Math.max(0, Math.min(100, v + pick(r, [-2, -1, 0, 1, 2, 10, -10])))}`;
-      });
+      const xs = khac(4, (i) =>
+        thu(() => {
+          const [a, b] = i % 2 ? tru(r) : cong(r);
+          const e = pt(a, i % 2 ? '-' : '+', b);
+          const p = kq(e) + pick(r, [-2, -1, 0, 1, 2, 10, -10]);
+          can(p >= 1 && p <= 100); // vế phải ngoài 1…100 thì sinh lại, không kẹp
+          return `${e} ? ${p}`;
+        }),
+      );
       const giai = xs.map((s, i) => {
         const [l, p] = s.split(' ? ');
         const v = kq(l);
@@ -535,11 +552,13 @@ const BOT: LV[] = [
 const PHAN: LV[] = [
   { de: (a, b) => `Khối lớp Hai có ${a} bạn tham gia đồng diễn, trong đó có ${b} bạn nam. Hỏi có bao nhiêu bạn nữ tham gia đồng diễn?`, hoi: 'Số bạn nữ tham gia đồng diễn là', dv: 'bạn', vt: 'bạn' },
   { de: (a, b) => `Chuồng nhà bà có ${a} con thỏ, trong đó có ${b} con thỏ trắng, còn lại là thỏ xám. Hỏi có bao nhiêu con thỏ xám?`, hoi: 'Số con thỏ xám là', dv: 'con', vt: 'con' },
+  { de: (a, b) => `Trang trại nhà bác Ba có ${a} con gà, trong đó có ${b} con gà trống, còn lại là gà mái. Hỏi trang trại có bao nhiêu con gà mái?`, hoi: 'Số con gà mái là', dv: 'con gà mái', vt: 'con' },
   { de: (a, b) => `Thùng hàng có ${a} hộp sữa, trong đó có ${b} hộp sữa dâu, còn lại là sữa sô-cô-la. Hỏi thùng hàng có bao nhiêu hộp sữa sô-cô-la?`, hoi: 'Số hộp sữa sô-cô-la là', dv: 'hộp sữa', vt: 'hộp' },
 ];
 function bai3(r: R, n: number): RawBai {
   const kieu = n % 5;
-  const lv = pick(r, [NHIEU, IT, GOP, BOT, PHAN][kieu]);
+  const ds = [NHIEU, IT, GOP, BOT, PHAN][kieu];
+  const lv = ds[Math.floor(n / 5) % ds.length]; // 4 đề cùng dạng lấy 4 mẫu văn khác nhau
   const [a, b] = kieu === 0 ? thu(() => { const [a, b] = cong(r); can(a <= 79 && b <= 29); return [a, b]; }) : kieu === 2 ? cong(r) : thu(() => { const [a, b] = tru(r); can(a >= 40 && a - b >= 10 && (kieu !== 1 || b <= 29)); return [a, b]; });
   const cong_ = kieu === 0 || kieu === 2;
   const ans = cong_ ? a + b : a - b;
@@ -553,8 +572,10 @@ const LUC = [
   (t: string) => `Sáng Chủ nhật, Mai bắt đầu tưới rau lúc đồng hồ chỉ như hình dưới đây. ${t}`,
   (t: string) => `Buổi sáng, cả nhà Bin xuất phát đi thăm ông bà lúc đồng hồ chỉ như hình dưới đây. ${t}`,
   (t: string) => `Buổi sáng, Hoa bắt đầu tập đàn lúc đồng hồ chỉ như hình dưới đây. ${t}`,
+  (t: string) => `Sáng thứ Bảy, Lan bắt đầu giúp mẹ dọn nhà lúc đồng hồ chỉ như hình dưới đây. ${t}`,
 ];
-function bai4(r: R, n: number): RawBai {
+/** `gio`: giờ – phút của đồng hồ ở Câu 3 (rỗng nếu Câu 3 không vẽ đồng hồ) — Bài 4 vẽ giờ khác để không lộ đáp án. */
+function bai4(r: R, n: number, gio: number[]): RawBai {
   switch (n % 4) {
     case 0: {
       const dai = Array.from({ length: 4 }, () => int(r, 3, 9));
@@ -564,10 +585,15 @@ function bai4(r: R, n: number): RawBai {
         `Độ dài đường gấp khúc ABCDE là: ${dai.join(' + ')} = ${tong} (cm). Đáp số: ${tong} cm.`);
     }
     case 1: {
-      const h = int(r, 6, 9);
-      const p = pick(r, [15, 30]);
+      const luc = Math.floor(n / 4) % LUC.length;
+      const [h, p] = thu(() => {
+        const h = luc === 0 ? int(r, 6, 7) : int(r, 6, 9); // đến trường: 6 – 7 giờ sáng
+        const p = pick(r, [15, 30]);
+        can(gio[0] !== h || gio[1] !== p);
+        return [h, p];
+      });
       const k = n % 2 ? 1 : 2;
-      const de = LUC[Math.floor(n / 4) % LUC.length]('Viết số thích hợp vào ô trống:');
+      const de = LUC[luc]('Viết số thích hợp vào ô trống:');
       return bai(4, 1, de, [voiHinh([{ t: 'lines', cols: 1, items: [`a) Đồng hồ chỉ ${o(h)} giờ ${o(p)} phút.`, `b) Sau đó ${k} giờ là ${o(h + k)} giờ ${o(p)} phút.`] }], dongHo(h, p), 150)],
         `a) Kim ngắn chỉ ${p === 30 ? `giữa số ${h} và số ${h + 1}` : `quá số ${h} một chút`}, kim dài chỉ số ${p / 5}: đồng hồ chỉ ${h} giờ ${p} phút. b) Thêm ${k} giờ, số phút giữ nguyên: ${h} + ${k} = ${h + k}, là ${h + k} giờ ${p} phút.`);
     }
@@ -582,7 +608,8 @@ function bai4(r: R, n: number): RawBai {
         `a) ${a} dm = ${a * 10} cm; b) ${b * 10} cm = ${b} dm; c) ${c} dm + ${d} cm = ${c * 10} cm + ${d} cm = ${c * 10 + d} cm; d) ${e} cm − ${k} dm = ${e} cm − ${k * 10} cm = ${e - k * 10} cm.`);
     }
     default: {
-      const k = n % 8 === 3 ? 3 : 2;
+      // đề 3: Câu 5 đã đếm tứ giác chia 3 phần → Bài 4 đổi hình để không trùng đáp án
+      const k = (n % 8 === 3) !== (n % 5 === 3) ? 3 : 2;
       const m2 = k === 3 ? 1 : 2;
       const tg = tuGiacDai(r, k);
       const tam = tamGiacQuat(r, m2);
@@ -608,7 +635,8 @@ function bai5(r: R, n: number): RawBai {
         const x = int(r, 15, 60);
         const a = int(r, 12, 39);
         const b = int(r, 11, 39);
-        can(x + a <= 100 && x + a - b >= 5 && a !== b);
+        const c = x + a - b;
+        can(x + a <= 100 && c >= 5 && new Set([x, a, b, c]).size === 4); // số cộng, số trừ, kết quả, đáp số khác nhau
         return { x, a, b };
       });
       const c = x + a - b;
@@ -628,7 +656,7 @@ function bai5(r: R, n: number): RawBai {
         `Phân tích: chữ số hàng chục có thể là 1, 2, …, ${s} (không thể là 0); mỗi cách chọn cho đúng một chữ số hàng đơn vị. Các số đó là: ${ds.join(', ')}. Có ${s} số.`);
     }
     case 3: {
-      const [nguoi, con] = pick(r, [['mẹ', 'Lan'], ['bố', 'Tùng'], ['cô Hạnh', 'bé Na'], ['chú Dũng', 'Bi']] as const);
+      const [nguoi, con] = ([['mẹ', 'Lan'], ['bố', 'Tùng'], ['cô Hạnh', 'bé Na'], ['chú Dũng', 'Bi']] as const)[(Math.floor(n / 10) * 3 + 1) % 4];
       const a = int(r, 26, 42);
       const b = int(r, 4, 9);
       const k = int(r, 2, 9);
@@ -653,12 +681,16 @@ function bai5(r: R, n: number): RawBai {
       const lon = s * 10 + q;
       const be = p === 0 ? q * 10 : p * 10 + q;
       return vd(`Từ ba chữ số ${tron(r, [p, q, s]).join(', ')}, hãy viết số lớn nhất và số bé nhất có hai chữ số khác nhau. Tính hiệu của hai số đó.`, 2, `Đáp số: ${o(lon - be)}`,
-        `Phân tích: số lớn nhất lấy chữ số lớn nhất làm hàng chục: ${lon}. Số bé nhất lấy chữ số bé nhất ${p === 0 ? 'khác 0 (chữ số 0 không đứng ở hàng chục)' : ''} làm hàng chục: ${be}. Hiệu: ${lon} − ${be} = ${lon - be}.`.replace('  ', ' '));
+        `Phân tích: số lớn nhất lấy chữ số lớn nhất (${s}) làm hàng chục, chữ số lớn nhất trong hai chữ số còn lại (${q}) làm hàng đơn vị: ${lon}. ` +
+          (p === 0
+            ? `Số bé nhất lấy chữ số bé nhất khác 0 (${q}) làm hàng chục (chữ số 0 không đứng ở hàng chục), chữ số bé nhất còn lại (0) làm hàng đơn vị: ${be}. `
+            : `Số bé nhất lấy chữ số bé nhất (${p}) làm hàng chục, chữ số bé nhất trong hai chữ số còn lại (${q}) làm hàng đơn vị: ${be}. `) +
+          `Hiệu: ${lon} − ${be} = ${lon - be}.`);
     }
     case 6: {
-      const k = int(r, 4, 9);
+      const k = n < 10 ? 5 : 4; // số đoạn ≤ 5 để phép cộng lặp không quá dài
       const p = int(r, 3, 8);
-      const vat = pick(r, ['một thanh sắt', 'một cây tre', 'một tấm gỗ dài']);
+      const vat = ['một thanh sắt', 'một cây tre', 'một tấm gỗ dài'][Math.floor(n / 10) % 3];
       return vd(`Bác thợ cắt ${vat} thành ${k} đoạn. Mỗi lần cắt mất ${p} phút. Hỏi bác cắt xong ${vat.replace('một ', '')} đó hết bao nhiêu phút?`, 2, `Đáp số: ${o((k - 1) * p)} phút`,
         `Phân tích: cắt 1 lần được 2 đoạn, cắt 2 lần được 3 đoạn, … số lần cắt ít hơn số đoạn 1. Số lần cắt: ${k} − 1 = ${k - 1} (lần). Thời gian: ${Array(k - 1).fill(p).join(' + ')} = ${(k - 1) * p} (phút). Đáp số: ${(k - 1) * p} phút.`);
     }
@@ -676,7 +708,7 @@ function bai5(r: R, n: number): RawBai {
     }
     case 8: {
       const { a, lo, hi, x1 } = thu(() => {
-        const t = int(r, 2, 5);
+        const t = n < 10 ? int(r, 2, 3) : int(r, 4, 5); // đề 8 và 18 ra số khác nhau
         const x1 = t * 10;
         const a = int(r, 11, 19);
         const lo = int(r, x1 - 10 + a, x1 + a - 1);
@@ -686,7 +718,7 @@ function bai5(r: R, n: number): RawBai {
       });
       const x2 = x1 + 10;
       const thuLai = [x1 - 10, x1, x2, x2 + 10].map((x) => `${x} + ${a} = ${x + a}`);
-      return vd(`Tìm các số tròn chục, biết rằng khi cộng số đó với ${a} thì được kết quả lớn hơn ${lo} và bé hơn ${hi}.`, 2, `Các số đó là: ${o(`${x1}|${x2}`)} và ${o(`${x1}|${x2}`)}`,
+      return vd(`Tìm các số tròn chục, biết rằng khi cộng số đó với ${a} thì được kết quả lớn hơn ${lo} và bé hơn ${hi}.`, 2, `Các số đó là (viết theo thứ tự từ bé đến lớn): ${o(x1)} và ${o(x2)}`,
         `Phân tích: thử lần lượt các số tròn chục: ${thuLai.join('; ')}. Chỉ có ${x1 + a} và ${x2 + a} lớn hơn ${lo} và bé hơn ${hi}. Vậy các số cần tìm là ${x1} và ${x2}.`);
     }
     default: {
@@ -702,10 +734,10 @@ function bai5(r: R, n: number): RawBai {
       }
       const d = int(r, 15, 24);
       const thu_ = thuNgay(d);
-      return bai(5, 1, `Hôm nay là ${thu_} ngày ${d} tháng 12. Hỏi ${thu_} tuần sau là ngày nào? ${viHoa(thu_)} của hai tuần trước là ngày nào?`, [
+      return bai(5, 1, `Hôm nay là ${thu_} ngày ${d} tháng 12. Hỏi ${thu_} tuần sau là ngày nào? ${viHoa(thu_)} cách đây hai tuần là ngày nào?`, [
         { t: 'viet', dong: 2 },
-        { t: 'lines', cols: 1, items: [`${viHoa(thu_)} tuần sau là ngày ${o(d + 7)} tháng 12.`, `${viHoa(thu_)} của hai tuần trước là ngày ${o(d - 14)} tháng 12.`] },
-      ], `Phân tích: mỗi tuần có 7 ngày nên cùng một thứ thì cách nhau 7 ngày. Tuần sau: ${d} + 7 = ${d + 7}. Hai tuần trước: ${d} − 7 − 7 = ${d - 14}.`);
+        { t: 'lines', cols: 1, items: [`${viHoa(thu_)} tuần sau là ngày ${o(d + 7)} tháng 12.`, `${viHoa(thu_)} cách đây hai tuần là ngày ${o(d - 14)} tháng 12.`] },
+      ], `Phân tích: mỗi tuần có 7 ngày nên cùng một thứ thì cách nhau 7 ngày. Tuần sau: ${d} + 7 = ${d + 7}. Cách đây hai tuần: ${d} − 7 − 7 = ${d - 14}.`);
     }
   }
 }
@@ -723,7 +755,8 @@ const TEN_B5 = ['tìm số theo cách đi ngược', 'cho bớt để bằng nha
 
 function deHk1(n: number): RawPhieu {
   const r = hat(n);
-  const ds = [cau1(r, n), cau2(r, n), cau3(r, n), cau4(r, n), cau5(r, n), cau6(r, n), bai1(r, n), bai2(r, n), bai3(r, n), bai4(r, n), bai5(r, n)];
+  const gio: number[] = []; // giờ – phút đồng hồ Câu 3, để Bài 4 tránh
+  const ds = [cau1(r, n), cau2(r, n), cau3(r, n, gio), cau4(r, n), cau5(r, n), cau6(r, n), bai1(r, n), bai2(r, n), bai3(r, n), bai4(r, n, gio), bai5(r, n)];
   return {
     slug: `toan-lop-2-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 2 – Đề ${n}`,

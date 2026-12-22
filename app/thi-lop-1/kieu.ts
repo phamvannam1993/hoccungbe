@@ -362,6 +362,9 @@ function bangGiaTri(a: string, v: string): boolean {
   return false;
 }
 
+/** Số nguyên bé gõ có phân cách hàng nghìn ("6,831", "6.831", "6 831") → bỏ phân cách; dạng khác giữ nguyên. */
+const boNghin = (v: string) => (/^\d{1,3}([.,\s]\d{3})+$/.test(v.trim()) ? v.replace(/[.,\s]/g, '') : v);
+
 /** Ô `b` với câu trả lời `v` có đúng không. */
 export function dungO(b: Blank, v: string | undefined): boolean {
   if (v === undefined || v === '') return false;
@@ -377,7 +380,12 @@ export function dungO(b: Blank, v: string | undefined): boolean {
   if (b.kind === 't' || b.kind === 'c' || b.kind === 'd' || b.kind === 's') return b.ans.includes(v);
   // Ô chữ tự do: "~x" = câu trả lời chứa x (vd. "tưới cây", "đang tưới hoa")
   if (b.kind === 'w') return b.ans.some((a) => (a.startsWith('~') ? chuan(v).includes(chuan(a.slice(1))) : chuan(a) === chuan(v)));
-  // Ô số: lớp 5 có số thập phân "3,5"; đáp án số nguyên thì dấu phẩy/chấm bé gõ là phân cách hàng nghìn → bỏ
-  if (b.kind === 'n') return b.ans.some((a) => chuan(a) === chuan(a.includes(',') ? v : v.replace(/,/g, '')) || bangGiaTri(a, v));
+  // Ô số: lớp 5 có số thập phân "3,5" — bé gõ dấu chấm thập phân ("3.5", bàn phím không có dấu phẩy) cũng nhận.
+  // Đáp án số nguyên: chỉ bỏ dấu khi đúng là phân cách hàng nghìn ("6,831", "6.831"); "7,14" thì giữ nguyên → sai.
+  if (b.kind === 'n')
+    return b.ans.some((a) => {
+      const vv = a.includes(',') ? v.replace(/\./g, ',') : boNghin(v);
+      return chuan(a) === chuan(vv) || bangGiaTri(a, a.includes('/') ? v : vv);
+    });
   return b.ans.some((a) => chuan(a) === chuan(v));
 }

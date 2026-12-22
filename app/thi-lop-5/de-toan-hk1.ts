@@ -1,5 +1,5 @@
 // Toán lớp 5 — 17 đề Kiểm tra cuối học kì 1, tự soạn theo sách Toán 5 tập 1 — Kết nối tri thức với cuộc sống:
-//   Số và phép tính: ôn phân số, hỗn số; tìm hai số khi biết tổng (hiệu) và tỉ số; số thập phân — đọc, viết,
+//   Số và phép tính: ôn phân số, hỗn số, tìm phân số của một số; số thập phân — đọc, viết,
 //     so sánh, làm tròn; cộng, trừ, nhân, chia số thập phân; nhân, chia nhẩm với 10, 100, 1000 và 0,1; 0,01…
 //   Đo lường: viết số đo độ dài, khối lượng, diện tích dưới dạng số thập phân; ki-lô-mét vuông, héc-ta.
 //   Hình học: tam giác, hình thang và diện tích; đường tròn, chu vi và diện tích hình tròn (π = 3,14).
@@ -14,7 +14,8 @@
 // Mỗi câu / bài có lời giải ngắn (`giai`, chỉ hiện ở bản đáp án); bài vận dụng có phần phân tích.
 // Đề thứ n lấy dạng theo n nên 17 đề phủ đủ các dạng; số liệu sinh theo hạt giống riêng từng đề (cố định).
 // Mọi phép tính làm bằng số nguyên theo đơn vị nhỏ nhất (số nguyên x hiểu là x / 10^k) — không lỗi dấu phẩy động.
-// Hình vẽ: SVG tự dựng (nét #222, chữ serif), không emoji.
+// Hình vẽ: SVG tự dựng (nét #222, chữ serif), không emoji; kích thước vẽ theo đúng tỉ lệ số liệu.
+// Không có hai câu trùng nhau giữa các đề (xem `DA_DUNG`).
 
 import type { RawBai, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
 import { int, pick, rngOf, tron, type R } from '../thi-lop-1/de-toan-them';
@@ -56,6 +57,18 @@ const le0 = (r: R, a: number, b: number) => thu(() => {
   return x;
 });
 const ps = (p: number, q: number) => `{${p}/${q}}`;
+/** Chữ ký các câu đã dùng ở những đề sinh trước — để không có hai câu (hay hai hình cùng số liệu) trùng nhau giữa các đề. */
+const DA_DUNG = new Set<string>();
+/** Sinh lại tới khi khoá `khoa` chưa dùng ở đề nào, rồi đánh dấu đã dùng. */
+function rieng<T>(sinh: () => T, khoa: (t: T) => string): T {
+  const t = thu(() => {
+    const t = sinh();
+    if (DA_DUNG.has(khoa(t))) throw new Error('trùng đề khác');
+    return t;
+  });
+  DA_DUNG.add(khoa(t));
+  return t;
+}
 
 /* ─────────── Khối soạn ─────────── */
 
@@ -89,35 +102,61 @@ const dut = (x1: number, y1: number, x2: number, y2: number) => `<line x1="${x1}
 /** Dấu góc vuông tại (x, y), hai cạnh đi theo hướng (dx, 0) và (0, dy). */
 const gocVuong = (x: number, y: number, dx: number, dy: number) => `<polyline points="${x + dx},${y} ${x + dx},${y + dy} ${x},${y + dy}" stroke-width="1.2"/>`;
 
-function svgTamGiac(day: string, cao: string): string {
-  const [B, C, A] = [[30, 150], [230, 150], [95, 35]] as [number, number][];
-  return khung(260, 185, [
+type Pt = [number, number];
+/** Đường kích thước nằm ngang từ x1 đến x2 (có vạch hai đầu). */
+const kichThuoc = (x1: number, x2: number, y: number) =>
+  `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-width="1"/><line x1="${x1}" y1="${y - 5}" x2="${x1}" y2="${y + 5}" stroke-width="1"/><line x1="${x2}" y1="${y - 5}" x2="${x2}" y2="${y + 5}" stroke-width="1"/>`;
+/** Tỉ lệ vẽ: số liệu (rộng × cao) vừa khung tối đa W × H, giữ đúng tỉ lệ. */
+const tiLeVe = (rong: number, cao: number, W: number, H: number) => Math.min(W / rong, H / cao);
+
+/** Tam giác đáy a, cao h (cùng đơn vị) vẽ đúng tỉ lệ; độ dài đáy ghi trên đường kích thước suốt B–C. */
+function svgTamGiac(a: number, h: number, dv: string): string {
+  const k = tiLeVe(a, h, 200, 120);
+  const W = Math.round(a * k);
+  const H = Math.round(h * k);
+  const y0 = 30 + H;
+  const B: Pt = [30, y0];
+  const C: Pt = [30 + W, y0];
+  const A: Pt = [30 + Math.round(W * 0.25), 30];
+  const yk = y0 + 28;
+  return khung(260, yk + 24, [
     net([A, B, C]),
-    dut(A[0], A[1], A[0], 150),
-    gocVuong(A[0], 150, 10, -10),
-    nhan(A[0], A[1] - 8, 'A'), nhan(B[0] - 12, 158, 'B'), nhan(C[0] + 12, 158, 'C'), nhan(A[0] - 2, 168, 'H'),
-    nhan(165, 176, day), nhan(A[0] + 8, 100, cao, 'start'),
+    dut(A[0], A[1], A[0], y0),
+    gocVuong(A[0], y0, 10, -10),
+    nhan(A[0], A[1] - 8, 'A'), nhan(B[0] - 12, y0 + 8, 'B'), nhan(C[0] + 12, y0 + 8, 'C'), nhan(A[0], y0 + 17, 'H'),
+    kichThuoc(B[0], C[0], yk), nhan((B[0] + C[0]) / 2, yk + 17, `${a} ${dv}`), nhan(A[0] + 6, y0 - Math.round(Math.max(H * 0.35, 20)) + 5, `${h} ${dv}`, 'start'),
   ].join(''));
 }
-function svgHinhThang(dayLon: number, dayBe: number, cao: string, dv: string): string {
-  const L = 200;
-  const l = Math.max(50, Math.round((L * dayBe) / dayLon));
-  const x0 = 30 + Math.min(45, Math.round((L - l) / 2));
-  return khung(260, 185, [
-    net([[30, 145], [30 + L, 145], [x0 + l, 45], [x0, 45]]),
-    dut(x0, 45, x0, 145),
-    gocVuong(x0, 145, 10, -10),
-    nhan(x0 + l / 2, 37, `${so(dayBe)} ${dv}`), nhan(130, 168, `${so(dayLon)} ${dv}`), nhan(x0 + 7, 100, cao, 'start'),
+/** Hình thang đáy lớn a, đáy bé b, cao h (cùng đơn vị) vẽ đúng tỉ lệ. */
+function svgHinhThang(a: number, b: number, h: number, dv: string): string {
+  const k = tiLeVe(a, h, 200, 120);
+  const W = Math.round(a * k);
+  const l = Math.round(b * k);
+  const H = Math.round(h * k);
+  const yT = 40;
+  const yD = yT + H;
+  const xt = 30 + Math.round((W - l) * 0.4);
+  return khung(260, yD + 32, [
+    net([[30, yD], [30 + W, yD], [xt + l, yT], [xt, yT]]),
+    dut(xt, yT, xt, yD),
+    gocVuong(xt, yD, 10, -10),
+    nhan(xt + l / 2, yT - 8, `${so(b)} ${dv}`), nhan(30 + W / 2, yD + 22, `${so(a)} ${dv}`), nhan(xt + 7, yT + H / 2 + 5, `${h} ${dv}`, 'start'),
   ].join(''));
 }
-function svgThangVuong(ab: string, cd: string, ad: string, tiLe: number): string {
-  const l = Math.max(55, Math.min(140, Math.round(170 * tiLe)));
+/** Hình thang vuông ABCD (góc A, D vuông) — đáy bé ab, đáy lớn cd, cao ad (cùng đơn vị) vẽ đúng tỉ lệ; nhãn ghi riêng. */
+function svgThangVuong(ab: number, cd: number, ad: number, nAb: string, nCd: string, nAd: string): string {
+  const k = tiLeVe(cd, ad, 170, 115);
+  const W = Math.round(cd * k);
+  const l = Math.round(ab * k);
+  const H = Math.round(ad * k);
   const x = 80;
-  return khung(290, 185, [
-    net([[x, 40], [x + l, 40], [x + 170, 145], [x, 145]]),
-    gocVuong(x, 40, 10, 10), gocVuong(x, 145, 10, -10),
-    nhan(x - 8, 38, 'A', 'end'), nhan(x + l + 8, 36, 'B', 'start'), nhan(x + 178, 152, 'C', 'start'), nhan(x - 8, 152, 'D', 'end'),
-    nhan(x + l / 2, 32, ab), nhan(x + 85, 168, cd), nhan(x - 7, 98, ad, 'end'),
+  const yT = 40;
+  const yD = yT + H;
+  return khung(290, yD + 32, [
+    net([[x, yT], [x + l, yT], [x + W, yD], [x, yD]]),
+    gocVuong(x, yT, 10, 10), gocVuong(x, yD, 10, -10),
+    nhan(x - 8, yT - 2, 'A', 'end'), nhan(x + l + 8, yT - 4, 'B', 'start'), nhan(x + W + 8, yD + 7, 'C', 'start'), nhan(x - 8, yD + 7, 'D', 'end'),
+    nhan(x + l / 2, yT - 8, nAb), nhan(x + W / 2, yD + 23, nCd), nhan(x - 7, yT + H / 2 + 5, nAd, 'end'),
   ].join(''));
 }
 function svgHinhTron(banKinh: string): string {
@@ -128,12 +167,20 @@ function svgHinhTron(banKinh: string): string {
     nhan(96, 108, 'O', 'end'), nhan(136, 82, banKinh),
   ].join(''));
 }
-function svgHcnMab(xM: number): string {
-  const x = 40 + Math.round(180 * xM);
-  return khung(260, 170, [
-    net([[40, 35], [220, 35], [220, 135], [40, 135]]),
-    '<polyline points="40,135 ' + `${x},35` + ' 220,135"/>',
-    nhan(32, 32, 'D', 'end'), nhan(x, 25, 'M'), nhan(228, 32, 'C', 'start'), nhan(32, 150, 'A', 'end'), nhan(228, 150, 'B', 'start'),
+/** Hình chữ nhật ABCD (AB = ab, AD = ad, vẽ đúng tỉ lệ), M trên DC ở vị trí xM (0…1). */
+function svgHcnMab(ab: number, ad: number, xM: number): string {
+  const k = tiLeVe(ab, ad, 170, 100);
+  const W = Math.round(ab * k);
+  const H = Math.round(ad * k);
+  const x0 = 55;
+  const yT = 35;
+  const yB = yT + H;
+  const x = x0 + Math.round(W * xM);
+  return khung(260, yB + 32, [
+    net([[x0, yT], [x0 + W, yT], [x0 + W, yB], [x0, yB]]),
+    `<polyline points="${x0},${yB} ${x},${yT} ${x0 + W},${yB}"/>`,
+    nhan(x0 - 8, yT - 3, 'D', 'end'), nhan(x, yT - 10, 'M'), nhan(x0 + W + 8, yT - 3, 'C', 'start'), nhan(x0 - 8, yB + 15, 'A', 'end'), nhan(x0 + W + 8, yB + 15, 'B', 'start'),
+    nhan(x0 + W / 2, yB + 22, `${ab} cm`), nhan(x0 - 8, yT + H / 2 + 5, `${ad} cm`, 'end'),
   ].join(''));
 }
 function svgBia(canh: string): string {
@@ -326,30 +373,32 @@ function cau5(r: R, n: number): RawBai {
 function cau6(r: R, n: number): RawBai {
   switch (n % 5) {
     case 0: {
-      const a = int(r, 6, 18);
-      const h = int(r, 4, 12);
+      const { a, h } = rieng(() => {
+        const a = int(r, 6, 18);
+        return { a, h: int(r, Math.max(4, Math.ceil(a / 3)), Math.min(12, a)) };
+      }, ({ a, h }) => `tamgiac:${a}:${h}`);
       const S = a * h * 5;
       const m = mc4(r, so(S, 1), [String(a * h), String((a + h) * 2), String(a * h * 2), so(S + 10, 1), so(S + 20, 1)], 'cm²');
-      return cau(6, 'Diện tích hình tam giác ABC bên là:', [kemHinh(m, svg(svgTamGiac(`${a} cm`, `${h} cm`), 230))],
+      return cau(6, 'Diện tích hình tam giác ABC ở hình bên là:', [kemHinh(m, svg(svgTamGiac(a, h, 'cm'), 230))],
         `S = đáy × chiều cao : 2 = ${a} × ${h} : 2 = ${so(S, 1)} (cm²).`);
     }
     case 1: {
-      const { a, b, h } = thu(() => {
+      const { a, b, h } = rieng(() => {
         const a = int(r, 8, 16);
         const b = int(r, 3, a - 3);
         return { a, b, h: int(r, 4, 10) };
-      });
+      }, ({ a, b }) => `thang:${a}:${b}`);
       const S = (a + b) * h * 5;
       const m = mc4(r, so(S, 1), [String((a + b) * h), so(a * h * 5 + b * 10, 1), String((a + b) * 2 + h), String(a * b), so(S + 10, 1)], 'cm²');
-      return cau(6, 'Diện tích hình thang bên là:', [kemHinh(m, svg(svgHinhThang(a, b, `${h} cm`, 'cm'), 230))],
+      return cau(6, 'Diện tích hình thang ở hình bên là:', [kemHinh(m, svg(svgHinhThang(a, b, h, 'cm'), 230))],
         `S = (đáy lớn + đáy bé) × chiều cao : 2 = (${a} + ${b}) × ${h} : 2 = ${so(S, 1)} (cm²).`);
     }
     case 2: {
-      const { A, B } = thu(() => {
+      const { A, B } = rieng(() => {
         const A = le0(r, 15, 48);
         const B = le0(r, 8, A - 4);
         return { A, B };
-      });
+      }, ({ A, B }) => `thang:${A / 10}:${B / 10}`);
       const H = le0(r, 8, 32);
       const S = (A + B) * H * 5;
       return cau(6, `Một hình thang có hai đáy dài ${so(A, 1)} m và ${so(B, 1)} m, chiều cao ${so(H, 1)} m. Diện tích hình thang đó là:`,
@@ -357,7 +406,7 @@ function cau6(r: R, n: number): RawBai {
         `S = (${so(A, 1)} + ${so(B, 1)}) × ${so(H, 1)} : 2 = ${so(A + B, 1)} × ${so(H, 1)} : 2 = ${so(S, 3)} (m²).`);
     }
     case 3: {
-      const r0 = int(r, 2, 15);
+      const r0 = rieng(() => int(r, 2, 15), (x) => `tron:${x}`);
       const duongKinh = r() < 0.4;
       const C = r0 * 628;
       const de = duongKinh ? `đường kính ${2 * r0} cm` : `bán kính ${r0} cm`;
@@ -365,10 +414,10 @@ function cau6(r: R, n: number): RawBai {
         duongKinh ? `C = d × 3,14 = ${2 * r0} × 3,14 = ${so(C, 2)} (cm).` : `C = r × 2 × 3,14 = ${r0} × 2 × 3,14 = ${so(C, 2)} (cm).`);
     }
     default: {
-      const r0 = int(r, 3, 12);
+      const r0 = rieng(() => int(r, 3, 15), (x) => `tron:${x}`);
       const S = r0 * r0 * 314;
       const m = mc4(r, so(S, 2), [so(r0 * 628, 2), so(r0 * 314, 2), so(4 * S, 2), so(S, 1)], 'cm²');
-      return cau(6, 'Diện tích hình tròn tâm O bên là:', [kemHinh(m, svg(svgHinhTron(`${r0} cm`), 190))],
+      return cau(6, 'Diện tích hình tròn tâm O ở hình bên là:', [kemHinh(m, svg(svgHinhTron(`${r0} cm`), 190))],
         `S = r × r × 3,14 = ${r0} × ${r0} × 3,14 = ${so(S, 2)} (cm²).`);
     }
   }
@@ -393,7 +442,8 @@ function bai1(r: R, n: number): RawBai {
   const f = int(r, 3, 9);
   const nhan_ = n % 3 === 0 ? [`${so(E, 2)} × ${f}`, so(E * f, 2)] : [`${so(E, 1)} × ${so(F, 1)}`, so(E * F, 2)];
   let chia: string[];
-  if (n % 2) {
+  const chiaTn = n % 2 === 1;
+  if (chiaTn) {
     const q = le0(r, 101, 999);
     const d = int(r, 3, 9);
     chia = [`${so(q * d, 2)} : ${d}`, so(q, 2)];
@@ -407,7 +457,7 @@ function bai1(r: R, n: number): RawBai {
   return bai(1, 2, 'Đặt tính rồi tính:', [
     dong(ds.map(([e, kq], i) => `${ch[i]}) ${e} = ${oStr(kq)}`), 2),
     viet(4),
-  ], `${ds.map(([e, kq], i) => `${ch[i]}) ${e} = ${kq}`).join('; ')}. Khi cộng, trừ: đặt các chữ số cùng hàng thẳng cột, dấu phẩy thẳng dấu phẩy. Khi nhân: nhân như số tự nhiên rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy. Khi chia cho số thập phân: dời dấu phẩy ở số bị chia và số chia sang phải cùng một số chữ số.`);
+  ], `${ds.map(([e, kq], i) => `${ch[i]}) ${e} = ${kq}`).join('; ')}. Khi cộng, trừ: đặt các chữ số cùng hàng thẳng cột, dấu phẩy thẳng dấu phẩy. Khi nhân: nhân như số tự nhiên rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy. ${chiaTn ? 'Khi chia số thập phân cho số tự nhiên: chia như chia số tự nhiên, khi bắt đầu chia phần thập phân thì viết dấu phẩy vào bên phải thương.' : 'Khi chia cho số thập phân: dời dấu phẩy ở số bị chia và số chia sang phải cùng một số chữ số cho số chia thành số tự nhiên rồi chia.'}`);
 }
 /** Ô đáp số từ chuỗi số đã định dạng ("1 234,5"). */
 function oStr(s: string): string {
@@ -466,19 +516,26 @@ function bai2(r: R, n: number): RawBai {
 }
 
 /** Bài 3 — bài toán có lời văn. */
-const TONG_TI = [
-  { de: (S: number, p: number, q: number) => `Hai kho chứa tất cả ${S} tấn thóc. Số thóc ở kho thứ nhất bằng ${ps(p, q)} số thóc ở kho thứ hai. Hỏi mỗi kho chứa bao nhiêu tấn thóc?`, a: 'Kho thứ nhất', b: 'Kho thứ hai', dv: 'tấn' },
-  { de: (S: number, p: number, q: number) => `Hai đội trồng được tất cả ${S} cây. Số cây đội Một trồng được bằng ${ps(p, q)} số cây đội Hai. Hỏi mỗi đội trồng được bao nhiêu cây?`, a: 'Đội Một', b: 'Đội Hai', dv: 'cây' },
-  { de: (S: number, p: number, q: number) => `Hai bể chứa tất cả ${S} l nước. Lượng nước ở bể nhỏ bằng ${ps(p, q)} lượng nước ở bể lớn. Hỏi mỗi bể chứa bao nhiêu lít nước?`, a: 'Bể nhỏ', b: 'Bể lớn', dv: 'l' },
-  { de: (S: number, p: number, q: number) => `Lớp 5A và lớp 5B thu gom được ${S} kg giấy vụn. Số giấy của lớp 5A bằng ${ps(p, q)} số giấy của lớp 5B. Hỏi mỗi lớp thu gom được bao nhiêu ki-lô-gam giấy vụn?`, a: 'Lớp 5A', b: 'Lớp 5B', dv: 'kg' },
+const RUT_VE = [
+  { vat: 'bao gạo', dv: 'kg', dong: 'nặng', hoi: 'bao nhiêu ki-lô-gam', u0: [255, 499] },
+  { vat: 'thùng dầu', dv: 'l', dong: 'chứa', hoi: 'bao nhiêu lít dầu', u0: [155, 299] },
+  { vat: 'cuộn dây điện', dv: 'm', dong: 'dài', hoi: 'bao nhiêu mét', u0: [205, 499] },
+  { vat: 'can nước mắm', dv: 'l', dong: 'chứa', hoi: 'bao nhiêu lít nước mắm', u0: [25, 99] },
 ];
-const HIEU_TI = [
-  { de: (D: number, p: number, q: number) => `Bố hơn con ${D} tuổi. Tuổi con bằng ${ps(p, q)} tuổi bố. Tính tuổi của mỗi người.`, be: 'Con', lon: 'Bố', dv: 'tuổi', be0: [4, 14], lon0: [26, 48] },
-  { de: (D: number, p: number, q: number) => `Năm nay ông hơn cháu ${D} tuổi. Tuổi cháu bằng ${ps(p, q)} tuổi ông. Tính tuổi của mỗi người.`, be: 'Cháu', lon: 'Ông', dv: 'tuổi', be0: [6, 14], lon0: [56, 80] },
-  { de: (D: number, p: number, q: number) => `Tấm vải xanh dài hơn tấm vải đỏ ${D} m. Chiều dài tấm vải đỏ bằng ${ps(p, q)} chiều dài tấm vải xanh. Hỏi mỗi tấm vải dài bao nhiêu mét?`, be: 'Vải đỏ', lon: 'Vải xanh', dv: 'm', be0: [8, 60], lon0: [15, 99] },
-  { de: (D: number, p: number, q: number) => `Thư viện có số truyện tranh nhiều hơn số sách khoa học ${D} quyển. Số sách khoa học bằng ${ps(p, q)} số truyện tranh. Hỏi thư viện có bao nhiêu quyển mỗi loại?`, be: 'Sách khoa học', lon: 'Truyện tranh', dv: 'quyển', be0: [40, 300], lon0: [60, 500] },
+const TRUNG_BINH = [
+  { de: (x: string, d: string, z: string) => `Một cửa hàng ngày thứ nhất bán được ${x} m vải, ngày thứ hai bán được nhiều hơn ngày thứ nhất ${d} m, ngày thứ ba bán được ${z} m vải. Hỏi trung bình mỗi ngày cửa hàng bán được bao nhiêu mét vải?`, dv: 'm', sau: 'Ngày thứ hai bán được', moi: 'ngày', x0: [205, 599], d0: [12, 99] },
+  { de: (x: string, d: string, z: string) => `Một xe tải chuyến thứ nhất chở được ${x} tấn hàng, chuyến thứ hai chở được nhiều hơn chuyến thứ nhất ${d} tấn, chuyến thứ ba chở được ${z} tấn hàng. Hỏi trung bình mỗi chuyến xe tải chở được bao nhiêu tấn hàng?`, dv: 'tấn', sau: 'Chuyến thứ hai chở được', moi: 'chuyến', x0: [25, 79], d0: [3, 19] },
+  { de: (x: string, d: string, z: string) => `Một người đi xe đạp, giờ thứ nhất đi được ${x} km, giờ thứ hai đi được nhiều hơn giờ thứ nhất ${d} km, giờ thứ ba đi được ${z} km. Hỏi trung bình mỗi giờ người đó đi được bao nhiêu ki-lô-mét?`, dv: 'km', sau: 'Giờ thứ hai đi được', moi: 'giờ', x0: [105, 149], d0: [5, 29] },
 ];
-const NHOM_HS = ['Câu lạc bộ bơi của trường', 'Đội văn nghệ của khối Năm', 'Đội cổ vũ của lớp 5C', 'Câu lạc bộ cờ vua'];
+/** Giá một ki-lô-gam, nghìn đồng. */
+const CHO = [
+  { ten: 'thịt lợn', gia: [110, 150] },
+  { ten: 'cá', gia: [60, 95] },
+  { ten: 'táo', gia: [35, 65] },
+  { ten: 'cam', gia: [25, 45] },
+  { ten: 'đường', gia: [20, 28] },
+  { ten: 'gạo nếp', gia: [25, 40] },
+];
 const MUA = [
   { vat: 'hộp sữa', gia: [6000, 12000] },
   { vat: 'quyển truyện', gia: [15000, 35000] },
@@ -513,38 +570,42 @@ function bai3(r: R, n: number): RawBai {
   const b3 = (de: string, dapSo: string, giai: string) => bai(3, 1.5, de, loiGiaiVan(dapSo), giai);
   switch (n % 7) {
     case 0: {
-      const t = pick(r, TONG_TI);
-      const { p, q } = tiSo(r);
-      const u = int(r, 6, 30);
-      const S = (p + q) * u;
-      return b3(t.de(S, p, q), `${t.a}: ${o(p * u)} ${t.dv}; ${t.b}: ${o(q * u)} ${t.dv}`,
-        `Tổng số phần bằng nhau: ${p} + ${q} = ${p + q} (phần). Giá trị một phần: ${S} : ${p + q} = ${u}. ${t.a}: ${u} × ${p} = ${p * u} (${t.dv}). ${t.b}: ${S} − ${p * u} = ${q * u} (${t.dv}).`);
+      const t = pick(r, RUT_VE);
+      const u = le0(r, t.u0[0], t.u0[1]);
+      const a = int(r, 3, 8);
+      const b = thu(() => {
+        const b = int(r, 4, 12);
+        if (b === a || b === 10) throw new Error('trùng hoặc nhân nhẩm');
+        return b;
+      });
+      return b3(`Có ${a} ${t.vat} như nhau ${t.dong} tất cả ${so(a * u, 1)} ${t.dv}. Hỏi ${b} ${t.vat} như thế ${t.dong} ${t.hoi}?`, `${o(b * u, 1)} ${t.dv}`,
+        `Mỗi ${t.vat} ${t.dong}: ${so(a * u, 1)} : ${a} = ${so(u, 1)} (${t.dv}). ${b} ${t.vat} ${t.dong}: ${so(u, 1)} × ${b} = ${so(b * u, 1)} (${t.dv}).`);
     }
     case 1: {
-      const t = pick(r, HIEU_TI);
-      const { p, q, u } = thu(() => {
-        const { p, q } = tiSo(r, 9);
-        const u = int(r, 1, 60);
-        if (p * u < t.be0[0] || p * u > t.be0[1] || q * u < t.lon0[0] || q * u > t.lon0[1]) throw new Error('không hợp lí');
-        return { p, q, u };
+      const t = pick(r, TRUNG_BINH);
+      const { x, d, z, M } = thu(() => {
+        const x = le0(r, t.x0[0], t.x0[1]);
+        const d = le0(r, t.d0[0], t.d0[1]);
+        const M = le0(r, Math.round(x * 0.9), Math.round(x * 1.3));
+        const z = 3 * M - 2 * x - d;
+        if (z < x * 0.6 || z > x * 1.5 || z % 10 === 0 || (x + d) % 10 === 0) throw new Error('không hợp lí');
+        return { x, d, z, M };
       });
-      const D = (q - p) * u;
-      return b3(t.de(D, p, q), `${t.be}: ${o(p * u)} ${t.dv}; ${t.lon}: ${o(q * u)} ${t.dv}`,
-        `Hiệu số phần bằng nhau: ${q} − ${p} = ${q - p} (phần). Giá trị một phần: ${D} : ${q - p} = ${u}. ${t.be}: ${u} × ${p} = ${p * u} (${t.dv}). ${t.lon}: ${p * u} + ${D} = ${q * u} (${t.dv}).`);
+      return b3(t.de(so(x, 1), so(d, 1), so(z, 1)), `${o(M, 1)} ${t.dv}`,
+        `${t.sau}: ${so(x, 1)} + ${so(d, 1)} = ${so(x + d, 1)} (${t.dv}). Tổng ba ${t.moi}: ${so(x, 1)} + ${so(x + d, 1)} + ${so(z, 1)} = ${so(3 * M, 1)} (${t.dv}). Trung bình mỗi ${t.moi}: ${so(3 * M, 1)} : 3 = ${so(M, 1)} (${t.dv}).`);
     }
     case 2: {
-      const ten = pick(r, NHOM_HS);
-      const { p, q, u } = thu(() => {
-        const { p, q } = tiSo(r, 6);
-        const lat = r() < 0.4;
-        const u = int(r, 2, 8);
-        const S = (p + q) * u;
-        if (S < 18 || S > 48) throw new Error('lại');
-        return lat ? { p: q, q: p, u } : { p, q, u };
-      });
-      const S = (p + q) * u;
-      return b3(`${ten} có ${S} bạn, số bạn nam bằng ${ps(p, q)} số bạn nữ. Hỏi có bao nhiêu bạn nam, bao nhiêu bạn nữ?`, `Nam: ${o(p * u)} bạn; Nữ: ${o(q * u)} bạn`,
-        `Coi số bạn nam là ${p} phần thì số bạn nữ là ${q} phần như thế. Tổng số phần: ${p} + ${q} = ${p + q} (phần). Một phần: ${S} : ${p + q} = ${u} (bạn). Nam: ${u} × ${p} = ${p * u} (bạn). Nữ: ${S} − ${p * u} = ${q * u} (bạn).`);
+      const [h1, h2] = tron(r, CHO).slice(0, 2);
+      const q1 = le0(r, 12, 39);
+      const q2 = le0(r, 5, 35);
+      const g1 = int(r, h1.gia[0], h1.gia[1]) * 1000;
+      const g2 = int(r, h2.gia[0], h2.gia[1]) * 1000;
+      const t1 = (q1 * g1) / 10;
+      const t2 = (q2 * g2) / 10;
+      const tong = t1 + t2;
+      const dua = (Math.floor(tong / 100000) + 1) * 100000;
+      return b3(`Mẹ mua ${so(q1, 1)} kg ${h1.ten} giá ${so(g1)} đồng một ki-lô-gam và ${so(q2, 1)} kg ${h2.ten} giá ${so(g2)} đồng một ki-lô-gam. Mẹ đưa cho cô bán hàng ${so(dua)} đồng. Hỏi cô bán hàng phải trả lại mẹ bao nhiêu tiền?`, `${o(dua - tong)} đồng`,
+        `Tiền mua ${h1.ten}: ${so(g1)} × ${so(q1, 1)} = ${so(t1)} (đồng). Tiền mua ${h2.ten}: ${so(g2)} × ${so(q2, 1)} = ${so(t2)} (đồng). Mẹ phải trả: ${so(t1)} + ${so(t2)} = ${so(tong)} (đồng). Tiền trả lại: ${so(dua)} − ${so(tong)} = ${so(dua - tong)} (đồng).`);
     }
     case 3: {
       const t = pick(r, MUA);
@@ -591,7 +652,7 @@ function bai3(r: R, n: number): RawBai {
       const kg = (S * w) / 100;
       return b3(`${t.dat} hình thang có đáy lớn ${a} m, đáy bé ${b} m, chiều cao ${h} m. Biết cứ 100 m² thu hoạch được ${w} kg ${t.cay}. Hỏi trên cả ${t.dat.replace('Một ', '')} đó thu hoạch được bao nhiêu ki-lô-gam ${t.cay}?`,
         `${o(kg)} kg`,
-        `Diện tích: (${a} + ${b}) × ${h} : 2 = ${so(S)} (m²). ${so(S)} m² gấp 100 m² số lần là: ${so(S)} : 100 = ${so(S, 2)} (lần). Số ${t.cay} thu được: ${w} × ${so(S, 2)} = ${so(kg)} (kg).`);
+        `Diện tích: (${a} + ${b}) × ${h} : 2 = ${so(S)} (m²). Số ${t.cay} thu được: ${so(S)} : 100 × ${w} = ${so(kg)} (kg).`);
     }
   }
 }
@@ -618,17 +679,19 @@ function bai4(r: R, n: number): RawBai {
         chon.map((d, i) => `${ch[i]}) ${d.giai} nên ${d.trai} = ${so(d.x, d.k)} ${d.dv}`).join('; ') + '.');
     }
     case 1: {
-      const r0 = int(r, 3, 15);
+      const r0 = rieng(() => int(r, 3, 15), (x) => `tron:${x}`);
       return bai(4, 1, `Cho hình tròn tâm O bán kính ${r0} cm như hình bên.`, [
         { t: 'row', widths: ['3fr', '2fr'], cols: [[dong([`a) Chu vi hình tròn là: ${o(r0 * 628, 2)} cm`, `b) Diện tích hình tròn là: ${o(r0 * r0 * 314, 2)} cm²`]), viet(2)], [svg(svgHinhTron(`${r0} cm`), 180)]] },
       ], `a) C = r × 2 × 3,14 = ${r0} × 2 × 3,14 = ${so(r0 * 628, 2)} (cm). b) S = r × r × 3,14 = ${r0} × ${r0} × 3,14 = ${so(r0 * r0 * 314, 2)} (cm²).`);
     }
     case 2: {
-      const ab = int(r, 6, 15);
-      const ad = int(r, 3, Math.min(9, ab - 2));
+      const { ab, ad } = rieng(() => {
+        const ab = int(r, 6, 15);
+        return { ab, ad: int(r, 3, Math.min(9, ab - 2)) };
+      }, ({ ab, ad }) => `mab:${ab}:${ad}`);
       const S = ab * ad * 5;
       return bai(4, 1, `Cho hình chữ nhật ABCD có AB = ${ab} cm, AD = ${ad} cm. Điểm M nằm trên cạnh DC (như hình vẽ). Tính diện tích hình tam giác MAB.`, [
-        { t: 'row', widths: ['3fr', '2fr'], cols: [[viet(2), chu(`Đáp số: ${o(S, 1)} cm²`)], [svg(svgHcnMab(0.25 + r() * 0.5), 220)]] },
+        { t: 'row', widths: ['3fr', '2fr'], cols: [[viet(2), chu(`Đáp số: ${o(S, 1)} cm²`)], [svg(svgHcnMab(ab, ad, 0.25 + r() * 0.5), 220)]] },
       ], `Phân tích: tam giác MAB có đáy AB; chiều cao hạ từ M xuống AB bằng chiều rộng AD = ${ad} cm, dù M ở đâu trên DC. S = ${ab} × ${ad} : 2 = ${so(S, 1)} (cm²).`);
     }
     default: {
@@ -639,7 +702,7 @@ function bai4(r: R, n: number): RawBai {
       });
       const S = (ab + cd) * h * 5;
       return bai(4, 1, `Hình thang vuông ABCD (hình bên) có đáy bé AB = ${ab} cm, đáy lớn DC = ${cd} cm, chiều cao AD = ${so(h, 1)} dm. Tính diện tích hình thang ABCD.`, [
-        { t: 'row', widths: ['3fr', '2fr'], cols: [[viet(2), chu(`Đáp số: ${o(S, 1)} cm²`)], [svg(svgThangVuong(`${ab} cm`, `${cd} cm`, `${so(h, 1)} dm`, ab / cd), 230)]] },
+        { t: 'row', widths: ['3fr', '2fr'], cols: [[viet(2), chu(`Đáp số: ${o(S, 1)} cm²`)], [svg(svgThangVuong(ab, cd, h, `${ab} cm`, `${cd} cm`, `${so(h, 1)} dm`), 230)]] },
       ], `Đổi ${so(h, 1)} dm = ${h} cm. S = (${ab} + ${cd}) × ${h} : 2 = ${so(S, 1)} (cm²).`);
     }
   }
@@ -741,13 +804,14 @@ function bai5(r: R, n: number): RawBai {
 
 const TEN_C6 = ['diện tích tam giác', 'diện tích hình thang', 'diện tích hình thang với số đo thập phân', 'chu vi hình tròn', 'diện tích hình tròn'];
 const TEN_B2 = ['tính bằng cách thuận tiện', 'tìm x'];
-const TEN_B3 = ['tìm hai số khi biết tổng và tỉ số', 'tìm hai số khi biết hiệu và tỉ số', 'bài toán số bạn nam, nữ', 'bài toán rút về đơn vị', 'hình chữ nhật biết tỉ số hai cạnh', 'bài toán nhiều hơn, ít hơn với số thập phân', 'ruộng hình thang và năng suất'];
+const TEN_B3 = ['bài toán rút về đơn vị với số thập phân', 'trung bình cộng với số thập phân', 'bài toán mua bán với số thập phân', 'bài toán rút về đơn vị', 'hình chữ nhật (tìm phân số của một số)', 'bài toán nhiều hơn, ít hơn với số thập phân', 'ruộng hình thang và năng suất'];
 const TEN_B4 = ['đổi đơn vị đo', 'chu vi và diện tích hình tròn', 'tam giác trong hình chữ nhật', 'diện tích hình thang vuông'];
 const TEN_B5 = ['tính sai vì quên dấu phẩy', 'tính nhanh', 'trung bình cộng', 'tấm bìa cắt hình tròn', 'tìm hai số theo tổng', 'số tự nhiên xen giữa hai số thập phân', 'phần diện tích còn lại', 'chia nhẩm cho 0,5 và 0,25'];
 
 function deHk1(n: number): RawPhieu {
   const r = hat(n);
-  const ds = [cau1(r, n), cau2(r, n), cau3(r, n), cau4(r, n), cau5(r, n), cau6(r, n), bai1(r, n), bai2(r, n), bai3(r, n), bai4(r, n), bai5(r, n)];
+  // Câu nào trùng hẳn (cùng đề bài, cùng lời giải) một câu ở đề trước thì sinh lại.
+  const ds = [cau1, cau2, cau3, cau4, cau5, cau6, bai1, bai2, bai3, bai4, bai5].map((f) => rieng(() => f(r, n), (b) => `${b.title}|${b.giai}`));
   return {
     slug: `toan-lop-5-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 5 – Đề ${n}`,

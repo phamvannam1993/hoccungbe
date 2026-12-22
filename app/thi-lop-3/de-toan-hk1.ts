@@ -162,7 +162,15 @@ function cau1(r: R, n: number): RawBai {
       const so = a * 100 + b * 10 + c;
       if (tong) {
         const ans = `${a * 100} + ${b * 10} + ${c}`;
-        return cau(1, `Số ${so} viết thành tổng các trăm, chục, đơn vị là:`, [mcChu(r, ans, [`${a} + ${b} + ${c}`, `${a * 100} + ${c * 10} + ${b}`, `${a * 10} + ${b * 100} + ${c}`, `${a * 100} + ${b} + ${c * 10}`])],
+        // Nhiễu = sai giá trị hàng; chỉ giữ tổng KHÁC số đã cho (không dùng kiểu đổi chỗ các số hạng — tổng vẫn đúng).
+        const nhieu = tron(r, [
+          [a * 100, b, c],
+          [a * 10, b * 10, c],
+          [a * 100, b * 10, c * 10],
+          [a * 100, c * 10, b],
+          [a, b, c],
+        ]).filter((xs) => xs.reduce((s, x) => s + x, 0) !== so).map((xs) => xs.join(' + '));
+        return cau(1, `Số ${so} viết thành tổng các trăm, chục, đơn vị là:`, [mcChu(r, ans, nhieu)],
           `${so} gồm ${a} trăm, ${b} chục và ${c} đơn vị nên ${so} = ${ans}.`);
       }
       return cau(1, `Số gồm ${a} trăm, ${c} đơn vị và ${b} chục viết là:`, [mcN(r, so, [a * 100 + c * 10 + b, c * 100 + b * 10 + a, b * 100 + a * 10 + c, a * 100 + c])],
@@ -272,7 +280,7 @@ function cau4(r: R, n: number): RawBai {
     default: {
       const a = int(r, 3, 12);
       const b = int(r, 2, 9);
-      const [p, q] = pick(r, [['cái bút chì', 'cái bút mực'], ['chiếc lá xanh', 'chiếc lá vàng'], ['con sâu', 'con kiến'], ['sợi len đỏ', 'sợi len xanh']] as const);
+      const [p, q] = pick(r, [['cái bút chì', 'cái bút mực'], ['chiếc lá xanh', 'chiếc lá vàng'], ['dải ruy băng đỏ', 'dải ruy băng xanh'],['sợi len đỏ', 'sợi len xanh']] as const);
       return cau(4, `Một ${p} dài ${a} cm, một ${q} dài hơn ${p} ${b} mm. ${q[0].toUpperCase() + q.slice(1)} dài bao nhiêu mi-li-mét?`, [mcN(r, a * 10 + b, [a + b, a * 10 - b, a * 100 + b], ' mm')],
         `Đổi ${a} cm = ${a * 10} mm. ${q[0].toUpperCase() + q.slice(1)} dài: ${a * 10} + ${b} = ${a * 10 + b} (mm).`);
     }
@@ -319,7 +327,12 @@ function cau6(r: R, n: number): RawBai {
       const h = hinhTamGiac(r);
       return cau(6, 'Hình bên có bao nhiêu hình tam giác?', [kemHinh([mcN(r, h.tamGiac, [h.tamGiac - 1, h.tamGiac + 2, h.tamGiac - 3, h.tamGiac + 1])], SVG(200, 165, h.body))],
         h.tuGiac
-          ? `Mọi tam giác đều có chung đỉnh trên cùng. Chọn 2 trong 3 đường xuất phát từ đỉnh được 3 cách, mỗi cách cho 1 tam giác nhỏ ở trên và 1 tam giác lớn tới đáy: 3 × 2 = ${h.tamGiac} hình tam giác.`
+          ? (() => {
+              const nua = h.tamGiac / 2;
+              const s = (Math.sqrt(8 * nua + 1) - 1) / 2;
+              const dem = Array.from({ length: s }, (_, i) => s - i).join(' + ');
+              return `Tam giác ở phần trên (phía trên đoạn ngang): ${dem} = ${nua}; tam giác tới đáy: ${dem} = ${nua}; tất cả ${nua} + ${nua} = ${h.tamGiac} hình tam giác.`;
+            })()
           : `Đếm tam giác đơn, rồi tam giác ghép 2, ghép 3…: ${Array.from({ length: (Math.sqrt(8 * h.tamGiac + 1) - 1) / 2 }, (_, i) => (Math.sqrt(8 * h.tamGiac + 1) - 1) / 2 - i).join(' + ')} = ${h.tamGiac} hình tam giác.`);
     }
     case 1: {
@@ -369,16 +382,21 @@ function bai1(r: R, n: number): RawBai {
     if (c % 10 >= d % 10 && Math.floor(c / 10) % 10 >= Math.floor(d / 10) % 10) throw new Error('không nhớ');
     return [c, d];
   });
-  const k = int(r, 3, 9);
-  const nhan = n % 2 ? int(r, 13, 99) : int(r, 102, Math.floor(999 / k));
+  // Phép nhân có nhớ ở hàng đơn vị, thừa số một chữ số khác 5 (tránh phép quá dễ kiểu 14 × 5).
+  const [nhan, k] = thu(() => {
+    const k = pick(r, [3, 4, 6, 7, 8, 9]);
+    const nhan = n % 2 ? int(r, 25, 99) : int(r, 102, Math.floor(999 / k));
+    if ((nhan % 10) * k < 10 || nhan % 5 === 0) throw new Error('không nhớ hoặc quá dễ');
+    return [nhan, k];
+  });
   const ch = int(r, 3, 9);
   const du = n % 4 === 3 ? int(r, 1, ch - 1) : 0;
   const q = int(r, Math.ceil(100 / ch), Math.floor((999 - du) / ch));
   const p = q * ch + du;
   return bai(1, 2, 'Đặt tính rồi tính:', [
     { t: 'cols', items: [`${a} + ${b} = ${a + b}`, `${c} - ${d} = ${c - d}`, `${nhan} × ${k} = ${nhan * k}`] },
-    { t: 'lines', items: [`d) ${p} : ${ch} = [[n:${q}]]${du ? ` (dư [[n:${du}]])` : ''}`] },
-  ], `a) ${a} + ${b} = ${a + b}; b) ${c} − ${d} = ${c - d}; c) ${nhan} × ${k} = ${nhan * k}; d) ${p} : ${ch} = ${q}${du ? ` (dư ${du}), thử lại: ${q} × ${ch} + ${du} = ${p}` : ''}.`);
+    { t: 'lines', items: [`${p} : ${ch} = [[n:${q}]]${du ? ` (dư [[n:${du}]])` : ''}`] },
+  ], `${a} + ${b} = ${a + b}; ${c} − ${d} = ${c - d}; ${nhan} × ${k} = ${nhan * k}; ${p} : ${ch} = ${q}${du ? ` (dư ${du}), thử lại: ${q} × ${ch} + ${du} = ${p}` : ''}.`);
 }
 
 /** Bài 2 — đề lẻ: tính giá trị biểu thức (có bước trung gian); đề chẵn: tìm số ở ô trống. */
@@ -552,8 +570,14 @@ function bai5(r: R, n: number): RawBai {
     }
     case 1: {
       const [lon, nho] = pick(r, [['ông', 'cháu'], ['bố', 'con'], ['bà', 'cháu'], ['cô giáo', 'Hà']] as const);
-      const a = int(r, 5, 11);
-      const k = lon === 'ông' || lon === 'bà' ? int(r, 6, 9) : int(r, 4, 5);
+      const gia = lon === 'ông' || lon === 'bà';
+      // Tuổi ông / bà từ 55 tới 90; bố / cô giáo từ 25 tới 50.
+      const [a, k] = thu(() => {
+        const a = int(r, 5, 11);
+        const k = gia ? int(r, 6, 9) : int(r, 4, 5);
+        if (gia ? a * k < 55 || a * k > 90 : a * k < 25 || a * k > 50) throw new Error('tuổi không hợp lí');
+        return [a, k];
+      });
       return coLoi(`Năm nay ${nho} ${a} tuổi, tuổi ${lon} gấp ${k} lần tuổi ${nho}. Hỏi ${lon} hơn ${nho} bao nhiêu tuổi?`, a * k - a, 'tuổi',
         `Phân tích: tìm tuổi ${lon} trước rồi lấy hiệu. Tuổi ${lon}: ${a} × ${k} = ${a * k} (tuổi). ${lon[0].toUpperCase() + lon.slice(1)} hơn ${nho}: ${a * k} − ${a} = ${a * k - a} (tuổi). Đáp số: ${a * k - a} tuổi.`);
     }
@@ -592,17 +616,30 @@ function bai5(r: R, n: number): RawBai {
     }
     case 6: {
       if (n % 20 === 6) {
-        const [a, c] = pick(r, [[2, 5], [5, 2], [4, 5], [5, 4]] as const);
-        const b = pick(r, [3, 7, 8, 9]);
-        const tich = a * c;
-        return vd(`Tính bằng cách thuận tiện: ${a} × ${b} × ${c}`, [{ t: 'text', text: `${a} × ${b} × ${c} = ${a} × ${c} × ${b} = [[N:${tich}]] × ${b} = [[N:${tich * b}]]` }],
-          `Phân tích: đổi chỗ các thừa số để nhân ${a} × ${c} = ${tich} trước (số tròn chục dễ nhân): ${tich} × ${b} = ${tich * b}.`);
+        // Bài toán hai bước: nhân rồi chia đều.
+        const [vat, hop] = pick(r, [['cái bút chì', 'hộp'], ['quyển vở', 'chồng'], ['cái kẹo', 'túi']] as const);
+        const { h, k, m } = thu(() => {
+          const h = int(r, 3, 9);
+          const k = int(r, 6, 12);
+          const m = int(r, 3, 9);
+          if ((h * k) % m || (h * k) / m < 3 || m === h || m === k) throw new Error('không chia hết');
+          return { h, k, m };
+        });
+        const T = h * k;
+        return coLoi(`Mỗi ${hop} có ${k} ${vat}. Cô giáo mua ${h} ${hop} như thế rồi chia đều cho ${m} bạn. Hỏi mỗi bạn được bao nhiêu ${vat}?`, T / m, vat,
+          `Phân tích: tìm số ${vat} cô mua trước rồi chia đều. Số ${vat}: ${k} × ${h} = ${T} (${vat}). Mỗi bạn được: ${T} : ${m} = ${T / m} (${vat}). Đáp số: ${T / m} ${vat}.`);
       }
-      const a = int(r, 21, 79);
-      const c = 100 - a;
-      const b = int(r, 105, 380);
-      return vd(`Tính bằng cách thuận tiện: ${a} + ${b} + ${c}`, [{ t: 'text', text: `${a} + ${b} + ${c} = (${a} + ${c}) + ${b} = [[N:100]] + ${b} = [[N:${100 + b}]]` }],
-        `Phân tích: ${a} + ${c} = 100 tròn trăm, nên nhóm hai số này trước rồi cộng với ${b}: 100 + ${b} = ${100 + b}.`);
+      // Tìm số: gấp lên rồi giảm đi (đi ngược: gấp lên số lần đã giảm, rồi giảm đi số lần đã gấp).
+      const { x, k, m } = thu(() => {
+        const k = int(r, 3, 9);
+        const m = int(r, 2, 6);
+        const x = int(r, 6, 60);
+        if (m === k || (x * k) % m || x * k > 999) throw new Error('không chia hết');
+        return { x, k, m };
+      });
+      const v = (x * k) / m;
+      return coLoi(`Tìm một số, biết rằng gấp số đó lên ${k} lần rồi giảm đi ${m} lần thì được ${v}.`, x, '',
+        `Phân tích: đi ngược từ kết quả. Trước khi giảm đi ${m} lần: ${v} × ${m} = ${v * m}. Trước khi gấp lên ${k} lần: ${v * m} : ${k} = ${x}. Đáp số: ${x}.`);
     }
     case 7: {
       const ten = pick(r, TEN);
@@ -644,16 +681,47 @@ const TEN_C4 = ['đổi m – cm', 'đổi cm – mm', 'đổi kg – g', 'đổ
 const TEN_C6 = ['đếm hình tam giác', 'đếm hình tứ giác', 'đường kính hình tròn', 'trung điểm', 'góc vuông'];
 const TEN_B3 = ['bài toán gấp lên một số lần', 'bài toán hai bước (gấp lần rồi tính tổng)', 'bài toán chia đều', 'bài toán chia theo nhóm', 'bài toán một phần mấy', 'bài toán chia có dư'];
 const TEN_B4 = ['đổi đơn vị đo', 'hình tròn – trung điểm', 'đổi đơn vị đo', 'đếm hình tam giác, tứ giác'];
-const TEN_B5 = ['tìm số theo cách đi ngược', 'bài toán tuổi', 'số dư lớn nhất', 'tích khi thay đổi thừa số', 'viết số từ ba chữ số', 'bài toán cắt đoạn', 'tính thuận tiện', 'bài toán xếp hàng', 'chia lại theo phần mới', 'bán hàng hai buổi'];
+const TEN_B5 = ['tìm số theo cách đi ngược', 'bài toán tuổi', 'số dư lớn nhất', 'tích khi thay đổi thừa số', 'viết số từ ba chữ số', 'bài toán cắt đoạn', 'bài toán hai bước (gấp, giảm, chia đều)', 'bài toán xếp hàng', 'chia lại theo phần mới', 'bán hàng hai buổi'];
 
-function deHk1(n: number): RawPhieu {
+/**
+ * "Chữ ký" một câu / bài để dò trùng giữa các đề: đề bài + hình + đáp án (bỏ thứ tự phương án trắc nghiệm);
+ * bài nhiều ý không có hình thì mỗi ý (bỏ nhãn a, b, c…) cũng là một chữ ký riêng — hai đề không lặp lại cùng một ý.
+ */
+function chuKy(b: RawBai): string[] {
+  const nhan = (s: string) => s.replace(/^[a-d]\) /, '');
+  const gon = (x: RawBlock): unknown => (x.t === 'mc' ? { mc: x.ans } : x.t === 'row' ? x.cols.map((c) => c.map(gon)) : x.t === 'lines' ? x.items.map(nhan) : x);
+  const out = [`${b.title}|${JSON.stringify(b.blocks.map(gon))}`];
+  const coHinh = JSON.stringify(b.blocks).includes('<svg');
+  if (!coHinh) for (const x of b.blocks) if (x.t === 'lines' || x.t === 'cols') for (const s of x.items) out.push(`${b.title}|${nhan(s)}`);
+  // Phép đổi đơn vị không lặp giữa Câu 4 (trắc nghiệm) và Bài 4 (Số?) của các đề.
+  const doi = /^(\d+ (?:kg|g|l|ml|m|cm|mm)(?: \d+ (?:g|ml|cm|mm))?) = /;
+  for (const s of [b.title.replace(/^Câu \d+\. /, ''), ...b.blocks.flatMap((x) => (x.t === 'lines' ? x.items.map(nhan) : []))]) {
+    const m = doi.exec(s);
+    if (m) out.push(`DOI|${m[1]}`);
+  }
+  return out;
+}
+
+/** Sinh lại câu / bài tới khi không trùng chữ ký với các đề trước (vẫn xác định: cùng hạt giống, cùng thứ tự đề). */
+function khongTrung(daDung: Set<string>, sinh: () => RawBai): RawBai {
+  for (let i = 0; i < 500; i++) {
+    const b = sinh();
+    const ks = chuKy(b);
+    if (ks.some((k) => daDung.has(k))) continue;
+    ks.forEach((k) => daDung.add(k));
+    return b;
+  }
+  throw new Error('Không sinh được câu không trùng');
+}
+
+function deHk1(n: number, daDung: Set<string>): RawPhieu {
   const r = hat(n);
-  const ds = [cau1(r, n), cau2(r, n), cau3(r, n), cau4(r, n), cau5(r, n), cau6(r, n), bai1(r, n), bai2(r, n), bai3(r, n), bai4(r, n), bai5(r, n)];
+  const ds = [cau1, cau2, cau3, cau4, cau5, cau6, bai1, bai2, bai3, bai4, bai5].map((f) => khongTrung(daDung, () => f(r, n)));
   const b4 = n % 4 === 1 ? (n % 8 === 1 ? 'hình tròn' : 'trung điểm') : TEN_B4[n % 4];
   return {
     slug: `toan-lop-3-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 3 – Đề ${n}`,
-    description: `Đề cuối kì 1 Toán 3 (40 phút, 10 điểm): trắc nghiệm 6 câu (${TEN_C1[n % 4]}, ${['bảng nhân', 'bảng chia', 'chia có dư'][n % 3]}, ${TEN_C3[n % 4]}, ${TEN_C4[n % 6]}, biểu thức, ${TEN_C6[n % 5]}); tự luận 5 bài — đặt tính, ${n % 2 ? 'tính giá trị biểu thức' : 'tìm thành phần chưa biết'}, ${TEN_B3[n % 6]}, ${b4}, ${TEN_B5[n % 10]}. Có đáp án và lời giải.`,
+    description: `Đề cuối kì 1 Toán 3 (40 phút, 10 điểm): trắc nghiệm 6 câu (${TEN_C1[n % 4]}, ${['bảng nhân', 'bảng chia', 'chia có dư'][n % 3]}, ${TEN_C3[n % 4]}, ${TEN_C4[n % 6]}, biểu thức, ${TEN_C6[n % 5]}); tự luận 5 bài — đặt tính, ${n % 2 ? 'tính giá trị biểu thức' : 'tìm thành phần chưa biết'}, ${TEN_B3[n % 6]}, ${b4}, ${n % 10 === 6 ? (n % 20 === 6 ? 'bài toán hai bước (nhân rồi chia đều)' : 'tìm số khi gấp lên rồi giảm đi') : TEN_B5[n % 10]}. Có đáp án và lời giải.`,
     mon: 'toan',
     kieu: 'giua-ki',
     head: ['ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TOÁN LỚP 3', `ĐỀ SỐ ${n} – Thời gian làm bài: 40 phút`, ' 3'],
@@ -664,4 +732,7 @@ function deHk1(n: number): RawPhieu {
 }
 
 export const SO_DE_HK1_L3 = 20;
-export const DE_TOAN_HK1_L3: RawPhieu[] = Array.from({ length: SO_DE_HK1_L3 }, (_, i) => deHk1(i + 1));
+export const DE_TOAN_HK1_L3: RawPhieu[] = (() => {
+  const daDung = new Set<string>();
+  return Array.from({ length: SO_DE_HK1_L3 }, (_, i) => deHk1(i + 1, daDung));
+})();

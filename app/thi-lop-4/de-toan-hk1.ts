@@ -349,21 +349,40 @@ function cau5(r: R, n: number): Ra {
         `Hai cạnh đối diện của hình chữ nhật song song với nhau: ${CANH_HCN[i]} song song với ${doi}.`);
     }
     case 1: {
-      const i = int(r, 0, 3);
+      int(r, 0, 3);
+      const i = Math.floor(n / 5) % 4; // đề 1, 6, 11, 16: mỗi đề một cặp cạnh kề
       const cap = `${CANH_HCN[i]} và ${CANH_HCN[(i + 1) % 4]}`;
       return cau(5, 'cạnh vuông góc trong hình chữ nhật', 'Trong hình chữ nhật ABCD bên, cặp đoạn thẳng vuông góc với nhau là:',
         [coHinh(mcT(r, cap, ['AB và CD', 'BC và DA', pick(r, ['AC và AB', 'AC và CD', 'AC và BC'])], 2), svgHcn(true))],
         `Hai cạnh kề nhau của hình chữ nhật vuông góc với nhau: ${cap}. Hai cạnh đối diện thì song song; đường chéo AC không vuông góc với cạnh nào.`);
     }
     case 2: {
-      const k = int(r, 3, 5);
+      r();
+      if (n % 10 === 7) {
+        // Đề 7, 17 đã có Bài 5 đếm góc → Câu 5 hỏi loại góc trong hình thoi (góc A, C ≈ 110°; góc B, D ≈ 70°)
+        const [dinh, ans] = n === 7 ? ['A', 'góc tù'] : ['D', 'góc nhọn'];
+        return cau(5, 'góc trong hình thoi', `Góc đỉnh ${dinh} của hình thoi ABCD bên là:`,
+          [coHinh(mcT(r, ans, GOC.filter((g) => g !== ans), 2), svgThoi(''))],
+          `Dùng ê ke kiểm tra: góc đỉnh ${dinh} ${ans === 'góc tù' ? 'lớn hơn góc vuông nhưng bé hơn góc bẹt nên là góc tù' : 'bé hơn góc vuông nên là góc nhọn'}. (Hình thoi ABCD có góc đỉnh A, C là góc tù; góc đỉnh B, D là góc nhọn.)`);
+      }
+      const k = n === 2 ? 4 : 5;
       const ans = (k * (k - 1)) / 2;
       return cau(5, 'đếm góc chung đỉnh', 'Hình bên có bao nhiêu góc đỉnh O?',
         [coHinh(mcN(r, ans, [k, k - 1, ans + 1, ans - 1, 2 * k]), svgTia(k))],
         `Có ${k} tia chung gốc O, mỗi cặp tia tạo thành một góc đỉnh O. ${Array.from({ length: k - 1 }, (_, i) => k - 1 - i).join(' + ')} = ${ans} góc.`);
     }
     case 3: {
-      if (r() < 0.5)
+      r();
+      const bt = Math.floor(n / 5) % 4; // đề 3: hình thoi · 8: hình bình hành · 13: hình chữ nhật · 18: cạnh hình bình hành EGHK
+      if (bt === 2)
+        return cau(5, 'đặc điểm hình chữ nhật', 'Hình chữ nhật có đặc điểm:',
+          [coHinh(mcT(r, 'Hai cặp cạnh đối diện song song và bốn góc vuông', ['Bốn cạnh bằng nhau và không có góc vuông', 'Chỉ có một cặp cạnh song song', 'Hai cạnh kề nhau song song với nhau'], 1), svgHcn(false))],
+          'Hình chữ nhật có hai cặp cạnh đối diện song song (và bằng nhau), bốn góc đều là góc vuông.');
+      if (bt === 3)
+        return cau(5, 'cạnh của hình bình hành', 'Cho hình bình hành EGHK như hình bên. Khẳng định nào dưới đây đúng?',
+          [coHinh(mcT(r, 'EG song song và bằng HK', ['EG vuông góc với GH', 'EG bằng GH', 'EK song song với HK'], 1), svgHbh(['E', 'G', 'H', 'K']))],
+          'Hình bình hành có hai cặp cạnh đối diện song song và bằng nhau: EG song song và bằng HK; EK song song và bằng GH. Hai cạnh kề nhau EG và GH không vuông góc, cũng không bằng nhau.');
+      if (bt === 1)
         return cau(5, 'đặc điểm hình bình hành', 'Hình bình hành có đặc điểm:',
           [coHinh(mcT(r, 'Hai cặp cạnh đối diện song song và bằng nhau', ['Bốn góc đều là góc vuông', 'Chỉ có một cặp cạnh song song', 'Bốn cạnh bằng nhau và bốn góc vuông'], 1), svgHbh(['M', 'N', 'P', 'Q']))],
           'Hình bình hành có hai cặp cạnh đối diện song song và bằng nhau.');
@@ -389,13 +408,15 @@ const loaiGoc = (d: number) => (d < 90 ? 'góc nhọn' : d === 90 ? 'góc vuông
 function cau6(r: R, n: number): Ra {
   switch (n % 3) {
     case 0: {
-      const d = pick(r, [25, 35, 40, 55, 65, 70, 80, 100, 115, 125, 140, 155, 165, 90, 180]);
+      r();
+      const d = [140, 40, 180, 125, 65, 90, 155][n / 3 - 1]; // đề 3, 6, …, 18: mỗi đề một số đo
       const ans = loaiGoc(d);
       return cau(6, 'nhận biết góc theo số đo', `Góc có số đo ${d}° là:`, [mcT(r, ans, GOC.filter((g) => g !== ans), 4)],
         `Góc nhọn bé hơn 90°, góc vuông bằng 90°, góc tù lớn hơn 90° và bé hơn 180°, góc bẹt bằng 180°. Vậy góc ${d}° là ${ans}.`);
     }
     case 1: {
-      const loai = pick(r, ['góc tù', 'góc nhọn', 'góc bẹt', 'góc vuông']);
+      r();
+      const loai = ['góc nhọn', 'góc tù', 'góc vuông', 'góc tù', 'góc nhọn', 'góc bẹt', 'góc nhọn'][(n - 1) / 3] as 'góc tù' | 'góc nhọn' | 'góc bẹt' | 'góc vuông';
       const nhon = pick(r, [30, 45, 50, 75, 85]);
       const tu = pick(r, [95, 105, 130, 145, 170]);
       const ans = { 'góc tù': tu, 'góc nhọn': nhon, 'góc bẹt': 180, 'góc vuông': 90 }[loai];
@@ -405,7 +426,8 @@ function cau6(r: R, n: number): Ra {
         `Góc nhọn bé hơn 90°, góc vuông bằng 90°, góc tù lớn hơn 90° và bé hơn 180°, góc bẹt bằng 180°. Vậy ${loai} có số đo ${ans}°.`);
     }
     default: {
-      const h = pick(r, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((x) => x !== 6 || n % 2 === 0));
+      r();
+      const h = [10, 9, 7, 11, 8, 4, 1][Math.floor(n / 3)]; // đề 2, 5, …, 20: mỗi đề một giờ
       const d = 30 * Math.min(h, 12 - h);
       const ans = loaiGoc(d);
       return cau(6, 'góc tạo bởi hai kim đồng hồ', `Lúc ${h} giờ, kim giờ và kim phút của đồng hồ tạo thành:`,
@@ -480,9 +502,9 @@ function bai2(r: R, n: number): Ra {
 const loiGiai: RawBlock = { t: 'viet', dong: 3 };
 const TONG_HIEU = [
   { de: 'Hai đội công nhân trồng được tất cả {T} cây. Đội Một trồng được {ss} đội Hai {H} cây. Hỏi mỗi đội trồng được bao nhiêu cây?', a: 'Đội Một', b: 'Đội Hai', dv: 'cây', lo: 300, hi: 1400 },
-  { de: 'Hai kho chứa tất cả {T} tạ thóc. Kho thứ nhất chứa {ss} kho thứ hai {H} tạ. Hỏi mỗi kho chứa bao nhiêu tạ thóc?', a: 'Kho thứ nhất', b: 'Kho thứ hai', dv: 'tạ', lo: 200, hi: 900 },
-  { de: 'Hai thùng có tất cả {T} l nước mắm. Thùng thứ nhất có {ss} thùng thứ hai {H} l. Hỏi mỗi thùng có bao nhiêu lít nước mắm?', a: 'Thùng thứ nhất', b: 'Thùng thứ hai', dv: 'l', lo: 120, hi: 480 },
-  { de: 'Thư viện trường có tất cả {T} quyển truyện và sách tham khảo. Số truyện {ss} số sách tham khảo {H} quyển. Hỏi thư viện có bao nhiêu quyển mỗi loại?', a: 'Truyện', b: 'Sách tham khảo', dv: 'quyển', lo: 600, hi: 1800 },
+  { de: 'Hai kho chứa tất cả {T} tạ thóc. Kho thứ nhất chứa {ss} kho thứ hai {H} tạ. Hỏi mỗi kho chứa bao nhiêu tạ thóc?', a: 'Kho thứ nhất', b: 'Kho thứ hai', bt: 'kho thứ hai', dv: 'tạ', lo: 200, hi: 900 },
+  { de: 'Hai thùng có tất cả {T} l nước mắm. Thùng thứ nhất có {ss} thùng thứ hai {H} l. Hỏi mỗi thùng có bao nhiêu lít nước mắm?', a: 'Thùng thứ nhất', b: 'Thùng thứ hai', bt: 'thùng thứ hai', dv: 'l', lo: 120, hi: 480 },
+  { de: 'Thư viện trường có tất cả {T} quyển truyện và sách tham khảo. Số truyện {ss} số sách tham khảo {H} quyển. Hỏi thư viện có bao nhiêu quyển mỗi loại?', a: 'Truyện', b: 'Sách tham khảo', bt: 'sách tham khảo', dv: 'quyển', lo: 600, hi: 1800 },
   { de: 'Hai bác nông dân thu hoạch được tất cả {T} kg cam. Bác Ba thu được {ss} bác Tư {H} kg. Hỏi mỗi bác thu được bao nhiêu ki-lô-gam cam?', a: 'Bác Ba', b: 'Bác Tư', dv: 'kg', lo: 400, hi: 1500 },
 ];
 const TUOI = [
@@ -503,8 +525,8 @@ const BA_BUOC = [
   { dau: 'Tháng Chín thư viện cho mượn {X} lượt sách', b2: 'tháng Mười cho mượn', b3: 'tháng Mười Một cho mượn', so: ['tháng Chín', 'tháng Mười'], hoi: 'Hỏi cả ba tháng thư viện cho mượn bao nhiêu lượt sách?', dv: 'lượt sách', ten: ['Tháng Mười', 'Tháng Mười Một', 'Cả ba tháng'] },
 ];
 const GAP = [
-  { vat: 'Xe thứ nhất chở {X} kg hàng', a2: 'xe thứ hai chở', a3: 'xe thứ ba chở', ten: ['Xe thứ hai', 'Xe thứ ba', 'Cả ba xe'], hoi: 'Hỏi cả ba xe chở được bao nhiêu ki-lô-gam hàng?', dv: 'kg', so: ['xe thứ nhất', 'xe thứ hai'] },
-  { vat: 'Lớp 4A quyên góp được {X} quyển vở', a2: 'lớp 4B quyên góp được', a3: 'lớp 4C quyên góp được', ten: ['Lớp 4B', 'Lớp 4C', 'Cả ba lớp'], hoi: 'Hỏi cả ba lớp quyên góp được bao nhiêu quyển vở?', dv: 'quyển vở', so: ['lớp 4A', 'lớp 4B'] },
+  { vat: 'Xe thứ nhất chở {X} kg hàng', a2: 'xe thứ hai chở', a3: 'xe thứ ba chở', ten: ['Xe thứ hai', 'Xe thứ ba', 'Cả ba xe'], hoi: 'Hỏi cả ba xe chở được bao nhiêu ki-lô-gam hàng?', dv: 'kg', so: ['xe thứ nhất', 'xe thứ hai'], x: [120, 480], k: [2, 4], a: [25, 300] },
+  { vat: 'Lớp 4A quyên góp được {X} quyển vở', a2: 'lớp 4B quyên góp được', a3: 'lớp 4C quyên góp được', ten: ['Lớp 4B', 'Lớp 4C', 'Cả ba lớp'], hoi: 'Hỏi cả ba lớp quyên góp được bao nhiêu quyển vở?', dv: 'quyển vở', so: ['lớp 4A', 'lớp 4B'], x: [35, 95], k: [2, 3], a: [8, 60] },
 ];
 function bai3(r: R, n: number): Ra {
   const B3 = (ten: string, de: string, dapSo: string, giai: string) => bai(3, 2, ten, de, [loiGiai, { t: 'text', text: `Đáp số: ${dapSo}` }], `Bài giải. ${giai}`);
@@ -523,8 +545,9 @@ function bai3(r: R, n: number): Ra {
       const [xa, xb] = lon ? [L, S] : [S, L];
       const de = c.de.replace('{T}', f(T)).replace('{H}', String(H)).replace('{ss}', lon ? 'nhiều hơn' : 'ít hơn');
       const dv = c.dv;
-      return B3('tìm hai số khi biết tổng và hiệu', de, `${c.a}: ${ov(xa)} ${dv}; ${c.b}: ${ov(xb)} ${dv}.`,
-        `${lon ? c.a : c.b} (số lớn) là: (${f(T)} + ${H}) : 2 = ${f(L)} (${dv}). ${lon ? c.b : c.a} (số bé) là: ${f(L)} − ${H} = ${f(S)} (${dv}). Đáp số: ${c.a} ${f(xa)} ${dv}; ${c.b} ${f(xb)} ${dv}.`);
+      const bt = 'bt' in c && c.bt ? c.bt : c.b; // giữa câu: viết thường (tên riêng Bác Tư, Đội Hai giữ hoa)
+      return B3('tìm hai số khi biết tổng và hiệu', de, `${c.a}: ${ov(xa)} ${dv}; ${bt}: ${ov(xb)} ${dv}.`,
+        `${lon ? c.a : c.b} (số lớn) là: (${f(T)} + ${H}) : 2 = ${f(L)} (${dv}). ${lon ? c.b : c.a} (số bé) là: ${f(L)} − ${H} = ${f(S)} (${dv}). Đáp số: ${c.a} ${f(xa)} ${dv}; ${bt} ${f(xb)} ${dv}.`);
     }
     case 1: {
       const c = TUOI[Math.floor(n / 5) % TUOI.length];
@@ -571,9 +594,9 @@ function bai3(r: R, n: number): Ra {
     }
     default: {
       const c = GAP[Math.floor(n / 5) % GAP.length];
-      const X = int(r, 120, 480);
-      const k = int(r, 2, 4);
-      const a = int(r, 25, 300);
+      const X = int(r, c.x[0], c.x[1]);
+      const k = int(r, c.k[0], c.k[1]);
+      const a = int(r, c.a[0], c.a[1]);
       const y = X * k;
       const z = y - a;
       const de = `${c.vat.replace('{X}', String(X))}, ${c.a2} gấp ${k} lần ${c.so[0]}, ${c.a3} ít hơn ${c.so[1]} ${a} ${c.dv === 'kg' ? 'kg' : 'quyển'}. ${c.hoi}`;
@@ -652,7 +675,7 @@ function hoanVi(xs: number[]): number[][] {
 }
 function bai5(r: R, n: number): Ra {
   const vd = (ten: string, de: string, dapSo: string, giai: string) => bai(5, 1, ten, de, [oLi, { t: 'text', text: `Đáp số: ${dapSo}` }], `Phân tích: ${giai}`);
-  const lan = Math.floor(n / 10); // lần thứ mấy gặp dạng này (0 hoặc 1)
+  const lan = Math.floor((n - 1) / 10); // lần thứ mấy gặp dạng này: đề 1–10 → 0, đề 11–20 → 1
   switch (n % 10) {
     case 0: {
       const [k1, k2, tong] = lan ? [5, 4, false] : [6, 5, true];
@@ -680,16 +703,17 @@ function bai5(r: R, n: number): Ra {
         `trước hết tìm tuổi hiện nay bằng cách tìm hai số khi biết tổng và hiệu, rồi mỗi người thêm ${k} tuổi. Tuổi ${c.a} hiện nay: (${T} + ${H}) : 2 = ${con + H} (tuổi); tuổi ${c.b}: ${con + H} − ${H} = ${con} (tuổi). ${k} năm nữa: ${c.a} ${con + H} + ${k} = ${con + H + k} tuổi; ${c.b} ${con} + ${k} = ${con + k} tuổi.`);
     }
     case 3: {
+      // Số cặp ≤ 9 để chỉ cần nhân với số có một chữ số (HK1 lớp 4)
       if (lan) {
-        const k = int(r, 10, 25);
-        const ans = k * (k + 1);
+        const k = 2 * int(r, 5, 9); // 2 + 4 + … + 2k: k số hạng, k : 2 cặp
+        const ans = (k / 2) * (2 * k + 2);
         return vd('tính nhanh tổng dãy số cách đều', `Tính nhanh tổng: 2 + 4 + 6 + … + ${2 * k}.`, ov(ans),
-          `các số chẵn từ 2 đến ${2 * k} là 2 × 1, 2 × 2, …, 2 × ${k} nên dãy có ${k} số hạng. Ghép số đầu với số cuối: 2 + ${2 * k} = 4 + ${2 * k - 2} = … = ${2 * k + 2}. Tổng = (số đầu + số cuối) × số số hạng : 2 = ${2 * k + 2} × ${k} : 2 = ${ans}.`);
+          `các số chẵn từ 2 đến ${2 * k} là 2 × 1, 2 × 2, …, 2 × ${k} nên dãy có ${k} số hạng. Ghép số đầu với số cuối: (2 + ${2 * k}) + (4 + ${2 * k - 2}) + …, mỗi cặp đều bằng ${2 * k + 2}. ${k} số hạng ghép được ${k / 2} cặp. Tổng: ${2 * k + 2} × ${k / 2} = ${ans}.`);
       }
-      const N = pick(r, [30, 50, 60, 80]);
+      const N = pick(r, [12, 14, 16, 18]);
       const ans = (N * (N + 1)) / 2;
       return vd('tính nhanh tổng dãy số liên tiếp', `Tính nhanh tổng: 1 + 2 + 3 + … + ${N}.`, ov(ans),
-        `ghép số đầu với số cuối: 1 + ${N} = 2 + ${N - 1} = … = ${N + 1}. Có ${N} số nên có ${N / 2} cặp. Tổng: ${N + 1} × ${N / 2} = ${f(ans)}.`);
+        `ghép số đầu với số cuối: (1 + ${N}) + (2 + ${N - 1}) + …, mỗi cặp đều bằng ${N + 1}. Có ${N} số nên ghép được ${N / 2} cặp. Tổng: ${N + 1} × ${N / 2} = ${f(ans)}.`);
     }
     case 4: {
       const chan = lan === 0;
@@ -741,8 +765,21 @@ function bai5(r: R, n: number): Ra {
       const cac = hoanVi(ds).filter((p) => p[0] !== 0 && p[3] % 2 === (chan ? 0 : 1)).map((p) => Number(p.join('')));
       if (!cac.length) throw new Error('Không có số');
       const ans = lon ? Math.max(...cac) : Math.min(...cac);
+      // Với mỗi chữ số tận cùng hợp lệ, số tốt nhất: ba chữ số còn lại xếp giảm dần (lớn nhất) / tăng dần, 0 không đứng đầu (bé nhất)
+      const tc = ds.filter((x) => x % 2 === (chan ? 0 : 1)).sort((a, b) => a - b);
+      const tot = tc.map((e) => {
+        const con = ds.filter((x) => x !== e).sort((a, b) => (lon ? b - a : a - b));
+        if (!lon && con[0] === 0) [con[0], con[1]] = [con[1], con[0]];
+        return { e, so: Number([...con, e].join('')) };
+      });
+      if ((lon ? Math.max : Math.min)(...tot.map((x) => x.so)) !== ans) throw new Error('Lời giải lệch đáp án');
+      const tenCs = chan ? 'chẵn' : 'lẻ';
+      const sap = lon ? 'xếp giảm dần' : 'xếp tăng dần (chữ số 0 không đứng đầu)';
+      const ptich = tot.length === 1
+        ? `trong bốn chữ số chỉ có ${tot[0].e} là chữ số ${tenCs} nên chữ số tận cùng phải là ${tot[0].e}; ba chữ số còn lại ${sap} ở các hàng nghìn, trăm, chục.`
+        : `chữ số tận cùng có thể là ${tc.join(' hoặc ')}. Với mỗi trường hợp, ba chữ số còn lại ${sap}: ${tot.map((x) => `tận cùng ${x.e} → ${f(x.so)}`).join('; ')}. So sánh ${tot.map((x) => f(x.so)).join(' và ')}: số ${lon ? 'lớn' : 'bé'} hơn là ${f(ans)}.`;
       return vd(`số ${chan ? 'chẵn' : 'lẻ'} ${lon ? 'lớn' : 'bé'} nhất từ bốn chữ số`, `Từ bốn chữ số ${ds.join(', ')}, hãy viết số ${chan ? 'chẵn' : 'lẻ'} ${lon ? 'lớn' : 'bé'} nhất có bốn chữ số khác nhau.`, ov(ans),
-        `số ${chan ? 'chẵn' : 'lẻ'} phải có chữ số tận cùng là chữ số ${chan ? 'chẵn' : 'lẻ'}; ${lon ? 'muốn số lớn nhất thì' : 'muốn số bé nhất thì'} chọn chữ số tận cùng hợp lí rồi xếp các chữ số còn lại ${lon ? 'giảm dần' : 'tăng dần'} từ hàng cao nhất${lon ? '' : ' (chữ số 0 không đứng đầu)'}. Số cần tìm là ${f(ans)}.`);
+        `số ${tenCs} phải có chữ số tận cùng là chữ số ${tenCs}; ${ptich} Số cần tìm là ${f(ans)}.`);
     }
   }
 }

@@ -1181,9 +1181,12 @@ const TableFill = memo(function TableFill({ options, answers, checked, correctMa
   onFocus?: (key: string) => void;
   onChange: (key: string, val: string) => void;
 }) {
-  const headerRow = options.find((o) => o.key === 'headers');
-  const headers = headerRow ? headerRow.text.split('|') : [];
-  const rows = options.filter((o) => o.key !== 'headers');
+  // Dữ liệu cũ có khi là mảng chuỗi chứ không phải {key,text}: đọc mềm để không sập trang.
+  const chu = (o: unknown) => (typeof o === 'string' ? o : String((o as OptionItem | null)?.text ?? ''));
+  const ds = Array.isArray(options) ? options : [];
+  const headerRow = ds.find((o) => o?.key === 'headers');
+  const headers = headerRow ? chu(headerRow).split('|') : [];
+  const rows = ds.filter((o) => o?.key !== 'headers').map((o, i) => ({ key: o?.key ?? `r${i}`, text: chu(o) }));
 
   return (
     <div className="overflow-x-auto">

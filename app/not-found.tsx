@@ -60,9 +60,9 @@ export default function NotFoundPage() {
 
             <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3 lg:mx-0">
               {[
-                { label: 'Khóa học', value: '24+' },
-                { label: 'Trò chơi', value: '20+' },
-                { label: 'Độ tuổi', value: '3-7' },
+                { label: 'Môn học', value: '3' },
+                { label: 'Lớp', value: 'MG–5' },
+                { label: 'Độ tuổi', value: '3–10' },
               ].map((item) => (
                 <div
                   key={item.label}

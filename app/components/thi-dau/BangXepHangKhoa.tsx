@@ -116,7 +116,7 @@ export default function BangXepHangKhoa({ slug, title }: { slug: string; title: 
         )}
 
         <div className="mt-3 flex items-center justify-between gap-2 px-1">
-          <span className="text-xs text-slate-400">{bang ? `${bang.tong} bạn` : ''}</span>
+          <span className="text-xs text-slate-400">{bang && bang.tong >= 5 ? `${bang.tong} bạn` : ''}</span>
           <Link href={`/xep-hang?khoa=${encodeURIComponent(slug)}`} className="text-sm font-black text-purple-700 underline-offset-2 hover:underline">
             Xem bảng đầy đủ →
           </Link>

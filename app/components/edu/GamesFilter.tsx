@@ -167,7 +167,7 @@ export default function GamesFilter({ games }: Props) {
                     <div className="flex items-start gap-2">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-50 text-xl ring-1 ring-slate-100">{game.emoji}</span>
                       <div className="min-w-0">
-                        <h3 className="truncate text-sm font-black leading-snug text-slate-900 sm:text-base">{game.title}</h3>
+                        <h3 className="line-clamp-2 text-sm font-black leading-snug text-slate-900 sm:text-base">{game.title}</h3>
                       </div>
                     </div>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">{game.description}</p>

@@ -8,7 +8,7 @@ import { gaItem, trackViewPricing } from '../../lib/analytics';
 /** Đuôi mã gói năm — khớp YEARLY_SUFFIX (lib/catalog.ts) và planOf ở api-hoccungbe. */
 const YEARLY = 'Y';
 
-type Plan = BuyTarget & { key: string; label: string; per: string; note?: string; oldPrice?: number; best?: boolean };
+type Plan = BuyTarget & { key: string; label: string; per: string; note?: string; soSanh?: string; best?: boolean };
 
 export function plansFor(combo?: Combo, course?: Course): Plan[] {
   const out: Plan[] = [];
@@ -22,7 +22,8 @@ export function plansFor(combo?: Combo, course?: Course): Plan[] {
       note: `Chỉ ${formatVnd(Math.round(combo.yearlyPrice / 12 / 1000) * 1000)}/tháng · tiết kiệm ${save}%`,
       title: `${combo.title} · gói 12 tháng`,
       price: combo.yearlyPrice,
-      oldPrice: combo.yearlyOldPrice ?? monthly12,
+      // Không gạch giá: chỉ so với trả từng tháng (giá thật đang bán) để không thành “giảm giá” >50%.
+      soSanh: `Trả từng tháng: ${formatVnd(monthly12)}`,
       codePrefix: combo.codePrefix + YEARLY,
       months: 12,
       best: true,
@@ -36,7 +37,7 @@ export function plansFor(combo?: Combo, course?: Course): Plan[] {
       note: 'Cả 12 khóa của lớp',
       title: combo.title,
       price: combo.price,
-      oldPrice: combo.oldPrice,
+      soSanh: combo.oldPrice ? `Mua lẻ 12 khóa: ${formatVnd(combo.oldPrice)}` : undefined,
       codePrefix: combo.codePrefix,
       months: 1,
     });
@@ -91,7 +92,7 @@ export default function PlanPicker({ combo, course, list, className = '' }: { co
               {p.note && <span className="block truncate text-xs font-bold text-slate-500">{p.note}</span>}
             </span>
             <span className="shrink-0 text-right">
-              {p.oldPrice && <span className="block text-xs text-slate-400 line-through">{formatVnd(p.oldPrice)}</span>}
+              {p.soSanh && <span className="block text-[11px] font-bold text-slate-400">{p.soSanh}</span>}
               <span className="block text-lg font-black text-[#e34a4a]">{formatVnd(p.price)}</span>
               <span className="block text-[11px] font-bold text-slate-500">/ {p.per}</span>
             </span>

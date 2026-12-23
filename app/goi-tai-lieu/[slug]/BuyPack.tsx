@@ -18,7 +18,6 @@ export default function BuyPack({ pack, list, compact = false }: { pack: Pick<Pa
   return (
     <div className={compact ? '' : 'text-center'}>
       <p className={`flex items-baseline gap-2 ${compact ? '' : 'justify-center'}`}>
-        {pack.oldPrice && <span className="text-sm text-slate-400 line-through">{formatVnd(pack.oldPrice)}</span>}
         <span className="text-2xl font-black text-[#e34a4a]">{formatVnd(pack.price)}</span>
         <span className="text-xs font-bold text-slate-500">· dùng {PACK_MONTHS} tháng</span>
       </p>

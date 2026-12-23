@@ -24,7 +24,6 @@ export default function PackUpsell({ slug, spot, title, className = '' }: { slug
           {pack.subtitle}.{' '}
           <b className="text-[#e34a4a]">
             {vnd(pack.price)}
-            {pack.oldPrice ? <s className="ml-1 font-semibold text-slate-400">{vnd(pack.oldPrice)}</s> : null}
           </b>
         </span>
       </span>

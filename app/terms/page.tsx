@@ -16,11 +16,17 @@ const sections: LegalSection[] = [
   {
     title: 'Phạm vi áp dụng',
     content: (
+      <>
       <p>
         Điều khoản sử dụng này áp dụng cho tất cả người dùng truy cập website, tạo
         tài khoản hoặc sử dụng bất kỳ nội dung, tính năng, trò chơi, bài học hay
         dịch vụ nào thuộc nền tảng Bé Hay Học.
       </p>
+      <p>
+        Dịch vụ dành cho học sinh tiểu học, do phụ huynh hoặc người giám hộ đăng ký tài khoản và giám sát việc sử dụng của trẻ. Bé Hay Học cung cấp dịch vụ trực tuyến trên toàn lãnh thổ
+        Việt Nam; người dùng cần thiết bị (điện thoại, máy tính bảng, máy tính) có kết nối Internet.
+      </p>
+      </>
     ),
   },
   {
@@ -185,7 +191,7 @@ export default function TermsPage() {
       title="Điều khoản sử dụng"
       crumb="Điều khoản sử dụng"
       intro="Khi truy cập và sử dụng Bé Hay Học, người dùng đồng ý tuân thủ các điều khoản dưới đây. Những điều khoản này được xây dựng nhằm đảm bảo trải nghiệm an toàn, minh bạch và phù hợp cho phụ huynh và trẻ em."
-      updated="18/12/2026"
+      updated="23/12/2026"
       sections={sections}
       related={{ href: '/chinh-sach-bao-mat', label: 'Chính sách bảo mật' }}
     />

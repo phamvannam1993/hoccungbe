@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Trang HTML lưu về ở gốc repo (2,5 MB) — không quét, kẻo Tailwind sinh class lạ làm CSS phình và báo cảnh báo khi build. */
+@source not "../160-tinh-huong-tieng-anh.html";
 
 :root {
   --background: #ffffff;

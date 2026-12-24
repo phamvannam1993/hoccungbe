@@ -9,11 +9,11 @@
 },
 "magpie": {
 "khoa": "chim:magpie",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/5b88b220-482a-4405-9183-461db80bbb84.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4b1d1a1743348e9da35fdf99d4dd6a3a-v1.png"
 },
 "penguin": {
 "khoa": "chim:penguin",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c90f26ef-1766-40e5-be13-63f18bf3c21b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/bafcdc05a6af03e7cfab1549a9bc7416-v1.png"
 },
 "pheasant": {
 "khoa": "chim:pheasant",
@@ -21,15 +21,15 @@
 },
 "quail": {
 "khoa": "chim:quail",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/60ed45fe-ffbe-4b08-840a-d0751ecb1846.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/8f8ee501b9f12ddcc7966657f76370ae-v1.png"
 },
 "seagull": {
 "khoa": "chim:seagull",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/abd30e23-95b8-4158-ac05-678219ddf8ba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/313258910aeb8d688523581fac8308f8-v1.png"
 },
 "sparrow": {
 "khoa": "chim:sparrow",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e5466ee5-5d38-4aef-af53-d84a7ed37613.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/43aa15cb83289247ae9c49fb2778572c-v1.png"
 },
 "woodpecker": {
 "khoa": "chim:woodpecker",
@@ -69,7 +69,7 @@
 },
 "eye": {
 "khoa": "co-the:eye",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/05b8b21e-d84f-47a9-b384-f8f509d34c3f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/7e6b06e9554daf461abc6f522f8b78b9-v1.png"
 },
 "eyebrow": {
 "khoa": "co-the:eyebrow",
@@ -85,11 +85,11 @@
 },
 "hair": {
 "khoa": "co-the:hair",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/de7d87a9-8ee4-49d5-9838-ab0e94821099.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a0aba64faa33846cc623468637e1c2ea-v1.png"
 },
 "head": {
 "khoa": "co-the:head",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7173a960-9109-4dab-bcc6-fe714e385e95.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/b59f2295690f889b05d57ed43a12f9c9-v1.png"
 },
 "knee": {
 "khoa": "co-the:knee",
@@ -97,15 +97,15 @@
 },
 "leg": {
 "khoa": "co-the:leg",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e3ea69ae-e02c-4718-b596-5915e7635cba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/50a57dd1470ba4fbcfd1d31cf859bb90-v1.png"
 },
 "lip": {
 "khoa": "co-the:lip",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/685951c1-2882-46bc-bddf-c99b35d648fa.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a4daed5361fef552d7b4e6b4c3437f4e-v1.png"
 },
 "mouth": {
 "khoa": "co-the:mouth",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/555baac5-1447-4d77-8c9b-fc5c593589ca.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/901ece8bf19ec4d9ff47bc94918ee965-v1.png"
 },
 "neck": {
 "khoa": "co-the:neck",
@@ -113,7 +113,7 @@
 },
 "nose": {
 "khoa": "co-the:nose",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/58f1c273-84f7-477a-8890-a19bc8836e94.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/837b3d73bba2f0f293cfc1c2fee8d9b4-v1.png"
 },
 "palm": {
 "khoa": "co-the:palm",
@@ -137,7 +137,7 @@
 },
 "tooth": {
 "khoa": "co-the:tooth",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b8ca0366-a46f-4362-8e7a-c39292de9a15.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/35cb9b8bc11ad959a523485c52299854-v1.png"
 },
 "wrist": {
 "khoa": "co-the:wrist",
@@ -145,7 +145,7 @@
 },
 "eight": {
 "khoa": "con-so:eight",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/30393c46-a8c3-44b2-b190-8af37da8b130.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/875f9cb914951290d183ea9a5186ec90-v1.png"
 },
 "eighteen": {
 "khoa": "con-so:eighteen",
@@ -153,7 +153,7 @@
 },
 "eleven": {
 "khoa": "con-so:eleven",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/94e1161b-bdd5-400d-ab77-6ca6f5a5ebd3.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/bb7e6fd18f52b013f677b7662f425828-v1.png"
 },
 "fifteen": {
 "khoa": "con-so:fifteen",
@@ -181,11 +181,11 @@
 },
 "hundred": {
 "khoa": "con-so:hundred",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2f8ba996-72d6-4e0c-b0af-8442f0987c4a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/1539235cc50216cc12544363863233c4-v1.png"
 },
 "nine": {
 "khoa": "con-so:nine",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/78921942-bb2b-4b13-9dcb-bb9634b93dbe.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6c15760297d3016d91c7e7baddd7804f-v1.png"
 },
 "nineteen": {
 "khoa": "con-so:nineteen",
@@ -193,7 +193,7 @@
 },
 "one": {
 "khoa": "con-so:one",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a3ee1342-3f51-45a3-aa82-8849043c191e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6f75b46609d59267bb9c231233bb6feb-v1.png"
 },
 "seven": {
 "khoa": "con-so:seven",
@@ -213,7 +213,7 @@
 },
 "ten": {
 "khoa": "con-so:ten",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0432ed49-78df-41a0-9b7c-3db4836530bd.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/2c847e01a311a4756c06bd067ba007f2-v1.png"
 },
 "thirteen": {
 "khoa": "con-so:thirteen",
@@ -237,7 +237,7 @@
 },
 "two": {
 "khoa": "con-so:two",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/8f5c1e05-64da-49ae-8d23-978843b70de2.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/07db493c05315c1aa5f98268677910eb-v1.png"
 },
 "bee": {
 "khoa": "con-trung:bee",
@@ -257,51 +257,51 @@
 },
 "bakery": {
 "khoa": "dia-diem:bakery",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9c3bf20d-5166-43a0-9fcd-8f9c740c90c2.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/346b290bfc733092b74a16d11ba0c7bd-v1.png"
 },
 "bank": {
 "khoa": "dia-diem:bank",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/06d065d3-372b-41b1-84d9-a582b81e9648.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/5129bf966a81c3b90b6112509f624d4a-v1.png"
 },
 "bus stop": {
 "khoa": "dia-diem:bus stop",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/21b2b888-f6a9-41de-8b6f-cd92998f51ec.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e97200e3dccbf41823211c85cb305677-v1.png"
 },
 "church": {
 "khoa": "dia-diem:church",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/82ef437d-253e-460e-858c-b07083631c89.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a0efa6582a7f4918e1da034cc12b2588-v1.png"
 },
 "cinema": {
 "khoa": "dia-diem:cinema",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f02c1de1-d017-4115-af06-c77bda590df1.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/53310266be2a178407763bb671e30a32-v1.png"
 },
 "factory": {
 "khoa": "dia-diem:factory",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/de19e462-df84-4e0d-90de-aec814604cb2.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/1ad659f0bdd63679cd7d8e6008472002-v1.png"
 },
 "farm": {
 "khoa": "dia-diem:farm",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/50ca8bba-0520-4559-a7f9-9a66284a9870.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0ce4b8f71f34b22974340768f3690b96-v1.png"
 },
 "gym": {
 "khoa": "dia-diem:gym",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/618bda22-f8f3-4955-b8d7-7e327055e986.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/7f9014b2cc676b77ae14bdb1cff00551-v1.png"
 },
 "home": {
 "khoa": "dia-diem:home",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/af12ba71-59a1-42a9-84be-90565df965ea.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/951359293fcbf29363e188e7c4d176ef-v1.png"
 },
 "hospital": {
 "khoa": "dia-diem:hospital",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/273f38f6-b97f-452f-bc81-3fe7f8debc5e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/3cdec3d512923f80978f646d5f4f636b-v1.png"
 },
 "hotel": {
 "khoa": "dia-diem:hotel",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b4d14777-9948-4b9b-9b2c-ed62f9e9236e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/825e8251410801bc647516a08faa3442-v1.png"
 },
 "library": {
 "khoa": "dia-diem:library",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/99b0150b-373d-4a81-a149-2f690a39a9c6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e692e9d5d12fdbbe4a65d827356bde5a-v1.png"
 },
 "market": {
 "khoa": "dia-diem:market",
@@ -313,7 +313,7 @@
 },
 "park": {
 "khoa": "dia-diem:park",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f4ee59d5-634f-4daf-98cb-19013b52590d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/f1f4ca64d8a15584e76b47189aac90b9-v1.png"
 },
 "pharmacy": {
 "khoa": "dia-diem:pharmacy",
@@ -321,15 +321,15 @@
 },
 "playground": {
 "khoa": "dia-diem:playground",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/1fbbd203-0da5-4d0c-a52e-79b1f558097a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/64c0d208bea43dda336c52005d70fb56-v1.png"
 },
 "post office": {
 "khoa": "dia-diem:post office",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d52326ec-0be1-4040-a217-7ed86199c8a0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/2e47ad4075d3e33bd859d87f1bfd8a6d-v1.png"
 },
 "restaurant": {
 "khoa": "dia-diem:restaurant",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/274a610c-62b6-447b-91c9-ea82c5c06471.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/330a99d31f1bd26fbbd99aa8d9286fc6-v1.png"
 },
 "school": {
 "khoa": "dia-diem:school",
@@ -337,7 +337,7 @@
 },
 "stadium": {
 "khoa": "dia-diem:stadium",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/5d33b4aa-cd3b-4f6a-ab1e-3c7188342852.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0994a4f062f66e49db450e4d0ee018c8-v1.png"
 },
 "station": {
 "khoa": "dia-diem:station",
@@ -345,7 +345,7 @@
 },
 "supermarket": {
 "khoa": "dia-diem:supermarket",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/5b06d468-5476-4ee6-8cad-9fae513b13a4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/da74545656d984ce2a317b74bc31a1ec-v1.png"
 },
 "swimming pool": {
 "khoa": "dia-diem:swimming pool",
@@ -373,7 +373,7 @@
 },
 "egg": {
 "khoa": "do-an:egg",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cde26a3c-6f88-4746-96aa-37ee15b9c436.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/051825153140fa5e234d7a93b3ce7939-v1.png"
 },
 "juice": {
 "khoa": "do-an:juice",
@@ -381,7 +381,7 @@
 },
 "meat": {
 "khoa": "do-an:meat",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/315619ee-5edd-40df-b665-827a14110451.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/d9b31b7407474b71929649057914cb73-v1.png"
 },
 "noodle": {
 "khoa": "do-an:noodle",
@@ -401,7 +401,7 @@
 },
 "salad": {
 "khoa": "do-an:salad",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d94943b9-a616-4316-84f9-751d3567e3a6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/9120fd18789a55f37c077f6f4c14eff7-v1.png"
 },
 "salt": {
 "khoa": "do-an:salt",
@@ -413,7 +413,7 @@
 },
 "spaghetti": {
 "khoa": "do-an:spaghetti",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/edfb9a22-065b-43d0-83ed-4b73bfe82e72.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/d80e7ccfe930a4cb44d5446830ec4d6f-v1.png"
 },
 "sugar": {
 "khoa": "do-an:sugar",
@@ -421,11 +421,11 @@
 },
 "sushi": {
 "khoa": "do-an:sushi",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f2248dc2-181c-4396-9f45-8371d8f7a78c.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/b8a6a45c289d5d9e8eb214b9ef20681f-v1.png"
 },
 "tea": {
 "khoa": "do-an:tea",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ec12a40e-f7be-42f6-985e-5ecf10082e5b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/218107519a1c867b5b0e0e29f9b527ef-v1.png"
 },
 "ball": {
 "khoa": "do-choi:ball",
@@ -437,7 +437,7 @@
 },
 "blocks": {
 "khoa": "do-choi:blocks",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0b4b6a94-d6cb-474e-a927-7a6c519fd38a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/87cfbd48df1fb0a95a4c8c9fa18d0df7-v1.png"
 },
 "board game": {
 "khoa": "do-choi:board game",
@@ -445,7 +445,7 @@
 },
 "doll": {
 "khoa": "do-choi:doll",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0d64f074-9c74-4c4d-af43-6f8f4c4d0af0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/7a9900f096a3f2131ef3907dc9645f6c-v1.png"
 },
 "drum": {
 "khoa": "do-choi:drum",
@@ -453,7 +453,7 @@
 },
 "kite": {
 "khoa": "do-choi:kite",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d0062351-22be-471e-8b30-e72e3c500aed.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/efe813d5e44fe42820e165eca4b51eb9-v1.png"
 },
 "marble": {
 "khoa": "do-choi:marble",
@@ -465,15 +465,15 @@
 },
 "slime": {
 "khoa": "do-choi:slime",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7cf05913-2425-4f2a-b8be-f63e5d8d0003.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/76be9bce1f64312f14ece6de51055330-v1.png"
 },
 "sticker": {
 "khoa": "do-choi:sticker",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/06d1b6a8-e051-4f9a-82a2-aa2401af0b23.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4861351c727e8c590ae1f50a053fb80b-v1.png"
 },
 "teddy bear": {
 "khoa": "do-choi:teddy bear",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d87ffbac-b0da-4d9d-8548-0c616b213d94.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/3671bc48ce6c33ec990ba18745427f60-v1.png"
 },
 "whistle": {
 "khoa": "do-choi:whistle",
@@ -489,11 +489,11 @@
 },
 "book": {
 "khoa": "do-dung-hoc-tap:book",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d3e2e4c1-3139-49bd-b2ad-b77921e13860.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/d46ceb4f507b9df47c4844fcfef43500-v1.png"
 },
 "calculator": {
 "khoa": "do-dung-hoc-tap:calculator",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/6f8b0605-e0f2-4cb9-8b23-0a2baa726d6b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e38cd4eb0736cada237c0e8796b7246b-v1.png"
 },
 "chalk": {
 "khoa": "do-dung-hoc-tap:chalk",
@@ -505,11 +505,11 @@
 },
 "crayon": {
 "khoa": "do-dung-hoc-tap:crayon",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/01ec5e35-74b8-4da1-afa7-6ff89773781f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/18a634407cd585e299951c345b3bb35e-v1.png"
 },
 "desk": {
 "khoa": "do-dung-hoc-tap:desk",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3bb98151-65ef-471b-a613-a3bfd1b95724.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/d3cb10e93f601901a678af8da8d33c68-v1.png"
 },
 "eraser": {
 "khoa": "do-dung-hoc-tap:eraser",
@@ -529,7 +529,7 @@
 },
 "map": {
 "khoa": "do-dung-hoc-tap:map",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/afe3b1fa-9314-4f8e-bbe9-49bee944b38c.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/76091de29fe9b9e05f600d66979d1778-v1.png"
 },
 "marker": {
 "khoa": "do-dung-hoc-tap:marker",
@@ -537,11 +537,11 @@
 },
 "notebook": {
 "khoa": "do-dung-hoc-tap:notebook",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/97f28cc7-e612-4807-be99-4bb218d05666.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c463447578a75654ce91fe57ca584095-v1.png"
 },
 "ruler": {
 "khoa": "do-dung-hoc-tap:ruler",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/23887908-f18c-4f90-a211-692444c0987d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/dd727ee57ea0b0090b9c4a0727b4baec-v1.png"
 },
 "sharpener": {
 "khoa": "do-dung-hoc-tap:sharpener",
@@ -557,7 +557,7 @@
 },
 "blanket": {
 "khoa": "do-trong-nha:blanket",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/045b2326-6252-4245-a583-b0166b327bf9.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/178d7a5050184ad77365d8f9ff4aed44-v1.png"
 },
 "bowl": {
 "khoa": "do-trong-nha:bowl",
@@ -581,7 +581,7 @@
 },
 "clock": {
 "khoa": "do-trong-nha:clock",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d20f1240-6987-420a-a544-294fe893b146.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/9294997b629b19c207a4e292598e4ec0-v1.png"
 },
 "cup": {
 "khoa": "do-trong-nha:cup",
@@ -589,11 +589,11 @@
 },
 "curtain": {
 "khoa": "do-trong-nha:curtain",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b737faa1-d86b-409d-843a-5ffe3cd2ca8a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/dce311f4b225067e5ad22fa1221937b9-v1.png"
 },
 "door": {
 "khoa": "do-trong-nha:door",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3d4d6c2b-6972-4785-b9d6-64862682ba65.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/637f8c4e3cf0eaa2f7c7f2c073e1f3b4-v1.png"
 },
 "drawer": {
 "khoa": "do-trong-nha:drawer",
@@ -625,11 +625,11 @@
 },
 "pillow": {
 "khoa": "do-trong-nha:pillow",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b7540e6a-120d-4b71-a907-3abca5c727f0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6c9fc1e5cbaa14d7b3e82ba24bbe37bc-v1.png"
 },
 "plate": {
 "khoa": "do-trong-nha:plate",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cab3b904-7980-40b8-b60d-1164bf82236e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/5dd7c926521d1f86e3002aa6cd7e9371-v1.png"
 },
 "shelf": {
 "khoa": "do-trong-nha:shelf",
@@ -653,7 +653,7 @@
 },
 "towel": {
 "khoa": "do-trong-nha:towel",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/19d679b3-2a4f-4140-9f17-b34826bd8be7.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0041b4516dce31cb0b804cafd947882d-v1.png"
 },
 "vase": {
 "khoa": "do-trong-nha:vase",
@@ -669,7 +669,7 @@
 },
 "apple juice": {
 "khoa": "do-uong:apple juice",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/219a8c04-4ae3-49bc-bbc1-fad6da4f232a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/98cfcdb8e11700173b89fa9d7f56c6fb-v1.png"
 },
 "clam": {
 "khoa": "dong-vat-bien:clam",
@@ -693,11 +693,11 @@
 },
 "octopus": {
 "khoa": "dong-vat-bien:octopus",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cc3c436e-8996-40e9-aab1-2da4de239725.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/fd823f46982eb1e6a5e32b92bfd5e232-v1.png"
 },
 "oyster": {
 "khoa": "dong-vat-bien:oyster",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e17b0122-b4ab-478f-ba8e-d0ae6b78549f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a8d7632dd297a3594f94340fa2ae475f-v1.png"
 },
 "seahorse": {
 "khoa": "dong-vat-bien:seahorse",
@@ -713,7 +713,7 @@
 },
 "starfish": {
 "khoa": "dong-vat-bien:starfish",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c91adce1-fa86-4e09-9c11-75970d74fce8.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/dc9bec95eb9b45b3e777678068a66d3a-v1.png"
 },
 "stingray": {
 "khoa": "dong-vat-bien:stingray",
@@ -741,7 +741,7 @@
 },
 "anteater": {
 "khoa": "dong-vat:anteater",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/004b2f95-92e8-483e-82d8-cfb2e84da93b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/583e1e74452614970a2595450388db98-v1.png"
 },
 "antelope": {
 "khoa": "dong-vat:antelope",
@@ -765,7 +765,7 @@
 },
 "bird": {
 "khoa": "dong-vat:bird",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b9f263c3-ca93-4f74-936a-19d72cd5f551.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a9718450310162c96f5cc03e3e061b00-v1.png"
 },
 "boar": {
 "khoa": "dong-vat:boar",
@@ -813,7 +813,7 @@
 },
 "chameleon": {
 "khoa": "dong-vat:chameleon",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c3e81fe7-bc17-4ee1-8f52-3bd69183aa9b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a03124c926a5be903f200c35dce7b6c3-v1.png"
 },
 "cheetah": {
 "khoa": "dong-vat:cheetah",
@@ -821,7 +821,7 @@
 },
 "chick": {
 "khoa": "dong-vat:chick",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7f5437be-7f74-49a0-a905-6218618e6c27.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/8f82c1c2f66cca95fdbda15ed6b48f45-v1.png"
 },
 "chimpanzee": {
 "khoa": "dong-vat:chimpanzee",
@@ -841,7 +841,7 @@
 },
 "cod": {
 "khoa": "dong-vat:cod",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/847b1533-c403-4bd7-b054-7613d37f4b93.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/970b6ea346a6e9694b5881f4d4dea9df-v1.png"
 },
 "condor": {
 "khoa": "dong-vat:condor",
@@ -849,7 +849,7 @@
 },
 "cougar": {
 "khoa": "dong-vat:cougar",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9fc87814-e32c-44d2-87c7-55791e713cca.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/8c10b82ba42661f6761b1d9ed661b8e8-v1.png"
 },
 "cow": {
 "khoa": "dong-vat:cow",
@@ -865,7 +865,7 @@
 },
 "cricket": {
 "khoa": "dong-vat:cricket",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/22cf705e-b6e5-49e9-9e07-16021b9c15ee.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/7ca135f4ac27731cdaf1bad0cf601991-v1.png"
 },
 "crocodile": {
 "khoa": "dong-vat:crocodile",
@@ -897,7 +897,7 @@
 },
 "dragonfly": {
 "khoa": "dong-vat:dragonfly",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c972d380-91ca-41d1-85ee-657ea5fd8cc6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/632cada530acc36d3112e1840d84f453-v1.png"
 },
 "duck": {
 "khoa": "dong-vat:duck",
@@ -917,11 +917,11 @@
 },
 "elk": {
 "khoa": "dong-vat:elk",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2cdf0f19-1b2b-44fc-90fb-8fa35987e0f4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/241fe8eadea91e4c4ab6e5de945ce3a6-v1.png"
 },
 "emu": {
 "khoa": "dong-vat:emu",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ffb25380-fa7b-4851-b91f-04a5b37bb3f7.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a1f9ec7a6259801d64be9fd037ffd450-v1.png"
 },
 "falcon": {
 "khoa": "dong-vat:falcon",
@@ -933,7 +933,7 @@
 },
 "finch": {
 "khoa": "dong-vat:finch",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f60451e8-3e8a-426f-bf16-8a849e886cac.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/9cc11897367784fd1b67b5f061d76d0c-v1.png"
 },
 "fish": {
 "khoa": "dong-vat:fish",
@@ -941,7 +941,7 @@
 },
 "fox": {
 "khoa": "dong-vat:fox",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/6596ccd3-b9cf-47a9-a37e-fee358788a35.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e1f15412b8f943b2865b2779b394dce8-v1.png"
 },
 "frog": {
 "khoa": "dong-vat:frog",
@@ -949,7 +949,7 @@
 },
 "gecko": {
 "khoa": "dong-vat:gecko",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2fd46c00-be25-486f-8bee-a35978def609.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/97999b7f54d0240620492446d4117ca8-v1.png"
 },
 "gerbil": {
 "khoa": "dong-vat:gerbil",
@@ -961,7 +961,7 @@
 },
 "goat": {
 "khoa": "dong-vat:goat",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/4ea5d6fc-759f-432e-8f88-c43c08404f43.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/53cc54f6a9b6e91d7792a59d2ad34267-v1.png"
 },
 "goldfish": {
 "khoa": "dong-vat:goldfish",
@@ -981,15 +981,15 @@
 },
 "guppy": {
 "khoa": "dong-vat:guppy",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/4824958f-9a4f-4caf-a084-05d57d7ab8eb.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/829d6b428b9d7bc02dfa151aab66ba12-v1.png"
 },
 "hamster": {
 "khoa": "dong-vat:hamster",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/8eb2983d-9394-470a-9015-a720b723277f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e912cfbd746c2545a1386da4f2e06a70-v1.png"
 },
 "hawk": {
 "khoa": "dong-vat:hawk",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2e828c46-9990-441c-82a2-f8e6acee0d05.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e1961aac0eede006e46d164507ecfb04-v1.png"
 },
 "hen": {
 "khoa": "dong-vat:hen",
@@ -1021,7 +1021,7 @@
 },
 "kitten": {
 "khoa": "dong-vat:kitten",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ff527332-c4cb-4bfc-b4d4-5845fb763360.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6b41f4e6cabcd61b62c042e7aa993715-v1.png"
 },
 "kiwi": {
 "khoa": "dong-vat:kiwi",
@@ -1033,7 +1033,7 @@
 },
 "koi": {
 "khoa": "dong-vat:koi",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3b10235c-f39c-4b57-bf98-9ebf1427005d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/cb3bc1328cebe7e37e296ac12449b7cc-v1.png"
 },
 "komodo dragon": {
 "khoa": "dong-vat:komodo dragon",
@@ -1041,7 +1041,7 @@
 },
 "lamb": {
 "khoa": "dong-vat:lamb",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c2c882ef-b3e0-4a3b-b424-babd94a0484a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0d900cd4b7c6e2d625a6c036f8225858-v1.png"
 },
 "leech": {
 "khoa": "dong-vat:leech",
@@ -1053,7 +1053,7 @@
 },
 "lion": {
 "khoa": "dong-vat:lion",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d7e0e18c-8886-4514-9147-b1496449c60e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6cadaf725e59a5ec3a1adaaf31d7d085-v1.png"
 },
 "lizard": {
 "khoa": "dong-vat:lizard",
@@ -1085,11 +1085,11 @@
 },
 "meerkat": {
 "khoa": "dong-vat:meerkat",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e4813a74-27b6-47a0-bf46-801a4fb5e595.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e3413b6a98281a9546acc3cde536de71-v1.png"
 },
 "mermaid": {
 "khoa": "dong-vat:mermaid",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/261592e1-5ca2-47b1-bb7f-6b0404c55458.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/115cd82f2bcf568fef9f0d39ec5ba25d-v1.png"
 },
 "millipede": {
 "khoa": "dong-vat:millipede",
@@ -1101,11 +1101,11 @@
 },
 "mongoose": {
 "khoa": "dong-vat:mongoose",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/34deca14-7178-49f9-b939-c1a6d86729a9.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/04989782bb8b16254742767ae4352199-v1.png"
 },
 "monkey": {
 "khoa": "dong-vat:monkey",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/fe40e8b6-ddb4-4325-a9ec-17af931107b6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a3b29ec33a93374d275c707185c97aec-v1.png"
 },
 "moose": {
 "khoa": "dong-vat:moose",
@@ -1113,7 +1113,7 @@
 },
 "mouse": {
 "khoa": "dong-vat:mouse",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7741cce5-7c44-4ef0-be74-fdcd9aba8393.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4a8b6e84972476831df884e634c89f28-v1.png"
 },
 "mule": {
 "khoa": "dong-vat:mule",
@@ -1133,7 +1133,7 @@
 },
 "orca": {
 "khoa": "dong-vat:orca",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/907ea3aa-91a9-48e2-a41b-97af38e410a8.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/49df236980996ad6f5f72a6762645c95-v1.png"
 },
 "ostrich": {
 "khoa": "dong-vat:ostrich",
@@ -1165,19 +1165,19 @@
 },
 "phoenix": {
 "khoa": "dong-vat:phoenix",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0dc9cff5-b104-4803-9b83-5022df96cd19.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4946234f10e4f6d06f9e99fec8222ffe-v1.png"
 },
 "pig": {
 "khoa": "dong-vat:pig",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/250ad936-4b29-414a-8e8b-95befed9e4e4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/dc1ab51fe662e3ff49fab043b6e86180-v1.png"
 },
 "piglet": {
 "khoa": "dong-vat:piglet",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/28ea99b6-c57d-42b0-9973-9942e1ff10ba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c007fd8c0e59ff6ffe739192e04539e7-v1.png"
 },
 "piranha": {
 "khoa": "dong-vat:piranha",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3cfd44cb-4604-4db0-aeae-e444d5eabd55.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/1cb2cb9ec1da55633225d7cfc4c29861-v1.png"
 },
 "polar bear": {
 "khoa": "dong-vat:polar bear",
@@ -1185,11 +1185,11 @@
 },
 "pony": {
 "khoa": "dong-vat:pony",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f4524595-9ddb-40ff-9763-1455d977a155.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/18eedee7fbf0556a7d0b1ab4487d572e-v1.png"
 },
 "puppy": {
 "khoa": "dong-vat:puppy",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f5747178-d5ad-4454-8c46-e0f0e2af6948.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/69f4b3f2752bb91505ab21e2e2e48d96-v1.png"
 },
 "python": {
 "khoa": "dong-vat:python",
@@ -1201,7 +1201,7 @@
 },
 "rattlesnake": {
 "khoa": "dong-vat:rattlesnake",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/15e986c7-be5b-4c85-a017-a0ab3e9c5f80.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/190d0d5c9421e4141eb890b710190b99-v1.png"
 },
 "raven": {
 "khoa": "dong-vat:raven",
@@ -1209,7 +1209,7 @@
 },
 "robin": {
 "khoa": "dong-vat:robin",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/53a76b2c-26ba-4c2e-b74f-bbe3c4a60f58.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/55ccf88ee2fae06bb0a35791f1b71e27-v1.png"
 },
 "rooster": {
 "khoa": "dong-vat:rooster",
@@ -1217,7 +1217,7 @@
 },
 "salamander": {
 "khoa": "dong-vat:salamander",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3cff99a4-8dc0-49e9-973c-ebfc8fdbaee9.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/45e38e273a3e32f2c73f5ca49bb677f6-v1.png"
 },
 "salmon": {
 "khoa": "dong-vat:salmon",
@@ -1245,11 +1245,11 @@
 },
 "sheep": {
 "khoa": "dong-vat:sheep",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/abe0d7dc-04a5-4e88-aff9-73baa95f60ff.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/f94b7ae898b0cdaa0d3ca6a53df60460-v1.png"
 },
 "silkworm": {
 "khoa": "dong-vat:silkworm",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a702b744-bf53-4841-9275-8479dc067eec.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/52215c62003305755d9f2033735b8a99-v1.png"
 },
 "sloth": {
 "khoa": "dong-vat:sloth",
@@ -1257,7 +1257,7 @@
 },
 "snake": {
 "khoa": "dong-vat:snake",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ff5231c6-7255-4595-b604-29f7caec52b2.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/50b8903511dee55568c2f74ea0fb9910-v1.png"
 },
 "stegosaurus": {
 "khoa": "dong-vat:stegosaurus",
@@ -1285,7 +1285,7 @@
 },
 "tiger": {
 "khoa": "dong-vat:tiger",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b4333159-0e5b-4e9b-9f9e-1196bb377e0c.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/f951c9596e88b83b77e432a33b118224-v1.png"
 },
 "toad": {
 "khoa": "dong-vat:toad",
@@ -1297,11 +1297,11 @@
 },
 "triceratops": {
 "khoa": "dong-vat:triceratops",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ebd7a165-2b83-4c08-82ee-0f965ac0f466.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4dadab4c82849030c9cb8326eca9e177-v1.png"
 },
 "trout": {
 "khoa": "dong-vat:trout",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e3697de7-5dee-40b7-bf7c-e1b72eb805b6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/df48bc633a39ebb556e0c21af9f2809d-v1.png"
 },
 "tuna": {
 "khoa": "dong-vat:tuna",
@@ -1309,7 +1309,7 @@
 },
 "tyrannosaurus": {
 "khoa": "dong-vat:tyrannosaurus",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e97f7b19-8eb2-4fa2-b764-7b5485542b8e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/58cac5a6d699e2a587918391299a675f-v1.png"
 },
 "unicorn": {
 "khoa": "dong-vat:unicorn",
@@ -1317,7 +1317,7 @@
 },
 "velociraptor": {
 "khoa": "dong-vat:velociraptor",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/baa218e4-2945-42d7-ab2e-46c6f6865b73.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/47fb370cf87cd0b89710ab9275476e32-v1.png"
 },
 "viper": {
 "khoa": "dong-vat:viper",
@@ -1329,7 +1329,7 @@
 },
 "wallaby": {
 "khoa": "dong-vat:wallaby",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/11cc82da-018e-44e3-a4b7-f4e08ad40f2a.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/f5904ee6509648925d178d76deb84917-v1.png"
 },
 "walrus": {
 "khoa": "dong-vat:walrus",
@@ -1365,11 +1365,11 @@
 },
 "pliers": {
 "khoa": "dung-cu:pliers",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7a16745d-87df-41b6-8e80-5d051ea522ba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/5c7a1f51ca18ec48c24b368c401bc204-v1.png"
 },
 "shovel": {
 "khoa": "dung-cu:shovel",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c8f7615e-5ab1-484d-94ee-7f0c9855ef98.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/34c280673c8cae1ceb72cd701eaa53ae-v1.png"
 },
 "tape": {
 "khoa": "dung-cu:tape",
@@ -1385,11 +1385,11 @@
 },
 "baby": {
 "khoa": "gia-dinh:baby",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cea71bad-e76f-4516-b7c8-d9dd29dd1c75.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/219fe9fb38f16c252e7eba4f79e7687a-v1.png"
 },
 "brother": {
 "khoa": "gia-dinh:brother",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b1b5853c-8178-43a4-a049-274dc4f8e6a7.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c307954a514ef4a32e1abdc3ff00e539-v1.png"
 },
 "cousin": {
 "khoa": "gia-dinh:cousin",
@@ -1397,23 +1397,23 @@
 },
 "daughter": {
 "khoa": "gia-dinh:daughter",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/1e1bfaa5-38ae-4cc4-95ce-c678c7248334.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/ce7e228c27015b6eac0fda1eb3007eaa-v1.png"
 },
 "family": {
 "khoa": "gia-dinh:family",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e17038ec-f55d-430f-a5f2-ac9f9efe0f54.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/455f29293bf317a552db28b4ce468f7c-v1.png"
 },
 "father": {
 "khoa": "gia-dinh:father",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ebe6e15d-e8e7-4dc4-afca-0980622e77bb.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0cacae9d6a3329c92a9321b9d68bace4-v1.png"
 },
 "grandchild": {
 "khoa": "gia-dinh:grandchild",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/b5d59b06-423d-46a4-953a-c3fe30977d92.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4773845b5cadbbf1c664e216a400170f-v1.png"
 },
 "grandfather": {
 "khoa": "gia-dinh:grandfather",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/49745720-ab1f-4992-8f03-23ac2828cc47.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/44f83247e27154a8437d1ddb2902aac0-v1.png"
 },
 "grandmother": {
 "khoa": "gia-dinh:grandmother",
@@ -1429,27 +1429,27 @@
 },
 "mother": {
 "khoa": "gia-dinh:mother",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/732ec2bc-a52c-42ed-8071-e111bf4855b0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/af1b7d361553952f9761c897e72c81ba-v1.png"
 },
 "nephew": {
 "khoa": "gia-dinh:nephew",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/3dc79cad-ef80-4e92-9a0f-bbb542240bc5.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/252cbe2d411f0f81e855fe5eb6a3a991-v1.png"
 },
 "niece": {
 "khoa": "gia-dinh:niece",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/674b8865-176a-413d-b5a9-f221d25850a0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/84485d54ab929667f362a06c6aac18f7-v1.png"
 },
 "parents": {
 "khoa": "gia-dinh:parents",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9a0dfe30-f671-42af-9ebf-197474fa3202.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6d977281e45f530494beccf575f7c6de-v1.png"
 },
 "relatives": {
 "khoa": "gia-dinh:relatives",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/95b001c4-c160-454b-8258-e43d5dc3aaea.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/fdee29ced3f7ba284e3089481e1926ea-v1.png"
 },
 "sister": {
 "khoa": "gia-dinh:sister",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2929f5a9-7b77-42d5-95a0-1eb474183347.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/945780ded257c2cc6eca92805fc9dabd-v1.png"
 },
 "son": {
 "khoa": "gia-dinh:son",
@@ -1457,7 +1457,7 @@
 },
 "twins": {
 "khoa": "gia-dinh:twins",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/6d861f82-13c4-4134-87d1-310d409651ab.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4107472f09ec54e600cdc6e78db79c34-v1.png"
 },
 "uncle": {
 "khoa": "gia-dinh:uncle",
@@ -1469,7 +1469,7 @@
 },
 "butter": {
 "khoa": "gia-vi:butter",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/742905b4-ce26-43ba-8908-2b5774dd222d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/ddebdd03f40ec5a9e4d839760c94e562-v1.png"
 },
 "cinnamon": {
 "khoa": "gia-vi:cinnamon",
@@ -1481,7 +1481,7 @@
 },
 "honey": {
 "khoa": "gia-vi:honey",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d813702f-2db6-43fa-a940-c74db86dc690.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/1f4097a7d7f7fca90811f508b4d722d6-v1.png"
 },
 "ketchup": {
 "khoa": "gia-vi:ketchup",
@@ -1533,7 +1533,7 @@
 },
 "oval": {
 "khoa": "hinh-khoi:oval",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cc8078d5-6d43-4a7f-a07f-35ea042a3832.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/aa2a331890d8ece02cf8550196bde5b1-v1.png"
 },
 "pentagon": {
 "khoa": "hinh-khoi:pentagon",
@@ -1561,15 +1561,15 @@
 },
 "actor": {
 "khoa": "nghe-nghiep:actor",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d98d1e37-0039-49ff-9221-d0b142835253.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a09752a615bccb31ba1a1d3233a7813f-v1.png"
 },
 "artist": {
 "khoa": "nghe-nghiep:artist",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/d6e0c0e7-9a47-4b5c-84da-fcc6d1a9e5b9.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0bf9d0a7d85917ddb07faa90f1d193a9-v1.png"
 },
 "astronaut": {
 "khoa": "nghe-nghiep:astronaut",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/dd8580a0-fded-4d1f-bb28-05539fd91147.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/de85e1067fb82fda46bae7b7861c6b77-v1.png"
 },
 "barber": {
 "khoa": "nghe-nghiep:barber",
@@ -1577,7 +1577,7 @@
 },
 "carpenter": {
 "khoa": "nghe-nghiep:carpenter",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/1a8d1cac-ae2d-4ec3-a05c-c44ec3b0965b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/bbba857784938e8247c021f7b3a3c363-v1.png"
 },
 "cashier": {
 "khoa": "nghe-nghiep:cashier",
@@ -1597,11 +1597,11 @@
 },
 "driver": {
 "khoa": "nghe-nghiep:driver",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/07b9167e-7a41-4f0b-8b37-cef98b6cc348.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/017c9ba80d611b6eaf7b665942ccfdb5-v1.png"
 },
 "engineer": {
 "khoa": "nghe-nghiep:engineer",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2960d58c-9d37-4e69-975f-3b567338a28b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/db8fee35a4008a99cbcdb4daba805049-v1.png"
 },
 "farmer": {
 "khoa": "nghe-nghiep:farmer",
@@ -1621,7 +1621,7 @@
 },
 "mechanic": {
 "khoa": "nghe-nghiep:mechanic",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7dfb9651-a5fc-4b10-8540-e4cfc543e657.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/523b442f5c9a3cf179d16e2295317bb7-v1.png"
 },
 "nurse": {
 "khoa": "nghe-nghiep:nurse",
@@ -1633,7 +1633,7 @@
 },
 "pilot": {
 "khoa": "nghe-nghiep:pilot",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e72ced15-21e2-49c9-acaf-6bf341f864c3.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/47cec9e5278b15d8cbfeafae3ca5e3be-v1.png"
 },
 "plumber": {
 "khoa": "nghe-nghiep:plumber",
@@ -1653,11 +1653,11 @@
 },
 "scientist": {
 "khoa": "nghe-nghiep:scientist",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/01c20a0d-f9e6-4c47-a15e-0340be307477.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/329f3c180a16147aeb94252d53d7908c-v1.png"
 },
 "singer": {
 "khoa": "nghe-nghiep:singer",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/cb4e9ae5-b9d1-4a39-9d02-08e2a842a251.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/543ca277623b133c35693e94dde62efe-v1.png"
 },
 "soldier": {
 "khoa": "nghe-nghiep:soldier",
@@ -1665,15 +1665,15 @@
 },
 "tailor": {
 "khoa": "nghe-nghiep:tailor",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/75e753d1-06fb-4cf1-99de-b3096f9c1525.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e485de841d30217069b2cf5562906134-v1.png"
 },
 "teacher": {
 "khoa": "nghe-nghiep:teacher",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/929ced15-50a2-414b-961b-c423ccd61c0e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e7d986526feb11f6c6baf79c8abb346e-v1.png"
 },
 "vet": {
 "khoa": "nghe-nghiep:vet",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c62e447d-3faf-403d-a7af-9aea29ee9ff0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/69e8b67c0a7e253c2d6730ec6c65036c-v1.png"
 },
 "waiter": {
 "khoa": "nghe-nghiep:waiter",
@@ -1693,7 +1693,7 @@
 },
 "brooch": {
 "khoa": "phu-kien:brooch",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/05bbfb64-9341-40e0-8a2a-907e7edfb50c.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/eeed67ad91f87517058a7f7c84d315fd-v1.png"
 },
 "earrings": {
 "khoa": "phu-kien:earrings",
@@ -1701,11 +1701,11 @@
 },
 "hair tie": {
 "khoa": "phu-kien:hair tie",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/20f80add-a621-4ff3-be5b-6ce1c26742a2.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c700ae802cd2f9122cc5d00939deb9c5-v1.png"
 },
 "hairpin": {
 "khoa": "phu-kien:hairpin",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/31c20c3a-44f7-4225-90ff-2ee8b71c6500.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/38e78fe3a70f603b72c74b762d79fd84-v1.png"
 },
 "headband": {
 "khoa": "phu-kien:headband",
@@ -1717,7 +1717,7 @@
 },
 "necklace": {
 "khoa": "phu-kien:necklace",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/913f6ae5-a379-4dfc-9c60-44886393c105.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/245aaa0bdd530ee8e58e64358550e810-v1.png"
 },
 "wallet": {
 "khoa": "phu-kien:wallet",
@@ -1729,7 +1729,7 @@
 },
 "bike": {
 "khoa": "phuong-tien:bike",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e9a497ff-ce3f-4c99-b273-8d10acdf3dc6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6a80534c1d9ba5e4bf5abac4c2f0108e-v1.png"
 },
 "boat": {
 "khoa": "phuong-tien:boat",
@@ -1737,15 +1737,15 @@
 },
 "bus": {
 "khoa": "phuong-tien:bus",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/c903e569-419f-4966-ab06-c5f0551bd56d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/023bbd4ca0709aefb5fd8915b9ee91af-v1.png"
 },
 "cable car": {
 "khoa": "phuong-tien:cable car",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0320dafa-e6da-4448-bc3e-1386b202ad68.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/616d4eb461072e0176897d15b38c78b0-v1.png"
 },
 "canoe": {
 "khoa": "phuong-tien:canoe",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/bb71b2e1-21df-4acd-a704-4324dd4e713e.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/4447abf1cf5a2d7438c26ba8154b5a2e-v1.png"
 },
 "car": {
 "khoa": "phuong-tien:car",
@@ -1761,7 +1761,7 @@
 },
 "helicopter": {
 "khoa": "phuong-tien:helicopter",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/5c94f341-2496-49be-bb2a-7f9e7fe87bf0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c26d6d72e44388f971db5af1eea1c933-v1.png"
 },
 "hot air balloon": {
 "khoa": "phuong-tien:hot air balloon",
@@ -1777,7 +1777,7 @@
 },
 "plane": {
 "khoa": "phuong-tien:plane",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/4fb5d05c-0cb1-418d-9748-fac5c0ba2090.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/603319625d68a5e208f969228c1fe5a8-v1.png"
 },
 "police car": {
 "khoa": "phuong-tien:police car",
@@ -1785,11 +1785,11 @@
 },
 "scooter": {
 "khoa": "phuong-tien:scooter",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/203f4937-5438-4ada-b8df-9fc14f0d69c0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c8ba51fed3d9b249f5f9c34308aea5cb-v1.png"
 },
 "ship": {
 "khoa": "phuong-tien:ship",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/be9feba6-fa57-4c02-9fea-99080dddeeab.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/8e0259a3e9c46c85d33d6404c1dcd31b-v1.png"
 },
 "sled": {
 "khoa": "phuong-tien:sled",
@@ -1801,7 +1801,7 @@
 },
 "subway": {
 "khoa": "phuong-tien:subway",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/2011d541-4055-4e44-bad1-cacdcb1807ac.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/3ce4389524c9f3c2f22f8e48d1a43dd7-v1.png"
 },
 "taxi": {
 "khoa": "phuong-tien:taxi",
@@ -1813,7 +1813,7 @@
 },
 "tram": {
 "khoa": "phuong-tien:tram",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/274e4cb3-a00f-4e14-a870-2bcc53056c3f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/8313d9a7ba55c838d38a9f39eb1e8212-v1.png"
 },
 "truck": {
 "khoa": "phuong-tien:truck",
@@ -1825,7 +1825,7 @@
 },
 "coat": {
 "khoa": "quan-ao:coat",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/07933d8f-2c02-4a51-89a5-d729cfa4e5f4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/831d0f174f2b9f729c3c740f5127aec1-v1.png"
 },
 "jacket": {
 "khoa": "quan-ao:jacket",
@@ -1833,7 +1833,7 @@
 },
 "pajamas": {
 "khoa": "quan-ao:pajamas",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/4a639db8-95db-41a6-9ef5-0f48654c010b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/677ad6f87764851bd61fa53ae8175f2c-v1.png"
 },
 "raincoat": {
 "khoa": "quan-ao:raincoat",
@@ -1845,7 +1845,7 @@
 },
 "skirt": {
 "khoa": "quan-ao:skirt",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7cf5c5a1-23bf-4517-9a39-a476df6021e8.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/28c4d1577499af2dc04b231256ce7f8b-v1.png"
 },
 "sweater": {
 "khoa": "quan-ao:sweater",
@@ -1877,7 +1877,7 @@
 },
 "carrot": {
 "khoa": "rau-cu:carrot",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/86d618e5-72fe-4be8-b687-270bf61584f5.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/62ec2b3ed94d489128c202780d2750df-v1.png"
 },
 "celery": {
 "khoa": "rau-cu:celery",
@@ -1885,7 +1885,7 @@
 },
 "chili": {
 "khoa": "rau-cu:chili",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/8bfffecc-c088-4e3e-8ffb-2bf1b3e2fa6c.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0cb727442fc6c7668199b3066427f1c9-v1.png"
 },
 "lettuce": {
 "khoa": "rau-cu:lettuce",
@@ -1909,7 +1909,7 @@
 },
 "radish": {
 "khoa": "rau-cu:radish",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/4f7bd88f-8841-4b86-8291-4b639254a1c4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/08d91339f325f8c8dda5325d0ecbda7a-v1.png"
 },
 "spinach": {
 "khoa": "rau-cu:spinach",
@@ -1925,47 +1925,47 @@
 },
 "beach": {
 "khoa": "thien-nhien:beach",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9e67bf21-b146-4ca7-93d6-61d1efb3f9a6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/28381ac383376b4a966bcdd36fc410bb-v1.png"
 },
 "cave": {
 "khoa": "thien-nhien:cave",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/dd3844c3-8c4d-4d71-97b7-32b4db11ba71.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/909114d816be2df093c7bed754fba5af-v1.png"
 },
 "desert": {
 "khoa": "thien-nhien:desert",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/04df908d-b027-4c2d-bc8c-145b0ecd71c0.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/116fba7b70e01e9540f265b059f6562c-v1.png"
 },
 "flower": {
 "khoa": "thien-nhien:flower",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/8b9a93ea-1463-4fbf-917d-a9622ba58cc9.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/1e347b43230999a27d9a5a782ca66acb-v1.png"
 },
 "forest": {
 "khoa": "thien-nhien:forest",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/241a0c26-cdec-4129-b90b-9bb0682d71bc.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/ffda1df5486fe5fd67132e29f3a176cd-v1.png"
 },
 "grass": {
 "khoa": "thien-nhien:grass",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a085be8f-138d-496b-8672-062f2ce471cc.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c9a848aa275182d6e68b60e2e58f2950-v1.png"
 },
 "hill": {
 "khoa": "thien-nhien:hill",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/eca307bf-cc31-40c3-9dc5-aab0c81f18d3.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/307a723cd2edd1546c222ec6149570da-v1.png"
 },
 "island": {
 "khoa": "thien-nhien:island",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a7ed4176-15a5-47e3-936c-069e4f61ee74.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/bc6a6e02a88609c80cfd0475bf8aaa50-v1.png"
 },
 "lake": {
 "khoa": "thien-nhien:lake",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/0a76c858-a5f8-4a6b-8a37-10052d4f078d.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/a75d7a114bfb9bfb119a4d95ece96ee3-v1.png"
 },
 "leaf": {
 "khoa": "thien-nhien:leaf",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/45ae287d-65b7-4fa5-aeb1-a204bf0f465b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/18bd8a29c5081cb614600e4f89d64ff6-v1.png"
 },
 "mountain": {
 "khoa": "thien-nhien:mountain",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/5fc59a92-b0f5-434f-9f46-50048c6a5b2b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/21a17451a9d98eb2211ad8015dcf764e-v1.png"
 },
 "river": {
 "khoa": "thien-nhien:river",
@@ -1973,7 +1973,7 @@
 },
 "sand": {
 "khoa": "thien-nhien:sand",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/ddfca33d-2c8d-4d2b-8a75-3857b9229b19.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/d7d69f9f42558245c94b6a4d3f31edee-v1.png"
 },
 "sea": {
 "khoa": "thien-nhien:sea",
@@ -1985,11 +1985,11 @@
 },
 "stone": {
 "khoa": "thien-nhien:stone",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/430f064f-be20-45fb-a04c-eca555c89d23.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/3ee34a35ebd39e0028633bc7eb0ee3ca-v1.png"
 },
 "valley": {
 "khoa": "thien-nhien:valley",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/fb3f16c0-f8e8-426e-bdf2-275225631e31.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/0557090a3f6d35df9e7d94642a1a4626-v1.png"
 },
 "waterfall": {
 "khoa": "thien-nhien:waterfall",
@@ -2005,11 +2005,11 @@
 },
 "dragon fruit": {
 "khoa": "trai-cay:dragon fruit",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/874994b7-b943-42b9-8dc0-4158248d48ad.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/bfed1b115ec6b130693a51b518ed4d80-v1.png"
 },
 "guava": {
 "khoa": "trai-cay:guava",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9db3aec4-4e79-489b-89d2-c2fda0e6a2e6.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/2faec16430e8d389fce6736c0799fdc2-v1.png"
 },
 "jackfruit": {
 "khoa": "trai-cay:jackfruit",
@@ -2025,7 +2025,7 @@
 },
 "longan": {
 "khoa": "trai-cay:longan",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/744aad5d-2191-49eb-98c9-eaf7034afd69.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/89b3923719f4c1d1f7cfc7b2310edc2d-v1.png"
 },
 "melon": {
 "khoa": "trai-cay:melon",
@@ -2041,7 +2041,7 @@
 },
 "plum": {
 "khoa": "trai-cay:plum",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/7be09e54-2e13-4b87-827e-73980a9a27db.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/cdf32b9da3ccce030d4d9a4c8c708b73-v1.png"
 },
 "pomegranate": {
 "khoa": "trai-cay:pomegranate",
@@ -2057,19 +2057,19 @@
 },
 "cake": {
 "khoa": "do-an:cake",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/83c90c0f-b4de-4104-8ec1-e1ed50a0ccd3.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c128fb01194bc3110e4bdf1c5df182ba-v1.png"
 },
 "milk": {
 "khoa": "do-uong:milk",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/6e7aa46b-cd0a-4ce8-9c62-133aa7666443.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/3378cb318cb74caa8927758d83e1bdde-v1.png"
 },
 "bag": {
 "khoa": "do-dung-hoc-tap:bag",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f9e24777-8cf2-4ce6-95e3-775e18f87ada.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/6968c3b7847b71606f336225289f8c73-v1.png"
 },
 "pen": {
 "khoa": "do-dung-hoc-tap:pen",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/9b90e5c7-0c3b-47a5-9985-4cf76931c7ba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/e66f32a4a79feeb716e5ebff2097c39c-v1.png"
 },
 "pencil": {
 "khoa": "do-dung-hoc-tap:pencil",
@@ -2081,7 +2081,7 @@
 },
 "garden": {
 "khoa": "phong-trong-nha:garden",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/238033ea-a693-4859-84c4-bd63e8a23b2b.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/c9edd43f324e6e8070d33ca144bc0dab-v1.png"
 },
 "gate": {
 "khoa": "phong-trong-nha:gate",
@@ -2089,6 +2089,6 @@
 },
 "hat": {
 "khoa": "quan-ao:hat",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a7439afe-2a71-4c4a-aa20-eed1e9973387.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/776454c187e278bb3561119a280a0cb5-v1.png"
 }
 }

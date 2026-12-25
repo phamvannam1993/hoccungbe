@@ -68,6 +68,7 @@ const NAV: NavGroup[] = [
       { href: '/admin/phonics-images', label: 'Ảnh Phonics' },
       { href: '/admin/iq-icons', label: 'Icon Toán IQ' },
       { href: '/admin/iq-emoji', label: 'Emoji Toán IQ' },
+      { href: '/admin/anh-cu-ve', label: 'Ảnh cũ / ảnh vẽ' },
     ],
   },
   {

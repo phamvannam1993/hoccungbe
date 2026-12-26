@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import OnThiClient from './OnThiClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 export const metadata: Metadata = {
   title: 'Ôn thi theo vòng — Toán qua mạng, Trạng Nguyên, IOE',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <OnThiClient />;
+  return (
+    <>
+      <OnThiClient />
+      <GioiThieuTrang trang="on-thi" />
+    </>
+  );
 }

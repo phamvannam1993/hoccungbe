@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: canonical('/bo-suu-tap') },
+  // Trang riêng của từng bé (sticker đã sưu tầm) — không có nội dung chung để Google lập chỉ mục.
+  robots: { index: false, follow: true },
   openGraph: {
     title: `${TITLE} | ${SITE_NAME}`,
     description: DESCRIPTION,

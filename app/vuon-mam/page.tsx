@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { KidCrumb, KidShell } from '../components/seo/kid';
 import { SITE_NAME, SITE_URL, canonical } from '../lib/seo';
 import VuonMamClient from './VuonMamClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 const title = 'Vườn Mầm: bé mẫu giáo 3–6 tuổi học qua nghe, chạm và tô';
 const description =
@@ -25,6 +26,7 @@ export default function Page() {
       <KidCrumb items={[{ label: 'Trang chủ', href: '/' }, { label: 'Mẫu giáo', href: '/lop/mau-giao' }, { label: 'Vườn Mầm' }]} />
       <h1 className="kid-display mb-4 text-3xl font-black text-slate-900 sm:text-4xl">Vườn Mầm</h1>
       <VuonMamClient />
+      <GioiThieuTrang trang="vuon-mam" className="px-0" />
     </KidShell>
   );
 }

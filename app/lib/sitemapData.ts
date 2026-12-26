@@ -158,7 +158,6 @@ const STATIC_PATHS: [string, string][] = [
   ['/huong-dan', '2026-06-01'],
   ['/ho-tro', '2026-06-01'],
   ['/ung-ho', '2026-08-25'],
-  ['/bo-suu-tap', '2026-08-27'],
   ['/kham-pha', '2026-08-27'],
   ['/hoc-tieng-anh', '2026-08-27'],
   ['/tinh-huong-tieng-anh', '2026-08-29'],

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import TrieuPhuClient from './TrieuPhuClient';
 import SanChoiTabs from '../components/edu/SanChoiTabs';
 import { SITE_NAME, SITE_URL, canonical } from '../lib/seo';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 // Game "Ai Là Triệu Phú Nhí" — thi kiến thức theo lớp, dùng chung ngân hàng câu
 // hỏi của phần luyện kỹ năng nên nội dung đã được soát cùng một quy trình.
@@ -34,6 +35,7 @@ export default function Page() {
         <SanChoiTabs className="mx-auto max-w-5xl" />
       </div>
       <TrieuPhuClient />
+      <GioiThieuTrang trang="trieu-phu-nhi" />
     </>
   );
 }

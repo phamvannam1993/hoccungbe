@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GiaSuClient from './GiaSuClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 export const metadata: Metadata = {
   title: 'Gia sư Hổ Con — gợi ý từng bước',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <GiaSuClient />;
+  return (
+    <>
+      <GiaSuClient />
+      <GioiThieuTrang trang="gia-su" />
+    </>
+  );
 }

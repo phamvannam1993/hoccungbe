@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ChamDocClient from './ChamDocClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 export const metadata: Metadata = {
   title: 'Chấm đọc tiếng Việt',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ChamDocClient />;
+  return (
+    <>
+      <ChamDocClient />
+      <GioiThieuTrang trang="cham-doc" />
+    </>
+  );
 }

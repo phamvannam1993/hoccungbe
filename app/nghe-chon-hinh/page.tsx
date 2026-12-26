@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 import GameNgheChonHinh from './GameNgheChonHinh';
 import { NenGameNghe } from '../components/edu/NenGameNghe';
 import { SITE_NAME, SITE_URL, canonical } from '../lib/seo';
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
+    <>
     <NenGameNghe
       href="/nghe-chon-hinh"
       nhan="🎧 Luyện nghe"
@@ -31,5 +33,7 @@ export default function Page() {
     >
       <GameNgheChonHinh />
     </NenGameNghe>
+    <GioiThieuTrang trang="nghe-chon-hinh" />
+    </>
   );
 }

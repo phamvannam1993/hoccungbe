@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import GameNoiAmVan from './GameNoiAmVan';
 import { SITE_NAME, SITE_URL, canonical } from '../lib/seo';
 import { HocTiep } from '../components/khung';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 const title = 'Game nối âm vần: bé nhìn hình đoán chữ, tập đọc mà như chơi';
 const description =
@@ -74,6 +75,7 @@ export default function Page() {
       </div>
 
       <div className="relative mx-auto max-w-4xl px-4">
+        <GioiThieuTrang trang="noi-am-van" className="px-0" />
         <HocTiep href="/noi-am-van" />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import SoChuVietClient from './SoChuVietClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 export const metadata: Metadata = {
   title: 'So chữ viết với ô li',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SoChuVietClient />;
+  return (
+    <>
+      <SoChuVietClient />
+      <GioiThieuTrang trang="so-chu-viet" />
+    </>
+  );
 }

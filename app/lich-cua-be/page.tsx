@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL, canonical } from '../lib/seo';
 import { KidShell } from '../components/seo/kid';
 import { PageHeader, HocTiep } from '../components/khung';
 import LichClient from './LichClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 const TITLE = 'Lịch của bé – học các ngày trong tuần lớp 1';
 const DESCRIPTION =
@@ -27,6 +28,7 @@ export default function Page() {
         description={<>Bài <strong>Các ngày trong tuần lễ</strong> của Toán lớp 1: đọc tờ lịch, biết hôm nay, ngày mai, hôm qua là thứ mấy và đếm ngày trên lịch tuần.</>}
       />
       <LichClient />
+      <GioiThieuTrang trang="lich-cua-be" className="px-0" />
       <HocTiep
         href="/lich-cua-be"
         links={[

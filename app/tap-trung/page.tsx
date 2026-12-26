@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import TapTrungClient from './TapTrungClient';
+import GioiThieuTrang from '../components/seo/GioiThieuTrang';
 
 export const metadata: Metadata = {
   title: 'Phiên tập trung 10 phút cho bé',
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <TapTrungClient />;
+  return (
+    <>
+      <TapTrungClient />
+      <GioiThieuTrang trang="tap-trung" />
+    </>
+  );
 }

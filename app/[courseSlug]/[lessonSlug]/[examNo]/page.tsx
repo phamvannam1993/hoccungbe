@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ExamPage from '../../../components/edu/ExamPage';
+import DeXemTruoc, { type CauXemTruoc } from '../../../components/edu/DeXemTruoc';
 import PackUpsell from '../../../components/upsell/PackUpsell';
 import { hk1PackFor } from '../../../goi-tai-lieu/packs';
 import {
@@ -21,6 +22,7 @@ type Props = { params: Promise<{ courseSlug: string; lessonSlug: string; examNo:
 type ApiExam = {
   title: string; slug: string; subject: string; grade: number; semester: number;
   description?: string; totalPoints: number; timeLimitMinutes?: number;
+  questions?: CauXemTruoc[];
 };
 
 async function fetchExam(slug: string): Promise<ApiExam | null> {
@@ -128,6 +130,7 @@ export default async function Page({ params }: Props) {
       </section>
 
       <ExamPage slug={r.slug} />
+      <DeXemTruoc title={exam.title} questions={exam.questions ?? []} />
       {r.group.semester === 1 && hk1PackFor(r.course.grade, r.course.subject) && (
         <div className="mx-auto w-full max-w-3xl px-4 pt-6">
           <PackUpsell slug={hk1PackFor(r.course.grade, r.course.subject)!.slug} spot="lam-de-thi" title={`Tải trọn bộ đề ôn thi HK1 lớp ${r.course.grade} để in`} />

@@ -99,6 +99,47 @@ export async function getSkillCatalog(opts: { grade?: string; subject?: string }
   return rows.filter((r) => r.lessonCount > 0).sort((a, b) => b.lessonCount - a.lessonCount);
 }
 
+export type CauMauKyNang = {
+  id: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+  questionText: string;
+  options: string[];
+  correctIndex: number;
+  correctAnswer: string;
+  explanation: string;
+};
+
+/**
+ * Câu mẫu kèm đáp án + lời giải cho trang kỹ năng (render ở server để trang có nội dung đọc được).
+ * Ưu tiên /skill-practice/mau (chọn cố định); API cũ chưa có thì bốc một phiên rồi chấm từng câu để lấy lời giải.
+ */
+export async function getCauMau(code: string, grade: string | number, limit = 6): Promise<CauMauKyNang[]> {
+  const q = `skill=${encodeURIComponent(code)}&grade=${grade}&limit=${limit}`;
+  const mau = await fetchJson<{ questions: CauMauKyNang[] }>(`/skill-practice/mau?${q}`);
+  if (mau && Array.isArray(mau.questions)) return mau.questions;
+  const phien = await fetchJson<{ questions: Omit<CauMauKyNang, 'correctIndex' | 'correctAnswer' | 'explanation'>[] }>(
+    `/skill-practice/session?${q}`,
+  );
+  if (!phien || !Array.isArray(phien.questions)) return [];
+  const out = await Promise.all(
+    phien.questions.map(async (c) => {
+      try {
+        const res = await fetch(`${API}/api/skill-practice/check`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionId: c.id, selectedIndex: null }),
+        });
+        if (!res.ok) return null;
+        const r = (await res.json()) as { correctIndex: number; correctAnswer: string; explanation: string };
+        return { ...c, correctIndex: r.correctIndex, correctAnswer: r.correctAnswer, explanation: r.explanation };
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return out.filter((c): c is CauMauKyNang => c !== null);
+}
+
 /** Các bài học thuộc một kỹ năng, tuỳ chọn lọc theo lớp. */
 export async function getLessonsBySkill(code: string, grade?: string): Promise<SkillLesson[]> {
   const qs = grade ? `?grade=${grade}` : '';

@@ -10,7 +10,7 @@ import QRCode from 'qrcode';
 import { ghiLamBai } from './ghiLamBai';
 import { thuongSao } from '../lib/stars';
 import { getCurrentChildId } from '../lib/childData';
-import { chamPhieu, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
+import { chamPhieu, nhomEq, nhomLietKe, type Bai, type KetQua, type Blank, type Block, type HinhKind, type Item, type Nhom, type Phieu, type Tpl } from './kieu';
 import MoiNhomZalo from '../components/MoiNhomZalo';
 
 /** Tên tranh: tương đối → public/thi-lop-1; bắt đầu bằng "/" → đường dẫn tuyệt đối (vd. /thi-lop-2/…). */
@@ -527,7 +527,9 @@ function Cols({ b }: { b: Extract<Block, { t: 'cols' }> }) {
 function EqBoxes({ id }: { id: string }) {
   const { blanks, ans, set, nop, mode, dung } = useC();
   const b = blanks[id];
-  const v: string[] = ans[id] ? JSON.parse(ans[id]) : ['', '', '', ''];
+  // Phép tính ba số (□ ○ □ ○ □ = □) khi đáp án có hai dấu
+  const ba = /^\d+[+-]\d+[+-]\d+=/.test(b.ans[0] ?? '');
+  const v: string[] = ans[id] ? JSON.parse(ans[id]) : ba ? ['', '', '', '', '', ''] : ['', '', '', ''];
   const ok = nop ? dung[id] : null;
   const mau = ok === null ? '#1d4ed8' : ok ? XANH : DO;
   const put = (i: number, x: string) => {
@@ -539,20 +541,25 @@ function EqBoxes({ id }: { id: string }) {
   const num = (i: number) => (
     <input value={v[i]} disabled={nop} inputMode="numeric" aria-label="Số" onChange={(e) => put(i, e.target.value.replace(/\D/g, '').slice(0, 2))} style={box} className="outline-none focus:bg-amber-50" />
   );
+  const dauO = (i: number) => (
+    <button type="button" disabled={nop} onClick={() => put(i, v[i] === '+' ? '-' : '+')} style={box} title="Bấm để chọn + hoặc −">
+      {v[i] === '-' ? '−' : v[i] || <span className="text-xs font-normal text-slate-300">±</span>}
+    </button>
+  );
   return (
     <div className="flex flex-col items-center">
       <div className="flex">
         {num(0)}
-        <button type="button" disabled={nop} onClick={() => put(1, v[1] === '+' ? '-' : '+')} style={box} title="Bấm để chọn + hoặc −">
-          {v[1] === '-' ? '−' : v[1] || <span className="text-xs font-normal text-slate-300">±</span>}
-        </button>
+        {dauO(1)}
         {num(2)}
+        {ba ? dauO(3) : null}
+        {ba ? num(4) : null}
         <span style={{ ...box, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#334155' }}>=</span>
-        {num(3)}
+        {num(ba ? 5 : 3)}
       </div>
       {nop && !ok && mode === 'lam' ? (
         <span className="mt-1 text-xs font-bold" style={{ color: DO }}>
-          {b.any ? 'Phép tính chưa đúng' : `VD: ${b.ans[0].replace('-', ' − ').replace('+', ' + ').replace('=', ' = ')}`}
+          {b.any ? 'Phép tính chưa đúng' : `VD: ${b.ans[0].replace(/-/g, ' − ').replace(/\+/g, ' + ').replace('=', ' = ')}`}
         </span>
       ) : null}
     </div>
@@ -931,16 +938,18 @@ function LoiGiai({ giai }: { giai: string }) {
 /** Tô đỏ các âm/vần cần phân biệt trong tiêu đề ("Điền x hay s"). */
 const tieuDeCT = (s: string) => s.replace(/Điền (\S+) (hay|hoặc) (\S+)/, 'Điền <span style="color:#dc2626">$1</span> $2 <span style="color:#dc2626">$3</span>');
 
+/** "7-2+1=6" → ["7","-","2","+","1","6"] (giá trị ô viết phép tính). */
+const eqMau = (s: string) => JSON.stringify(s.replace('=', ' = ').split(/([+-]|=)/).map((x) => x.trim()).filter((x) => x && x !== '='));
+
 /** Đáp án mẫu cho mọi ô (bản in đáp án): ô nhiều đáp án lấy đáp án đầu, phép tính theo tranh lấy phép đầu. */
 function dapAnMau(phieu: Phieu): Record<string, string> {
   const out: Record<string, string> = {};
   for (const b of Object.values(phieu.blanks)) {
     if (b.kind !== 'eq') out[b.id] = b.ans[0];
-    else if (!b.any) {
-      const m = /^(\d+)([+-])(\d+)=(\d+)$/.exec(b.ans[0]);
-      if (m) out[b.id] = JSON.stringify([m[1], m[2], m[3], m[4]]);
-    }
+    else if (!b.any) out[b.id] = eqMau(b.ans[0]);
   }
+  // Các ô "viết hai phép cộng…" in hai phép khác nhau
+  for (const ids of nhomEq(phieu.blanks)) ids.forEach((id, k) => (out[id] = eqMau(phieu.blanks[id].ans[k])));
   // Ô liệt kê ("các số lẻ: __, __, __") → mỗi ô một đáp án khác nhau, không in "3, 3, 3"
   for (const ids of nhomLietKe(phieu.blanks)) ids.forEach((id, k) => (out[id] = phieu.blanks[id].ans[k]));
   return out;

@@ -262,6 +262,33 @@ const soVN = (x: number) => String(x).replace('.', ',');
  * Nhóm "ô liệt kê": trên CÙNG MỘT DÒNG, ≥2 ô cùng một bộ đáp án khác nhau (vd. "Các số lẻ là: __, __, __" mỗi ô nhận 1|3|7).
  * Mỗi giá trị chỉ được tính một lần — ghi "3, 3, 3" thì chỉ đúng một ô.
  */
+/** Phép tính bé viết trong ô eq (["4","+","5","9"] hoặc ba số ["7","-","2","+","1","6"]) → "4+5=9"; sai phép tính / thiếu ô → null. */
+export function khoaEq(v: string): string | null {
+  const t = JSON.parse(v) as string[];
+  const so = t.filter((_, i) => i % 2 === 0 && i < t.length - 1).map((x) => x.trim());
+  const dau = t.filter((_, i) => i % 2 === 1);
+  const kq = (t[t.length - 1] ?? '').trim();
+  if (![...so, kq].every((x) => /^\d+$/.test(x)) || dau.some((d) => d !== '+' && d !== '-')) return null;
+  let val = Number(so[0]);
+  for (let i = 0; i < dau.length; i++) {
+    val = dau[i] === '+' ? val + Number(so[i + 1]) : val - Number(so[i + 1]);
+    if (val < 0) return null;
+  }
+  if (val !== Number(kq)) return null;
+  return `${so.map((x, i) => (i ? dau[i - 1] : '') + Number(x)).join('')}=${Number(kq)}`;
+}
+
+/** Các ô viết phép tính cùng bài, cùng bộ đáp án ("viết hai phép cộng": mỗi ô nhận a + b hoặc b + a) — hai ô không được trùng nhau. */
+export function nhomEq(blanks: Record<string, Blank>): string[][] {
+  const g = new Map<string, string[]>();
+  for (const b of Object.values(blanks)) {
+    if (b.kind !== 'eq' || b.any || b.ans.length < 2) continue;
+    const k = `${b.bai}|${[...b.ans].sort().join('|')}`;
+    g.set(k, [...(g.get(k) ?? []), b.id]);
+  }
+  return [...g.values()].filter((ids) => ids.length >= 2 && ids.length <= blanks[ids[0]].ans.length);
+}
+
 export function nhomLietKe(blanks: Record<string, Blank>): string[][] {
   const g = new Map<string, string[]>();
   for (const b of Object.values(blanks)) {
@@ -302,6 +329,15 @@ export function chamPhieu(p: Pick<Phieu, 'bai' | 'blanks'>, ans: Record<string, 
     }
     const conLai = p.blanks[ids[0]].ans.filter((a) => !da.has(khoa(a)));
     for (const id of ids) if (!dung[id]) goiY[id] = conLai.shift() ?? '';
+  }
+  for (const ids of nhomEq(p.blanks)) {
+    const da = new Set<string>();
+    for (const id of ids) {
+      if (!dung[id]) continue;
+      const k = khoaEq(ans[id]) ?? '';
+      if (da.has(k)) dung[id] = false;
+      else da.add(k);
+    }
   }
   const theoBai = p.bai.map((b) => ({ diem: b.coO ? b.diem : 0, dat: 0, dung: 0, tong: 0 }));
   for (const b of Object.values(p.blanks)) {
@@ -369,12 +405,9 @@ const boNghin = (v: string) => (/^\d{1,3}([.,\s]\d{3})+$/.test(v.trim()) ? v.rep
 export function dungO(b: Blank, v: string | undefined): boolean {
   if (v === undefined || v === '') return false;
   if (b.kind === 'eq') {
-    const [a, op, x, r] = JSON.parse(v) as string[];
-    if (![a, x, r].every((t) => /^\d+$/.test(t.trim())) || !op) return false;
-    const val = op === '+' ? Number(a) + Number(x) : Number(a) - Number(x);
-    if (val !== Number(r) || val < 0) return false;
-    if (b.any) return true;
-    return b.ans.includes(`${Number(a)}${op === '+' ? '+' : '-'}${Number(x)}=${Number(r)}`);
+    const k = khoaEq(v);
+    if (!k) return false;
+    return b.any || b.ans.includes(k);
   }
   // Ô bấm chọn (dấu, Đ/S, âm/vần): so khớp nguyên văn — chuan() bỏ dấu câu cuối nên "," và "." sẽ bị coi là như nhau
   if (b.kind === 't' || b.kind === 'c' || b.kind === 'd' || b.kind === 's') return b.ans.includes(v);

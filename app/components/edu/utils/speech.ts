@@ -57,8 +57,51 @@ export function unlockAudio(): void {
   }
 }
 
+/**
+ * /api/tts chỉ đọc ~200 ký tự / lần (giới hạn của máy đọc), đoạn dài hơn bị cắt cụt giữa chừng.
+ * Tách thành các mẩu ≤ max ký tự, ưu tiên ngắt ở cuối câu, rồi dấu phẩy, cuối cùng ở khoảng trắng — để đọc nối tiếp.
+ */
+export function tachDoanDoc(text: string, max = 180): string[] {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (!t) return [];
+  if (t.length <= max) return [t];
+  const out: string[] = [];
+  const them = (manh: string[], noi: string) => {
+    let cur = '';
+    for (const m of manh) {
+      const ghep = cur ? cur + noi + m : m;
+      if (ghep.length <= max) { cur = ghep; continue; }
+      if (cur) out.push(cur);
+      cur = m;
+    }
+    return cur;
+  };
+  // 1) theo câu (giữ dấu câu), 2) câu quá dài thì theo dấu phẩy, 3) vẫn dài thì theo từ
+  const cau = t.match(/[^.!?…;:]+[.!?…;:]*["”»)]*\s*/g)?.map((x) => x.trim()).filter(Boolean) ?? [t];
+  const manh: string[] = [];
+  for (const c of cau) {
+    if (c.length <= max) { manh.push(c); continue; }
+    for (const p of c.split(/(?<=,)\s*/)) {
+      if (p.length <= max) { manh.push(p); continue; }
+      let cur = '';
+      for (const w of p.split(' ')) {
+        if (cur && (cur + ' ' + w).length > max) { manh.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+      }
+      if (cur) manh.push(cur);
+    }
+  }
+  const cuoi = them(manh, ' ');
+  if (cuoi) out.push(cuoi);
+  return out;
+}
+
 export function speakText(text: string, options: SpeakTextOptions = {}): void {
   if (typeof window === 'undefined' || !text || !text.trim()) return;
+  if (text.trim().length > 180) {
+    const lang = options.lang && options.lang.toLowerCase().startsWith('en') ? 'en' : 'vi';
+    speakSequence(tachDoanDoc(text).map((t) => ({ text: t, lang })));
+    return;
+  }
   const el = getEl();
   if (!el) return;
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -192,14 +235,21 @@ export function speakSequence(
 ): void {
   if (typeof window === 'undefined' || !items || !items.length) return;
   const myGen = ++_gen;
+  // Mẩu dài quá giới hạn /api/tts (~200 ký tự) thì tách nhỏ, đọc nối tiếp — không bị cắt cụt.
+  // `goc` giữ chỉ số mẩu GỐC để onIndex (tô sáng câu đang đọc) không lệch.
+  const ds = items.flatMap((it, goc) =>
+    it && it.text && it.text.trim().length > 180
+      ? tachDoanDoc(it.text).map((t) => ({ it: { ...it, text: t }, goc }))
+      : [{ it, goc }],
+  );
   let i = 0;
+  let truoc = -1;
   const step = () => {
     if (myGen !== _gen) return; // đã dừng / chuyển nội dung khác
-    if (i >= items.length) { onDone?.(); return; }
-    const idx = i;
-    const it = items[i++];
+    if (i >= ds.length) { onDone?.(); return; }
+    const { it, goc } = ds[i++];
     if (!it || !it.text || !it.text.trim()) { step(); return; }
-    onIndex?.(idx);
+    if (goc !== truoc) { truoc = goc; onIndex?.(goc); }
     playSrc(ttsUrl(it.text, it.lang, it.speed), step); // speed<1 → mẩu này đọc chậm
   };
   step();

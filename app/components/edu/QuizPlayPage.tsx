@@ -10,7 +10,7 @@ import { recordAttempt, getCurrentChildId, wrongQuizIdsFor } from '../../lib/chi
 import { buildExerciseUrl, DIFF_TO_SLUG } from '../../lib/quiz-slug';
 import { preprocessTTS } from './utils/ttsText';
 import { cacMauDoc } from './utils/tachGiong';
-import { speakSequence, stopSpeaking } from './utils/speech';
+import { speakSequence, stopSpeaking, tachDoanDoc } from './utils/speech';
 import NumberTrace from './NumberTrace';
 import LetterTracingGame, { type LetterTracingGameRef } from '../../games/letter-tracing/LetterTracingGame';
 import QuestionLetterTracing, { type QuestionLetterTracingRef } from './QuestionLetterTracing';
@@ -2060,6 +2060,11 @@ function speak(text: string, cungLuaChon: string[] = []) {
   const cleaned = preprocessTTS(text);
   if (!cleaned) return;
   stopSpeak();
+  // /api/tts chỉ đọc ~200 ký tự / lần → đoạn văn dài (bài đọc hiểu) tách câu, đọc nối tiếp.
+  if (cleaned.length > 180) {
+    speakSequence(tachDoanDoc(cleaned).map((t) => ({ text: t, lang: 'vi' as const })));
+    return;
+  }
   const url = `/api/tts?q=${encodeURIComponent(cleaned)}`;
   const audio = new Audio(url);
   _ttsAudio = audio;

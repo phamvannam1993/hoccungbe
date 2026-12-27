@@ -7,7 +7,7 @@ import { docDaySo } from '../../lib/docDaySo';
 import { chuanHoaLuaChon, GIU_DANG_DOI_TUONG } from '../../lib/luaChon';
 import MoiNhomZalo from '../MoiNhomZalo';
 import { cacMauDoc } from './utils/tachGiong';
-import { speakSequence, stopSpeaking } from './utils/speech';
+import { speakSequence, stopSpeaking, tachDoanDoc } from './utils/speech';
 
 // ─── TTS (giọng riêng /api/tts, same as QuizPlayPage) ────────────────────────────
 
@@ -47,6 +47,12 @@ function speakExam(text: string) {
   const cleaned = preprocessTTS(text);
   if (!cleaned) return;
   if (_examTtsAudio) { _examTtsAudio.pause(); _examTtsAudio = null; }
+  stopSpeaking();
+  // /api/tts chỉ đọc ~200 ký tự / lần → bài đọc dài tách câu, đọc nối tiếp.
+  if (cleaned.length > 180) {
+    speakSequence(tachDoanDoc(cleaned).map((t) => ({ text: t, lang: 'vi' as const })));
+    return;
+  }
   const url = `/api/tts?q=${encodeURIComponent(cleaned)}`;
   const audio = new Audio(url);
   _examTtsAudio = audio;

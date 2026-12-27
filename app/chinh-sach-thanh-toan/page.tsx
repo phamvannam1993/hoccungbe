@@ -73,7 +73,7 @@ const sectionsFor = (banTrenWeb: boolean): LegalSection[] => [
           gửi thông tin thanh toán.
         </li>
         <li>Phụ huynh thanh toán theo hướng dẫn ở mục 3.</li>
-        <li>Bé Hay Học gửi mã kích hoạt; phụ huynh nhập mã để mở gói (mục 4).</li>
+        <li>Bé Hay Học kích hoạt gói vào tài khoản; phụ huynh đăng nhập là dùng được, không cần nhập mã (mục 4).</li>
       </ol>
     ),
   },

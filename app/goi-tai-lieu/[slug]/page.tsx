@@ -1,16 +1,21 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAccess } from '../../khoa-hoc-iq/lib/access';
 import { VOCAB_TOPICS } from '../../lib/vocab';
 import { buildVocabFallback } from '../../lib/phonicsWords';
-import { getPack, packKey } from '../packs';
+import { getPack, packKey, PHONICS_SIZES, type PhonicsSize } from '../packs';
 import BuyPack from './BuyPack';
 import ExamBook from './ExamBook';
 import PackToolbar from './PackToolbar';
 import PhonicsPrintSheet from './PhonicsPrintSheet';
 import ThiLop1Book from './ThiLop1Book';
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ co?: string }> };
+
+/** Có file PDF làm sẵn (scripts/tao-ban-in.ts) thì nút In tải thẳng file đó; chưa có thì vẫn mở hộp in. */
+const coBanIn = (ten: string) => existsSync(path.join(process.cwd(), 'ban-in', `${ten}.pdf`));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pack = getPack((await params).slug);
@@ -33,14 +38,15 @@ const BOOK_CSS = `
 /** Bản xem thử khi chưa mua: số phần tử mỗi mục của gói Phonics. */
 const PHONICS_PREVIEW = 6;
 
-export default async function PackPrintPage({ params }: Props) {
+export default async function PackPrintPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const co = (await searchParams)?.co;
   const pack = getPack(slug);
   if (!pack) notFound();
   const unlocked = packKey(slug) in (await getAccess());
 
   const locked = (
-    <div className="mx-auto max-w-[794px] rounded-2xl border-4 border-amber-300 bg-amber-50 p-5 text-center">
+    <div data-ban-xem-thu className="mx-auto max-w-[794px] rounded-2xl border-4 border-amber-300 bg-amber-50 p-5 text-center">
       <p className="font-bold text-amber-900">
         {pack.kind === 'phonics'
           ? `Bản xem thử: ${PHONICS_PREVIEW} card mỗi phần. Mua gói để in trọn bộ.`
@@ -57,7 +63,13 @@ export default async function PackPrintPage({ params }: Props) {
   if (pack.kind === 'phonics') {
     return (
       <div className="min-h-screen bg-slate-100 pb-10 print:bg-white print:pb-0">
-        <PhonicsPrintSheet fallback={buildVocabFallback(VOCAB_TOPICS)} limit={unlocked ? null : PHONICS_PREVIEW} locked={unlocked ? null : locked} />
+        <PhonicsPrintSheet
+          fallback={buildVocabFallback(VOCAB_TOPICS)}
+          limit={unlocked ? null : PHONICS_PREVIEW}
+          locked={unlocked ? null : locked}
+          co={PHONICS_SIZES.find((c) => c === co) ?? 'nho'}
+          pdf={unlocked ? (PHONICS_SIZES.filter((c) => coBanIn(`${slug}-${c}`)) as PhonicsSize[]) : []}
+        />
       </div>
     );
   }
@@ -66,7 +78,7 @@ export default async function PackPrintPage({ params }: Props) {
     return (
       <div className="min-h-screen bg-slate-100 pb-10 print:bg-white print:pb-0">
         <style>{BOOK_CSS}</style>
-        <PackToolbar />
+        <PackToolbar pdf={unlocked && coBanIn(slug) ? `/goi-tai-lieu/${slug}/pdf` : undefined} />
         <ThiLop1Book pack={pack} unlocked={unlocked} locked={locked} />
       </div>
     );
@@ -75,7 +87,7 @@ export default async function PackPrintPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-slate-100 pb-10 print:bg-white print:pb-0">
       <style>{BOOK_CSS}</style>
-      <PackToolbar />
+      <PackToolbar pdf={unlocked && coBanIn(slug) ? `/goi-tai-lieu/${slug}/pdf` : undefined} />
       <ExamBook pack={pack} unlocked={unlocked} locked={locked} />
     </div>
   );

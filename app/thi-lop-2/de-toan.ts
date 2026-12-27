@@ -1,108 +1,290 @@
-// Toán lớp 2 — 5 đề giữa kì 1 chép từ "5 ĐỀ THI GIỮA HỌC KÌ 1 LỚP 2.pdf" (Mathx.vn).
+// Toán lớp 2 — 5 đề giữa kì 1, nội dung tự soạn (không chép sách, đề in hay tài liệu nào), theo phần đầu
+// sách Toán 2 tập 1 — Kết nối tri thức: ôn tập các số đến 100 (đọc – viết, cấu tạo, so sánh, liền trước – liền sau,
+// số tròn chục), số hạng – tổng, số bị trừ – số trừ – hiệu, bài toán nhiều hơn – ít hơn, đề-xi-mét, ki-lô-gam, lít,
+// phép cộng – phép trừ trong phạm vi 100, đếm hình.
+// Khuôn đề quen thuộc của đề ôn giữa kì lớp 2: 10 câu × 1 điểm, phần lớn là điền số / điền dấu, có một câu chọn đáp án.
+// Số liệu sinh theo hạt giống riêng từng đề (cố định, tải lại không đổi); hình đếm vẽ bằng SVG, đáp án tính theo cách dựng hình.
 // 20 đề cuối học kì 1 tự soạn ở de-toan-hk1.ts.
-// Hình vẽ cắt từ bản PDF (public/thi-lop-2). Đáp án phép tính tự tính; đáp án đếm hình đếm tay từ hình vẽ.
-// Câu không có đáp án xác định (vẽ hình, "Số 57 là kết quả của phép tính …" không có lựa chọn…) để phần viết, không chấm.
 
-import { cmp, ds, kq } from '../thi-lop-1/giai';
+import { cmp, kq } from '../thi-lop-1/giai';
 import type { RawBai, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
+import { int, pick, rngOf, tron, type R } from '../thi-lop-1/de-toan-them';
+import { m, thu } from '../thi-lop-1/de-toan';
+import { tamGiacQuat, tuGiacDai } from './de-toan-hk1';
 
-const I = (n: string) => `/thi-lop-2/${n}`;
-const dep = (s: string) => s.replace(/ - /g, ' − ');
-
-/** "74 - 38 + 27" → "74 − 38 + 27 = [[n:63]]" */
-const tinh = (e: string) => `${dep(e)} = [[n:${kq(e)}]]`;
+const can = (ok: boolean) => {
+  if (!ok) throw new Error('sinh lại');
+};
+/** "74 - 38" → "74 − 38 = [[n:36]]" */
+const tinh = (e: string) => `${m(e)} = [[n:${kq(e)}]]`;
 /** So sánh có đơn vị: "37kg + 4kg ? 40kg" (đơn vị chỉ để hiện). */
 const ss = (item: string) => {
-  const bo = item.replace(/\s*(kg|cm|dm|lít|l)\b/g, '');
+  const bo = item.replace(/\s*(kg|cm|dm|l)\b/g, '');
   const [a, b] = bo.split('?');
   const x = kq(a);
   const y = kq(b);
   const [l, r] = item.split('?');
-  return `${dep(l.trim())} [[C:${x === y ? '=' : x < y ? '<' : '>'}]] ${dep(r.trim())}`;
+  return `${m(l.trim())} [[C:${x === y ? '=' : x < y ? '<' : '>'}]] ${m(r.trim())}`;
 };
+const mc = (r: R, dung: string, nhieu: string[]): RawBlock => {
+  const sai = [...new Set(nhieu.filter((x) => x !== dung))].slice(0, 3);
+  if (sai.length < 3) throw new Error(`Thiếu nhiễu cho ${dung}`);
+  const opts = tron(r, [dung, ...sai]);
+  return { t: 'mc', opts, ans: dung, cols: opts.some((o) => o.length > 18) ? 2 : 4 };
+};
+const ln = (items: string[], cols = 1): RawBlock => ({ t: 'lines', cols, items });
+const B = (title: string, blocks: RawBlock[]): RawBai => ({ title: m(title), diem: 1, blocks });
+const voiHinh = (trai: RawBlock[], svg: string, w = 220): RawBlock => ({ t: 'row', widths: ['3fr', '2fr'], cols: [trai, [{ t: 'svg', svg, w }]] });
 
-const mc = (q: string, opts: string[], ans: string | number, cols?: number): RawBlock => ({ t: 'mc', q, opts, ans, cols: cols ?? (opts.some((o) => o.length > 18) ? (opts.some((o) => o.length > 34) ? 1 : 2) : Math.min(opts.length, 4)) });
-const dt = (...e: string[]): RawBlock => ({ t: 'cols', items: e.map((x) => `${x} = ${kq(x)}`) });
-const ln = (items: string[], cols = 2): RawBlock => ({ t: 'lines', cols, items });
-const img = (src: string, w = 240): RawBlock => ({ t: 'img', src: I(src), w });
-const viet = (dong = 2): RawBlock => ({ t: 'viet', dong });
-const hinh = (src: string, w: number, blocks: RawBlock[]): RawBlock => ({ t: 'row', widths: ['3fr', '2fr'], cols: [blocks, [img(src, w)]] });
-const B = (title: string, diem: number | undefined, blocks: RawBlock[]): RawBai => ({ title, diem, blocks });
-const tuDo = (title: string, dong = 2): RawBai => ({ title, diem: 0, blocks: [viet(dong)] });
+/* ─────────── Số liệu ─────────── */
 
-const gk = (n: number, desc: string, bai: RawBai[]): RawPhieu => ({
-  slug: `toan-lop-2-giua-ki-1-de-${n}`,
-  title: `Đề thi giữa kì 1 – Toán lớp 2 – Đề ${n}`,
-  description: desc,
-  mon: 'toan',
-  kieu: 'giua-ki',
-  head: ['ĐỀ THI ÔN TẬP GIỮA KÌ 1 – TOÁN LỚP 2', `ĐỀ SỐ ${n}`, ' 2'],
-  thoiGian: 40,
-  bai,
-});
+/** Cộng hai số có hai chữ số, tổng ≤ 99; `nho` = có nhớ hay không. */
+const cong = (r: R, nho: boolean) =>
+  thu(() => {
+    const a = int(r, 12, 79);
+    const b = int(r, 11, 99 - a);
+    can((a % 10) + (b % 10) >= 10 === nho && a + b <= 99);
+    return [a, b] as const;
+  });
+const tru = (r: R, nho: boolean) =>
+  thu(() => {
+    const a = int(r, 31, 98);
+    const b = int(r, 11, a - 10);
+    can(a % 10 < b % 10 === nho);
+    return [a, b] as const;
+  });
 
-/* ───────────── 5 đề giữa kì 1 ───────────── */
+const DV = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+/** Đọc số có hai chữ số; `phu` = cách đọc khác cũng chấm đúng (tư/bốn, mốt/một, lăm/năm). */
+function docSo(x: number): { chinh: string; phu: string[] } {
+  const c = Math.floor(x / 10);
+  const d = x % 10;
+  const dau = c === 1 ? 'mười' : `${DV[c]} mươi`;
+  if (d === 0) return { chinh: dau, phu: [] };
+  const cuoi = d === 5 ? 'lăm' : d === 1 && c > 1 ? 'mốt' : d === 4 && c > 1 ? 'tư' : DV[d];
+  const khac = d === 4 && c > 1 ? ['bốn'] : d === 1 && c > 1 ? ['một'] : [];
+  return { chinh: `${dau} ${cuoi}`, phu: khac.map((k) => `${dau} ${k}`) };
+}
+const vietHoa = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-export const DE_GK: RawPhieu[] = [
-  gk(1, 'Bài toán nhiều hơn, so sánh có đơn vị kg – cm, tính, đọc – viết số, đổi dm – cm.', [
-    B('Câu 1. Giải bài toán theo tóm tắt sau:', 1, [ln(['Đoạn MN: 27cm.', 'Đoạn PQ hơn đoạn MN: 6cm.', `Vậy đoạn PQ = [[n:${27 + 6}]] cm.`], 1)]),
-    B('Câu 2. Điền dấu <, >, = thích hợp vào chỗ chấm:', 1, [ln(['37kg + 4kg ? 40kg', '23kg + 18kg ? 43kg', '35cm - 12cm ? 20cm + 13cm', '35kg + 16kg ? 41kg'].map(ss))]),
-    B('Câu 3. Tính:', 1, [ln(['37 + 23', '45 + 26', '91 - 11', '64 - 2'].map(tinh), 4)]),
-    B('Câu 4. Đọc số sau:', 1, [ln(['25: [[w:hai mươi lăm|hai lăm]]'], 1)]),
-    B('Câu 5. Viết số thích hợp vào chỗ chấm:', 1, [ln(['a) Tám mươi bảy: [[n:87]]', 'b) Hai mươi tư: [[n:24]]'])]),
-    B('Câu 6. Chọn đáp án đúng:', 1, [mc('5 chục hơn 2 chục số đơn vị là:', ['3', '20', '30'], '30', 3)]),
-    B('Câu 7. Tìm số a thích hợp thỏa mãn: 53 > a9 > 48', 1, [ln(['Vậy chữ số a là: [[n:4]]'], 1)]),
-    B('Câu 8. 2dm 3cm = … cm.', 1, [ln(['2dm 3cm = [[n:23]] cm'], 1)]),
-    tuDo('Câu 9. Số 57 là kết quả của phép tính: … (viết một phép tính có kết quả bằng 57)', 1),
-    B('Câu 10. Điền dấu thích hợp (<, >, =) vào chỗ …', 1, [ln([cmp('17 + 3 ? 18 + 2')], 1)]),
-  ]),
-  gk(2, 'So sánh biểu thức, chọn phép tính đúng, bài toán nhiều hơn – ít hơn, đếm hình, đổi dm – cm.', [
-    B('Câu 1. Điền dấu thích hợp (>, <, =) vào chỗ …', 1, [ln([cmp('14 + 56 ? 85 - 15')], 1)]),
-    // Đề gốc có 2 phép tính đúng (37 + 53 = 90 và 32 + 25 = 57) → đổi sang Đúng/Sai cho từng phép tính
-    B('Câu 2. Phép tính nào đúng, phép tính nào sai? (Đúng ghi Đ, sai ghi S)', 1, [ln(['96 - 24 = 54', '37 + 53 = 90', '32 + 25 = 57', '70 - 18 = 68'].map(ds))]),
-    B('Câu 3. Phúc nặng 36kg. Phúc nhẹ hơn Hồng 9kg.', 1, [ln([`Vậy cân nặng của Hồng là: [[n:${36 + 9}]] kg.`], 1)]),
-    B('Câu 4. Một người mua hai loại bút, trong đó có 36 bút xanh. Số bút đỏ nhiều hơn số bút xanh là 7 cái.', 1, [ln([`Vậy tổng số bút người đó mua là: [[n:${36 + 36 + 7}]] cái.`], 1)]),
-    B('Câu 5. Hình dưới đây:', 1, [hinh('gk-d2-c5', 260, [ln(['Có [[n:2]] hình tam giác.', 'Có [[n:4]] hình tứ giác.'], 1)])]),
-    B('Câu 6. Tính:', 1, [ln(['42 + 46', '95 - 13', '28 + 42', '67 - 15'].map(tinh), 4)]),
-    B('Câu 7. Chọn đáp án đúng: Phép tính có kết quả bằng 89 là:', 1, [mc('', ['65 + 25', '78 + 22', '52 + 37', '47 + 43'], '52 + 37')]),
-    B('Câu 8. Kết quả của phép tính:', 1, [ln([tinh('96 - 24')], 1)]),
-    B('Câu 9. Điền số thích hợp vào chỗ chấm:', 1, [ln([tinh('24 + 52'), '18cm + 12cm = [[n:30]] cm'])]),
-    B('Câu 10. Viết các số vào dấu …', 1, [ln(['a) 3dm = [[n:30]] cm.', 'b) 40cm = [[n:4]] dm'])]),
-  ]),
-  gk(3, 'Bài toán ngắn hơn – cao hơn, so sánh dãy tính, tìm chữ số, đếm hình tam giác, số liền trước.', [
-    B('Câu 1. Thước kẻ màu đỏ dài 40cm, thước kẻ màu xanh ngắn hơn thước kẻ màu đỏ 15cm.', 1, [ln([`Vậy độ dài của thước kẻ màu xanh là: [[n:${40 - 15}]] cm.`], 1)]),
-    B('Câu 2. Điền dấu thích hợp vào chỗ chấm:', 1, [ln([cmp('15 + 75 - 10 ? 65 - 23 + 15')], 1)]),
-    B('Câu 3. Bạn Bình cao 81cm, Nam cao hơn Bình 7cm.', 1, [ln([`Vậy chiều cao của Nam là: [[n:${81 + 7}]] cm.`], 1)]),
-    B('Câu 4. Tính:', 1, [ln(['23 + 8', '32 + 9', '67 - 17', '95 - 4'].map(tinh), 4)]),
-    B('Câu 5. Thay các chữ cái A, B, C bằng các chữ số thích hợp:', 1, [ln(['a) 5A + 36 = 91  →  A = [[n:5]]', 'b) 45 + B7 = 9C  →  B = [[n:4]], C = [[n:2]]'], 1)]),
-    B('Câu 6. Hình vẽ bên có số hình tam giác là: … hình.', 1, [hinh('gk-d3-c6', 260, [ln(['Có [[n:11]] hình tam giác.'], 1)])]),
-    B('Câu 7. Trong các số: 94, 93, 96, 59. Số liền trước số 95 là:', 1, [ln(['[[n:94]]'], 1)]),
-    B('Câu 8. Số tròn chục nhỏ hơn 32 là (lớn nhất):', 1, [ln(['[[n:30]]'], 1)]),
-    B('Câu 9. Kết quả của phép trừ 57kg − 11kg − 4kg là:', 1, [ln([`[[n:${57 - 11 - 4}]] kg`], 1)]),
-    B('Câu 10. Kết quả của phép cộng 33 + 5 là:', 1, [ln(['[[n:38]]'], 1)]),
-  ]),
-  gk(4, 'Bài toán ít hơn – tổng, tính có đơn vị kg – lít, đếm hình chữ nhật, đổi cm – dm, số lẻ.', [
-    B('Câu 1. Lớp 2A có 26 học sinh nữ, số học sinh nam ít hơn số học sinh nữ 5 bạn. Cô giáo tặng mỗi bạn một phần quà trung thu.', 1, [ln([`a) Lớp 2A có số học sinh nam là: [[n:${26 - 5}]] học sinh.`, `b) Cô giáo đã tặng số phần quà cho cả lớp là: [[n:${26 + 21}]] phần quà.`], 1)]),
-    B('Câu 2. Tính:', 1, [ln(['47 + 22', '69 - 25', '58 + 12'].map(tinh), 3)]),
-    B('Câu 3. Điền số thích hợp vào chỗ chấm.', 1, [ln([`a) 17kg + 20kg − 13kg = [[n:${17 + 20 - 13}]] kg.`, `b) 24kg + 19kg − 11kg = [[n:${24 + 19 - 11}]] kg.`])]),
-    B('Câu 4. Hình dưới đây có số hình chữ nhật là:', 1, [hinh('gk-d4-c4', 240, [ln(['[[n:8]] hình chữ nhật.'], 1)])]),
-    B('Câu 5. 95 lít − 2 lít − 53 lít = … lít.', 1, [ln([`[[n:${95 - 2 - 53}]] lít`], 1)]),
-    B('Câu 6. 25 + 2 < … < 35 − 2. Số tròn chục cần điền vào chỗ chấm là:', 1, [ln(['[[n:30]]'], 1)]),
-    B('Câu 7. Điền vào chỗ chấm:', 1, [ln(['54cm = [[n:5]] dm [[n:4]] cm.'], 1)]),
-    B('Câu 8. 23kg + 7kg + 8kg = … kg.', 1, [ln([`[[n:${23 + 7 + 8}]] kg`], 1)]),
-    B('Câu 9. Chọn đáp án đúng: 52 là kết quả của phép tính:', 1, [mc('', ['43 + 11', '5 + 7', '27 + 25', '22 + 32'], '27 + 25')]),
-    B('Câu 10. Số lẻ liền sau của 17 là:', 1, [ln(['[[n:19]]'], 1)]),
-  ]),
-  gk(5, 'Bài toán tổng – nhiều hơn, so sánh, đặt tính, đếm hình tứ giác, phép cộng có chữ số còn thiếu.', [
-    B('Câu 1. Bao gạo to cân nặng 25kg, bao gạo bé cân nặng 10kg.', 1, [ln([`Vậy cả hai bao gạo cân nặng số ki-lô-gam là: [[n:${25 + 10}]] kg.`], 1)]),
-    B('Câu 2. Điền dấu thích hợp (<; >; =) vào chỗ chấm:', 1, [ln(['85 + 7 - 32 ? 97', '96 lít - 22 lít - 24 lít ? 60 lít'].map(ss))]),
-    B('Câu 3. Đặt tính rồi tính:', 1, [dt('37 + 32', '96 - 45', '81 - 30', '67 + 25')]),
-    B('Câu 4. Tùng phụ mẹ hái bưởi mang ra chợ bán. Tùng hái được 15 quả, mẹ hái được nhiều hơn Tùng 6 quả.', 1, [ln([`Vậy số quả bưởi mẹ hái được là: [[n:${15 + 6}]] quả bưởi.`], 1)]),
-    B('Câu 5. 27 + 23 < … < 52 + 14. Số tròn chục cần điền vào chỗ chấm là:', 1, [ln(['[[n:60]]'], 1)]),
-    B('Câu 6. Hình vẽ dưới đây có số hình tứ giác là:', 1, [hinh('gk-d5-c6', 200, [ln(['[[n:5]] hình tứ giác.'], 1)])]),
-    B('Câu 7. Kết quả của phép tính 26 + 38 − 13 là:', 1, [ln([`[[n:${26 + 38 - 13}]]`], 1)]),
-    B('Câu 8. Chữ số cần điền vào chỗ … để được phép tính đúng 53 + 2… = 82 là:', 1, [ln(['[[n:9]]'], 1)]),
-    B('Câu 9. 2dm 3cm = … cm.', 1, [ln(['[[n:23]] cm'], 1)]),
-    B('Câu 10. 32cm + 2cm + 5cm = …', 1, [ln([`[[n:${32 + 2 + 5}]] cm`], 1)]),
-  ]),
+/* ─────────── Các dạng câu ─────────── */
+
+/** Bài toán nhiều hơn / ít hơn (một phép tính). */
+function cauLoiVan(r: R, n: number, so: number): RawBai {
+  const MAU: [string, string, string][] = [
+    ['Tổ Một trồng được {a} cây hoa. Tổ Hai trồng được {nh} tổ Một {b} cây.', 'Tổ Hai trồng được', 'cây hoa'],
+    ['Mai gấp được {a} ngôi sao giấy. Hà gấp được {nh} Mai {b} ngôi sao.', 'Hà gấp được', 'ngôi sao'],
+    ['Sợi dây xanh dài {a} cm. Sợi dây đỏ {dai} sợi dây xanh {b} cm.', 'Sợi dây đỏ dài', 'cm'],
+    ['Thùng thứ nhất có {a} l nước. Thùng thứ hai có {nh} thùng thứ nhất {b} l.', 'Thùng thứ hai có', 'l nước'],
+    ['Bao gạo tẻ cân nặng {a} kg. Bao gạo nếp {nang} bao gạo tẻ {b} kg.', 'Bao gạo nếp cân nặng', 'kg'],
+    ['Cây cau trong vườn cao {a} dm. Cây bưởi {cao} cây cau {b} dm.', 'Cây bưởi cao', 'dm'],
+  ];
+  const [mau, hoi, dv] = MAU[(n + so) % MAU.length];
+  const hon = r() < 0.5;
+  const [a, b] = thu(() => {
+    const a = int(r, 25, 85);
+    const b = int(r, 3, 15);
+    can(hon ? a + b <= 99 : a - b >= 10);
+    return [a, b];
+  });
+  const t = mau
+    .replace('{a}', String(a))
+    .replace('{b}', String(b))
+    .replace('{nh}', hon ? 'nhiều hơn' : 'ít hơn')
+    .replace('{dai}', hon ? 'dài hơn' : 'ngắn hơn')
+    .replace('{nang}', hon ? 'nặng hơn' : 'nhẹ hơn')
+    .replace('{cao}', hon ? 'cao hơn' : 'thấp hơn');
+  return B(`Câu ${so}. ${t}`, [ln([`Vậy ${hoi[0].toLowerCase()}${hoi.slice(1)}: [[n:${hon ? a + b : a - b}]] ${dv}.`])]);
+}
+
+/** Bài toán tìm tổng của hai nhóm (hai câu hỏi nối nhau). */
+function cauHaiBuoc(r: R, so: number): RawBai {
+  const [a, b] = thu(() => {
+    const a = int(r, 18, 40);
+    const b = int(r, 3, 9);
+    can(a + a - b <= 99);
+    return [a, b];
+  });
+  const MAU = [
+    [`Lớp 2C có ${a} bạn đăng kí đi tham quan. Lớp 2D có ít hơn lớp 2C ${b} bạn.`, 'a) Lớp 2D có số bạn đăng kí là', 'bạn', 'b) Cả hai lớp có số bạn đăng kí là', 'bạn'],
+    [`Buổi sáng cửa hàng bán được ${a} quả dưa. Buổi chiều bán được ít hơn buổi sáng ${b} quả.`, 'a) Buổi chiều cửa hàng bán được', 'quả dưa', 'b) Cả ngày cửa hàng bán được', 'quả dưa'],
+  ][so % 2];
+  return B(`Câu ${so}. ${MAU[0]}`, [ln([`${MAU[1]}: [[n:${a - b}]] ${MAU[2]}.`, `${MAU[3]}: [[n:${a + a - b}]] ${MAU[4]}.`])]);
+}
+
+function cauSoSanhDonVi(r: R, so: number): RawBai {
+  const dvs = tron(r, ['kg', 'cm', 'l', 'kg']);
+  const items = dvs.map((dv, i) => {
+    const [a, b] = i % 2 ? tru(r, r() < 0.5) : cong(r, r() < 0.5);
+    const v = i % 2 ? a - b : a + b;
+    const c = v + pick(r, [-3, -1, 0, 1, 2, 4]);
+    return `${a} ${dv} ${i % 2 ? '-' : '+'} ${b} ${dv} ? ${c} ${dv}`;
+  });
+  return B(`Câu ${so}. Điền dấu >, <, = thích hợp vào chỗ chấm:`, [ln(items.map(ss), 2)]);
+}
+
+function cauTinh(r: R, so: number): RawBai {
+  const es = [cong(r, false), cong(r, true), tru(r, false), tru(r, true)].map((p, i) => `${p[0]} ${i < 2 ? '+' : '-'} ${p[1]}`);
+  return B(`Câu ${so}. Tính:`, [ln(tron(r, es).map(tinh), 4)]);
+}
+
+function cauDatTinh(r: R, so: number): RawBai {
+  const es = [cong(r, true), tru(r, true), cong(r, false), tru(r, false)].map((p, i) => `${p[0]} ${i % 2 ? '-' : '+'} ${p[1]}`);
+  return B(`Câu ${so}. Đặt tính rồi tính:`, [{ t: 'cols', items: es.map((e) => `${e} = ${kq(e)}`) }]);
+}
+
+function cauDocViet(r: R, so: number): RawBai {
+  const [x, y] = thu(() => {
+    const x = int(r, 21, 98);
+    const y = int(r, 11, 98);
+    can(x % 10 !== 0 && y % 10 !== 0 && x !== y);
+    return [x, y];
+  });
+  const d = docSo(x);
+  const words = [d.chinh, ...d.phu].join('|');
+  return B(`Câu ${so}. Đọc, viết số:`, [ln([`a) Số ${x} đọc là: [[w:${words}]]`, `b) ${vietHoa(docSo(y).chinh)}: [[n:${y}]]`])]);
+}
+
+function cauCauTao(r: R, n: number, so: number): RawBai {
+  switch (n % 4) {
+    case 0: {
+      const [a, b] = thu(() => {
+        const a = int(r, 2, 9);
+        const b = int(r, 1, 9);
+        can(a !== b);
+        return [a, b];
+      });
+      return B(`Câu ${so}. Chọn đáp án đúng: Số gồm ${a} chục và ${b} đơn vị là:`, [mc(r, String(a * 10 + b), [String(b * 10 + a), String(a + b), `${a}0${b}`, String(a * 10)])]);
+    }
+    case 1: {
+      const x = int(r, 23, 88);
+      return B(`Câu ${so}. Chọn đáp án đúng: Số liền sau của ${x} là:`, [mc(r, String(x + 1), [String(x - 1), String(x + 10), String(x), String(x + 2)])]);
+    }
+    case 2: {
+      const a = int(r, 4, 9);
+      const b = int(r, 1, a - 1);
+      return B(`Câu ${so}. Chọn đáp án đúng: ${a} chục hơn ${b} chục số đơn vị là:`, [mc(r, String((a - b) * 10), [String(a - b), String((a + b) * 10), String((a - b) * 10 + 1), String(a * 10)])]);
+    }
+    default: {
+      const y = thu(() => {
+        const y = int(r, 32, 98);
+        can(y % 10 !== 0);
+        return y;
+      });
+      const t = y - (y % 10);
+      return B(`Câu ${so}. Chọn đáp án đúng: Số tròn chục lớn nhất bé hơn ${y} là:`, [mc(r, String(t), [String(t + 10), String(t - 10), String(y - 1), String(t + 1)])]);
+    }
+  }
+}
+
+function cauDoDai(r: R, so: number): RawBai {
+  const a = int(r, 2, 8);
+  const b = int(r, 1, 9);
+  const c = int(r, 2, 9);
+  const x = int(r, 3, 9) * 10 + int(r, 1, 9);
+  return B(`Câu ${so}. Viết số thích hợp vào chỗ chấm:`, [ln([`a) ${a} dm ${b} cm = [[n:${a * 10 + b}]] cm`, `b) ${c * 10} cm = [[n:${c}]] dm`, `c) ${x} cm = [[n:${Math.floor(x / 10)}]] dm [[n:${x % 10}]] cm`], 1)]);
+}
+
+function cauDemHinh(r: R, n: number, so: number): RawBai {
+  if (n % 2) {
+    const k = int(r, 2, 3);
+    const h = tamGiacQuat(r, k);
+    return B(`Câu ${so}. Hình bên có bao nhiêu hình tam giác?`, [voiHinh([ln([`Có [[n:${h.dem}]] hình tam giác.`])], h.svg, 210)]);
+  }
+  const k = int(r, 3, 4);
+  const h = tuGiacDai(r, k);
+  return B(`Câu ${so}. Hình bên có bao nhiêu hình tứ giác?`, [voiHinh([ln([`Có [[n:${h.dem}]] hình tứ giác.`])], h.svg, 220)]);
+}
+
+function cauThanhPhan(r: R, so: number): RawBai {
+  const [a, b] = cong(r, true);
+  const [c, d] = tru(r, true);
+  return B(`Câu ${so}. Viết số thích hợp vào chỗ chấm:`, [
+    ln([`a) Hai số hạng là ${a} và ${b}. Tổng là: [[n:${a + b}]]`, `b) Số bị trừ là ${c}, số trừ là ${d}. Hiệu là: [[n:${c - d}]]`, `c) [[N:${a}]] + ${b} = ${a + b}`, `d) ${c} − [[N:${d}]] = ${c - d}`], 1),
+  ]);
+}
+
+function cauKetQua(r: R, so: number): RawBai {
+  const [a, b] = cong(r, true);
+  const v = a + b;
+  const sai = thu(() => {
+    const xs = [cong(r, true), cong(r, false), cong(r, true)].map(([x, y]) => `${x} + ${y}`);
+    can(xs.every((e) => kq(e) !== v) && new Set(xs.map(kq)).size === 3);
+    return xs;
+  });
+  return B(`Câu ${so}. Chọn đáp án đúng: Phép tính có kết quả bằng ${v} là:`, [mc(r, `${a} + ${b}`, sai)]);
+}
+
+function cauChuSo(r: R, so: number): RawBai {
+  const [a, b] = cong(r, true);
+  const s = String(b);
+  const an = int(r, 0, 1);
+  const goc = an === 0 ? `${a} + ☐${s[1]} = ${a + b}` : `${a} + ${s[0]}☐ = ${a + b}`;
+  return B(`Câu ${so}. Tìm chữ số thích hợp điền vào ô trống: ${goc}`, [ln([`Chữ số cần điền là: [[n:${s[an]}]]`])]);
+}
+
+function cauTronChuc(r: R, so: number): RawBai {
+  const t = int(r, 3, 8) * 10;
+  const [a, b] = thu(() => {
+    const a = int(r, 11, t - 2);
+    const b = t - int(r, 1, 6) - a;
+    can(b >= 2 && (a % 10) + (b % 10) >= 10);
+    return [a, b];
+  });
+  const [c, d] = thu(() => {
+    const c = int(r, t + 12, 98);
+    const d = c - t - int(r, 1, 7);
+    can(d >= 2 && c - d > t && c - d < t + 10);
+    return [c, d];
+  });
+  return B(`Câu ${so}. ${a} + ${b} < … < ${c} − ${d}. Số tròn chục cần điền vào chỗ chấm là:`, [ln([`[[n:${t}]]`])]);
+}
+
+function cauKhoiLuong(r: R, so: number): RawBai {
+  const a = int(r, 12, 40);
+  const b = int(r, 5, 20);
+  const c = int(r, 3, a + b - 5);
+  const d = int(r, 30, 80);
+  const e = int(r, 5, 15);
+  const f = int(r, 3, 12);
+  return B(`Câu ${so}. Tính:`, [ln([`${a} kg + ${b} kg − ${c} kg = [[n:${a + b - c}]] kg`, `${d} l − ${e} l − ${f} l = [[n:${d - e - f}]] l`], 1)]);
+}
+
+function cauSoSanhBieuThuc(r: R, so: number): RawBai {
+  const [a, b] = cong(r, true);
+  const [c, d] = tru(r, true);
+  const v = a + b;
+  const e = thu(() => {
+    const x = int(r, Math.max(30, v - 20), 99);
+    const y = x - v + pick(r, [-1, 0, 1]);
+    can(y >= 2 && y < x);
+    return [x, y];
+  });
+  return B(`Câu ${so}. Điền dấu >, <, = thích hợp vào chỗ chấm:`, [ln([cmp(`${a} + ${b} ? ${e[0]} - ${e[1]}`), cmp(`${c} - ${d} ? ${c - d + pick(r, [-2, 0, 3])}`)], 2)]);
+}
+
+/* ─────────── Lắp đề ─────────── */
+
+type Dang = (r: R, n: number, so: number) => RawBai;
+const BO: { dang: Dang[]; desc: string }[] = [
+  { dang: [cauLoiVan, (r, _n, so) => cauSoSanhDonVi(r, so), (r, _n, so) => cauTinh(r, so), (r, _n, so) => cauDocViet(r, so), cauCauTao, (r, _n, so) => cauDoDai(r, so), cauDemHinh, (r, _n, so) => cauThanhPhan(r, so), (r, _n, so) => cauKetQua(r, so), (r, _n, so) => cauChuSo(r, so)], desc: 'Bài toán nhiều hơn – ít hơn, so sánh có đơn vị, tính, đọc – viết số, cấu tạo số, đổi dm – cm, đếm hình, số hạng – tổng, chữ số còn thiếu.' },
+  { dang: [(r, _n, so) => cauSoSanhBieuThuc(r, so), cauLoiVan, (r, _n, so) => cauHaiBuoc(r, so), cauDemHinh, (r, _n, so) => cauTinh(r, so), (r, _n, so) => cauKetQua(r, so), (r, _n, so) => cauKhoiLuong(r, so), (r, _n, so) => cauDoDai(r, so), cauCauTao, (r, _n, so) => cauTronChuc(r, so)], desc: 'So sánh biểu thức, bài toán nhiều hơn – ít hơn, bài toán hai câu hỏi, đếm hình, tính có đơn vị kg – lít, đổi dm – cm, số tròn chục.' },
+  { dang: [cauLoiVan, (r, _n, so) => cauSoSanhDonVi(r, so), (r, _n, so) => cauDatTinh(r, so), (r, _n, so) => cauChuSo(r, so), cauDemHinh, (r, _n, so) => cauDocViet(r, so), (r, _n, so) => cauThanhPhan(r, so), cauCauTao, (r, _n, so) => cauKhoiLuong(r, so), (r, _n, so) => cauTronChuc(r, so)], desc: 'Bài toán nhiều hơn – ít hơn, so sánh có đơn vị, đặt tính, chữ số còn thiếu, đếm hình, đọc – viết số, tính có đơn vị kg – lít.' },
 ];
+
+function deGk(n: number): RawPhieu {
+  const r = rngOf(n * 104729 + 31);
+  const bo = BO[(n - 1) % BO.length];
+  return {
+    slug: `toan-lop-2-giua-ki-1-de-${n}`,
+    title: `Đề thi giữa kì 1 – Toán lớp 2 – Đề ${n}`,
+    description: bo.desc,
+    mon: 'toan',
+    kieu: 'giua-ki',
+    head: ['ĐỀ THI ÔN TẬP GIỮA KÌ 1 – TOÁN LỚP 2', `ĐỀ SỐ ${n}`, ' 2'],
+    thoiGian: 40,
+    bai: bo.dang.map((f, i) => f(r, n, i + 1)),
+  };
+}
+
+export const DE_GK: RawPhieu[] = Array.from({ length: 5 }, (_, i) => deGk(i + 1));

@@ -1,10 +1,14 @@
-// Toán lớp 3 — 5 đề giữa kì 1 chép từ "ĐỀ KIỂM TRA GIỮA KÌ I LỚP 3_KNTT_Đề.pdf" (Kết nối tri thức).
-// Hình vẽ cắt từ PDF (public/thi-lop-3), đã xoá chữ chìm. Phép tính tự tính bằng ev(); số hình / góc vuông đếm tay.
+// Toán lớp 3 — 5 đề kiểm tra giữa kì 1, nội dung tự soạn (không chép sách, đề in hay tài liệu nào), theo phần đầu
+// sách Toán 3 tập 1 — Kết nối tri thức: ôn tập số đến 1000, cộng – trừ có nhớ, tìm thành phần phép tính, bảng nhân –
+// bảng chia 2 … 9, một phần mấy, trung điểm, hình tròn (tâm, bán kính, đường kính), đường gấp khúc.
+// Khuôn đề: Phần I trắc nghiệm 6 câu × 0,5 điểm; Phần II tự luận 6 bài (7 điểm). Số liệu sinh theo hạt giống riêng
+// từng đề (cố định, tải lại không đổi); hình vẽ bằng SVG ngay trong file. Phép tính tự tính bằng ev().
 // 20 đề cuối học kì 1 tự soạn ở de-toan-hk1.ts (dùng lại ev()).
 
 import type { RawBai, RawBlock, RawPhieu } from '../thi-lop-1/kieu';
-
-const I = (n: string) => `/thi-lop-3/${n}`;
+import { int, pick, rngOf, tron, type R } from '../thi-lop-1/de-toan-them';
+import { thu } from '../thi-lop-1/de-toan';
+import { S, cham, chu, doan, gapKhuc } from '../thi-lop-2/de-toan-hk1';
 
 /** Tính biểu thức lớp 3: + − × : và ngoặc; chia phải hết. */
 export function ev(expr: string): number {
@@ -60,106 +64,256 @@ const datTinh = (...es: string[]): RawBlock[] => {
   return out;
 };
 
-const mc = (q: string, opts: string[], ans: string): RawBlock => ({ t: 'mc', q, opts, ans, cols: opts.some((o) => o.length > 24) ? 1 : opts.some((o) => o.length > 12) ? 2 : Math.min(opts.length, 4) });
+const mcBlock = (q: string, opts: string[], ans: string): RawBlock => ({ t: 'mc', q, opts, ans, cols: opts.some((o) => o.length > 24) ? 1 : opts.some((o) => o.length > 12) ? 2 : Math.min(opts.length, 4) });
+/** Trắc nghiệm: đáp án + 3 nhiễu khác nhau, xáo thứ tự. */
+const mc = (r: R, dung: string, nhieu: string[], cols?: number): RawBlock => {
+  const sai = [...new Set(nhieu.filter((x) => x !== dung))].slice(0, 3);
+  if (sai.length < 3) throw new Error(`Thiếu nhiễu cho ${dung}`);
+  const b = mcBlock('', tron(r, [dung, ...sai]), dung);
+  return cols && b.t === 'mc' ? { ...b, cols } : b;
+};
 const ln = (items: string[], cols = 1): RawBlock => ({ t: 'lines', cols, items });
-const img = (src: string, w = 260): RawBlock => ({ t: 'img', src: I(src), w });
-const hinh = (src: string, w: number, blocks: RawBlock[]): RawBlock => ({ t: 'row', widths: ['3fr', '2fr'], cols: [blocks, [img(src, w)]] });
 const viet = (dong = 2): RawBlock => ({ t: 'viet', dong });
 const loiVan = (dapSo: string[]): RawBlock[] => [viet(2), ln(dapSo)];
 const B = (title: string, blocks: RawBlock[], diem?: number): RawBai => ({ title, diem, blocks });
+const voiHinh = (trai: RawBlock[], svg: string, w = 220): RawBlock => ({ t: 'row', widths: ['3fr', '2fr'], cols: [trai, [{ t: 'svg', svg, w }]] });
 /** Viết phép tính vào 3 ô: a × b = c (hai thừa số đổi chỗ vẫn đúng). */
-const oPhepTinh = (a: number, b: number, op: '×' | '+', donVi: string) => `[[N:${a}|${b}]] ${op} [[N:${b}|${a}]] = [[N:${op === '×' ? a * b : a + b}]] (${donVi})`;
+const oPhepTinh = (a: number, b: number, donVi: string) => `[[N:${a}|${b}]] × [[N:${b}|${a}]] = [[N:${a * b}]] (${donVi})`;
+const can = (ok: boolean) => {
+  if (!ok) throw new Error('sinh lại');
+};
 
-const gk = (n: number, desc: string, tn: RawBai[], tl: RawBai[]): RawPhieu => ({
-  slug: `toan-lop-3-giua-ki-1-de-${n}`,
-  title: `Đề kiểm tra giữa kì 1 – Toán lớp 3 – Đề ${n}`,
-  description: desc,
-  mon: 'toan',
-  kieu: 'giua-ki',
-  head: ['ĐỀ KIỂM TRA GIỮA KÌ I (Sách kết nối tri thức)', `ĐỀ SỐ ${n}`, ' 3'],
-  thoiGian: 40,
-  phan: { 0: 'Phần I. Trắc nghiệm (3 điểm)', [tn.length]: 'Phần II. Tự luận (7 điểm)' },
-  bai: [...tn.map((b) => ({ ...b, diem: b.diem ?? 0.5 })), ...tl],
-});
-const T = (q: string, opts: string[], ans: string, anh?: [string, number], diem?: number) => B(q, [anh ? hinh(anh[0], anh[1], [mc('', opts, ans)]) : mc('', opts, ans)], diem);
-const bang = (...items: string[]) => B('Bài 1. Tính', [ln(items.map(tinh), 4)]);
+/* ─────────── Hình SVG ─────────── */
 
-/* ───────────── 5 đề giữa kì I ───────────── */
+/** Đoạn thẳng AC có trung điểm B. */
+function hinhTrungDiem(ten: string[]): string {
+  let s = doan(20, 40, 280, 40, 2.5);
+  [20, 150, 280].forEach((x, i) => (s += cham(x, 40) + chu(x, 64, ten[i], 17, true)));
+  return S(300, 80, s);
+}
+/** Hình tròn tâm O, có một bán kính và một đường kính, nhãn theo `ten` = [tâm, đầu bán kính, hai đầu đường kính]. */
+function hinhTron(ten: string[]): string {
+  const c = 90;
+  const R0 = 70;
+  const goc = (d: number) => [c + R0 * Math.cos((d * Math.PI) / 180), c - R0 * Math.sin((d * Math.PI) / 180)];
+  const [ax, ay] = goc(70);
+  const [bx, by] = goc(200);
+  const [dx, dy] = goc(20);
+  let s = `<circle cx="${c}" cy="${c}" r="${R0}" stroke-width="2.5"/>`;
+  s += doan(c, c, ax, ay) + doan(bx, by, dx, dy);
+  s += cham(c, c) + chu(c - 4, c + 16, ten[0], 16, true);
+  s += cham(ax, ay) + chu(ax + 6, ay - 12, ten[1], 16, true);
+  s += cham(bx, by) + chu(bx - 14, by + 4, ten[2], 16, true);
+  s += cham(dx, dy) + chu(dx + 14, dy - 4, ten[3], 16, true);
+  return S(190, 180, s);
+}
+/** Các hình tròn nhỏ xếp thành hàng (để tìm một phần mấy). */
+function hinhChamTron(tong: number, moiHang: number): string {
+  const hang = Math.ceil(tong / moiHang);
+  let s = '';
+  for (let i = 0; i < tong; i++) {
+    const x = 22 + (i % moiHang) * 34;
+    const y = 22 + Math.floor(i / moiHang) * 34;
+    s += `<circle cx="${x}" cy="${y}" r="12" fill="#fde68a" stroke-width="2"/>`;
+  }
+  return S(22 * 2 + (moiHang - 1) * 34, 22 * 2 + (hang - 1) * 34, s);
+}
 
-export const DE_GK3: RawPhieu[] = [
-  gk(1, 'Bảng nhân chia, số bị trừ, dãy số, trung điểm, đường kính, đặt tính, tìm số, một phần mấy, bài toán.', [
-    T('Câu 1. Tích của 6 và 4 là:', ['24', '10', '20', '28'], '24'),
-    T('Câu 2. Biết hiệu là 245, số trừ là 162, số bị trừ là:', ['83', '307', '407', '183'], '407'),
-    T('Câu 3. Cho dãy số: 3, 6, 9, 12, ..., ..., ..., ..., 27, 30. Các số thích hợp điền vào chỗ chấm lần lượt là:', ['13, 14, 15, 16', '23, 24, 25, 26', '14, 16, 18, 20', '15, 18, 21, 24'], '15, 18, 21, 24'),
-    T('Câu 4. Nhà của Sâu, Kiến và Ốc Sên nằm trên ba điểm A, B, C. Đoạn thẳng AC dài 16 cm và B là trung điểm của đoạn thẳng AC. Vậy khoảng cách từ nhà Kiến (B) đến nhà Sâu (A) là:', ['6 cm', '7 cm', '8 cm', '9 cm'], '8 cm', ['gk-1-0', 300]),
-    T('Câu 5. Số?   ? × 9 = 76 + 24 − 19', ['6', '7', '8', '9'], '9'),
-    T('Câu 6. Bố An xây một cái bể cá hình chữ nhật và trồng hoa súng trong đó. Mỗi lá súng có dạng hình tròn đường kính 3 dm. Vậy chiều dài của bể cá khoảng:', ['8 × 3 = 24 (dm)', '3 × 8 = 24 (dm)', '4 × 3 = 12 (dm)', '3 × 4 = 12 (dm)'], '3 × 8 = 24 (dm)', ['gk-2-4', 280]),
-  ], [
-    bang('7 * 8', '8 * 6', '72 : 8', '36 : 6', '3 * 9', '9 * 4', '42 : 7', '63 : 9'),
-    B('Bài 2. Đặt tính rồi tính', datTinh('727 + 29', '431 - 180')),
-    B('Bài 3. Số?', [ln([timX('6 × x = 54'), timX('x + 169 = 582'), timX('27 : x = 9'), timX('605 - x = 461')], 2)]),
-    B('Bài 4. Viết phép tính thích hợp. Hình tròn tâm O có đường kính bằng 7 dm. Độ dài của đường gấp khúc ABDC là:', [hinh('gk-3-5', 200, [ln([oPhepTinh(7, 3, '×', 'dm')])])]),
-    B('Bài 5. Số?', [hinh('gk-3-7', 260, [ln(['1/2 số con bọ cánh cam là [[n:10]] con', '1/5 số con bọ cánh cam là [[n:4]] con'])])]),
-    B('Bài 6. Gia đình An có 8 người. Sau mỗi bữa cơm, mỗi thành viên ăn 3 miếng cam. a) Sau mỗi bữa cơm, gia đình An ăn hết bao nhiêu miếng cam? b) An lấy 6 quả cam và cắt thành các miếng nhỏ. Để đủ số miếng cam cho cả gia đình, An nên cắt mỗi quả cam thành mấy miếng?', loiVan(['a) Đáp số: [[n:24]] miếng cam', 'b) Đáp số: [[n:4]] miếng'])),
-  ]),
-  gk(2, 'Cấu tạo số, sơ đồ cộng trừ, tâm – bán kính – đường kính, góc vuông, khối hộp, tìm x, điểm thẳng hàng, trung điểm.', [
-    T('Câu 1. Chọn đáp án đúng trong các câu sau:', ['457 = 700 + 50 + 4', '230 = 200 + 3 + 0', '801 = 800 + 10 + 1', '502 = 500 + 2'], '502 = 500 + 2'),
-    T('Câu 2. Số cần điền trong hình tam giác là:  403 —(+280)→ ○ —(−416)→ △', ['267', '312', '197', '319'], '267'),
-    T('Câu 3. Biết số trừ là 175, hiệu là 289. Số bị trừ là:', ['124', '464', '372', '117'], '464'),
-    T('Câu 4. Tâm, bán kính, đường kính của hình tròn dưới đây lần lượt là:', ['C, CD, AB', 'A, BD, CD', 'B, CD, AC', 'A, AB, CD'], 'A, AB, CD', ['gk-4-9', 200]),
-    B('Câu 5. Hình nào dưới đây nhiều góc vuông nhất?', [{ t: 'row', cols: [[img('gk-4-10', 110)], [img('gk-4-11', 110)], [img('gk-4-12', 110)], [img('gk-4-13', 130)]] }, mc('', ['Hình B', 'Hình D', 'Hình A', 'Hình C'], 'Hình D')]),
-    T('Câu 6. Bạn Lan làm hộp quà có dạng khối hộp chữ nhật. Bạn dùng các nan tre làm cạnh và mỗi mặt dán một tờ giấy màu khác nhau. Làm 1 hộp quà như thế thì cần bao nhiêu nan tre và bao nhiêu tờ giấy màu?', ['27 nan tre, 15 tờ giấy màu', '12 nan tre, 6 tờ giấy màu', '36 nan tre, 18 tờ giấy màu', '36 nan tre, 15 tờ giấy màu'], '12 nan tre, 6 tờ giấy màu'),
-  ], [
-    B('Bài 1. Đặt tính rồi tính', datTinh('521 + 199', '534 - 218')),
-    B('Bài 2. Tìm x, biết:', [ln([timX('x + 274 = 851'), timX('312 - x = 188'), timX('x × 8 + 3 = 75'), timX('54 : x = 9')], 2)]),
-    B('Bài 3. Quan sát hình và cho biết:', [hinh('gk-5-14', 240, [ln(['a) Kể tên các bộ ba điểm thẳng hàng: ……', 'b) Điểm D ở giữa những điểm nào? ……', 'c) Điểm B là trung điểm của đoạn thẳng [[w:AC|CA]].'])])]),
-    B('Bài 4. Mẹ mua 20 quả táo. Mẹ chia cho Linh 1/4 số táo đó. Hỏi Linh có bao nhiêu quả táo?', loiVan(['Đáp số: [[n:5]] quả táo'])),
-    B('Bài 5. Tìm số bị trừ biết 1/6 tổng của hiệu và số trừ bằng 8.', [ln(['Số bị trừ là: [[n:48]]'])]),
-  ]),
-  gk(3, 'Thương, thừa số, một phần mấy, dãy số, bán kính, đặt tính, tìm số, đường gấp khúc, bài toán uống thuốc.', [
-    T('Câu 1. Thương của 64 và 8 là:', ['58', '72', '8', '7'], '8'),
-    T('Câu 2. Biết thừa số thứ nhất là 6, tích là 42, thừa số thứ hai là:', ['7', '8', '6', '9'], '7'),
-    B('Câu 3. Hình được tô màu 1/5 hình là:', [{ t: 'row', cols: [[img('gk-6-17', 140)], [img('gk-6-16', 130)], [img('gk-6-18', 140)], [img('gk-6-15', 130)]] }, mc('', ['A', 'B', 'C', 'D'], 'D')]),
-    T('Câu 4. Cho dãy số: 60, 54, 48, 42, ..., ..., ..., ..., 12, 6. Các số thích hợp điền vào chỗ chấm lần lượt là:', ['40, 35, 30, 25', '36, 30, 24, 18', '35, 28, 21, 14', '34, 36, 18, 14'], '36, 30, 24, 18'),
-    T('Câu 5. Hình vuông có cạnh dài 12 cm. Độ dài bán kính của hình tròn là:', ['8 cm', '7 cm', '6 cm', '5 cm'], '6 cm', ['gk-6-19', 160]),
-    T('Câu 6. Nam đếm được có 9 viên gạch men xếp theo chiều rộng của lớp học, mỗi viên gạch men có dạng hình vuông cạnh dài 6 dm. Vậy chiều rộng của lớp học Nam là:', ['9 × 6 = 54 (dm)', '6 + 9 = 15 (dm)', '6 × 9 = 54 (dm)', '6 × 6 = 36 (dm)'], '6 × 9 = 54 (dm)', ['gk-7-20', 240]),
-  ], [
-    bang('4 * 9', '7 * 3', '56 : 8', '16 : 4', '6 * 8', '8 * 4', '27 : 3', '49 : 7'),
-    B('Bài 2. Đặt tính rồi tính', datTinh('128 + 594', '850 - 626')),
-    B('Bài 3. Số?', [ln([timX('4 × x = 36'), timX('x - 158 = 670'), timX('24 : x = 3'), timX('582 - x = 267')], 2)]),
-    B('Bài 4. Viết phép tính thích hợp. ABEG và BCDE là hai hình vuông có cạnh dài 8 cm. Độ dài của đường gấp khúc ABEDC là:', [hinh('gk-7-21', 220, [ln([oPhepTinh(8, 4, '×', 'cm')])])]),
-    B('Bài 5. Số?', [hinh('gk-8-24', 260, [ln(['1/3 số bông hoa là [[n:8]] bông hoa', '1/8 số bông hoa là [[n:3]] bông hoa'])])]),
-    B('Bài 6. Hộp thuốc bổ mắt có 40 viên. Bác sĩ dặn Hoa: “mỗi ngày uống 2 lần, mỗi lần uống 4 viên thuốc”. a) Mỗi ngày Hoa cần uống bao nhiêu viên thuốc? b) Sau khi uống hết thuốc mẹ đưa Hoa đi khám lại. Hỏi mẹ sẽ đưa Hoa đi khám lại sau bao nhiêu ngày?', loiVan(['a) Đáp số: [[n:8]] viên thuốc', 'b) Đáp số: [[n:5]] ngày'])),
-  ]),
-  gk(4, 'Nhân có đơn vị lít, góc vuông, dãy số, hộp lập phương, tính nhẩm, nối phép tính bằng nhau, một phần mấy.', [
-    T('Câu 1. Kết quả của phép tính 9 l × 6 là:', ['54', '54 l', '15 l', '45 l'], '54 l'),
-    T('Câu 2. Biết hiệu là 78, số trừ là 419, số bị trừ là:', ['487', '441', '341', '497'], '497'),
-    B('Câu 3. Hình nào có nhiều góc vuông nhất:', [{ t: 'row', widths: ['3fr', '2fr'], cols: [[img('gk-9-25', 280)], [img('gk-9-26', 160)]] }, mc('', ['A', 'B', 'C', 'D'], 'D')]),
-    T('Câu 4. Cho dãy số: 8, 16, 24, 32, ..., ..., ..., ..., 72, 80. Các số thích hợp điền vào chỗ chấm lần lượt là:', ['36, 40, 44, 48', '34, 36, 38, 40', '40, 48, 56, 64', '36, 45, 54, 63'], '40, 48, 56, 64'),
-    T('Câu 5. Số?   ? × 8 = 180 − 145 − 35', ['0', '80', '72', '56'], '0'),
-    T('Câu 6. Hạnh muốn biếu ông bà 2 cặp bánh chưng và cần một chiếc hộp dạng khối lập phương để đựng vừa khít. Mỗi chiếc bánh chưng dày 6 cm. Hạnh nên mua chiếc hộp cạnh dài bao nhiêu xăng-ti-mét?', ['12 cm', '16 cm', '24 cm', '28 cm'], '24 cm', ['gk-10-32', 200]),
-  ], [
-    bang('4 * 3', '4 * 7', '45 : 9', '64 : 8', '6 * 2', '8 * 9', '21 : 7', '24 : 4'),
-    B('Bài 2. Đặt tính rồi tính', datTinh('145 + 538', '928 - 476')),
-    B('Bài 3. Số?', [ln([timX('9 × x = 81'), timX('x + 52 = 725'), timX('x : 6 = 7'), timX('587 - x = 329')], 2)]),
-    B('Bài 4. Nối các phép tính có kết quả bằng nhau với nhau:', [{ t: 'match', top: ['3 × 8', '72 : 9', '45 : 9', '0 : 3'].map((text) => ({ text })), bottom: ['4 × 2', '35 : 7', '4 × 6', '9 × 0'].map((text) => ({ text })), pairs: [2, 0, 1, 3], topShape: 'box', bottomShape: 'box' }]),
-    B('Bài 5. Viết phép tính thích hợp. Độ dài của đường gấp khúc ABCDE là:', [hinh('gk-11-41', 240, [ln([oPhepTinh(6, 4, '×', 'm')])])]),
-    B('Bài 6. Số?', [hinh('gk-11-43', 280, [ln(['1/3 số bông hoa là [[n:4]] bông hoa', '1/6 số bông hoa là [[n:2]] bông hoa'])])]),
-    B('Bài 7. Mỗi bạn học sinh Giỏi được tặng thưởng 8 quyển vở. Trên bàn cô giáo có 80 quyển vở. Hỏi lớp 3A có bao nhiêu học sinh Giỏi?', loiVan(['Đáp số: [[n:10]] học sinh'])),
-  ]),
-  gk(5, 'Tích, số bị chia, so sánh kết quả, bán kính – cạnh hình vuông, khoảng cách, cạnh hình lập phương, xem đồng hồ.', [
-    T('Câu 1. Tích của 6 và 8 là:', ['42', '48', '54', '63'], '48'),
-    T('Câu 2. Biết thương là 7, số chia là 4, số bị chia là:', ['24', '21', '11', '28'], '28'),
-    T('Câu 3. Trong các phép tính sau, phép tính nào có kết quả lớn nhất?', ['29 + 37', '9 × 10', '755 − 685', '7 × 8'], '9 × 10'),
-    T('Câu 4. Bán kính của hình tròn là 9 dm. Độ dài cạnh của hình vuông là:', ['9 dm', '12 dm', '18 dm', '27 dm'], '18 dm', ['gk-12-44', 220]),
-    T('Câu 5. Số?   8 × 8 = 108 + 46 − ?', ['90', '80', '70', '60'], '90'),
-    T('Câu 6. Các ngôi nhà trong khu phố được xây sát nhau, mỗi ngôi nhà rộng 4 m. Nhà Hà cách nhà An 9 ngôi nhà. Vậy khoảng cách từ nhà Hà đến nhà An là:', ['13 m', '18 m', '27 m', '36 m'], '36 m', ['gk-13-49', 280]),
-  ], [
-    bang('3 * 7', '9 * 3', '72 : 9', '18 : 3', '8 * 7', '6 * 6', '40 : 4', '63 : 7'),
-    B('Bài 2. Đặt tính rồi tính', datTinh('762 + 28', '546 - 371')),
-    B('Bài 3. Số?', [ln([timX('x × 7 = 49'), timX('x - 108 = 765'), timX('48 : x = 6'), timX('508 + x = 924')], 2)]),
-    B('Bài 4. Viết phép tính thích hợp. Con kiến bò từ đỉnh A qua các đỉnh B, C của chiếc hộp dạng hình lập phương để đến chỗ miếng dưa ở đỉnh D. Quãng đường con kiến bò dài là:', [hinh('gk-13-50', 220, [ln([oPhepTinh(9, 3, '×', 'dm')])])]),
-    B('Bài 5. Số?', [hinh('gk-14-52', 260, [ln(['1/2 số chú ong là [[n:9]] chú ong', '1/6 số chú ong là [[n:3]] chú ong'])])]),
-    B('Bài 6. Hai chị em Hằng và Tuấn trồng 6 cây ổi, mỗi cây mất 5 phút. a) Trồng 6 cây ổi hết bao nhiêu phút? b) Khi bắt đầu trồng, đồng hồ chỉ như hình bên. Hỏi trồng xong 6 cây ổi vào lúc mấy giờ?', [hinh('gk-14-53', 150, [viet(2), ln(['a) Đáp số: [[n:30]] phút', 'b) Trồng xong lúc [[n:4]] giờ [[n:30]] phút'])])]),
-  ]),
-];
+/* ─────────── Phần I. Trắc nghiệm ─────────── */
+
+const bangNhan = (r: R) => [int(r, 3, 9), int(r, 3, 9)] as const;
+
+function tn1(r: R, n: number): RawBai {
+  const [a, b] = bangNhan(r);
+  if (n % 2) return B(`Câu 1. Tích của ${a} và ${b} là:`, [mc(r, String(a * b), [String(a + b), String(a * b + a), String(a * b - b), String(a * (b + 1))])]);
+  return B(`Câu 1. Thương của ${a * b} và ${a} là:`, [mc(r, String(b), [String(b + 1), String(b - 1), String(a * b - a), String(a)])]);
+}
+
+function tn2(r: R, n: number): RawBai {
+  switch (n % 3) {
+    case 0: {
+      const [h, t] = thu(() => {
+        const h = int(r, 105, 480);
+        const t = int(r, 108, 499);
+        can(h + t <= 999 && (h % 10) + (t % 10) >= 10);
+        return [h, t];
+      });
+      return B(`Câu 2. Biết hiệu là ${h}, số trừ là ${t}. Số bị trừ là:`, [mc(r, String(h + t), [String(Math.abs(t - h)), String(h + t - 100), String(h + t + 10), String(h + t - 10)])]);
+    }
+    case 1: {
+      const [a, b] = bangNhan(r);
+      return B(`Câu 2. Biết thương là ${a}, số chia là ${b}. Số bị chia là:`, [mc(r, String(a * b), [String(a + b), String(a * b - b), String(a * b + a), String(a * (b - 1))])]);
+    }
+    default: {
+      const [a, b] = bangNhan(r);
+      return B(`Câu 2. Biết thừa số thứ nhất là ${a}, tích là ${a * b}. Thừa số thứ hai là:`, [mc(r, String(b), [String(b + 1), String(b - 1), String(a * b - a), String(b + 2)])]);
+    }
+  }
+}
+
+function tn3(r: R, n: number): RawBai {
+  const k = int(r, 3, 9);
+  const giam = n % 2 === 0;
+  const day = Array.from({ length: 10 }, (_, i) => k * (giam ? 10 - i : i + 1));
+  const an = [4, 5, 6, 7];
+  const hien = day.map((x, i) => (an.includes(i) ? '...' : String(x))).join(', ');
+  const dung = an.map((i) => day[i]).join(', ');
+  const s1 = an.map((i) => day[i] + (giam ? -1 : 1)).join(', ');
+  const s2 = an.map((i, j) => day[3] + (giam ? -1 : 1) * (j + 1) * (k - 1)).join(', ');
+  const s3 = an.map((i, j) => day[3] + (giam ? -1 : 1) * (j + 1) * (k + 1)).join(', ');
+  return B(`Câu 3. Cho dãy số: ${hien}. Các số thích hợp điền vào chỗ chấm lần lượt là:`, [mc(r, dung, [s1, s2, s3, an.map((i) => day[i] + 2).join(', ')])]);
+}
+
+function tn4(r: R, n: number): RawBai {
+  const ten = tron(r, ['A', 'B', 'C', 'M', 'N', 'O', 'P', 'I', 'K']);
+  switch (n % 3) {
+    case 0: {
+      const d = int(r, 6, 24) * 2;
+      return B(`Câu 4. Điểm ${ten[1]} là trung điểm của đoạn thẳng ${ten[0]}${ten[2]}. Đoạn thẳng ${ten[0]}${ten[2]} dài ${d} cm. Độ dài đoạn thẳng ${ten[0]}${ten[1]} là:`, [
+        voiHinh([mc(r, `${d / 2} cm`, [`${d} cm`, `${d * 2} cm`, `${d / 2 + 2} cm`, `${d - 2} cm`], 2)], hinhTrungDiem(ten.slice(0, 3)), 240),
+      ]);
+    }
+    case 1: {
+      const [O, A, Bn, C] = ten;
+      const dung = `${O}, ${O}${A}, ${Bn}${C}`;
+      return B('Câu 4. Tâm, một bán kính và một đường kính của hình tròn bên lần lượt là:', [
+        voiHinh([mc(r, dung, [`${A}, ${O}${A}, ${Bn}${C}`, `${O}, ${Bn}${C}, ${O}${A}`, `${O}, ${A}${Bn}, ${O}${C}`, `${Bn}, ${O}${Bn}, ${A}${C}`], 1)], hinhTron([O, A, Bn, C]), 170),
+      ]);
+    }
+    default: {
+      const bk = int(r, 3, 9);
+      const dk = n % 2 === 0;
+      return B(dk ? `Câu 4. Hình tròn có bán kính ${bk} cm. Đường kính của hình tròn đó là:` : `Câu 4. Hình tròn có đường kính ${bk * 2} cm. Bán kính của hình tròn đó là:`, [
+        mc(r, dk ? `${bk * 2} cm` : `${bk} cm`, dk ? [`${bk} cm`, `${bk + 2} cm`, `${bk * 3} cm`, `${bk * 2 + 1} cm`] : [`${bk * 2} cm`, `${bk * 4} cm`, `${bk + 2} cm`, `${bk - 1} cm`]),
+      ]);
+    }
+  }
+}
+
+function tn5(r: R): RawBai {
+  const [k, x] = bangNhan(r);
+  const v = k * x;
+  const [a, b, c] = thu(() => {
+    const a = int(r, 40, 300);
+    const c = int(r, 10, 90);
+    const b = v + c - a;
+    can(b >= 10 && a !== c);
+    return [a, b, c];
+  });
+  const ds = [x, x - 1, x + 1, x + 2].filter((y) => y > 0);
+  return B(`Câu 5. Số?   ? × ${k} = ${a} + ${b} − ${c}`, [mc(r, String(x), ds.map(String).concat(String(x + 3)))]);
+}
+
+function tn6(r: R, n: number): RawBai {
+  const [a, b] = thu(() => {
+    const p = bangNhan(r);
+    can(p[0] !== p[1]);
+    return p;
+  });
+  const MAU: [string, string][] = [
+    [`Mỗi hộp bút có ${a} chiếc bút chì. ${b} hộp như thế có số bút chì là:`, 'chiếc'],
+    [`Mỗi bậc cầu thang cao ${a} dm. Đi lên ${b} bậc thì lên cao được:`, 'dm'],
+    [`Mỗi chuyến đò chở được ${a} người. ${b} chuyến đò như thế chở được:`, 'người'],
+    [`Một viên gạch dài ${a} dm. Xếp ${b} viên gạch thẳng hàng, nối tiếp nhau thì được hàng gạch dài:`, 'dm'],
+  ];
+  const [q, dv] = MAU[n % MAU.length];
+  return B(`Câu 6. ${q}`, [mc(r, `${a} × ${b} = ${a * b} (${dv})`, [`${a} + ${b} = ${a + b} (${dv})`, `${a} × ${a} = ${a * a} (${dv})`, `${b} × ${b} = ${b * b} (${dv})`, `${a} × ${b + 1} = ${a * (b + 1)} (${dv})`])]);
+}
+
+/* ─────────── Phần II. Tự luận ─────────── */
+
+function bai1(r: R): RawBai {
+  const es: string[] = [];
+  const thay = new Set<string>();
+  while (es.length < 8) {
+    const [a, b] = bangNhan(r);
+    const e = es.length % 4 < 2 ? `${a} * ${b}` : `${a * b} : ${a}`;
+    if (!thay.has(e)) {
+      thay.add(e);
+      es.push(e);
+    }
+  }
+  return B('Bài 1. Tính nhẩm', [ln(es.map(tinh), 4)], 1);
+}
+
+function bai2(r: R): RawBai {
+  const [a, b] = thu(() => {
+    const a = int(r, 105, 788);
+    const b = int(r, 12, 999 - a);
+    can((a % 10) + (b % 10) >= 10 && a + b <= 999);
+    return [a, b];
+  });
+  const [c, d] = thu(() => {
+    const c = int(r, 300, 980);
+    const d = int(r, 105, c - 20);
+    can(c % 10 < d % 10 || Math.floor(c / 10) % 10 < Math.floor(d / 10) % 10);
+    return [c, d];
+  });
+  return B('Bài 2. Đặt tính rồi tính', datTinh(`${a} + ${b}`, `${c} - ${d}`), 1);
+}
+
+function bai3(r: R): RawBai {
+  const [k, x] = bangNhan(r);
+  const [p, q] = bangNhan(r);
+  const y = int(r, 120, 600);
+  const s = int(r, 100, 380);
+  const z = int(r, 200, 900);
+  const t = int(r, 105, z - 10);
+  const eqs = [`${k} × x = ${k * x}`, `x + ${s} = ${y + s}`, `${p * q} : x = ${q}`, `${z} - x = ${z - t}`];
+  return B('Bài 3. Tìm x:', [ln(tron(r, eqs).map((e) => timX(e)), 2)], 1);
+}
+
+function bai4(r: R): RawBai {
+  const a = int(r, 3, 9);
+  const k = int(r, 3, 5);
+  const svg = gapKhuc(Array(k).fill(a), Array.from({ length: k + 1 }, (_, i) => i % 2 === 0), 'cm');
+  const ten = 'ABCDEF'.slice(0, k + 1);
+  return B(`Bài 4. Viết phép tính thích hợp. Các đoạn thẳng của đường gấp khúc ${ten} đều dài ${a} cm. Độ dài đường gấp khúc ${ten} là:`, [voiHinh([ln([oPhepTinh(a, k, 'cm')])], svg, 260)], 1);
+}
+
+function bai5(r: R): RawBai {
+  const [p, q] = pick(r, [[2, 3], [2, 5], [3, 4], [2, 4], [3, 6], [2, 6]] as const);
+  const g = (x: number, y: number): number => (y ? g(y, x % y) : x);
+  const bcnn = (p * q) / g(p, q);
+  const tong = bcnn * int(r, 1, Math.max(1, Math.floor(24 / bcnn)));
+  const moiHang = tong % 6 === 0 ? 6 : tong % 4 === 0 ? 4 : tong % 5 === 0 ? 5 : 3;
+  return B('Bài 5. Số?', [voiHinh([ln([`1/${p} số quả bóng là [[n:${tong / p}]] quả bóng`, `1/${q} số quả bóng là [[n:${tong / q}]] quả bóng`])], hinhChamTron(tong, moiHang), 200)], 1);
+}
+
+function bai6(r: R, n: number): RawBai {
+  const [a, b] = bangNhan(r);
+  const k = int(r, 2, 4);
+  const tong = a * b * k;
+  const MAU = [
+    [`Mỗi ngày Hoa đọc ${b} trang truyện, mỗi trang mất ${a} phút.`, `a) Mỗi ngày Hoa đọc truyện hết bao nhiêu phút?`, 'phút'],
+    [`Một luống rau có ${b} hàng, mỗi hàng trồng ${a} cây.`, 'a) Luống rau có bao nhiêu cây?', 'cây'],
+    [`Mỗi hộp có ${a} cái bánh, mỗi thùng xếp ${b} hộp.`, 'a) Một thùng có bao nhiêu cái bánh?', 'cái bánh'],
+  ][n % 3];
+  const hoiB = [
+    `b) Cả tuần Hoa dành ${tong} phút để đọc truyện, mỗi ngày đọc như trên. Hỏi Hoa đã đọc truyện trong mấy ngày?`,
+    `b) Bác nông dân có ${tong} cây giống thì trồng được mấy luống như thế?`,
+    `b) Có ${tong} cái bánh thì xếp được mấy thùng như thế?`,
+  ][n % 3];
+  return B(`Bài 6. ${MAU[0]} ${MAU[1]} ${hoiB}`, loiVan([`a) Đáp số: [[n:${a * b}]] ${MAU[2]}`, `b) Đáp số: [[n:${k}]] ${['ngày', 'luống', 'thùng'][n % 3]}`]), 2);
+}
+
+/* ─────────── Lắp đề ─────────── */
+
+function deGk(n: number): RawPhieu {
+  const r = rngOf(n * 130363 + 77);
+  const tn = [tn1(r, n), tn2(r, n), tn3(r, n), tn4(r, n), tn5(r), tn6(r, n)];
+  const tl = [bai1(r), bai2(r), bai3(r), bai4(r), bai5(r), bai6(r, n)];
+  return {
+    slug: `toan-lop-3-giua-ki-1-de-${n}`,
+    title: `Đề kiểm tra giữa kì 1 – Toán lớp 3 – Đề ${n}`,
+    description: 'Bảng nhân – bảng chia, thành phần phép tính, dãy số, trung điểm – hình tròn, đặt tính, tìm x, đường gấp khúc, một phần mấy, bài toán hai bước.',
+    mon: 'toan',
+    kieu: 'giua-ki',
+    head: ['ĐỀ KIỂM TRA GIỮA KÌ I (Sách kết nối tri thức)', `ĐỀ SỐ ${n}`, ' 3'],
+    thoiGian: 40,
+    phan: { 0: 'Phần I. Trắc nghiệm (3 điểm)', [tn.length]: 'Phần II. Tự luận (7 điểm)' },
+    bai: [...tn.map((b) => ({ ...b, diem: 0.5 })), ...tl],
+  };
+}
+
+export const DE_GK3: RawPhieu[] = Array.from({ length: 5 }, (_, i) => deGk(i + 1));

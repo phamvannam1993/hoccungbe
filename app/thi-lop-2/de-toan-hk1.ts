@@ -71,13 +71,13 @@ const pt = (a: number, op: '+' | '-', b: number) => `${a} ${op} ${b}`;
 
 /* ─────────── Hình SVG ─────────── */
 
-const r1 = (x: number) => Math.round(x * 10) / 10;
-const S = (w: number, h: number, body: string) =>
+export const r1 = (x: number) => Math.round(x * 10) / 10;
+export const S = (w: number, h: number, body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="serif" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-const chu = (x: number, y: number, s: string | number, size = 16, nghieng = false) =>
+export const chu = (x: number, y: number, s: string | number, size = 16, nghieng = false) =>
   `<text x="${r1(x)}" y="${r1(y)}" font-size="${size}" text-anchor="middle" dominant-baseline="middle" fill="#222" stroke="none"${nghieng ? ' font-style="italic"' : ''}>${s}</text>`;
-const doan = (x1: number, y1: number, x2: number, y2: number, w = 2) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke-width="${w}"/>`;
-const cham = (x: number, y: number) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#222" stroke="none"/>`;
+export const doan = (x1: number, y1: number, x2: number, y2: number, w = 2) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke-width="${w}"/>`;
+export const cham = (x: number, y: number) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="3.5" fill="#222" stroke="none"/>`;
 
 /** Mặt đồng hồ kim: `h` giờ `p` phút. */
 function dongHo(h: number, p: number): string {
@@ -100,7 +100,7 @@ function dongHo(h: number, p: number): string {
 }
 
 /** Đường gấp khúc qua các đỉnh A, B, C… (`dai` = độ dài từng đoạn, ghi bên cạnh đoạn). `cao`: đỉnh thứ i ở trên (true) hay dưới. */
-function gapKhuc(dai: number[], cao: boolean[], donVi = 'cm'): string {
+export function gapKhuc(dai: number[], cao: boolean[], donVi = 'cm'): string {
   const n = dai.length + 1;
   const buoc = 310 / (n - 1);
   const P = Array.from({ length: n }, (_, i) => [25 + i * buoc, cao[i] ? 42 : 100]);
@@ -134,7 +134,7 @@ function diemTrenDuong(r: R, k: number): { svg: string; nhan: string[] } {
 }
 
 /** Tam giác có `m` đoạn kẻ từ đỉnh xuống cạnh đáy: m + 2 "tia" từ đỉnh, mỗi cặp tia + đáy là một tam giác → (m + 2)(m + 1) : 2. */
-function tamGiacQuat(r: R, m: number): { svg: string; dem: number } {
+export function tamGiacQuat(r: R, m: number): { svg: string; dem: number } {
   const dinh = [int(r, 95, 145), 14] as const;
   const xs = thu(() => {
     const xs = Array.from({ length: m }, () => int(r, 50, 190)).sort((a, b) => a - b);
@@ -147,7 +147,7 @@ function tamGiacQuat(r: R, m: number): { svg: string; dem: number } {
 }
 
 /** Tứ giác (chữ nhật hoặc hình thang) chia thành `k` phần bằng các đoạn nối cạnh trên – cạnh dưới: số tứ giác = k(k + 1) : 2. */
-function tuGiacDai(r: R, k: number): { svg: string; dem: number } {
+export function tuGiacDai(r: R, k: number): { svg: string; dem: number } {
   const thang = r() < 0.5;
   const [tl, tr, bl, br] = thang ? [60, 200, 15, 245] : [20, 240, 20, 240];
   const fs = thu(() => {

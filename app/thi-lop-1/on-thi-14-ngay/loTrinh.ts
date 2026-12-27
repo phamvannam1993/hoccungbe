@@ -11,16 +11,16 @@ export const SO_NGAY = 14;
 /** Ngày cuối cùng còn là ngày luyện ngắn; từ ngày sau là đề trọn vẹn. */
 export const NGAY_LUYEN = 11;
 
-/** 3 câu Toán mỗi ngày (chỉ số bài 0…10 trong đề: 6 câu trắc nghiệm rồi 5 bài tự luận): xoay vòng để ngày nào cũng có trắc nghiệm lẫn tự luận. */
+/** 3 câu Toán mỗi ngày (chỉ số bài 0…13 trong đề: 8 câu trắc nghiệm rồi 6 bài tự luận): xoay vòng để ngày nào cũng có trắc nghiệm lẫn tự luận. */
 export const CAU_TOAN: number[][] = [
-  [0, 1, 6], [2, 3, 7], [4, 5, 8], [1, 3, 9], [0, 2, 10],
-  [3, 5, 6], [1, 4, 9], [2, 5, 7], [0, 4, 8], [3, 6, 10], [1, 5, 9],
+  [0, 1, 8], [2, 3, 9], [4, 5, 10], [6, 7, 11], [0, 3, 12],
+  [1, 4, 13], [2, 6, 8], [5, 7, 10], [0, 4, 9], [3, 6, 11], [1, 7, 12],
 ];
 /** Phần máy chấm được của đề Tiếng Việt cuối kì 1: đọc hiểu (có bài đọc), nối, chọn tiếng viết đúng. */
 export const CAU_TV = [2, 3, 4];
 
 /** Dạng bài của 11 câu / bài đề Toán cuối học kì 1 (thống kê "con hay sai dạng nào"). */
-const DANG_TOAN = ['Đếm, số trong dãy', 'Phép tính có kết quả cho trước', 'Mấy và mấy', 'Hình, khối, vị trí', 'Kết quả phép tính', 'Liền trước, liền sau, lớn nhất', 'Tính', 'So sánh, điền dấu', 'Số?', 'Phép tính theo tình huống', 'Bài vận dụng'];
+const DANG_TOAN = ['Phép tính ba số', 'Lớn nhất, bé nhất, thứ tự', 'Phép tính đúng, kết quả cho trước', 'Hình, khối', 'Số điền ô trống', 'Dấu >, <, =', 'Bài toán có lời văn', 'Tranh, hình ghép, vị trí', 'Tính', 'Số?', 'Sắp xếp, lớn nhất, bé nhất', 'Đúng sai, điền dấu', 'Xem tranh viết phép tính', 'Bài vận dụng'];
 const DANG_TV: Record<number, string> = { 2: 'Đọc hiểu', 3: 'Nối theo bài đọc', 4: 'Chọn tiếng viết đúng' };
 
 export type MaViec = 'toan' | 'tv' | 'de' | 'sai-toan' | 'sai-tv';
@@ -113,6 +113,8 @@ function catLai(p: Phieu, sai: number[]): Phieu {
 function dangCua(d: NgayDe, ma: MaViec, i: number, p: Phieu): string {
   const cau = /^Câu (\d+)/.exec(p.bai[i]?.title ?? '');
   if (cau && p.mon === 'toan') return DANG_TOAN[Number(cau[1]) - 1] ?? 'Toán';
+  const baiTL = /^Bài (\d+)/.exec(p.bai[i]?.title ?? '');
+  if (baiTL && p.mon === 'toan') return DANG_TOAN[8 + Number(baiTL[1]) - 1] ?? 'Toán';
   const so = /^(\d+)\./.exec(p.bai[i]?.title ?? '');
   if (so) return DANG_TV[Number(so[1]) - 1] ?? 'Tiếng Việt';
   return ma.includes('tv') ? 'Tiếng Việt' : 'Toán';

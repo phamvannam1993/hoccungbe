@@ -4,22 +4,24 @@
 //   Chủ đề 3 Phép cộng, phép trừ trong phạm vi 10
 //   Chủ đề 4 Làm quen với một số hình khối (khối lập phương, khối hộp chữ nhật; vị trí, định hướng trong không gian)
 //
-// Khung đề (từ 22/12/2026, theo kiểu đề cuối kì I hay gặp ở tiểu học), làm bài 35 phút:
-//   PHẦN I. TRẮC NGHIỆM (3 điểm) — 6 câu × 0,5 điểm, khoanh chữ A, B, C, D:
-//     Câu 1 đếm / số trong dãy (đếm thêm 1, đếm thêm 2) · Câu 2 phép tính có kết quả bằng … ·
-//     Câu 3 mấy và mấy · cách viết đúng (so sánh) · Câu 4 hình phẳng, hình khối, đếm hình (kể cả hình ghép), vị trí ·
-//     Câu 5 kết quả phép tính · Câu 6 liền trước, liền sau, lớn nhất, bé nhất
-//   PHẦN II. TỰ LUẬN (7 điểm):
-//     Bài 1 Tính (2 đ) · Bài 2 Điền dấu >, <, = (1,5 đ) · Bài 3 Số? (1,5 đ) ·
-//     Bài 4 Viết phép tính thích hợp với tình huống (1 đ) · Bài 5 Vận dụng, có ô li trình bày (1 đ)
+// Khung đề (từ 27/12/2026, theo kiểu đề "Ôn tập học kì I" của sách bài tập — dạng câu giống, số liệu và lời tự soạn), 35 phút:
+//   PHẦN I. TRẮC NGHIỆM (4 điểm) — 8 câu × 0,5 điểm, khoanh chữ A, B, C, D:
+//     Câu 1 kết quả phép tính ba số · Câu 2 lớn nhất, bé nhất, liền trước – liền sau, xếp thứ tự ·
+//     Câu 3 phép tính đúng / có kết quả bằng, lớn hơn … · Câu 4 hình phẳng, hình khối, đếm hình, đếm khối ·
+//     Câu 5 số điền ô trống (8 − ☐ = 2 + 3) · Câu 6 dấu thích hợp giữa hai phép tính ·
+//     Câu 7 bài toán có lời văn · Câu 8 xem tranh chọn phép tính, đếm hình ghép, thứ tự, vị trí
+//   PHẦN II. TỰ LUẬN (6 điểm), mỗi bài 1 điểm:
+//     Bài 1 Tính (có phép ba số) · Bài 2 Số? (mũi tên / tách – gộp / nối phép tính với kết quả) ·
+//     Bài 3 Cho các số: sắp xếp, lớn nhất – bé nhất, phép tính · Bài 4 Đ/S · điền dấu >, <, = · điền dấu +, − ·
+//     Bài 5 Xem tranh viết phép tính thích hợp · Bài 6 Vận dụng (ô li trình bày, tháp số, đếm khối…)
 // Mỗi câu / bài có lời giải ngắn (`giai`), chỉ hiện ở bản đáp án; bài vận dụng có phần phân tích.
 // Đề thứ n lấy dạng theo n nên 30 đề phủ đủ các dạng. Số liệu sinh theo hạt giống riêng từng đề — cố định,
 // tải lại không đổi. Đáp án ô trống do giai.ts tự tính. Hình minh hoạ: ảnh con vật sẵn có / hình vẽ SVG, không emoji.
 
-import { calc, cmp, kq, o } from './giai';
+import { calc, cmp, dau, ds, dot, hoPhepTinh, kq, o } from './giai';
 import type { RawBai, RawBlock, RawPhieu } from './kieu';
-import { int, khacNhau, mcSo, pick, rngOf, tron, type R } from './de-toan-them';
-import { hinhBlock, khac, m, phep2, phep3, thu } from './de-toan';
+import { int, khacNhau, mcSo, pick, rngOf, tron, xep, type R } from './de-toan-them';
+import { chuoiMoi, hinhBlock, khac, m, matchBlock, phep2, phep3, thapMoi, thu, trees6 } from './de-toan';
 
 const hat = (n: number) => rngOf(n * 104729 + 9001);
 const CHU = 'abcdef';
@@ -120,35 +122,97 @@ function chuNhatHaiVuong(r: R, tren: boolean): HinhGhep {
   return { svg, dem: 5, ten: 'hình tam giác', giai: 'Có 4 tam giác nhỏ (2 tam giác ở hai bên, 2 tam giác ở giữa) và 1 tam giác lớn ghép từ 2 tam giác ở giữa: 4 + 1 = 5 (hình tam giác).' };
 }
 
+
 /* ─────────── PHẦN I. TRẮC NGHIỆM ─────────── */
 
-/** Câu 1 — đếm con vật trong tranh · số còn thiếu trong dãy đếm thêm / bớt 1 hoặc 2. */
-function cau1(r: R, n: number): RawBai {
-  return moi('c1', () => cau1Sinh(r, n));
-}
-function cau1Sinh(r: R, n: number): RawBai {
-  if (n % 2) {
-    const v = pick(r, CON_VAT);
-    const a = int(r, 4, 9);
-    return cau(1, `Hình bên có bao nhiêu ${v.loai}?`, [
-      { t: 'row', widths: ['1fr', '1fr'], cols: [[{ t: 'mc', ...mcSo(r, a, Math.max(1, a - 3), Math.min(10, a + 3)) }], [{ t: 'nhom', nhom: [{ icon: v.img, n: a }] }]] },
-    ], `Đếm lần lượt từng ${v.loai}: có ${a} ${v.loai}.`);
-  }
-  // Đề chia hết cho 4: dãy đếm thêm (bớt) 2 — 0, 2, 4…; 1, 3, 5…; còn lại đếm thêm (bớt) 1
-  const buoc = n % 4 === 0 ? 2 : 1;
-  const tang = r() < 0.65;
-  const dau0 = buoc === 2 ? (tang ? int(r, 0, 2) : int(r, 8, 10)) : tang ? int(r, 0, 6) : int(r, 4, 10);
-  const day = [0, 1, 2, 3, 4].map((i) => dau0 + (tang ? i : -i) * buoc);
-  const an = int(r, 1, 3);
-  return cau(1, `Số thích hợp điền vào ô trống: ${day.map((x, i) => (i === an ? '☐' : x)).join(', ')}`, [{ t: 'mc', ...mcSo(r, day[an], Math.max(0, day[an] - 3), Math.min(10, day[an] + 3)) }],
-    `Dãy số ${tang ? 'đếm thêm' : 'đếm bớt'} ${buoc} (hai số liền nhau hơn kém nhau ${buoc}): số ở ô trống là ${day[an]}.`);
+const so4 = (r: R, a: number, lo = 0, hi = 10) => mcSo(r, a, Math.max(lo, a - 3), Math.min(hi, a + 3));
+const giaiBa = (e: string) => {
+  const [a, d1, b, d2, c] = e.split(' ');
+  const giua = kq(`${a} ${d1} ${b}`);
+  return `${a} ${d1} ${b} = ${giua}, ${giua} ${d2} ${c} = ${kq(e)}. Vậy ${bang(e)}.`;
+};
+
+/** Câu 1 — kết quả phép tính ba số (tính lần lượt từ trái sang phải). */
+function cau1(r: R): RawBai {
+  return moi('c1', () => {
+    const e = thu(() => {
+      const e = phep3Hk1(r);
+      // Câu mở đầu không quá dễ: có số từ 4 trở lên, kết quả từ 2 trở lên, không có số 0
+      if (Math.max(...soCua(e)) < 4 || kq(e) < 2 || soCua(e).includes(0)) throw new Error('dễ');
+      return e;
+    });
+    return cau(1, `Kết quả của phép tính ${m(e)} là:`, [{ t: 'mc', ...so4(r, kq(e)), cols: 4 }], giaiBa(e));
+  });
 }
 
-/** Câu 2 — phép tính có kết quả bằng v. */
-function cau2(r: R): RawBai {
-  return moi('c2', () => cau2Sinh(r));
+/** Câu 2 — số lớn nhất / bé nhất · liền trước – liền sau · dãy số xếp đúng thứ tự. */
+function cau2(r: R, n: number): RawBai {
+  return moi('c2', () => cau2Sinh(r, n));
 }
-function cau2Sinh(r: R): RawBai {
+function cau2Sinh(r: R, n: number): RawBai {
+  switch (n % 4) {
+    case 0:
+    case 1: {
+      const lon = n % 4 === 0;
+      const nums = khacNhau(r, 4, 0, 10);
+      const ans = lon ? Math.max(...nums) : Math.min(...nums);
+      return cau(2, `Trong các số ${nums.join(', ')}, số ${lon ? 'lớn' : 'bé'} nhất là:`, [{ t: 'mc', opts: nums.map(String), ans: String(ans), cols: 4 }],
+        `So sánh các số: ${[...nums].sort((a, b) => a - b).join(' < ')}. Số ${lon ? 'lớn' : 'bé'} nhất là ${ans}.`);
+    }
+    case 2: {
+      if (Math.floor(n / 4) % 2) {
+        const x = int(r, 1, 10);
+        return cau(2, `Số liền trước của số ${x} là:`, [{ t: 'mc', ...so4(r, x - 1), cols: 4 }], `Số đứng ngay trước ${x} khi đếm là ${x - 1}.`);
+      }
+      const x = int(r, 0, 9);
+      return cau(2, `Số liền sau của số ${x} là:`, [{ t: 'mc', ...so4(r, x + 1), cols: 4 }], `Đếm tiếp sau ${x} là ${x + 1}.`);
+    }
+    default: {
+      // Bốn số; phương án đúng là dãy xếp đúng, ba phương án sai đổi chỗ hai số
+      const giam = Math.floor(n / 4) % 2 === 1;
+      const nums = khacNhau(r, 4, 0, 10);
+      const dung = [...nums].sort((a, b) => (giam ? b - a : a - b));
+      const doi = (i: number, j: number) => {
+        const x = [...dung];
+        [x[i], x[j]] = [x[j], x[i]];
+        return x.join(', ');
+      };
+      const sai = [doi(0, 1), doi(1, 2), doi(2, 3)];
+      return cau(2, `Các số ${nums.join(', ')} được xếp theo thứ tự từ ${giam ? 'lớn đến bé' : 'bé đến lớn'} là:`,
+        [{ t: 'mc', opts: tron(r, [dung.join(', '), ...sai]), ans: dung.join(', '), cols: 2 }],
+        `So sánh các số rồi viết lần lượt: ${dung.join(giam ? ' > ' : ' < ')}.`);
+    }
+  }
+}
+
+/** Câu 3 — phép tính đúng · phép tính có kết quả lớn hơn k · phép tính có kết quả bằng v. */
+function cau3(r: R, n: number): RawBai {
+  return moi('c3', () => cau3Sinh(r, n));
+}
+function cau3Sinh(r: R, n: number): RawBai {
+  if (n % 3 === 0) {
+    // Một phép tính viết đúng kết quả, ba phép tính viết sai kết quả (hơn kém 1)
+    const es = khac(4, () => thu(() => {
+      const e = phep2(r);
+      if (coSo0(e)) throw new Error('có số 0');
+      return e;
+    }));
+    const viet = es.map((e, i) => (i === 0 ? bang(e) : `${e} = ${kq(e) === 0 ? 1 : kq(e) === 10 ? 9 : kq(e) + pick(r, [-1, 1])}`));
+    return cau(3, 'Phép tính đúng là:', [{ t: 'mc', opts: tron(r, viet).map(m), ans: m(viet[0]), cols: 2 }],
+      `${es.map(bang).join('; ')}. Chỉ có ${bang(es[0])} viết đúng.`);
+  }
+  if (n % 3 === 1) {
+    const k = int(r, 4, 7);
+    const dung = raKhac0(r, int(r, k + 1, Math.min(10, k + 3)));
+    const sai = khac(3, () => thu(() => {
+      const e = phep2(r);
+      if (kq(e) > k || kq(e) < k - 3 || coSo0(e) || e === dung) throw new Error('lệch');
+      return e;
+    }));
+    const opts = [dung, ...sai];
+    return cau(3, `Phép tính có kết quả lớn hơn ${k} là:`, [{ t: 'mc', opts: tron(r, opts).map(m), ans: m(dung), cols: 4 }],
+      `${opts.map(bang).join('; ')}. Chỉ có ${kq(dung)} > ${k}.`);
+  }
   const v = int(r, 3, 10);
   const dung = raKhac0(r, v);
   // Phương án sai cũng không có số 0 để số 0 không thành dấu hiệu loại trừ
@@ -157,35 +221,14 @@ function cau2Sinh(r: R): RawBai {
     if (kq(e) === v || e === dung || coSo0(e)) throw new Error('trùng');
     return e;
   }));
-  const opts = tron(r, [dung, ...sai]).map(m);
-  return cau(2, `Phép tính có kết quả bằng ${v} là:`, [{ t: 'mc', opts, ans: m(dung), cols: 4 }], `${bang(dung)}.`);
+  return cau(3, `Phép tính có kết quả bằng ${v} là:`, [{ t: 'mc', opts: tron(r, [dung, ...sai]).map(m), ans: m(dung), cols: 4 }], `${bang(dung)}.`);
 }
 
-/** Câu 3 — mấy và mấy (tách số, đề lẻ) · cách viết đúng khi so sánh hai số (đề chẵn). */
-function cau3(r: R, n: number): RawBai {
-  return moi('c3', () => cau3Sinh(r, n));
-}
-function cau3Sinh(r: R, n: number): RawBai {
-  const t = int(r, 4, 10);
-  const a = int(r, 1, t - 1);
-  if (n % 2) return cau(3, `${t} gồm ${a} và mấy?`, [{ t: 'mc', ...mcSo(r, t - a) }], `${t} = ${a} + ${t - a}, vậy ${t} gồm ${a} và ${t - a}.`);
-  return cachVietDung(r);
-}
-/** Cách viết đúng: bốn cách so sánh cùng một cặp số, đúng một cách đúng. */
-function cachVietDung(r: R): RawBai {
-  const [be, lon] = khacNhau(r, 2, 0, 10).sort((x, y) => x - y);
-  // Cách đúng viết "bé < lớn" hoặc "lớn > bé"; ba cách sai đảo dấu, đổi chỗ hoặc dùng dấu =
-  const [dung, ...sai] = r() < 0.5 ? [`${be} < ${lon}`, `${be} > ${lon}`, `${be} = ${lon}`, `${lon} < ${be}`] : [`${lon} > ${be}`, `${lon} < ${be}`, `${lon} = ${be}`, `${be} > ${lon}`];
-  return cau(3, 'Cách viết đúng là:', [{ t: 'mc', opts: tron(r, [dung, ...sai]), ans: dung, cols: 4 }], `${be} bé hơn ${lon} (${lon} lớn hơn ${be}), nên viết đúng là ${dung}.`);
-}
-
-/** Câu 4 — hình phẳng / hình khối có nhãn A–D · đếm hình rời · đếm hình ghép · vị trí. */
+/** Câu 4 — hình phẳng / hình khối có nhãn A–D · đếm hình rời · đếm khối. */
 const TEN = { tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hop: 'khối hộp chữ nhật' } as const;
 function cau4(r: R, n: number): RawBai {
-  // Hình ghép: khoá theo cả hình vẽ (cùng dạng hình nhưng vẽ khác nhau)
   return moi('c4', () => cau4Sinh(r, n), (b) => `${khoaMacDinh(b)}|${JSON.stringify(b.blocks)}`);
 }
-const hoaDau = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function cau4Sinh(r: R, n: number): RawBai {
   const nhanMc = (kinds: (keyof typeof TEN)[], hoi: keyof typeof TEN, chu: string): RawBai => {
     const i = kinds.indexOf(hoi);
@@ -193,7 +236,7 @@ function cau4Sinh(r: R, n: number): RawBai {
       { t: 'row', widths: ['1fr', '1fr'], cols: [[{ t: 'mc', opts: ['A', 'B', 'C', 'D'], ans: i }], [{ t: 'hinh', items: kinds.map((k) => ({ kind: k, n: 1 })), nhan: true, w: 230 }]] },
     ], `Hình ${'ABCD'[i]} là ${TEN[hoi]}${chu}.`);
   };
-  switch (n % 5) {
+  switch (n % 4) {
     case 0: {
       const kinds = tron(r, ['tron', 'vuong', 'tamgiac', 'chunhat'] as const);
       return nhanMc([...kinds], pick(r, kinds), '');
@@ -210,19 +253,164 @@ function cau4Sinh(r: R, n: number): RawBai {
         { t: 'row', widths: ['2fr', '3fr'], cols: [[{ t: 'mc', ...mcSo(r, dem[kind], 1, 8) }], [hinhBlock(r, [{ kind: 'tron', n: dem.tron }, { kind: 'vuong', n: dem.vuong }, { kind: 'tamgiac', n: dem.tamgiac }, { kind: 'chunhat', n: dem.chunhat }], 220)]] },
       ], `Đếm lần lượt các ${TEN[kind]}: có ${dem[kind]} ${TEN[kind]}.`);
     }
-    case 3: {
+    default: {
+      const dem = { lapphuong: int(r, 1, 5), hop: int(r, 1, 5) };
+      const kind = pick(r, ['lapphuong', 'hop'] as const);
+      return cau(4, `Hình bên có mấy ${TEN[kind]}?`, [
+        { t: 'row', widths: ['2fr', '3fr'], cols: [[{ t: 'mc', ...mcSo(r, dem[kind], 1, 7) }], [hinhBlock(r, [{ kind: 'lapphuong', n: dem.lapphuong }, { kind: 'hop', n: dem.hop }], 220)]] },
+      ], `Khối lập phương có các mặt đều là hình vuông, khối hộp chữ nhật thì dài hơn. Đếm được ${dem[kind]} ${TEN[kind]}.`);
+    }
+  }
+}
+
+/** Câu 5 — số điền vào ô trống để hai bên bằng nhau: "8 − ☐ = 2 + 3", "☐ + 4 = 9 − 2". */
+function cau5(r: R, n: number): RawBai {
+  return moi('c5', () => cau5Sinh(r, n));
+}
+function cau5Sinh(r: R, n: number): RawBai {
+  return thu(() => {
+    const phai = phep2(r);
+    const v = kq(phai);
+    if (coSo0(phai) || v < 2) throw new Error('dễ');
+    let trai: string, x: number, cach: string;
+    switch (n % 3) {
+      case 0: {
+        const a = int(r, v + 1, 10);
+        x = a - v;
+        trai = `${a} - ☐`;
+        cach = `${a} − ${x} = ${v}`;
+        break;
+      }
+      case 1: {
+        const b = int(r, 1, v - 1);
+        x = v - b;
+        trai = `☐ + ${b}`;
+        cach = `${x} + ${b} = ${v}`;
+        break;
+      }
+      default: {
+        const a = int(r, 1, v - 1);
+        x = v - a;
+        trai = `${a} + ☐`;
+        cach = `${a} + ${x} = ${v}`;
+      }
+    }
+    if (x === 0) throw new Error('ô bằng 0');
+    return cau(5, `Số thích hợp điền vào ô trống: ${m(trai)} = ${m(phai)}`, [{ t: 'mc', ...so4(r, x, 1), cols: 4 }],
+      `Tính vế phải trước: ${bang(phai)}. Cần ${trai.replace('☐', '?')} = ${v}; vì ${cach} nên số cần điền là ${x}.`);
+  });
+}
+
+/** Câu 6 — dấu thích hợp giữa hai phép tính (hoặc phép tính ba số và một phép tính). */
+const dauCua = (a: number, b: number) => (a === b ? '=' : a < b ? '<' : '>');
+function cau6(r: R, n: number): RawBai {
+  return moi('c6', () => cau6Sinh(r, n));
+}
+function cau6Sinh(r: R, n: number): RawBai {
+  const muon = ['>', '<', '='][n % 3];
+  return thu(() => {
+    const trai = n % 5 === 4 ? phep3Hk1(r) : phep2(r);
+    const phai = phep2(r);
+    if (trai === phai || dauCua(kq(trai), kq(phai)) !== muon || coSo0(phai)) throw new Error('lệch');
+    const d = dauCua(kq(trai), kq(phai));
+    return cau(6, `Dấu thích hợp điền vào ô trống: ${m(trai)} ☐ ${m(phai)}`, [{ t: 'mc', opts: ['>', '<', '='], ans: d, cols: 3 }],
+      `${bang(trai)}, ${bang(phai)}; ${kq(trai)} ${d} ${kq(phai)} nên điền dấu ${d}.`);
+  });
+}
+
+/** Câu 7 — bài toán có lời văn, chọn kết quả (thêm vào → cộng, bớt đi → trừ). */
+const CHUYEN = [
+  { cho: 'Trên cành', vat: 'con chim', them: 'bay đến', bot: 'bay đi' },
+  { cho: 'Trong bể', vat: 'con cá', them: 'được thả vào', bot: 'được vớt ra' },
+  { cho: 'Trong chuồng', vat: 'con gà', them: 'chạy vào', bot: 'chạy ra vườn' },
+  { cho: 'Trên bàn', vat: 'quả cam', them: 'mẹ để thêm', bot: 'bé đã ăn' },
+  { cho: 'Dưới ao', vat: 'con vịt', them: 'bơi đến', bot: 'lên bờ' },
+  { cho: 'Trong hộp', vat: 'cái bút chì', them: 'bố mua thêm', bot: 'Lan cho bạn' },
+  { cho: 'Trên sân', vat: 'bạn', them: 'chạy đến chơi', bot: 'về lớp' },
+  { cho: 'Trong giỏ', vat: 'quả trứng', them: 'bà để thêm', bot: 'mẹ lấy ra' },
+  { cho: 'Trên giá', vat: 'quyển sách', them: 'cô xếp thêm', bot: 'Nam lấy xuống' },
+];
+const NGUOI = ['mẹ', 'bố', 'bé', 'Lan', 'bà', 'cô', 'Nam'];
+const motNguoi = (s: string) => NGUOI.some((x) => s.startsWith(`${x} `));
+function cau7(r: R, n: number): RawBai {
+  return moi('c7', () => cau7Sinh(r, n));
+}
+function cau7Sinh(r: R, n: number): RawBai {
+  const c = pick(r, CHUYEN);
+  const dv = c.vat.split(' ')[0];
+  const lua = (x: number) => {
+    const { opts, ans } = so4(r, x, 1);
+    return { t: 'mc' as const, opts: opts.map((s) => `${s} ${dv}`), ans: `${ans} ${dv}`, cols: 4 };
+  };
+  if (n % 2) {
+    const a = int(r, 3, 7);
+    const b = int(r, 2, 10 - a);
+    const cau1 = motNguoi(c.them) ? `${c.cho} có ${a} ${c.vat}, ${c.them} ${b} ${c.vat}.` : `${c.cho} có ${a} ${c.vat}, có thêm ${b} ${c.vat} ${c.them}.`;
+    return cau(7, `${cau1} Hỏi ${c.cho.toLowerCase()} có tất cả bao nhiêu ${c.vat}?`, [lua(a + b)], `Thêm vào thì làm phép cộng: ${a} + ${b} = ${a + b} (${c.vat}).`);
+  }
+  const a = int(r, 5, 10);
+  const b = int(r, 2, a - 1);
+  const cau1 = motNguoi(c.bot) ? `${c.cho} có ${a} ${c.vat}, ${c.bot} ${b} ${c.vat}.` : `${c.cho} có ${a} ${c.vat}, có ${b} ${c.vat} ${c.bot}.`;
+  return cau(7, `${cau1} Hỏi ${c.cho.toLowerCase()} còn lại bao nhiêu ${c.vat}?`, [lua(a - b)], `Bớt đi thì làm phép trừ: ${a} − ${b} = ${a - b} (${c.vat}).`);
+}
+
+/** Câu 8 — xem tranh chọn phép tính · đếm hình ghép · con vật đứng thứ mấy · vị trí. */
+const hoaDau = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+function cau8(r: R, n: number): RawBai {
+  return moi('c8', () => cau8Sinh(r, n), (b) => `${khoaMacDinh(b)}|${JSON.stringify(b.blocks)}`);
+}
+function cau8Sinh(r: R, n: number): RawBai {
+  const k5 = Math.floor(n / 4);
+  switch (n % 4) {
+    case 0: {
+      // Tranh gộp hai nhóm (cộng) hoặc một nhóm có hình bị gạch (trừ). Phương án sai đều là phép tính đúng
+      // nhưng không khớp số trong tranh, để bé phải đếm tranh.
+      const v = pick(r, CON_VAT);
+      return thu(() => {
+        if (k5 % 2 === 0) {
+          const a = int(r, 2, 6);
+          const b = int(r, 1, Math.min(4, 10 - a));
+          const dung = `${a} + ${b} = ${a + b}`;
+          const sai = [`${a} - ${b} = ${a - b}`, `${a + 1} + ${b} = ${a + b + 1}`, `${a} + ${b - 1} = ${a + b - 1}`];
+          if (a <= b || b < 2 || a + b > 9) throw new Error('lệch');
+          return cau(8, 'Phép tính thích hợp với tranh là:', [
+            { t: 'row', widths: ['1fr', '1fr'], cols: [[{ t: 'mc', opts: tron(r, [dung, ...sai]).map(m), ans: m(dung), cols: 2 }], [{ t: 'nhom', nhom: [{ icon: v.img, n: a }, { icon: v.img, n: b }] }]] },
+          ], `Tranh có ${a} ${v.loai} và thêm ${b} ${v.loai}, gộp lại: ${a} + ${b} = ${a + b}.`);
+        }
+        const a = int(r, 5, 9);
+        const b = int(r, 2, a - 2);
+        const dung = `${a} - ${b} = ${a - b}`;
+        const sai = [`${a} + ${b} = ${a + b}`, `${a} - ${b + 1} = ${a - b - 1}`, `${a - 1} - ${b} = ${a - b - 1}`];
+        if (a + b > 10) throw new Error('quá 10');
+        return cau(8, 'Phép tính thích hợp với tranh là:', [
+          { t: 'row', widths: ['1fr', '1fr'], cols: [[{ t: 'mc', opts: tron(r, [dung, ...sai]).map(m), ans: m(dung), cols: 2 }], [{ t: 'nhom', nhom: [{ icon: v.img, n: a, gach: b }] }]] },
+        ], `Tranh có ${a} ${v.loai}, gạch đi ${b} ${v.loai}, còn lại: ${a} − ${b} = ${a - b}.`);
+      });
+    }
+    case 1: {
       // Đếm hình ghép: hình nhỏ rồi đến hình ghép
-      const h = [() => tamGiacChia(r, 1), () => luoiVuong(r), () => tamGiacChia(r, 2), () => chuNhatMai(r), () => tamGiacChia(r, 1), () => tamGiacChia(r, 2)][Math.floor(n / 5) % 6]();
-      return cau(4, `Hình bên có bao nhiêu ${h.ten}?`, [
+      const h = [() => tamGiacChia(r, 1), () => luoiVuong(r), () => tamGiacChia(r, 2), () => chuNhatMai(r), () => chuNhatHaiVuong(r, true), () => tamGiacChia(r, 2), () => luoiVuong(r), () => chuNhatHaiVuong(r, false)][k5 % 8]();
+      return cau(8, `Hình bên có bao nhiêu ${h.ten}?`, [
         { t: 'row', widths: ['3fr', '2fr'], cols: [[{ t: 'mc', ...mcSo(r, h.dem, 1, 8) }], [{ t: 'svg', svg: h.svg, w: 190 }]] },
       ], h.giai);
+    }
+    case 2: {
+      const hang = tron(r, CON_VAT).slice(0, 5);
+      const k = int(r, 1, 3);
+      const tuTrai = k5 % 2 === 0;
+      const thuTu = tuTrai ? k + 1 : 5 - k;
+      const { opts, ans } = mcSo(r, thuTu, 1, 5);
+      return cau(8, `Tính từ ${tuTrai ? 'trái sang phải' : 'phải sang trái'}, ${hang[k].ten} đứng thứ mấy?`, [
+        hangConVat(hang),
+        { t: 'mc', opts: opts.map((s) => `Thứ ${s}`), ans: `Thứ ${ans}`, cols: 4 },
+      ], `Đếm từ ${tuTrai ? 'bên trái' : 'bên phải'}: ${(tuTrai ? hang : [...hang].reverse()).slice(0, thuTu).map((x) => x.ten).join(', ')} — ${hang[k].ten} đứng thứ ${thuTu}.`);
     }
     default: {
       const hang = tron(r, CON_VAT).slice(0, 5);
       const k = int(r, 1, 3);
-      if (Math.floor(n / 5) % 2) {
+      if (k5 % 2) {
         const nhieu = hang.filter((_, i) => i !== k).slice(0, 3);
-        return cau(4, `Con vật ở giữa ${hang[k - 1].ten} và ${hang[k + 1].ten} là:`, [
+        return cau(8, `Con vật ở giữa ${hang[k - 1].ten} và ${hang[k + 1].ten} là:`, [
           hangConVat(hang),
           { t: 'mc', opts: tron(r, [hang[k], ...nhieu]).map((x) => x.ten), ans: hang[k].ten, cols: 4 },
         ], `${hoaDau(hang[k].ten)} đứng giữa ${hang[k - 1].ten} và ${hang[k + 1].ten}.`);
@@ -230,43 +418,10 @@ function cau4Sinh(r: R, n: number): RawBai {
       const phai = r() < 0.5;
       const dung = hang[phai ? k + 1 : k - 1];
       const nhieu = hang.filter((x) => x !== dung).slice(0, 3);
-      return cau(4, `Con vật ở ngay bên ${phai ? 'phải' : 'trái'} ${hang[k].ten} là:`, [
+      return cau(8, `Con vật ở ngay bên ${phai ? 'phải' : 'trái'} ${hang[k].ten} là:`, [
         hangConVat(hang),
         { t: 'mc', opts: tron(r, [dung, ...nhieu]).map((x) => x.ten), ans: dung.ten, cols: 4 },
       ], `Nhìn từ ${hang[k].ten} sang bên ${phai ? 'phải' : 'trái'}, con vật đứng ngay cạnh là ${dung.ten}.`);
-    }
-  }
-}
-
-/** Câu 5 — kết quả phép tính hai số (5 đề có phép ba số, như bài thêm – bớt liên tiếp). */
-function cau5(r: R, n: number): RawBai {
-  return moi('c5', () => cau5Sinh(r, n));
-}
-function cau5Sinh(r: R, n: number): RawBai {
-  const e = n % 6 === 5 ? phep3Hk1(r) : phep2(r, n % 2 ? 'cong' : 'tru');
-  return cau(5, `Kết quả của phép tính ${m(e)} là:`, [{ t: 'mc', ...mcSo(r, kq(e), Math.max(0, kq(e) - 3), Math.min(10, kq(e) + 3)) }], `${bang(e)}.`);
-}
-
-/** Câu 6 — số liền sau / liền trước / lớn nhất / bé nhất. */
-function cau6(r: R, n: number): RawBai {
-  return moi('c6', () => cau6Sinh(r, n));
-}
-function cau6Sinh(r: R, n: number): RawBai {
-  switch (n % 4) {
-    case 0: {
-      const x = int(r, 0, 9);
-      return cau(6, `Số liền sau của số ${x} là:`, [{ t: 'mc', ...mcSo(r, x + 1, Math.max(0, x - 2), Math.min(10, x + 3)) }], `Đếm tiếp sau ${x} là ${x + 1}.`);
-    }
-    case 1: {
-      const x = int(r, 1, 10);
-      return cau(6, `Số liền trước của số ${x} là:`, [{ t: 'mc', ...mcSo(r, x - 1, Math.max(0, x - 3), Math.min(10, x + 2)) }], `Số đứng ngay trước ${x} khi đếm là ${x - 1}.`);
-    }
-    default: {
-      const lon = n % 4 === 2;
-      const nums = khacNhau(r, 4, 0, 10);
-      const ans = lon ? Math.max(...nums) : Math.min(...nums);
-      return cau(6, `Trong các số ${nums.join(', ')}, số ${lon ? 'lớn' : 'bé'} nhất là:`, [{ t: 'mc', opts: nums.map(String), ans: String(ans) }],
-        `So sánh các số: ${[...nums].sort((a, b) => a - b).join(' < ')}. Số ${lon ? 'lớn' : 'bé'} nhất là ${ans}.`);
     }
   }
 }
@@ -276,122 +431,132 @@ function cau6Sinh(r: R, n: number): RawBai {
 /** a) … f) đặt trước mỗi ô. */
 const danhChu = (items: string[]) => items.map((s, i) => `${CHU[i]}) ${s}`);
 
-/** Bài 1 — Tính: a, c, e phép cộng; b, d, f phép trừ (hai số, trong phạm vi 10). */
+/** Bài 1 — Tính: 4 phép hai số (cộng, trừ xen kẽ) và 2 phép ba số. */
 function bai1(r: R): RawBai {
-  const xs = khac(6, (i) => phep2(r, i % 2 ? 'tru' : 'cong'));
-  return bai(1, 2, 'Tính:', [{ t: 'lines', cols: 3, items: danhChu(xs.map((e) => calc(`${e} = ?`))) }]);
+  const hai = khac(4, (i) => phep2(r, i % 2 ? 'tru' : 'cong'));
+  const ba = khac(2, () => phep3Hk1(r));
+  return bai(1, 1, 'Tính:', [{ t: 'lines', cols: 3, items: danhChu([...hai, ...ba].map((e) => calc(`${e} = ?`))) }],
+    `${ba.map(giaiBa).join(' ')}`);
 }
 
-/** Bài 2 — Điền dấu >, <, =: hai cặp số, hai cặp phép tính – số. */
-function bai2(r: R): RawBai {
-  // Tối đa một ô "=" trong cả bài, còn lại là > hoặc <
-  const { so, bt } = thu(() => {
-    const so = khac(2, () => {
-      const a = int(r, 0, 10);
-      return `${a} ? ${r() < 0.2 ? a : int(r, 0, 10)}`;
+/** Bài 2 — Số?: chuỗi mũi tên · tách – gộp · nối phép tính với kết quả. */
+function bai2(r: R, n: number): RawBai {
+  return moi('b2', () => bai2Sinh(r, n), (b) => JSON.stringify(b.blocks));
+}
+function bai2Sinh(r: R, n: number): RawBai {
+  if (n % 3 === 0) {
+    const kqs = khacNhau(r, 4, 1, 10);
+    const top = kqs.map((v) => thu(() => {
+      const e = raKhac0(r, v);
+      if (coSo0(e)) throw new Error('0');
+      return e;
+    }));
+    return bai(2, 1, 'Nối phép tính với kết quả đúng:', [matchBlock(top, tron(r, kqs).map(String), 'box', 'apple')], `${top.map(bang).join('; ')}.`);
+  }
+  if (n % 3 === 1) return bai(2, 1, 'Số?', [{ t: 'arrows', rows: [chuoiMoi(r, 3, (i) => i > 0), chuoiMoi(r, 3, (i) => i !== 1)] }],
+    'Làm lần lượt theo chiều mũi tên: lấy số trong ô trước cộng (trừ) số ghi trên mũi tên.');
+  return bai(2, 1, 'Số? (mỗi số ở trên gồm hai hoặc ba số ở dưới)', [trees6(r)], 'Gộp các số ở dưới được số ở trên; tách số ở trên, bớt số đã biết thì được số còn thiếu.');
+}
+
+/** Bài 3 — Cho các số: a) sắp xếp · b) lớn nhất, bé nhất · c) lấy số lớn nhất trừ (cộng) số bé nhất. */
+function bai3(r: R, n: number): RawBai {
+  return moi('b3', () => {
+    const giam = n % 2 === 0;
+    const nums = thu(() => {
+      const x = khacNhau(r, 4, 0, 10);
+      if (!giam && Math.max(...x) + Math.min(...x) > 10) throw new Error('quá 10');
+      return x;
     });
-    const bt = khac(2, () => {
-      const e = phep2(r);
-      return `${e} ? ${Math.max(0, Math.min(10, kq(e) + pick(r, [-1, 0, 1, 1, -1])))}`;
-    });
-    if (bt[0].split(' ? ')[0] === bt[1].split(' ? ')[0]) throw new Error('trùng phép tính');
-    const dau = [...so, ...bt].map((s) => {
-      const [l, p] = s.split(' ? ');
-      return kq(l) === Number(p) ? '=' : kq(l) < Number(p) ? '<' : '>';
-    });
-    // Có cả > và <, không quá một ô =
-    if (dau.filter((d) => d === '=').length > 1 || !dau.includes('<') || !dau.includes('>')) throw new Error('dấu lệch');
-    return { so, bt };
+    const [lon, be] = [Math.max(...nums), Math.min(...nums)];
+    const c = giam ? `c) Lấy số lớn nhất trừ đi số bé nhất: ${dot(lon)} − ${dot(be)} = ${dot(lon - be)}` : `c) Lấy số bé nhất cộng với số lớn nhất: ${dot(be)} + ${dot(lon)} = ${dot(be + lon)}`;
+    return bai(3, 1, `Cho các số: ${nums.join(', ')}.`, [{
+      t: 'lines',
+      items: [`a) Các số trên xếp theo thứ tự từ ${giam ? 'lớn đến bé' : 'bé đến lớn'}: ${xep(nums, giam)}`, `b) Số lớn nhất là ${dot(lon)}; số bé nhất là ${dot(be)}.`, c],
+    }], `${[...nums].sort((a, b) => a - b).join(' < ')}; lớn nhất ${lon}, bé nhất ${be}; ${giam ? `${lon} − ${be} = ${lon - be}` : `${be} + ${lon} = ${be + lon}`}.`);
   });
-  const giai = bt.map((s, i) => {
-    const [l, p] = s.split(' ? ');
-    const v = kq(l);
-    const d = v === Number(p) ? '=' : v < Number(p) ? '<' : '>';
-    return `${CHU[i + 2]}) ${l} = ${v} nên điền dấu ${d}`;
-  });
-  return bai(2, 1.5, 'Điền dấu >, <, = thích hợp vào chỗ chấm:', [{ t: 'lines', cols: 4, items: danhChu([...so, ...bt].map((s) => cmp(s, false))) }], `${giai.join('; ')}.`);
 }
 
-/** Bài 3 — Số?: ô vuông ở số hạng đầu, số trừ, số hạng sau. */
-function bai3(r: R): RawBai {
-  const mau = [
-    () => { const a = int(r, 1, 8); const t = int(r, a + 1, 10); return `? + ${a} = ${t}`; },
-    () => { const a = int(r, 3, 10); return `${a} - ? = ${int(r, 0, a - 1)}`; },
-    () => { const a = int(r, 1, 8); return `${a} + ? = ${int(r, a + 1, 10)}`; },
-  ];
-  const xs = khac(3, (i) => mau[i]());
-  return bai(3, 1.5, 'Số?', [{ t: 'lines', cols: 3, items: danhChu(xs.map((s) => calc(s, true))) }]);
-}
-
-/** Bài 4 — Viết phép tính thích hợp với tình huống (5 ô: số, dấu, số, =, kết quả). */
-const CHUYEN = [
-  { cho: 'Trên cành', vat: 'con chim', them: 'bay đến', bot: 'bay đi' },
-  { cho: 'Trong bể', vat: 'con cá', them: 'được thả vào', bot: 'được vớt ra' },
-  { cho: 'Trong chuồng', vat: 'con gà', them: 'chạy vào', bot: 'chạy ra vườn' },
-  { cho: 'Trên bàn', vat: 'quả cam', them: 'mẹ để thêm', bot: 'bé đã ăn' },
-  { cho: 'Dưới ao', vat: 'con vịt', them: 'bơi đến', bot: 'lên bờ' },
-  { cho: 'Trong hộp', vat: 'cái bút chì', them: 'bố mua thêm', bot: 'Lan cho bạn' },
-  { cho: 'Trên sân', vat: 'bạn', them: 'chạy đến chơi', bot: 'về lớp' },
-];
-const DO_GOP = ['bông hoa', 'quyển truyện', 'quả bóng bay', 'cái nhãn vở', 'viên bi'];
+/** Bài 4 — Đúng ghi Đ, sai ghi S · điền dấu >, <, = · điền dấu +, −. */
 function bai4(r: R, n: number): RawBai {
-  // Khoá bỏ tên bạn: "Khoa có 5 viên bi, Nam có 3 viên bi" và "Na có 5 viên bi, Tú có 3 viên bi" coi là trùng
-  return moi('b4', () => bai4Sinh(r, n), (b) => TEN_BAN.reduce((k, t) => k.split(t).join('_'), JSON.stringify(b.blocks)));
+  return moi('b4', () => bai4Sinh(r, n), (b) => JSON.stringify(b.blocks));
 }
 function bai4Sinh(r: R, n: number): RawBai {
-  const c = pick(r, CHUYEN);
-  const tieuDe = 'Viết phép tính thích hợp vào ô trống:';
-  if (n % 4 === 3) {
-    // Gộp số đồ vật của hai bạn
-    const { x, y, vat, a, b } = thu(() => {
-      const [x, y] = tron(r, TEN_BAN).slice(0, 2);
-      const vat = pick(r, DO_GOP);
-      const a = int(r, 2, 7);
-      const b = int(r, 1, 10 - a);
-      // Không trùng nguyên câu đề mẫu "Lan có … bông hoa, Mai có … bông hoa"
-      if (vat === 'bông hoa' && x === 'Lan' && y === 'Mai') throw new Error('trùng đề mẫu');
-      return { x, y, vat, a, b };
+  if (n % 3 === 0) {
+    // Hai câu đúng, hai câu sai; có câu so sánh và câu phép ba số
+    return thu(() => {
+      const es = [phep2(r), phep2(r), phep3Hk1(r), phep2(r)];
+      const cau = es.map((e, i) => {
+        const v = kq(e);
+        if (i % 2 === 0) return `${e} = ${Math.max(0, Math.min(10, v + pick(r, [-1, 0, 1])))}`;
+        const d = pick(r, ['>', '<']);
+        return `${e} ${d} ${Math.max(0, Math.min(10, v + pick(r, [-1, 1])))}`;
+      });
+      const kq4 = cau.map(ds);
+      if (kq4.filter((s) => s.includes('[[D:Đ]]')).length !== 2 || new Set(es).size < 4) throw new Error('lệch');
+      return bai(4, 1, 'Đúng ghi Đ, sai ghi S:', [{ t: 'lines', cols: 2, items: danhChu(kq4) }],
+        `${es.map((e, i) => `${CHU[i]}) ${bang(e)}`).join('; ')}.`);
     });
-    return bai(4, 1, tieuDe, [
-      { t: 'text', text: `${x} có ${a} ${vat}, ${y} có ${b} ${vat}. Hỏi cả hai bạn có bao nhiêu ${vat}?` },
-      { t: 'eq', items: [{ ans: a === b ? [`${a}+${b}=${a + b}`] : [`${a}+${b}=${a + b}`, `${b}+${a}=${a + b}`] }] },
-    ], `${a} + ${b} = ${a + b}.`);
   }
-  if (n % 2) {
-    const { a, b } = thu(() => {
-      const a = int(r, 2, 7);
-      const b = int(r, 1, 10 - a);
-      // Không trùng nguyên câu đề mẫu "Trên cành có 3 (7, 2) con chim, có thêm 3 (3, 5) con chim bay đến"
-      if (c.vat === 'con chim' && ['3,3', '7,3', '2,5'].includes(`${a},${b}`)) throw new Error('trùng đề mẫu');
-      return { a, b };
+  if (n % 3 === 1) {
+    return thu(() => {
+      const xs = [`${phep2(r)} ? ${phep2(r)}`, `${phep3Hk1(r)} ? ${int(r, 0, 10)}`, `${phep2(r)} ? ${int(r, 0, 10)}`, `${phep2(r)} ? ${phep2(r)}`];
+      const dauS = xs.map((s) => {
+        const [a, b] = s.split(' ? ');
+        return dauCua(kq(a), kq(b));
+      });
+      if (new Set(dauS).size < 3 || dauS.filter((d) => d === '=').length > 1) throw new Error('lệch');
+      if (xs.some((x) => x.split(' ? ')[0] === x.split(' ? ')[1])) throw new Error('hai vế giống nhau');
+      return bai(4, 1, 'Điền dấu >, <, = thích hợp vào chỗ chấm:', [{ t: 'lines', cols: 2, items: danhChu(xs.map((s) => cmp(s, false))) }],
+        `${xs.map((s, i) => {
+          const [a, b] = s.split(' ? ');
+          return `${CHU[i]}) ${kq(a)} ${dauS[i]} ${kq(b)}`;
+        }).join('; ')}.`);
     });
-    const motSo = c.them.startsWith('mẹ') || c.them.startsWith('bố');
-    const cau1 = motSo ? `${c.cho} có ${a} ${c.vat}, ${c.them} ${b} ${c.vat}.` : `${c.cho} có ${a} ${c.vat}, có thêm ${b} ${c.vat} ${c.them}.`;
-    return bai(4, 1, tieuDe, [
-      { t: 'text', text: `${cau1} Hỏi ${c.cho.toLowerCase()} có tất cả bao nhiêu ${c.vat}?` },
-      { t: 'eq', items: [{ ans: a === b ? [`${a}+${b}=${a + b}`] : [`${a}+${b}=${a + b}`, `${b}+${a}=${a + b}`] }] },
-    ], `${a} + ${b} = ${a + b}.`);
   }
-  const a = int(r, 5, 10);
-  const b = int(r, 1, a - 1);
-  const motSo = c.bot.startsWith('bé') || c.bot.startsWith('Lan');
-  const cau1 = motSo ? `${c.cho} có ${a} ${c.vat}, ${c.bot} ${b} ${c.vat}.` : `${c.cho} có ${a} ${c.vat}, có ${b} ${c.vat} ${c.bot}.`;
-  return bai(4, 1, tieuDe, [
-    { t: 'text', text: `${cau1} Hỏi ${c.cho.toLowerCase()} còn lại bao nhiêu ${c.vat}?` },
-    { t: 'eq', items: [{ ans: [`${a}-${b}=${a - b}`] }] },
-  ], `${a} − ${b} = ${a - b}.`);
+  // Điền dấu + hoặc −: hai phép hai số, hai phép ba số (mỗi ô chỉ một cách điền)
+  const items = khac(4, (i) => thu(() => {
+    if (i < 2) {
+      const e = phep2(r);
+      const [a, , b] = e.split(' ');
+      if (b === '0') throw new Error('0');
+      return dau(`${a} ? ${b} = ${kq(e)}`);
+    }
+    const e = phep3Hk1(r);
+    const [a, , b, , c] = e.split(' ');
+    return dau(`${a} ? ${b} ? ${c} = ${kq(e)}`);
+  }));
+  return bai(4, 1, 'Điền dấu +, − thích hợp vào ô trống:', [{ t: 'lines', cols: 2, items: danhChu(items) }],
+    'Thử điền dấu + rồi dấu −, tính xem cách nào ra đúng kết quả đã cho.');
 }
 
-/** Bài 5 — vận dụng: đề bài, 2 dòng ô li để trình bày, ô đáp số; lời giải có phân tích. */
-const oLi: RawBlock = { t: 'viet', dong: 2 };
-function bai5(r: R, n: number): RawBai {
-  // "Viết tiếp … có kết quả bằng S" chỉ 3 đề dùng: khoá theo S để mỗi đề một tổng khác
-  return moi('b5', () => bai5Sinh(r, n), (b) => (n % 8 === 7 ? b.title : `${b.title}|${JSON.stringify(b.blocks)}`));
+/** Bài 5 — Xem tranh rồi viết phép tính thích hợp: một tranh gộp (cộng), một tranh gạch bớt (trừ). */
+function bai5(r: R): RawBai {
+  return moi('b5', () => {
+    const [v1, v2] = tron(r, CON_VAT);
+    const a = int(r, 2, 6);
+    const b = int(r, 1, 10 - a);
+    const c = int(r, 4, 9);
+    const d = int(r, 1, c - 1);
+    return bai(5, 1, 'Viết phép tính thích hợp với mỗi tranh:', [{
+      t: 'eq',
+      items: [
+        { nhom: [{ icon: v1.img, n: a }, { icon: v1.img, n: b }], ans: hoPhepTinh(a, b).slice(0, 2) },
+        { nhom: [{ icon: v2.img, n: c, gach: d }], ans: [`${c}-${d}=${c - d}`] },
+      ],
+    }], `Tranh 1: ${a} ${v1.loai} và ${b} ${v1.loai}, gộp lại: ${a} + ${b} = ${a + b}. Tranh 2: ${c} ${v2.loai}, gạch bớt ${d}: ${c} − ${d} = ${c - d}.`);
+  }, (b) => JSON.stringify(b.blocks).replace(/icons\/\w+/g, ''));
 }
-function bai5Sinh(r: R, n: number): RawBai {
+
+/** Bài 6 — vận dụng: đề bài, 2 dòng ô li để trình bày, ô đáp số; tháp số; đếm khối; lời giải có phân tích. */
+const oLi: RawBlock = { t: 'viet', dong: 2 };
+function bai6(r: R, n: number): RawBai {
+  // "Viết tiếp … có kết quả bằng S" khoá theo S để mỗi đề một tổng khác
+  return moi('b6', () => bai6Sinh(r, n), (b) => (n % 10 === 7 ? b.title : `${b.title}|${JSON.stringify(b.blocks)}`));
+}
+function bai6Sinh(r: R, n: number): RawBai {
   const vd = (de: string, dapSo: number, donVi: string, giai: string) =>
-    bai(5, 1, de, [oLi, { t: 'text', text: `Đáp số: ${o(dapSo)}${donVi ? ` ${donVi}` : ''}` }], giai);
-  switch (n % 8) {
+    bai(6, 1, de, [oLi, { t: 'text', text: `Đáp số: ${o(dapSo)}${donVi ? ` ${donVi}` : ''}` }], giai);
+  switch (n % 10) {
     case 0: {
       // Tìm một số: cộng với a rồi trừ đi b thì được c — mọi bước trong phạm vi 10; giải bằng cách đi ngược
       const { x, a, b } = thu(() => {
@@ -399,7 +564,6 @@ function bai5Sinh(r: R, n: number): RawBai {
         const a = int(r, 1, 4);
         const b = int(r, 1, 4);
         if (a === b || x + a > 10 || x + a - b < 1) throw new Error('ngoài phạm vi');
-        // Tránh trùng nguyên số liệu đề mẫu thường gặp (cộng 3 trừ 2 được 5, cộng 4 trừ 3 được 7)
         if ((a === 3 && b === 2 && x === 4) || (a === 4 && b === 3 && x === 6)) throw new Error('trùng đề mẫu');
         return { x, a, b };
       });
@@ -441,7 +605,7 @@ function bai5Sinh(r: R, n: number): RawBai {
     }
     case 4: {
       const k = int(r, 1, 5);
-      return bai(5, 1, `Điền cùng một số vào cả hai ô trống: ☐ + ☐ = ${2 * k}`, [{ t: 'text', text: `${o(k)} + ${o(k)} = ${2 * k}` }],
+      return bai(6, 1, `Điền cùng một số vào cả hai ô trống: ☐ + ☐ = ${2 * k}`, [{ t: 'text', text: `${o(k)} + ${o(k)} = ${2 * k}` }],
         `Thử lần lượt: ${k - 1 >= 0 ? `${k - 1} + ${k - 1} = ${2 * k - 2} (thiếu); ` : ''}${k} + ${k} = ${2 * k} (đúng). Vậy số cần điền là ${k}.`);
     }
     case 5: {
@@ -453,38 +617,48 @@ function bai5Sinh(r: R, n: number): RawBai {
     }
     case 6: {
       // Đếm hình tam giác trong hình ghép (đếm hình nhỏ rồi đến hình ghép)
-      const k = Math.floor(n / 8) % 4;
-      const h = k % 2 ? tamGiacChia(r, 2) : chuNhatHaiVuong(r, k === 0);
-      return bai(5, 1, `Hình dưới đây có bao nhiêu ${h.ten}?`, [{ t: 'svg', svg: h.svg, w: 240 }, { t: 'text', text: `Có ${o(h.dem)} ${h.ten}.` }], h.giai);
+      const k = Math.floor(n / 10) % 3;
+      const h = k === 1 ? tamGiacChia(r, 2) : chuNhatHaiVuong(r, k === 0);
+      return bai(6, 1, `Hình dưới đây có bao nhiêu ${h.ten}?`, [{ t: 'svg', svg: h.svg, w: 240 }, { t: 'text', text: `Có ${o(h.dem)} ${h.ten}.` }], h.giai);
     }
-    default: {
+    case 7: {
       // Viết các phép cộng hai số có kết quả bằng S: cho sẵn số đầu, bé điền số còn lại
-      const S = int(r, 5, 8);
+      const S = int(r, 5, 9);
       const dau0 = khacNhau(r, 4, 0, S).sort((x, y) => x - y);
-      return bai(5, 1, `Viết tiếp để được các phép cộng có kết quả bằng ${S}:`, [{ t: 'lines', cols: 4, items: dau0.map((a) => `${a} + ${o(S - a)} = ${S}`) }],
+      return bai(6, 1, `Viết tiếp để được các phép cộng có kết quả bằng ${S}:`, [{ t: 'lines', cols: 4, items: dau0.map((a) => `${a} + ${o(S - a)} = ${S}`) }],
         `Lấy ${S} trừ đi số đã cho: ${dau0.map((a) => `${S} − ${a} = ${S - a}`).join('; ')}.`);
+    }
+    case 8:
+      return bai(6, 1, 'Số? (số trong mỗi ô bằng tổng hai số ở hai ô ngay bên dưới)', [{ t: 'pyramid', rows: thapMoi(r) }],
+        'Ô có đủ hai ô bên dưới thì cộng hai số đó; ô bên dưới còn thiếu thì lấy số ở ô trên trừ đi số ở ô bên cạnh.');
+    default: {
+      const a = int(r, 2, 5);
+      const b = int(r, 2, 5);
+      return bai(6, 1, 'Quan sát hình rồi viết số thích hợp:', [hinhBlock(r, [{ kind: 'lapphuong', n: a }, { kind: 'hop', n: b }], 260),
+        { t: 'lines', items: [`Có ${o(a)} khối lập phương, có ${o(b)} khối hộp chữ nhật.`, `Có tất cả ${o(a + b)} khối.`] }],
+        `Khối lập phương có các mặt đều là hình vuông: có ${a} khối; khối hộp chữ nhật: có ${b} khối. Tất cả: ${a} + ${b} = ${a + b} (khối).`);
     }
   }
 }
 
 /* ─────────── 30 đề ─────────── */
 
-const TEN_C4 = ['nhận biết hình phẳng', 'khối lập phương, khối hộp chữ nhật', 'đếm hình', 'đếm hình ghép', 'vị trí ở giữa, bên trái, bên phải'];
-const TEN_B5 = ['tìm một số', 'đếm số chân con vật', 'xếp hàng', 'thêm – bớt liên tiếp', 'hai số giống nhau', 'tìm số đã cho đi', 'đếm hình tam giác', 'các phép cộng có cùng kết quả'];
+const TEN_C8 = ['xem tranh chọn phép tính', 'đếm hình ghép', 'thứ tự', 'vị trí'];
+const TEN_B6 = ['tìm một số', 'đếm số chân con vật', 'xếp hàng', 'thêm – bớt liên tiếp', 'hai số giống nhau', 'tìm số đã cho đi', 'đếm hình tam giác', 'các phép cộng có cùng kết quả', 'tháp số', 'đếm khối'];
 
 function deHk1(n: number): RawPhieu {
   const r = hat(n);
-  const ds = [cau1(r, n), cau2(r), cau3(r, n), cau4(r, n), cau5(r, n), cau6(r, n), bai1(r), bai2(r), bai3(r), bai4(r, n), bai5(r, n)];
+  const cac = [cau1(r), cau2(r, n), cau3(r, n), cau4(r, n), cau5(r, n), cau6(r, n), cau7(r, n), cau8(r, n), bai1(r), bai2(r, n), bai3(r, n), bai4(r, n), bai5(r), bai6(r, n)];
   return {
     slug: `toan-hoc-ki-1-de-${n}`,
     title: `Kiểm tra cuối học kì 1 – Toán lớp 1 – Đề ${n}`,
-    description: `Đề cuối kì 1 (35 phút, 10 điểm): trắc nghiệm 6 câu, tự luận 5 bài — đếm, ${n % 2 ? 'mấy và mấy' : 'so sánh số'}, cộng trừ trong phạm vi 10, ${TEN_C4[n % 5]}, viết phép tính theo tình huống, ${TEN_B5[n % 8]}. Có đáp án và lời giải.`,
+    description: `Đề cuối kì 1 (35 phút, 10 điểm): trắc nghiệm 8 câu, tự luận 6 bài — phép tính ba số, so sánh, số điền ô trống, hình và khối, bài toán có lời văn, ${TEN_C8[n % 4]}, xem tranh viết phép tính, ${TEN_B6[n % 10]}. Có đáp án và lời giải.`,
     mon: 'toan',
     kieu: 'giua-ki',
     head: ['ĐỀ KIỂM TRA CUỐI HỌC KÌ I – MÔN TOÁN LỚP 1', `ĐỀ SỐ ${n} – Thời gian làm bài: 35 phút`, ''],
-    phan: { 0: 'PHẦN I. TRẮC NGHIỆM (3 điểm) – Khoanh vào chữ đặt trước câu trả lời đúng.', 6: 'PHẦN II. TỰ LUẬN (7 điểm)' },
+    phan: { 0: 'PHẦN I. TRẮC NGHIỆM (4 điểm) – Khoanh vào chữ đặt trước câu trả lời đúng.', 8: 'PHẦN II. TỰ LUẬN (6 điểm)' },
     thoiGian: 35,
-    bai: ds.map((b) => ({ ...b, title: m(b.title) })),
+    bai: cac.map((b) => ({ ...b, title: m(b.title) })),
   };
 }
 

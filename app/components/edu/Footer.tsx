@@ -70,6 +70,7 @@ const parentLinks = [
 
 const legalLinks = [
   { label: 'Sơ đồ trang', href: '/so-do-trang' },
+  { label: 'Quy chế hoạt động', href: '/quy-che-hoat-dong' },
   { label: 'Chính sách bảo mật', href: '/chinh-sach-bao-mat' },
   { label: 'Điều khoản sử dụng', href: '/dieu-khoan' },
   // Chính sách bán hàng: luôn công khai (thông báo website TMĐT, NĐ 248/2026).

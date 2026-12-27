@@ -86,6 +86,11 @@ const sections: LegalSection[] = [
           <li>Số tài khoản nhận lại tiền, nếu khác tài khoản đã chuyển.</li>
         </ul>
         <p>
+          Thời hạn gửi yêu cầu: trong 7 ngày kể từ lúc kích hoạt với khóa Toán IQ; trong 30 ngày kể từ ngày
+          chuyển với tiền chuyển thừa, chuyển trùng hoặc chưa kích hoạt; bất kỳ lúc nào trong thời hạn gói với lỗi
+          từ phía Bé Hay Học.
+        </p>
+        <p>
           Bé Hay Học trả lời trong <b>1 ngày làm việc</b> và chuyển khoản hoàn tiền trong{' '}
           <b>7 ngày làm việc</b> kể từ khi xác nhận yêu cầu hợp lệ. Bé Hay Học chịu phí chuyển khoản (nếu có).
           Sau khi hoàn tiền, gói tương ứng bị khóa lại.
@@ -150,7 +155,7 @@ export default function ChinhSachHoanTienPage() {
       title="Chính sách hoàn tiền và giải quyết khiếu nại"
       crumb="Chính sách hoàn tiền"
       intro="Bé Hay Học muốn phụ huynh yên tâm khi đăng ký: được học thử trước, được hoàn tiền khi khóa học không phù hợp, và mọi phản ánh đều được trả lời trong thời hạn rõ ràng."
-      updated="18/12/2026"
+      updated="27/12/2026"
       sections={sections}
       related={{ href: '/chinh-sach-thanh-toan', label: 'Chính sách thanh toán và kích hoạt gói' }}
     />

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import LegalPage, { type LegalSection } from '../components/edu/LegalPage';
 import { OWNER } from '../lib/contact';
 
@@ -47,8 +48,15 @@ const sections: LegalSection[] = [
         <p>
           Bé Hay Học áp dụng các biện pháp kỹ thuật và tổ chức phù hợp để bảo vệ
           thông tin người dùng khỏi truy cập trái phép, mất mát, sử dụng sai mục
-          đích hoặc tiết lộ không được phép.
+          đích hoặc tiết lộ không được phép, cụ thể:
         </p>
+        <ul>
+          <li>Mọi kết nối tới website đều mã hóa HTTPS.</li>
+          <li>Mật khẩu chỉ lưu dưới dạng băm (bcrypt); không ai, kể cả Bé Hay Học, đọc được mật khẩu gốc.</li>
+          <li>Quyền dùng gói trả phí được ký số bằng khóa bí mật, không sửa được từ trình duyệt.</li>
+          <li>Cơ sở dữ liệu không mở công khai; chỉ chủ quản website có quyền quản trị.</li>
+          <li>Dữ liệu được sao lưu định kỳ để khôi phục khi có sự cố.</li>
+        </ul>
         <p>
           Tuy nhiên, không có hệ thống truyền tải hoặc lưu trữ dữ liệu nào đảm bảo
           an toàn tuyệt đối. Vì vậy, người dùng cũng cần chủ động bảo mật thông tin
@@ -63,11 +71,16 @@ const sections: LegalSection[] = [
       <>
         <p>
           Chúng tôi không bán hoặc trao đổi thông tin cá nhân của người dùng cho
-          bên thứ ba vì mục đích thương mại. Trong một số trường hợp cần thiết,
-          thông tin có thể được chia sẻ với đối tác cung cấp hạ tầng hoặc dịch vụ
-          kỹ thuật để hỗ trợ vận hành nền tảng, với điều kiện các bên này có trách
-          nhiệm bảo mật phù hợp.
+          bên thứ ba vì mục đích thương mại. Những bên có thể tiếp cận thông tin:
         </p>
+        <ul>
+          <li>Chủ quản website (bên kiểm soát và xử lý dữ liệu).</li>
+          <li>Amazon Web Services: máy chủ, cơ sở dữ liệu và lưu trữ tệp (xử lý dữ liệu thay mặt chủ quản).</li>
+          <li>payOS: tạo mã QR và xác nhận chuyển khoản (mã đơn, số tiền); không nhận mật khẩu hay thông tin học tập.</li>
+          <li>Resend: gửi email tài khoản (xác nhận, đặt lại mật khẩu).</li>
+          <li>Google Analytics: thống kê lượt truy cập; Google AdSense: hiển thị quảng cáo khi website bật quảng cáo.</li>
+        </ul>
+        <p>Các bên này chỉ được dùng dữ liệu để cung cấp đúng dịch vụ nêu trên.</p>
         <p>
           Chúng tôi cũng có thể cung cấp thông tin nếu được yêu cầu bởi cơ quan nhà
           nước có thẩm quyền theo quy định pháp luật.
@@ -121,17 +134,32 @@ const sections: LegalSection[] = [
           <li>Yêu cầu chỉnh sửa thông tin không chính xác.</li>
           <li>Yêu cầu xóa hoặc ngừng xử lý thông tin trong phạm vi phù hợp.</li>
         </ul>
-        <p>Các yêu cầu liên quan có thể được gửi qua email hỗ trợ của chúng tôi.</p>
+        <p>
+          Hồ sơ bé (tên gọi, lớp) phụ huynh tự sửa khi đăng nhập. Các yêu cầu khác gửi qua email hoặc
+          Zalo ở mục Liên hệ, từ thông tin của chủ tài khoản. Bé Hay Học xác nhận trong 1 ngày làm việc
+          và hoàn tất trong 7 ngày làm việc, trừ dữ liệu pháp luật buộc phải lưu.
+        </p>
       </>
     ),
   },
   {
     title: 'Thời gian lưu trữ thông tin',
     content: (
+      <ul>
+        <li>Thông tin tài khoản, hồ sơ và tiến độ học của bé: lưu đến khi phụ huynh yêu cầu xóa tài khoản.</li>
+        <li>Thông tin đơn hàng, thanh toán: lưu 10 năm theo quy định về lưu trữ chứng từ.</li>
+        <li>Nhật ký kỹ thuật (địa chỉ IP, thiết bị): lưu tối đa 12 tháng.</li>
+      </ul>
+    ),
+  },
+  {
+    title: 'Khiếu nại về bảo mật dữ liệu',
+    content: (
       <p>
-        Chúng tôi lưu trữ thông tin trong khoảng thời gian cần thiết để phục vụ mục
-        đích vận hành nền tảng, hỗ trợ người dùng, tuân thủ nghĩa vụ pháp lý hoặc
-        giải quyết tranh chấp nếu có.
+        Phụ huynh gửi khiếu nại qua email hoặc Zalo ở mục Liên hệ. Bé Hay Học xác nhận trong 1 ngày làm
+        việc, trả lời kết quả trong tối đa 7 ngày làm việc; nếu có sự cố lộ lọt dữ liệu, Bé Hay Học thông
+        báo cho người dùng bị ảnh hưởng và cơ quan có thẩm quyền theo quy định. Quy trình chung xem tại{' '}
+        <Link href="/quy-che-hoat-dong">Quy chế hoạt động</Link>.
       </p>
     ),
   },
@@ -165,7 +193,7 @@ export default function PrivacyPolicyPage() {
       title="Chính sách bảo mật"
       crumb="Chính sách bảo mật"
       intro="Bé Hay Học cam kết tôn trọng và bảo vệ thông tin cá nhân của người dùng. Chính sách này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo mật thông tin khi bạn truy cập hoặc sử dụng nền tảng."
-      updated="18/12/2026"
+      updated="27/12/2026"
       sections={sections}
       related={{ href: '/dieu-khoan', label: 'Điều khoản sử dụng' }}
     />

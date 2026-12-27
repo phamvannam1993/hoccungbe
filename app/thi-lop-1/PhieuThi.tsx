@@ -958,7 +958,8 @@ function dapAnMau(phieu: Phieu): Record<string, string> {
     else if (!b.any) out[b.id] = eqMau(b.ans[0]);
   }
   // Các ô "viết hai phép cộng…" in hai phép khác nhau
-  for (const ids of nhomEq(phieu.blanks)) ids.forEach((id, k) => (out[id] = eqMau(phieu.blanks[id].ans[k])));
+  // Lấy theo danh sách của ô đầu nhóm: mỗi ô có thể xếp đáp án theo thứ tự khác nhau ([1+2, 2+1] và [2+1, 1+2]) → lấy ans[k] của từng ô sẽ in trùng
+  for (const ids of nhomEq(phieu.blanks)) ids.forEach((id, k) => (out[id] = eqMau(phieu.blanks[ids[0]].ans[k])));
   // Ô liệt kê ("các số lẻ: __, __, __") → mỗi ô một đáp án khác nhau, không in "3, 3, 3"
   for (const ids of nhomLietKe(phieu.blanks)) ids.forEach((id, k) => (out[id] = phieu.blanks[id].ans[k]));
   return out;

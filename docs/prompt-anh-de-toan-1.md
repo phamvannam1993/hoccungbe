@@ -47,47 +47,53 @@ Kiểm: trong giỏ 6 quả trứng, ngoài giỏ 3 quả
 A woven brown basket containing exactly 6 white eggs (all eggs visible above the rim, in one or two neat rows), and exactly 3 white eggs lying on the table next to the basket. Total 9 eggs. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
+
+## Bài 5 – xem tranh viết phép tính trừ (táo rụng)
+
 ### cay-tao-5-2.png
-Kiểm: trên cây 5 quả táo, dưới gốc 2 quả
+Kiểm: trên cây còn 5 quả táo, 2 quả đang rụng / đã rụng dưới gốc (lúc đầu 7 quả)
 
 ```
-A small green apple tree with exactly 5 red apples hanging on the tree (spread out, not touching), and exactly 2 red apples lying on the grass under the tree. Total 7 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 5 red apples still hanging on the tree (spread out, not touching), and exactly 2 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 7 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
 ### cay-tao-6-3.png
-Kiểm: trên cây 6 quả táo, dưới gốc 3 quả
+Kiểm: trên cây còn 6 quả táo, 3 quả đang rụng / đã rụng dưới gốc (lúc đầu 9 quả)
 
 ```
-A small green apple tree with exactly 6 red apples hanging on the tree (spread out, not touching), and exactly 3 red apples lying on the grass under the tree. Total 9 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 6 red apples still hanging on the tree (spread out, not touching), and exactly 3 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 9 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
 ### cay-tao-4-3.png
-Kiểm: trên cây 4 quả táo, dưới gốc 3 quả
+Kiểm: trên cây còn 4 quả táo, 3 quả đang rụng / đã rụng dưới gốc (lúc đầu 7 quả)
 
 ```
-A small green apple tree with exactly 4 red apples hanging on the tree (spread out, not touching), and exactly 3 red apples lying on the grass under the tree. Total 7 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 4 red apples still hanging on the tree (spread out, not touching), and exactly 3 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 7 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
 ### cay-tao-7-1.png
-Kiểm: trên cây 7 quả táo, dưới gốc 1 quả
+Kiểm: trên cây còn 7 quả táo, 1 quả đang rụng / đã rụng dưới gốc (lúc đầu 8 quả)
 
 ```
-A small green apple tree with exactly 7 red apples hanging on the tree (spread out, not touching), and exactly 1 red apples lying on the grass under the tree. Total 8 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 7 red apples still hanging on the tree (spread out, not touching), and exactly 1 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 8 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
 ### cay-tao-3-2.png
-Kiểm: trên cây 3 quả táo, dưới gốc 2 quả
+Kiểm: trên cây còn 3 quả táo, 2 quả đang rụng / đã rụng dưới gốc (lúc đầu 5 quả)
 
 ```
-A small green apple tree with exactly 3 red apples hanging on the tree (spread out, not touching), and exactly 2 red apples lying on the grass under the tree. Total 5 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 3 red apples still hanging on the tree (spread out, not touching), and exactly 2 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 5 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
 
 ### cay-tao-5-4.png
-Kiểm: trên cây 5 quả táo, dưới gốc 4 quả
+Kiểm: trên cây còn 5 quả táo, 4 quả đang rụng / đã rụng dưới gốc (lúc đầu 9 quả)
 
 ```
-A small green apple tree with exactly 5 red apples hanging on the tree (spread out, not touching), and exactly 4 red apples lying on the grass under the tree. Total 9 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
+A small green apple tree with exactly 5 red apples still hanging on the tree (spread out, not touching), and exactly 4 red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total 9 apples. Children's math textbook illustration for 6-year-olds, flat cartoon style, soft pastel colors, clean bold dark outlines, plain white background, no text, no numbers, no letters. Every object is fully visible, clearly separated, not overlapping, same size, easy to count. Landscape 4:3.
 ```
+
+
+## Bài 5 – xem tranh viết phép tính cộng
 
 ### ao-vit-4-2.png
 Kiểm: dưới ao 4 con vịt, trên bờ 2 con đang đi xuống

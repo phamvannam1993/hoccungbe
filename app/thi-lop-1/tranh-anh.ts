@@ -9,6 +9,7 @@ export const duongAnh = (ten: string) => `/assets/de-toan-1/${ten}.png`;
 
 export type CanhCong = { ten: string; a: number; b: number };
 export const GIO_TRUNG: CanhCong[] = [[4, 2], [5, 3], [6, 1], [3, 4], [5, 2], [6, 3]].map(([a, b]) => ({ ten: `gio-trung-${a}-${b}`, a, b }));
+/** Cây táo: a quả còn trên cây, b quả rụng (lúc đầu a + b quả). */
 export const CAY_TAO: CanhCong[] = [[5, 2], [6, 3], [4, 3], [7, 1], [3, 2], [5, 4]].map(([a, b]) => ({ ten: `cay-tao-${a}-${b}`, a, b }));
 export const AO_VIT: CanhCong[] = [[4, 2], [3, 3], [5, 1], [2, 3], [6, 2], [4, 1]].map(([a, b]) => ({ ten: `ao-vit-${a}-${b}`, a, b }));
 /** Cành chim: a con lúc đầu, b con bay đi (trên cành còn a − b con). */
@@ -66,7 +67,7 @@ export function danhSachPrompt(): { ten: string; dung: string; prompt: string; k
   for (const x of GIO_TRUNG)
     out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `trong giỏ ${x.a} quả trứng, ngoài giỏ ${x.b} quả`, prompt: `A woven brown basket containing exactly ${x.a} white eggs (all eggs visible above the rim, in one or two neat rows), and exactly ${x.b} white eggs lying on the table next to the basket. Total ${x.a + x.b} eggs.` });
   for (const x of CAY_TAO)
-    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `trên cây ${x.a} quả táo, dưới gốc ${x.b} quả`, prompt: `A small green apple tree with exactly ${x.a} red apples hanging on the tree (spread out, not touching), and exactly ${x.b} red apples lying on the grass under the tree. Total ${x.a + x.b} apples.` });
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính trừ (táo rụng)', kiem: `trên cây còn ${x.a} quả táo, ${x.b} quả đang rụng / đã rụng dưới gốc (lúc đầu ${x.a + x.b} quả)`, prompt: `A small green apple tree with exactly ${x.a} red apples still hanging on the tree (spread out, not touching), and exactly ${x.b} red apples that have just fallen from the tree to the grass below, with small motion lines showing them falling. Total ${x.a + x.b} apples.` });
   for (const x of AO_VIT)
     out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `dưới ao ${x.a} con vịt, trên bờ ${x.b} con đang đi xuống`, prompt: `A round blue pond with exactly ${x.a} yellow ducks swimming in it, and exactly ${x.b} yellow ducks walking on the grass bank toward the pond. Total ${x.a + x.b} ducks.` });
   for (const x of CANH_CHIM)

@@ -266,7 +266,8 @@ const soVN = (x: number) => String(x).replace('.', ',');
 export function khoaEq(v: string): string | null {
   const t = JSON.parse(v) as string[];
   const so = t.filter((_, i) => i % 2 === 0 && i < t.length - 1).map((x) => x.trim());
-  const dau = t.filter((_, i) => i % 2 === 1);
+  // dấu ở vị trí lẻ, trừ ô cuối là kết quả (2 số: [a, ±, b, kq]; 3 số: [a, ±, b, ±, c, kq])
+  const dau = t.filter((_, i) => i % 2 === 1 && i < t.length - 1);
   const kq = (t[t.length - 1] ?? '').trim();
   if (![...so, kq].every((x) => /^\d+$/.test(x)) || dau.some((d) => d !== '+' && d !== '-')) return null;
   let val = Number(so[0]);

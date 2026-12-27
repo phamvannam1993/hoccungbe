@@ -955,8 +955,7 @@ function dayBuoc2(r: R): RawBai {
 type CanhCong5 = { ds: CanhCong[]; ve: (a: number, b: number) => string; loi: (a: number, b: number) => string; ans?: (a: number, b: number) => string[] };
 /** Tranh gộp (phép cộng, nhận cả hai thứ tự). */
 const CANH_CONG: CanhCong5[] = [
-  { ds: GIO_TRUNG, ve: tranhGioTrung, loi: (a, b) => `trong giỏ có ${a} quả trứng, bên ngoài có ${b} quả` },
-  { ds: CAY_TAO, ve: tranhCayTao, loi: (a, b) => `trên cây có ${a} quả táo, dưới gốc có ${b} quả` },
+  { ds: GIO_TRUNG, ve: tranhGioTrung, loi: (a, b) => `trong giỏ có ${a} quả trứng, bỏ thêm ${b} quả trên bàn vào giỏ` },
   { ds: AO_VIT, ve: tranhAoVit, loi: (a, b) => `dưới ao có ${a} con vịt, có thêm ${b} con đi xuống` },
   { ds: ONG_HOA, ve: tranhOngHoa, loi: (a, b) => `trên bụi hoa có ${a} con ong, ${b} con bay đến` },
   { ds: NHAY_DAY, ve: tranhNhayDay, loi: (a, b) => `có ${a} bạn đang nhảy dây, ${b} bạn chạy đến` },
@@ -966,14 +965,16 @@ const CANH_CONG: CanhCong5[] = [
 const CANH_TRU: Required<CanhCong5>[] = [
   { ds: CANH_CHIM, ve: tranhCanhChim, ans: (a, b) => [`${a}-${b}=${a - b}`], loi: (a, b) => `trên cành có ${a} con chim, ${b} con bay đi: ${a} − ${b} = ${a - b}` },
   { ds: BONG_BAY, ve: tranhBongBay, ans: (a, b) => [`${a}-${b}=${a - b}`], loi: (a, b) => `bạn gái có ${a} quả bóng bay, ${b} quả bay mất: ${a} − ${b} = ${a - b}` },
+  { ds: CAY_TAO, ve: tranhCayTao, ans: (a, b) => [`${a + b}-${b}=${a}`], loi: (a, b) => `trên cây có ${a + b} quả táo, ${b} quả rụng xuống, trên cây còn ${a} quả: ${a + b} − ${b} = ${a}` },
   { ds: CHUOI, ve: tranhChuoi, ans: (a, b) => [`${a + b}-${b}=${a}`], loi: (a, b) => `có ${a + b} quả chuối, đã ăn ${b} quả (${b} vỏ chuối), trên đĩa còn ${a} quả: ${a + b} − ${b} = ${a}` },
   { ds: TRUNG_NO, ve: tranhTrungNo, ans: (a, b) => [`${a}-${b}=${a - b}`, `${a}-${a - b}=${b}`], loi: (a, b) => `ổ có ${a} quả trứng, ${b} quả đã nở thành gà con, còn ${a - b} quả chưa nở: ${a} − ${b} = ${a - b}` },
 ];
 /** Một tranh bớt kèm ô viết phép tính. */
 function tranhTru(r: R, i: number) {
-  const c = CANH_TRU[i % CANH_TRU.length];
+  // CANH_CONG và CANH_TRU cùng 5 tranh → lệch thêm i/5 để không lúc nào cũng ghép cùng một cặp
+  const c = CANH_TRU[(i + Math.floor(i / CANH_TRU.length)) % CANH_TRU.length];
   const x = pick(r, c.ds);
-  return { cot: [anh(x.ten, () => c.ve(x.a, x.b), 270), { t: 'eq', items: [{ ans: c.ans(x.a, x.b) }] }] as RawBlock[], loi: c.loi(x.a, x.b) };
+  return { cot: [anh(x.ten, () => c.ve(x.a, x.b), 270), { t: 'eq', items: [{ ans: [...new Set(c.ans(x.a, x.b))] }] }] as RawBlock[], loi: c.loi(x.a, x.b) };
 }
 
 /** Bài 5 — hai tranh: một tranh gộp (cộng), một tranh bớt (trừ); mỗi tranh viết một phép tính. i chọn cặp tranh theo vòng để các đề dùng đều các tranh. */
@@ -984,7 +985,7 @@ function bai5Canh(r: R, i: number): RawBai {
   const t2 = tranhTru(r, i);
   return bai(5, 1, 'Xem tranh rồi viết phép tính thích hợp:', [{
     t: 'row', widths: ['1fr', '1fr'], cols: [
-      [anh(x.ten, () => c.ve(a, b), 270), { t: 'eq', items: [{ ans: hoPhepTinh(a, b).slice(0, 2) }] }],
+      [anh(x.ten, () => c.ve(a, b), 270), { t: 'eq', items: [{ ans: [...new Set(hoPhepTinh(a, b).slice(0, 2))] }] }],
       t2.cot,
     ],
   }], `Tranh 1: ${c.loi(a, b)}, gộp lại: ${a} + ${b} = ${a + b}. Tranh 2: ${t2.loi}.`);

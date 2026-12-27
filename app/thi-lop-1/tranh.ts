@@ -64,13 +64,14 @@ const muiTen = (x1: number, y1: number, x2: number, y2: number) => {
 
 /* ─── Tranh ─── */
 
-/** Giỏ có `a` quả trứng, bên cạnh có thêm `b` quả trứng trên bàn (gộp → a + b). a ≤ 7, b ≤ 4. */
+/** Giỏ có `a` quả trứng, `b` quả trứng trên bàn sắp bỏ thêm vào giỏ (mũi tên; gộp → a + b). a ≤ 7, b ≤ 4. */
 export function tranhGioTrung(a: number, b: number) {
   const ngoai = xepHang(b, 2, 205, 128, 30, -28).map(([x, y]) => trung(x, y, 1.15)).join('');
-  return svg(260, 160, `<path d="M5 152 h250" fill="none" stroke="#ced4da"/>${gioTron(88, a)}${ngoai}`);
+  // Mũi tên từ trứng trên bàn về giỏ: bỏ thêm vào giỏ (gộp → cộng)
+  return svg(260, 160, `<path d="M5 152 h250" fill="none" stroke="#ced4da"/>${gioTron(88, a)}${ngoai}${muiTen(200, 62, 160, 76)}`);
 }
 
-/** Cây táo có `a` quả trên cây và `b` quả rơi dưới gốc (gộp → a + b). a ≤ 8, b ≤ 4. */
+/** Cây táo lúc đầu có a + b quả, `b` quả rụng xuống gốc, trên cây còn `a` quả (bớt → (a + b) − b = a). a ≤ 8, b ≤ 4. */
 export function tranhCayTao(a: number, b: number) {
   const tan = `<rect x="104" y="100" width="22" height="58" fill="#a0673a"/>
     <circle cx="115" cy="62" r="52" fill="#8fd16b"/><circle cx="72" cy="78" r="32" fill="#8fd16b"/><circle cx="158" cy="78" r="32" fill="#8fd16b"/>
@@ -79,7 +80,9 @@ export function tranhCayTao(a: number, b: number) {
   // Quả rơi nằm hai bên gốc cây
   const viTri = [70, 160, 44, 186];
   const duoi = viTri.slice(0, b).map((x) => tao(x, 168)).join('');
-  return svg(240, 185, `<path d="M5 178 h230" fill="none" stroke="#adb5bd"/>${tan}${tren}${duoi}`);
+  // Mũi tên đứt từ tán xuống từng quả: táo rụng (bớt) chứ không phải thêm vào
+  const roi = viTri.slice(0, b).map((x) => muiTen(x, 116, x, 148)).join('');
+  return svg(240, 185, `<path d="M5 178 h230" fill="none" stroke="#adb5bd"/>${tan}${tren}${roi}${duoi}`);
 }
 
 /** Vịt bơi trong ao: tối đa `moiHang` con một hàng, cách nhau 64 (vịt rộng khoảng 48), hai hàng cách nhau 44. */

@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { apiFetch } from '../../lib/api';
 import { recordAttempt, getCurrentChildId, wrongQuizIdsFor } from '../../lib/childData';
 import { buildExerciseUrl, DIFF_TO_SLUG } from '../../lib/quiz-slug';
-import { preprocessTTS } from './utils/ttsText';
+import { preprocessTTS, preprocessTTSTiengAnh } from './utils/ttsText';
 import { cacMauDoc } from './utils/tachGiong';
 import { speakSequence, stopSpeaking, tachDoanDoc } from './utils/speech';
 import NumberTrace from './NumberTrace';
@@ -2052,7 +2052,7 @@ function speak(text: string, cungLuaChon: string[] = []) {
   // Bài tiếng Anh: tách phần tiếng Anh đọc giọng Mỹ, phần tiếng Việt đọc giọng Việt, phát nối tiếp.
   // (Trước đây gửi cả câu kèm en=1 nhưng /api/tts không đọc tham số đó → cả câu giọng Việt, "Hello" thành "hê-lô".)
   if (_ttsEnglish) {
-    const mau = cacMauDoc(text, preprocessTTS, cungLuaChon);
+    const mau = cacMauDoc(text, preprocessTTSTiengAnh, cungLuaChon);
     stopSpeak();
     if (mau.length) speakSequence(mau);
     return;

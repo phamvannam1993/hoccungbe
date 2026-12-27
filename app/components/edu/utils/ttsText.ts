@@ -24,9 +24,36 @@ export function numToVi(n: number): string {
   return String(n);
 }
 
-export function preprocessTTS(text: string): string {
+// Tên âm của phụ âm (cách cô đọc ở lớp 1): "ch" → "chờ", "tr" → "trờ". Máy đọc để nguyên thì đánh vần từng chữ cái.
+const TEN_AM: Record<string, string> = {
+  ngh: 'ngờ kép', ng: 'ngờ', gh: 'gờ kép', ch: 'chờ', tr: 'trờ', nh: 'nhờ', th: 'thờ', kh: 'khờ', ph: 'phờ', gi: 'giờ', qu: 'quờ',
+  b: 'bờ', c: 'cờ', d: 'dờ', đ: 'đờ', g: 'gờ', h: 'hờ', k: 'ca', l: 'lờ', m: 'mờ', n: 'nờ', p: 'pờ', r: 'rờ', s: 'sờ', t: 'tờ',
+  v: 'vờ', x: 'xờ',
+};
+const AM_GHEP = 'ngh|ng|gh|ch|tr|nh|th|kh|ph|gi|qu';
+const AM_DON = '[bcdđghklmnprstvx]';
+
+/** "Điền ch hoặc tr…", "r, d hoặc gi", ô trống dính vào vần ("[b1]ững chạc", "_í") — đọc như cô giáo, không đánh vần / không "mấyững". */
+function docAmVaOTrong(text: string): string {
+  const ten = (am: string) => TEN_AM[am.toLowerCase()] ?? am;
+  // chỉ chữ thường hoặc hoa chữ đầu ("Ch"): "GH", "TH" viết hoa thường là tên đoạn thẳng / điểm
+  const am = `(?:${AM_GHEP}|${AM_DON}|${AM_GHEP.split('|').map((x) => x[0].toUpperCase() + x.slice(1)).join('|')})`;
+  return text
+    // dãy phụ âm "X, Y hoặc/hay Z" (cả phụ âm đơn — chỉ đổi trong dãy này, chữ cái lẻ khác giữ nguyên)
+    .replace(new RegExp(`(?<![\\p{L}'’])${am}(?:\\s*,\\s*${am})*\\s+(?:hoặc|hay)\\s+${am}(?![\\p{L}'’])`, 'gu'),
+      (m) => m.replace(new RegExp(`(?<!\\p{L})${am}(?!\\p{L})`, 'gu'), (x) => (x === 'hoặc' || x === 'hay' ? x : ten(x))))
+    // phụ âm ghép đứng riêng (không phải một tiếng Việt): "bắt đầu bằng ch" → "bắt đầu bằng chờ"
+    .replace(new RegExp(`(?<!\\p{L})(${AM_GHEP}|${AM_GHEP.split('|').map((x) => x[0].toUpperCase() + x.slice(1)).join('|')})(?!\\p{L})`, 'gu'), (_m, a) => ten(a))
+    // ô trống dính chữ: ngắt nghỉ thay cho "mấy"
+    .replace(/\[b\d+\](?=\p{L})|(?<=\p{L})\[b\d+\]|_+(?=\p{L})|(?<=\p{L})_+/gu, ' , ')
+    // "x… - đ… - th…": gạch nối giữa các chỗ trống là ngắt nghỉ, không phải "trừ"
+    .replace(/(?<=…)\s*[-−–]\s*|\s+[-−–]\s*(?=…)/g, ', ');
+}
+
+/** `amViet=false`: bài tiếng Anh — "th" trong "thirty" không đọc thành "thờ". */
+export function preprocessTTS(text: string, amViet = true): string {
   // Dãy số "1 - 2 - ... - 5": dấu gạch là ngắt nghỉ, không phải "trừ" (giống api tts-preprocess)
-  return docDaySo(text)
+  return docDaySo(amViet ? docAmVaOTrong(text) : text)
     .replace(/[\u{1F000}-\u{1FFFF}|\u{2600}-\u{27BF}|\u{1F300}-\u{1F9FF}|\u{FE00}-\u{FE0F}|\u{200D}]/gu, '')
     // Gộp số ngăn cách hàng nghìn bằng dấu cách: "1 000" → "1000", "12 500" → "12500"
     // (để TTS đọc trọn số, không tách thành dãy rời rạc).
@@ -131,3 +158,6 @@ export function preprocessTTS(text: string): string {
     .replace(/\s{2,}/g, ' ')
     .trim();
 }
+
+/** Cho phần tiếng Việt trong bài tiếng Anh: giữ nguyên "th", "ch"… (là chữ cái tiếng Anh). */
+export const preprocessTTSTiengAnh = (text: string): string => preprocessTTS(text, false);

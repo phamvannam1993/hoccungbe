@@ -22,8 +22,8 @@ import { calc, cmp, dau, day, ds, dot, hoPhepTinh, kq, o } from './giai';
 import type { RawBai, RawBlock, RawPhieu } from './kieu';
 import { int, khacNhau, mcSo, pick, rngOf, tron, xep, type R } from './de-toan-them';
 import { chuoiMoi, hinhBlock, khac, m, matchBlock, noiBangNhau, phep2, phep3, thapMoi, thu, trees6 } from './de-toan';
-import { ANH_DA_CO, AO_VIT, AO_VIT_3, CANH_CHIM, CAY_TAO, DIA_BANH, GIO_TRUNG, HAI_GIO, NHAY_LA, duongAnh } from './tranh-anh';
-import { DO_VAT, luoiHaiBa, tamGiacBon, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhGiaHinh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
+import { ANH_DA_CO, AO_VIT, AO_VIT_3, BONG_BAY, CANH_CHIM, CAY_TAO, CHUOI, DIA_BANH, GA_CON, GIO_TRUNG, HAI_GIO, KEO_CO, NHAY_DAY, NHAY_LA, ONG_HOA, TRUNG_NO, duongAnh, type CanhCong } from './tranh-anh';
+import { DO_VAT, luoiHaiBa, tamGiacBon, anhDoVat, anhKhoi, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhBongBay, tranhChuoi, tranhGaCon, tranhKeoCo, tranhNhayDay, tranhOngHoa, tranhTrungNo, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhGiaHinh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
 
 const hat = (n: number) => rngOf(n * 104729 + 9001);
 const CHU = 'abcdef';
@@ -346,6 +346,36 @@ function cau6Sinh(r: R, n: number): RawBai {
     return cau(6, `Dấu thích hợp điền vào ô trống: ${m(trai)} ☐ ${m(phai)}`, [{ t: 'mc', opts: ['>', '<', '='], ans: d, cols: 3 }],
       `${bang(trai)}, ${bang(phai)}; ${kq(trai)} ${d} ${kq(phai)} nên điền dấu ${d}.`);
   });
+}
+
+/** Câu 6 — dấu +, − cần điền vào phép tính: "9 = 2 ☐ 7" hoặc "6 ☐ 2 = 4". */
+function dauTinh(r: R, j: number): RawBai {
+  return thu(() => {
+    const cong = j % 2 === 0;
+    const a = int(r, 2, 9);
+    const b = int(r, 1, cong ? 10 - a : a - 1);
+    if (cong ? a + b > 10 : b >= a) throw new Error('lệch');
+    const c = cong ? a + b : a - b;
+    const d = cong ? '+' : '−';
+    const de = j % 4 < 2 ? `${c} = ${a} ☐ ${b}` : `${a} ☐ ${b} = ${c}`;
+    return cau(6, `Dấu cần điền vào phép tính: ${de}`, [{ t: 'mc', opts: ['+', '−', '='], ans: d, cols: 3 }],
+      `${a} ${d} ${b} = ${c} nên điền dấu ${d}.`);
+  });
+}
+
+/** Câu 4 — nối mỗi đồ vật với khối lập phương hay khối hộp chữ nhật. */
+function noiDoVatKhoi(r: R): RawBai {
+  const lp = tron(r, ['xucXac', 'rubik', 'hopQua'] as DoVat[]).slice(0, 2);
+  const hop = tron(r, ['hopSua', 'vienGach', 'hopKhan'] as DoVat[]).slice(0, 2);
+  const top = tron(r, [...lp, ...hop]);
+  return cau(4, 'Nối đồ vật với khối thích hợp:', [{
+    t: 'match',
+    top: top.map((k) => ({ img: anhDoVat(k) })),
+    bottom: [{ img: anhKhoi('lapphuong') }, { img: anhKhoi('hop') }],
+    pairs: top.map((k) => (DO_VAT[k].dang === 'lapphuong' ? 0 : 1)),
+    topShape: 'anhTo',
+    bottomShape: 'anhTo',
+  }], `${top.filter((k) => DO_VAT[k].dang === 'lapphuong').map((k) => hoaDau(DO_VAT[k].ten)).join(', ')} có dạng khối lập phương; ${top.filter((k) => DO_VAT[k].dang === 'hop').map((k) => DO_VAT[k].ten).join(', ')} có dạng khối hộp chữ nhật.`);
 }
 
 /** Câu 7 — bài toán có lời văn, chọn kết quả (thêm vào → cộng, bớt đi → trừ). */
@@ -922,37 +952,59 @@ function dayBuoc2(r: R): RawBai {
     `Dãy a đếm thêm 2 (${le ? 'các số lẻ' : 'các số chẵn'}); dãy b đếm bớt 1.`);
 }
 
-/** Bài 5 — xem tranh cảnh rồi viết phép tính (một tranh gộp, một tranh bớt). */
-function bai5Canh(r: R, j: number): RawBai {
-  const canh = j % 3;
-  const x = pick(r, [GIO_TRUNG, CAY_TAO, AO_VIT][canh]);
-  const { a, b } = x;
-  const t1 = anh(x.ten, () => [tranhGioTrung, tranhCayTao, tranhAoVit][canh](a, b), 260);
-  const l1 = [`Trong giỏ có ${a} quả trứng, bên ngoài có ${b} quả`, `Trên cây có ${a} quả táo, dưới gốc có ${b} quả`, `Dưới ao có ${a} con vịt, có thêm ${b} con đi xuống`][canh];
-  const y = pick(r, CANH_CHIM);
-  const [c, d] = [y.a, y.b];
-  return bai(5, 1, 'Xem tranh rồi viết phép tính thích hợp:', [{
-    t: 'row', widths: ['1fr', '1fr'], cols: [
-      [t1, { t: 'eq', items: [{ ans: hoPhepTinh(a, b).slice(0, 2) }] }],
-      [anh(y.ten, () => tranhCanhChim(c, d), 260), { t: 'eq', items: [{ ans: [`${c}-${d}=${c - d}`] }] }],
-    ],
-  }], `Tranh 1: ${l1}, gộp lại: ${a} + ${b} = ${a + b}. Tranh 2: trên cành có ${c} con chim, ${d} con bay đi: ${c} − ${d} = ${c - d}.`);
+type CanhCong5 = { ds: CanhCong[]; ve: (a: number, b: number) => string; loi: (a: number, b: number) => string; ans?: (a: number, b: number) => string[] };
+/** Tranh gộp (phép cộng, nhận cả hai thứ tự). */
+const CANH_CONG: CanhCong5[] = [
+  { ds: GIO_TRUNG, ve: tranhGioTrung, loi: (a, b) => `trong giỏ có ${a} quả trứng, bên ngoài có ${b} quả` },
+  { ds: CAY_TAO, ve: tranhCayTao, loi: (a, b) => `trên cây có ${a} quả táo, dưới gốc có ${b} quả` },
+  { ds: AO_VIT, ve: tranhAoVit, loi: (a, b) => `dưới ao có ${a} con vịt, có thêm ${b} con đi xuống` },
+  { ds: ONG_HOA, ve: tranhOngHoa, loi: (a, b) => `trên bụi hoa có ${a} con ong, ${b} con bay đến` },
+  { ds: NHAY_DAY, ve: tranhNhayDay, loi: (a, b) => `có ${a} bạn đang nhảy dây, ${b} bạn chạy đến` },
+  { ds: GA_CON, ve: tranhGaCon, loi: (a, b) => `nhóm bên trái có ${a} con gà con, nhóm bên phải có ${b} con` },
+];
+/** Tranh bớt (phép trừ). */
+const CANH_TRU: Required<CanhCong5>[] = [
+  { ds: CANH_CHIM, ve: tranhCanhChim, ans: (a, b) => [`${a}-${b}=${a - b}`], loi: (a, b) => `trên cành có ${a} con chim, ${b} con bay đi: ${a} − ${b} = ${a - b}` },
+  { ds: BONG_BAY, ve: tranhBongBay, ans: (a, b) => [`${a}-${b}=${a - b}`], loi: (a, b) => `bạn gái có ${a} quả bóng bay, ${b} quả bay mất: ${a} − ${b} = ${a - b}` },
+  { ds: CHUOI, ve: tranhChuoi, ans: (a, b) => [`${a + b}-${b}=${a}`], loi: (a, b) => `có ${a + b} quả chuối, đã ăn ${b} quả (${b} vỏ chuối), trên đĩa còn ${a} quả: ${a + b} − ${b} = ${a}` },
+  { ds: TRUNG_NO, ve: tranhTrungNo, ans: (a, b) => [`${a}-${b}=${a - b}`, `${a}-${a - b}=${b}`], loi: (a, b) => `ổ có ${a} quả trứng, ${b} quả đã nở thành gà con, còn ${a - b} quả chưa nở: ${a} − ${b} = ${a - b}` },
+];
+/** Một tranh bớt kèm ô viết phép tính. */
+function tranhTru(r: R, i: number) {
+  const c = CANH_TRU[i % CANH_TRU.length];
+  const x = pick(r, c.ds);
+  return { cot: [anh(x.ten, () => c.ve(x.a, x.b), 270), { t: 'eq', items: [{ ans: c.ans(x.a, x.b) }] }] as RawBlock[], loi: c.loi(x.a, x.b) };
 }
 
-/** Bài 5 — tranh ba nhóm: viết phép tính ba số (□ ○ □ ○ □ = □), kèm một tranh gạch bớt. */
-function bai5BaSo(r: R): RawBai {
-  const x = pick(r, AO_VIT_3);
-  const { a, b, c } = x;
-  const hoanVi = [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]].map(([x, y, z]) => `${x}+${y}+${z}=${a + b + c}`);
-  const v = pick(r, CON_VAT);
-  const e = int(r, 5, 9);
-  const f = int(r, 1, e - 2);
+/** Bài 5 — hai tranh: một tranh gộp (cộng), một tranh bớt (trừ); mỗi tranh viết một phép tính. i chọn cặp tranh theo vòng để các đề dùng đều các tranh. */
+function bai5Canh(r: R, i: number): RawBai {
+  const c = CANH_CONG[i % CANH_CONG.length];
+  const x = pick(r, c.ds);
+  const { a, b } = x;
+  const t2 = tranhTru(r, i);
   return bai(5, 1, 'Xem tranh rồi viết phép tính thích hợp:', [{
     t: 'row', widths: ['1fr', '1fr'], cols: [
-      [anh(x.ten, () => tranhAoVit3(a, b, c), 300), { t: 'eq', items: [{ ans: [...new Set(hoanVi)] }] }],
-      [{ t: 'eq', items: [{ nhom: [{ icon: v.img, n: e, gach: f }], ans: [`${e}-${f}=${e - f}`] }] }],
+      [anh(x.ten, () => c.ve(a, b), 270), { t: 'eq', items: [{ ans: hoPhepTinh(a, b).slice(0, 2) }] }],
+      t2.cot,
     ],
-  }], `Tranh 1: ${a} con vịt dưới ao, ${b} con bên trái và ${c} con bên phải đi xuống: ${a} + ${b} + ${c} = ${a + b + c}. Tranh 2: ${e} ${v.loai}, gạch bớt ${f}: ${e} − ${f} = ${e - f}.`);
+  }], `Tranh 1: ${c.loi(a, b)}, gộp lại: ${a} + ${b} = ${a + b}. Tranh 2: ${t2.loi}.`);
+}
+
+/** Bài 5 — tranh ba nhóm: viết phép tính ba số (□ ○ □ ○ □ = □), kèm một tranh bớt. */
+function bai5BaSo(r: R, i: number): RawBai {
+  const keo = i % 2 === 0;
+  const x = keo ? { ...pick(r, KEO_CO), c: 1 } : pick(r, AO_VIT_3);
+  const { a, b, c } = x;
+  const hoanVi = [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]].map(([x, y, z]) => `${x}+${y}+${z}=${a + b + c}`);
+  const t1 = keo ? anh(x.ten, () => tranhKeoCo(a, b), 300) : anh(x.ten, () => tranhAoVit3(a, b, c), 300);
+  const l1 = keo ? `đội bên trái có ${a} bạn, đội bên phải có ${b} bạn và 1 bạn làm trọng tài` : `có ${a} con vịt dưới ao, ${b} con bên trái và ${c} con bên phải đi xuống`;
+  const t2 = tranhTru(r, i + 1);
+  return bai(5, 1, 'Xem tranh rồi viết phép tính thích hợp:', [{
+    t: 'row', widths: ['1fr', '1fr'], cols: [
+      [t1, { t: 'eq', items: [{ ans: [...new Set(hoanVi)] }] }],
+      t2.cot,
+    ],
+  }], `Tranh 1: ${l1}: ${a} + ${b} + ${c} = ${a + b + c}. Tranh 2: ${t2.loi}.`);
 }
 
 /** Bài 6 — quan sát tranh hai giỏ trứng, viết hai phép cộng và hai phép trừ. */
@@ -1071,6 +1123,7 @@ const DANG: { ten: string; sinh: Sinh }[][] = [
     { ten: 'đếm khối', sinh: (r, j) => cau4Sinh(r, 3 + 4 * j) },
     { ten: 'hình bên có', sinh: (r) => hinhBenCo(r) },
     { ten: 'nhận biết khối', sinh: (r, j) => cau4Sinh(r, 1 + 4 * j) },
+    { ten: 'nối đồ vật với khối', sinh: (r) => noiDoVatKhoi(r) },
   ],
   // Câu 5
   [
@@ -1081,7 +1134,11 @@ const DANG: { ten: string; sinh: Sinh }[][] = [
     { ten: 'số điền ô trống', sinh: (r, j) => cau5Sinh(r, 2 + 12 * j) },
   ],
   // Câu 6
-  [{ ten: 'dấu thích hợp', sinh: (r, j) => cau6Sinh(r, j) }],
+  [
+    { ten: 'dấu thích hợp', sinh: (r, j) => cau6Sinh(r, 2 * j) },
+    { ten: 'dấu cộng trừ trong phép tính', sinh: (r, j) => dauTinh(r, j) },
+    { ten: 'dấu thích hợp', sinh: (r, j) => cau6Sinh(r, 2 * j + 1) },
+  ],
   // Câu 7
   [
     { ten: 'bài toán thêm', sinh: (r, j) => cau7Sinh(r, 1 + 2 * j) },
@@ -1129,9 +1186,11 @@ const DANG: { ten: string; sinh: Sinh }[][] = [
   ],
   // Bài 5
   [
-    { ten: 'xem tranh viết phép tính', sinh: bai5Canh },
+    { ten: 'xem tranh viết phép tính', sinh: (r, j) => bai5Canh(r, 3 * j) },
+    { ten: 'tranh ba nhóm', sinh: (r, j) => bai5BaSo(r, j) },
+    { ten: 'xem tranh viết phép tính', sinh: (r, j) => bai5Canh(r, 3 * j + 1) },
     { ten: 'xem tranh viết phép tính', sinh: (r) => bai5(r) },
-    { ten: 'tranh ba nhóm', sinh: (r) => bai5BaSo(r) },
+    { ten: 'xem tranh viết phép tính', sinh: (r, j) => bai5Canh(r, 3 * j + 2) },
   ],
   // Bài 6
   [

@@ -365,12 +365,18 @@ function Grid({ b }: { b: Extract<Block, { t: 'grid' }> }) {
   );
 }
 
+/** Lớp tailwind tĩnh cho số cột từ màn sm trở lên. */
+const SM_COT: Record<number, string> = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' };
+
 function Mc({ b }: { b: Extract<Block, { t: 'mc' }> }) {
   const { blanks, ans, set, nop } = useC();
   const chon = ans[b.b];
   const dungIdx = blanks[b.b].ans[0];
   // Lựa chọn chỉ là chữ cái (chọn tranh A, B, C ở hàng ảnh ngay trên) → canh giữa cột cho thẳng dưới từng ảnh
   const chiChu = b.opts.every((o, i) => !o || o === 'ABCDEFG'[i]);
+  const cot = b.cols ?? Math.min(4, b.opts.length);
+  // Lựa chọn dài (vd. "chiếc đồng hồ") xếp 3 cột trên điện thoại bị xuống dòng giữa chừng → màn hẹp xếp dọc, từ sm trở lên mới chia cột
+  const hepDoc = cot > 1 && b.opts.some((o) => (o?.length ?? 0) > 8);
   return (
     <div className="py-1">
       {b.q ? (
@@ -378,7 +384,9 @@ function Mc({ b }: { b: Extract<Block, { t: 'mc' }> }) {
           <T tpl={b.q} />
         </div>
       ) : null}
-      <div className={`grid gap-y-1 ${chiChu ? 'justify-items-center' : 'pl-6'}`} style={{ gridTemplateColumns: `repeat(${b.cols ?? Math.min(4, b.opts.length)}, minmax(0, 1fr))` }}>
+      <div
+        className={`grid gap-y-1 ${chiChu ? 'justify-items-center' : 'pl-6'} ${hepDoc ? `grid-cols-1 ${SM_COT[cot]}` : ''}`}
+        style={hepDoc ? undefined : { gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))` }}>
         {b.opts.map((o, i) => {
           const sel = chon === String(i);
           const isDung = nop && String(i) === dungIdx;
@@ -581,7 +589,8 @@ function Eq({ b }: { b: Extract<Block, { t: 'eq' }> }) {
 }
 
 function ItemView({ it, shape }: { it: Item; shape?: string }) {
-  if (it.img) return <img src={IMG(it.img)} alt="" className="h-16 w-20 object-contain sm:h-20 sm:w-24" />;
+  // shape 'anhTo': ảnh có vẽ kèm tên (đồ vật, khối) → ô to hơn để đọc được chữ trong ảnh
+  if (it.img) return <img src={IMG(it.img)} alt="" className={shape === 'anhTo' ? 'h-24 w-24 object-contain sm:h-32 sm:w-36' : 'h-16 w-20 object-contain sm:h-20 sm:w-24'} />;
   if (it.emoji)
     return (
       <span className="block h-16 w-20 sm:h-20 sm:w-24" role="img" aria-label={it.text ?? ''}>

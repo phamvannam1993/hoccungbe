@@ -188,13 +188,15 @@ export function tranhDayHinh(day: KieuHinh[], an: number) {
 }
 
 /* ─── Đồ vật có dạng hình / khối (câu "Đồ vật nào có dạng …?") ─── */
-export type DoVat = 'xucXac' | 'rubik' | 'hopSua' | 'vienGach' | 'qua_bong' | 'lonNuoc' | 'quyenVo' | 'dongHo' | 'banhPizza' | 'khungAnh' | 'bienBao' | 'cucTay';
+export type DoVat = 'xucXac' | 'rubik' | 'hopQua' | 'hopSua' | 'vienGach' | 'hopKhan' | 'qua_bong' | 'lonNuoc' | 'quyenVo' | 'dongHo' | 'banhPizza' | 'khungAnh' | 'bienBao' | 'cucTay';
 /** Tên đồ vật và hình / khối của nó. */
 export const DO_VAT: Record<DoVat, { ten: string; dang: 'lapphuong' | 'hop' | 'cau' | 'tru' | 'chunhat' | 'tron' | 'tamgiac' | 'vuong' }> = {
   xucXac: { ten: 'con xúc xắc', dang: 'lapphuong' },
   rubik: { ten: 'khối rubik', dang: 'lapphuong' },
+  hopQua: { ten: 'hộp quà', dang: 'lapphuong' },
   hopSua: { ten: 'hộp sữa', dang: 'hop' },
   vienGach: { ten: 'viên gạch', dang: 'hop' },
+  hopKhan: { ten: 'hộp khăn giấy', dang: 'hop' },
   qua_bong: { ten: 'quả bóng', dang: 'cau' },
   lonNuoc: { ten: 'lon nước', dang: 'tru' },
   quyenVo: { ten: 'quyển vở', dang: 'chunhat' },
@@ -217,6 +219,10 @@ function veDoVat(k: DoVat, cx: number, cy: number) {
       return `${khoi(cx - 18, cy + 34, 30, 60, 12, '#74c0fc')}<path d="M${cx - 12} ${cy} h18" stroke-width="3" fill="none"/><text x="${cx - 3}" y="${cy + 18}" font-size="10" text-anchor="middle" stroke="none" fill="#fff" font-family="sans-serif">SỮA</text>`;
     case 'vienGach':
       return khoi(cx - 34, cy + 18, 58, 26, 14, '#e8590c');
+    case 'hopQua':
+      return `${khoi(cx - 26, cy + 26, 44, 44, 14, '#b197fc')}<path d="M${cx - 4} ${cy + 26} v-44 l14 -14 M${cx - 26} ${cy + 4} h44 l14 -14" fill="none" stroke="#fa5252" stroke-width="5"/><path d="M${cx + 3} ${cy - 25} q-12 -14 -14 -2z M${cx + 3} ${cy - 25} q12 -14 14 -2z" fill="#fa5252" stroke-width="1.5"/>`;
+    case 'hopKhan':
+      return `${khoi(cx - 34, cy + 20, 56, 30, 16, '#63e6be')}<path d="M${cx - 10} ${cy - 18} q8 -18 18 -6 q6 -12 12 0 q-14 8 -30 6z" fill="#fff"/>`;
     case 'qua_bong':
       return `<circle cx="${cx}" cy="${cy}" r="30" fill="#ffe066"/><path d="M${cx - 30} ${cy} q30 -16 60 0 M${cx} ${cy - 30} q-16 30 0 60" fill="none" stroke="#e8590c"/>`;
     case 'lonNuoc':
@@ -239,6 +245,14 @@ function veDoVat(k: DoVat, cx: number, cy: number) {
 export function tranhBaDoVat(ds: DoVat[]) {
   return svg(330, 120, ds.map((k, i) => `${veDoVat(k, 55 + i * 110, 52)}<text x="${55 + i * 110}" y="114" font-size="14" text-anchor="middle" stroke="none" fill="${NET}" font-family="serif">${DO_VAT[k].ten}</text>`).join(''));
 }
+
+/** SVG thành đường ảnh data: để dùng trong ô nối (ItemView chỉ nhận ảnh). */
+const thanhAnh = (x: string) => `data:image/svg+xml;utf8,${encodeURIComponent(x)}`;
+/** Một đồ vật kèm tên bên dưới (ô nối). */
+export const anhDoVat = (k: DoVat) => thanhAnh(svg(120, 120, `${phong(60, 50, 1.2, veDoVat(k, 0, 0))}<text x="60" y="114" font-size="17" text-anchor="middle" stroke="none" fill="${NET}" font-family="serif">${DO_VAT[k].ten}</text>`));
+/** Khối lập phương / khối hộp chữ nhật vẽ trơn màu xám (ô nối), tên khối bên dưới. */
+export const anhKhoi = (k: 'lapphuong' | 'hop') =>
+  thanhAnh(svg(160, 120, `${k === 'lapphuong' ? khoi(46, 88, 56, 56, 18, '#ced4da') : khoi(18, 84, 104, 44, 20, '#ced4da')}<text x="80" y="114" font-size="17" text-anchor="middle" stroke="none" fill="${NET}" font-family="serif">${k === 'lapphuong' ? 'khối lập phương' : 'khối hộp chữ nhật'}</text>`));
 
 /* ─── Mảnh ghép còn thiếu ─── */
 export type Manh = [number, number][];
@@ -334,3 +348,120 @@ export function tranhPhepHinh(dong: (HinhSo | string)[]) {
 }
 /** Một hình đứng riêng (dòng trả lời "○ = ☐"). */
 export const tranhMotHinh = (k: HinhSo) => svg(48, 48, hinhTo(k, 24, 24));
+
+/* ─── Tranh người, ong, bóng bay, chuối, gà con, trứng nở (Bài 5 "xem tranh viết phép tính") ─── */
+type Tay = 'xuong' | 'truoc' | 'len';
+/** Một bạn nhỏ, chân chạm đất tại (x, y), cao khoảng 62. quay = −1 thì quay sang trái; chay = dáng đang chạy. */
+function be(x: number, y: number, ao: string, o: { tay?: Tay; quay?: number; chay?: boolean; gai?: boolean } = {}) {
+  const { tay = 'xuong', quay = 1, chay = false, gai = false } = o;
+  const chan = chay ? 'M-3 -16 l-8 16 M3 -16 l9 14' : 'M-5 -16 v16 M5 -16 v16';
+  const than = gai ? 'M-14 -14 h28 l-7 -22 h-14z' : 'M-11 -14 h22 l-2 -22 h-18z';
+  const canh = tay === 'truoc' ? 'M-8 -32 l18 4 M8 -32 l10 4' : tay === 'len' ? 'M-9 -32 l-8 13 M9 -33 l8 -16' : chay ? 'M-9 -32 l-10 8 M9 -32 l10 -6' : 'M-9 -32 l-8 13 M9 -32 l8 13';
+  const toc = gai
+    ? `<path d="M-12 -45 q0 -15 12 -15 q12 0 12 15 q-4 -7 -12 -8 q-8 1 -12 8z" fill="#5c3d2e"/><circle cx="-12" cy="-46" r="4" fill="#5c3d2e"/><circle cx="12" cy="-46" r="4" fill="#5c3d2e"/>`
+    : `<path d="M-11 -47 q0 -13 11 -13 q11 0 11 13 q-5 -6 -11 -6 q-6 0 -11 6z" fill="${NET}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${quay} 1)"><path d="${chan}" stroke-width="3.5" fill="none"/><path d="${canh}" stroke-width="3.5" fill="none"/><path d="${than}" fill="${ao}"/>` +
+    `<circle cx="0" cy="-46" r="11" fill="#ffd8a8"/>${toc}<circle cx="2" cy="-46" r="1.4" fill="${NET}" stroke="none"/><circle cx="7" cy="-46" r="1.4" fill="${NET}" stroke="none"/><path d="M2 -41 q3 2 6 0" fill="none" stroke-width="1.5"/></g>`;
+}
+const MAU_AO = ['#ff8787', '#74c0fc', '#8ce99a', '#ffd43b', '#da77f2', '#ffa94d'];
+const dat = (w: number, y: number) => `<path d="M6 ${y} H${w - 6}" stroke="#8ce99a" stroke-width="5"/>`;
+
+/** `a` bạn đang nhảy dây (đứng dưới vòng dây), `b` bạn chạy đến (gộp → a + b). a ≤ 6, b ≤ 4. */
+export function tranhNhayDay(a: number, b: number) {
+  const D = 40;
+  const x0 = 30;
+  const xb = x0 + a * D + 46;
+  const W = xb + b * D + 6;
+  const nhay = Array.from({ length: a }, (_, i) => be(x0 + i * D, 176, MAU_AO[i % 6], { gai: i % 2 === 1, tay: 'len' })).join('');
+  const day = `<path d="M${x0 - 4} 128 Q${x0 + ((a - 1) * D) / 2} 20 ${x0 + (a - 1) * D + 12} 128" fill="none" stroke="#e8590c" stroke-width="3"/>`;
+  const den = Array.from({ length: b }, (_, i) => be(xb + i * D, 176, MAU_AO[(i + 3) % 6], { chay: true, quay: -1, gai: i % 2 === 0 })).join('');
+  return svg(W, 190, `${dat(W, 178)}${day}${nhay}${den}${muiTen(xb - 4, 92, xb - 34, 92)}`);
+}
+
+/** Kéo co: đội trái `a` bạn, đội phải `b` bạn, ở giữa 1 bạn trọng tài cầm cờ (gộp ba nhóm → a + b + 1). a, b ≤ 5. */
+export function tranhKeoCo(a: number, b: number) {
+  const D = 34;
+  const xa = 24;
+  const tt = xa + (a - 1) * D + 62;
+  const xb = tt + 62;
+  const W = xb + (b - 1) * D + 30;
+  const trai = Array.from({ length: a }, (_, i) => be(xa + i * D, 176, '#ff8787', { tay: 'truoc' })).join('');
+  const phai = Array.from({ length: b }, (_, i) => be(xb + i * D, 176, '#74c0fc', { tay: 'truoc', quay: -1 })).join('');
+  const trongTai = `${be(tt, 150, '#f1f3f5', { tay: 'len' })}<path d="M${tt + 17} 101 v-22" stroke-width="2.5"/><path d="M${tt + 17} 79 h16 l-4 6 l4 6 h-16z" fill="#fa5252"/>`;
+  const day = `<path d="M${xa - 6} 146 H${xb + (b - 1) * D + 16}" stroke="#c08a50" stroke-width="5"/><path d="M${tt} 140 v12" stroke="#fa5252" stroke-width="6"/>`;
+  return svg(W, 190, `${dat(W, 178)}${trongTai}${day}${trai}${phai}`);
+}
+
+const ong = (x: number, y: number, quay = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${quay} 1)"><ellipse cx="-4" cy="-12" rx="6" ry="9" fill="#e7f5ff" transform="rotate(-20 -4 -12)"/><ellipse cx="4" cy="-12" rx="6" ry="9" fill="#e7f5ff" transform="rotate(20 4 -12)"/>` +
+  `<path d="M-14 0 l-5 0" /><ellipse cx="0" cy="0" rx="13" ry="9" fill="#ffd43b"/><path d="M-5 -8 v16 M2 -9 v18" stroke-width="3.5"/><circle cx="14" cy="-2" r="6" fill="${NET}"/><circle cx="16" cy="-4" r="1.6" fill="#fff" stroke="none"/></g>`;
+const hoa = (x: number, y: number, mau: string) =>
+  [0, 72, 144, 216, 288].map((g) => `<circle cx="${x + 7 * Math.cos((g * Math.PI) / 180)}" cy="${y + 7 * Math.sin((g * Math.PI) / 180)}" r="5" fill="${mau}" stroke-width="1.5"/>`).join('') + `<circle cx="${x}" cy="${y}" r="4" fill="#ffd43b" stroke-width="1.5"/>`;
+
+/** Bụi hoa có `a` con ong đậu, `b` con ong đang bay đến (gộp → a + b). a ≤ 6, b ≤ 4. */
+export function tranhOngHoa(a: number, b: number) {
+  const bui = `<path d="M96 186 q-14 -40 22 -48 q4 -30 40 -24 q20 -24 52 -4 q36 -6 40 26 q30 10 22 50z" fill="#69db7c"/>`;
+  const hoas = [[118, 180], [166, 182], [214, 182], [262, 180]].map(([x, y], i) => hoa(x, y, ['#f783ac', '#ffffff', '#da77f2'][i % 3])).join('');
+  const dau = xepHang(a, 3, 140, 118, 52, 40).map(([x, y]) => ong(x, y, -1)).join('');
+  const bay = Array.from({ length: b }, (_, i) => ong(34 + (i % 2) * 48, 30 + Math.floor(i / 2) * 44 + (i % 2) * 14, 1)).join('');
+  return svg(300, 192, `${bui}${hoas}${dau}${bay}${muiTen(104, 74, 132, 96)}`);
+}
+
+const bong = (x: number, y: number, mau: string) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="13" fill="${mau}"/><path d="M${x - 3} ${y + 15} l3 -3 l3 3z" fill="${mau}" stroke-width="1.5"/><ellipse cx="${x - 4}" cy="${y - 5}" rx="2.5" ry="4" fill="#fff" stroke="none" opacity=".6"/>`;
+const MAU_BONG = ['#ff6b6b', '#4dabf7', '#ffd43b', '#69db7c', '#da77f2', '#ffa94d'];
+/** Bạn gái cầm `a − b` quả bóng bay, `b` quả đã tuột tay bay lên (lúc đầu có `a` quả → a − b). a ≤ 10, a − b ≤ 8, b ≤ 4. */
+export function tranhBongBay(a: number, b: number) {
+  const con = a - b;
+  const tay: [number, number] = [109, 131];
+  const cum = xepHang(con, 4, 68, 26, 27, 30);
+  const giu = cum.map(([x, y], i) => `<path d="M${x} ${y + 15} L${tay[0]} ${tay[1]}" stroke="#868e96" stroke-width="1.2" fill="none"/>${bong(x, y, MAU_BONG[i % 6])}`).join('');
+  const bay = Array.from({ length: b }, (_, i) => {
+    const x = 214 + (i % 2) * 44;
+    const y = 30 + Math.floor(i / 2) * 50 + (i % 2) * 18;
+    return `<path d="M${x} ${y + 15} q-5 8 0 14 q5 6 0 12" stroke="#868e96" stroke-width="1.2" fill="none"/>${bong(x, y, MAU_BONG[(i + 3) % 6])}`;
+  }).join('');
+  return svg(300, 192, `${dat(300, 182)}${giu}${be(92, 180, '#f783ac', { gai: true, tay: 'len' })}${bay}${muiTen(166, 92, 196, 62)}`);
+}
+
+/** Quả chuối nằm ngang, cong lên, có cuống nâu bên phải và núm đen bên trái; dài khoảng 60. */
+const chuoi = (x: number, y: number) =>
+  `<g transform="translate(${x} ${y}) rotate(-12) scale(.86)" stroke-width="2.3"><path d="M-28 -6 C-18 16 18 16 28 -6 C16 -2 -16 -2 -28 -6z" fill="#ffd43b"/>` +
+  `<path d="M-20 0 C-8 8 8 8 20 0" fill="none" stroke="#f0b400" stroke-width="1.5"/><path d="M28 -6 l7 -6" stroke="#8d5a2b" stroke-width="4.5"/><circle cx="-28" cy="-6" r="2.5" fill="#5c3d2e" stroke="none"/></g>`;
+/** Vỏ chuối đã ăn: cuống trên, ba múi vỏ rủ xuống (múi giữa lộ mặt trong màu kem). */
+const voChuoi = (x: number, y: number) =>
+  phong(x, y, 1.2, `<path d="M0 -14 v-9" stroke="#8d5a2b" stroke-width="3.5"/>` +
+    `<path d="M-4 -12 C-14 -8 -22 4 -20 15 C-14 11 -8 2 -2 -5z" fill="#ffd43b"/><path d="M4 -12 C14 -8 22 4 20 15 C14 11 8 2 2 -5z" fill="#ffd43b"/>` +
+    `<path d="M-4 -10 C-6 2 -4 12 0 17 C4 12 6 2 4 -10z" fill="#fff3bf"/><ellipse cx="0" cy="-12" rx="6" ry="5" fill="#ffd43b"/>` +
+    `<circle cx="-20" cy="15" r="1.8" fill="#5c3d2e" stroke="none"/><circle cx="20" cy="15" r="1.8" fill="#5c3d2e" stroke="none"/><circle cx="0" cy="17" r="1.8" fill="#5c3d2e" stroke="none"/>`);
+/** Đĩa có `p` quả chuối, bên cạnh `q` vỏ chuối đã ăn (lúc đầu p + q quả, ăn q quả → còn p). p ≤ 8, q ≤ 3. */
+export function tranhChuoi(p: number, q: number) {
+  const dia = `<ellipse cx="125" cy="120" rx="120" ry="52" fill="#f1f3f5"/><ellipse cx="125" cy="118" rx="98" ry="38" fill="none" stroke="#ced4da"/>`;
+  const qua = xepHang(p, 4, 41, 108, 56, 36).map(([x, y]) => chuoi(x, y)).join('');
+  const vo = Array.from({ length: q }, (_, i) => voChuoi(282, 42 + i * 58)).join('');
+  return svg(316, 192, `${dia}${qua}${vo}`);
+}
+
+const gaCon = (x: number, y: number, quay = 1) =>
+  `<g transform="translate(${x} ${y}) scale(${quay} 1)"><path d="M-3 10 v6 M4 10 v6" stroke="#f08c00" stroke-width="2.5"/><ellipse cx="0" cy="0" rx="14" ry="12" fill="#ffe066"/><path d="M-8 -1 q6 6 12 0" fill="none" stroke-width="1.5"/>` +
+  `<circle cx="10" cy="-13" r="8.5" fill="#ffe066"/><path d="M18 -14 l6 2 l-6 3z" fill="#f08c00" stroke-width="1.5"/><circle cx="12" cy="-15" r="1.5" fill="${NET}" stroke="none"/></g>`;
+/** Hai nhóm gà con: bên trái `a` con, bên phải `b` con (gộp → a + b). a, b ≤ 5. */
+export function tranhGaCon(a: number, b: number) {
+  const trai = xepHang(a, 3, 30, 100, 46, 46).map(([x, y]) => gaCon(x, y, 1)).join('');
+  const phai = xepHang(b, 3, 184, 100, 46, 46).map(([x, y]) => gaCon(x, y, -1)).join('');
+  return svg(310, 170, `<ellipse cx="76" cy="124" rx="74" ry="44" fill="#fff3bf" stroke="none"/><ellipse cx="230" cy="124" rx="74" ry="44" fill="#fff3bf" stroke="none"/>${trai}${phai}`);
+}
+
+const ganVo = (x: number, y: number) =>
+  `<g transform="translate(${x} ${y})"><circle cx="0" cy="-12" r="10" fill="#ffe066"/><path d="M8 -13 l6 2 l-6 3z" fill="#f08c00" stroke-width="1.5"/><circle cx="3" cy="-14" r="1.5" fill="${NET}" stroke="none"/>` +
+  `<path d="M-13 -3 l4 -6 l4 5 l5 -6 l4 6 l4 -5 l5 6 q0 18 -13 18 q-13 0 -13 -18z" fill="#fff8e7"/></g>`;
+/** Ổ có `n` quả trứng, `k` quả đã nở thành gà con (n − k = số trứng chưa nở). n ≤ 7. */
+export function tranhTrungNo(n: number, k: number) {
+  const D = 38;
+  const no = new Set(Array.from({ length: k }, (_, i) => Math.floor(((i + 0.5) * n) / k)));
+  const vat = Array.from({ length: n }, (_, i) => {
+    const x = 150 - ((n - 1) * D) / 2 + i * D;
+    return no.has(i) ? ganVo(x, 112) : trung(x, 108, 1.15);
+  }).join('');
+  const o = `<ellipse cx="150" cy="128" rx="${Math.max(80, (n * D) / 2 + 26)}" ry="34" fill="#c08a50"/><path d="M60 118 q30 10 60 0 M150 140 q30 10 60 0 M90 146 q20 6 40 0" fill="none" stroke="#8d5a2b"/>`;
+  return svg(300, 172, `${o}${vat}`);
+}

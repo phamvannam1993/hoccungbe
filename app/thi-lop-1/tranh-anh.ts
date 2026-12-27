@@ -20,6 +20,21 @@ export type Canh3 = { ten: string; a: number; b: number; c: number };
 export const AO_VIT_3: Canh3[] = [[3, 2, 1], [2, 2, 2], [4, 1, 2], [1, 3, 2], [2, 1, 3]].map(([a, b, c]) => ({ ten: `ao-vit-3-${a}-${b}-${c}`, a, b, c }));
 /** Ba đĩa bánh từ trái sang phải. */
 export const DIA_BANH: Canh3[] = [[2, 4, 3], [3, 1, 5], [4, 2, 1], [1, 5, 2], [5, 3, 4]].map(([a, b, c]) => ({ ten: `dia-banh-${a}-${b}-${c}`, a, b, c }));
+const cap = (ds: number[][], tien: string): CanhCong[] => ds.map(([a, b]) => ({ ten: `${tien}-${a}-${b}`, a, b }));
+/** Bụi hoa: a con ong đậu, b con bay đến. */
+export const ONG_HOA = cap([[4, 3], [5, 2], [3, 4], [6, 2], [3, 3]], 'ong-hoa');
+/** Nhảy dây: a bạn đang nhảy, b bạn chạy đến. */
+export const NHAY_DAY = cap([[5, 4], [4, 3], [6, 2], [3, 3], [4, 2]], 'nhay-day');
+/** Gà con: nhóm trái a con, nhóm phải b con. */
+export const GA_CON = cap([[3, 4], [2, 5], [4, 4], [5, 2], [3, 3]], 'ga-con');
+/** Bóng bay: lúc đầu a quả, b quả bay mất. */
+export const BONG_BAY = cap([[10, 3], [8, 2], [9, 4], [7, 3], [10, 2]], 'bong-bay');
+/** Chuối: a quả còn trên đĩa, b vỏ chuối (đã ăn b quả). */
+export const CHUOI = cap([[6, 2], [5, 3], [4, 2], [7, 1], [3, 3]], 'chuoi');
+/** Ổ trứng: a quả trứng, b quả đã nở thành gà con. */
+export const TRUNG_NO = cap([[5, 2], [6, 3], [4, 1], [7, 2], [5, 3]], 'trung-no');
+/** Kéo co: đội trái a bạn, đội phải b bạn, 1 bạn trọng tài. */
+export const KEO_CO = cap([[4, 4], [3, 4], [4, 3], [3, 3], [5, 4]], 'keo-co');
 /** Ếch nhảy: k lá sen ở giữa (ếch ở lá đầu, hoa ở lá cuối). */
 export const NHAY_LA = [2, 3, 4, 5].map((k) => ({ ten: `ech-nhay-${k}`, k }));
 
@@ -27,8 +42,10 @@ export const NHAY_LA = [2, 3, 4, 5].map((k) => ({ ten: `ech-nhay-${k}`, k }));
 export const DO_VAT_EN: Record<string, { en: string; vi: string }> = {
   xucXac: { en: 'white dice (cube) with black dots', vi: 'con xúc xắc (khối lập phương)' },
   rubik: { en: 'colorful Rubik\'s cube', vi: 'khối rubik (khối lập phương)' },
+  hopQua: { en: 'cube-shaped purple gift box with a red ribbon and bow', vi: 'hộp quà (khối lập phương)' },
   hopSua: { en: 'tall rectangular milk carton box', vi: 'hộp sữa (khối hộp chữ nhật)' },
   vienGach: { en: 'red clay brick', vi: 'viên gạch (khối hộp chữ nhật)' },
+  hopKhan: { en: 'rectangular tissue box with a tissue sticking out of the top', vi: 'hộp khăn giấy (khối hộp chữ nhật)' },
   qua_bong: { en: 'round beach ball', vi: 'quả bóng (khối cầu)' },
   lonNuoc: { en: 'green soda can', vi: 'lon nước (khối trụ)' },
   quyenVo: { en: 'closed rectangular school notebook, flat front view', vi: 'quyển vở (hình chữ nhật)' },
@@ -56,6 +73,20 @@ export function danhSachPrompt(): { ten: string; dung: string; prompt: string; k
     out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính trừ', kiem: `trên cành ${x.a - x.b} con chim đậu, ${x.b} con đang bay đi`, prompt: `A long horizontal tree branch with exactly ${x.a - x.b} small blue birds sitting on it, and exactly ${x.b} small blue birds flying away up into the sky (wings open). Total ${x.a} birds.` });
   for (const x of AO_VIT_3)
     out.push({ ten: x.ten, dung: 'Bài 5 – tranh ba nhóm, phép tính ba số', kiem: `dưới ao ${x.a} con vịt, bờ trái ${x.b} con, bờ phải ${x.c} con`, prompt: `A round blue pond in the middle with exactly ${x.a} yellow ducks swimming, exactly ${x.b} yellow ducks walking on the left bank toward the pond, and exactly ${x.c} yellow ducks walking on the right bank toward the pond. Total ${x.a + x.b + x.c} ducks.` });
+  for (const x of ONG_HOA)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `trên bụi hoa ${x.a} con ong, ${x.b} con đang bay đến`, prompt: `A round green flower bush with exactly ${x.a} cute striped bees sitting on top of the bush, and exactly ${x.b} cute striped bees flying toward the bush from the upper left. Total ${x.a + x.b} bees.` });
+  for (const x of NHAY_DAY)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `${x.a} bạn đang nhảy dây, ${x.b} bạn đang chạy đến`, prompt: `A school yard. Exactly ${x.a} young children stand in a row playing jump rope together under one long rope, and exactly ${x.b} more children run toward them from the right. Total ${x.a + x.b} children, all full body and fully visible.` });
+  for (const x of GA_CON)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính cộng', kiem: `nhóm trái ${x.a} con gà con, nhóm phải ${x.b} con`, prompt: `Two separate groups of fluffy yellow baby chicks pecking grain on the ground: exactly ${x.a} chicks in the left group and exactly ${x.b} chicks in the right group, with a clear gap between the groups. Total ${x.a + x.b} chicks.` });
+  for (const x of BONG_BAY)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính trừ', kiem: `bạn gái cầm ${x.a - x.b} quả bóng, ${x.b} quả đang bay mất (lúc đầu ${x.a} quả)`, prompt: `A little girl standing and holding the strings of exactly ${x.a - x.b} colorful balloons, while exactly ${x.b} other balloons have slipped away and float up into the sky on the right. Total ${x.a} balloons.` });
+  for (const x of CHUOI)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính trừ', kiem: `trên đĩa ${x.a} quả chuối, bên cạnh ${x.b} vỏ chuối (lúc đầu ${x.a + x.b} quả)`, prompt: `A white oval plate with exactly ${x.a} single yellow bananas lying separately (not in a bunch), and next to the plate exactly ${x.b} empty peeled banana skins. ` });
+  for (const x of TRUNG_NO)
+    out.push({ ten: x.ten, dung: 'Bài 5 – xem tranh viết phép tính trừ', kiem: `ổ có ${x.a} quả trứng, ${x.b} quả đã nở thành gà con (còn ${x.a - x.b} quả chưa nở)`, prompt: `A straw nest with exactly ${x.a} eggs in one row: exactly ${x.a - x.b} whole white eggs and exactly ${x.b} hatched eggs, each with a yellow baby chick peeking out of a cracked shell.` });
+  for (const x of KEO_CO)
+    out.push({ ten: x.ten, dung: 'Bài 5 – tranh ba nhóm, phép tính ba số', kiem: `đội trái ${x.a} bạn, đội phải ${x.b} bạn, 1 bạn trọng tài ở giữa`, prompt: `Children playing tug of war with one long rope: exactly ${x.a} children in red shirts pulling on the left, exactly ${x.b} children in blue shirts pulling on the right, and exactly 1 child referee standing in the middle holding a small flag. Total ${x.a + x.b + 1} children, all full body and fully visible.` });
   for (const x of HAI_GIO)
     out.push({ ten: x.ten, dung: 'Bài 6 – viết hai phép cộng, hai phép trừ', kiem: `giỏ trái ${x.a} quả trứng, giỏ phải ${x.b} quả`, prompt: `Two identical round woven baskets side by side. The left basket holds exactly ${x.a} white eggs, the right basket holds exactly ${x.b} white eggs. All eggs clearly visible on top, not hidden by the rim.` });
   for (const x of DIA_BANH)

@@ -23,19 +23,20 @@ import type { RawBai, RawBlock, RawPhieu } from './kieu';
 import { int, khacNhau, mcSo, pick, rngOf, tron, xep, type R } from './de-toan-them';
 import { chuoiMoi, hinhBlock, khac, m, matchBlock, noiBangNhau, phep2, phep3, thapMoi, thu, trees6 } from './de-toan';
 import { ANH_DA_CO, AO_VIT, AO_VIT_3, CANH_CHIM, CAY_TAO, DIA_BANH, GIO_TRUNG, HAI_GIO, NHAY_LA, duongAnh } from './tranh-anh';
-import { DO_VAT, luoiHaiBa, tamGiacBon, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
+import { DO_VAT, luoiHaiBa, tamGiacBon, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhGiaHinh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
 
 const hat = (n: number) => rngOf(n * 104729 + 9001);
 const CHU = 'abcdef';
 /** Câu trắc nghiệm như sách: 3 lựa chọn A, B, C — khối mc 4 lựa chọn bỏ bớt lựa chọn sai cuối cùng. */
-const baLuaChon = (b: RawBlock): RawBlock => {
-  if (b.t === 'row') return { ...b, cols: b.cols.map((c) => c.map(baLuaChon)) };
+/** Trong cột hẹp của khối row, lựa chọn dài (quá 6 ký tự) xếp dọc để khỏi xuống dòng giữa chừng. */
+const baLuaChon = (b: RawBlock, hep = false): RawBlock => {
+  if (b.t === 'row') return { ...b, cols: b.cols.map((c) => c.map((x) => baLuaChon(x, true))) };
   if (b.t !== 'mc' || typeof b.ans !== 'string') return b;
-  if (b.opts.length <= 3) return { ...b, cols: b.opts.length };
-  const bo = b.opts.map((x, i) => (x === b.ans ? -1 : i)).filter((i) => i >= 0).pop();
-  return { ...b, opts: b.opts.filter((_, i) => i !== bo), cols: 3 };
+  const bo = b.opts.length <= 3 ? -1 : b.opts.map((x, i) => (x === b.ans ? -1 : i)).filter((i) => i >= 0).pop();
+  const opts = b.opts.filter((_, i) => i !== bo);
+  return { ...b, opts, cols: hep && opts.some((x) => x.length > 6) ? 1 : opts.length };
 };
-const cau = (so: number, ten: string, blocks: RawBlock[], giai: string): RawBai => ({ title: `Câu ${so}. ${ten}`, diem: 0.5, blocks: blocks.map(baLuaChon), giai: m(giai) });
+const cau = (so: number, ten: string, blocks: RawBlock[], giai: string): RawBai => ({ title: `Câu ${so}. ${ten}`, diem: 0.5, blocks: blocks.map((x) => baLuaChon(x)), giai: m(giai) });
 const bai = (so: number, diem: number, ten: string, blocks: RawBlock[], giai?: string): RawBai => ({ title: `Bài ${so}. ${ten}`, diem, blocks, ...(giai ? { giai: m(giai) } : {}) });
 /** "7 + 2" → "7 + 2 = 9" */
 const bang = (e: string) => `${e} = ${kq(e)}`;
@@ -1008,12 +1009,15 @@ function canThangBang(r: R): RawBai {
     const tong = (c: HinhNho[]) => c.reduce((s, k) => s + gia[k], 0);
     if (tong(c1) === tong(c2) || tong(c1) > 10 || tong(c2) > 10) throw new Error('lệch');
     const KY = { vuong: '□', tamgiac: '△', tron: '○' };
-    return bai(6, 1, `Biết □ = ${gia.vuong}, △ = ${gia.tamgiac}, ○ = ${gia.tron}. Hai cân đều thăng bằng. Số?`, [{
-      t: 'row', widths: ['1fr', '1fr'], cols: [
-        [{ t: 'svg', svg: tranhCan(c1), w: 220 }, { t: 'text', text: `Quả táo = ${o(tong(c1))}`, center: true }],
-        [{ t: 'svg', svg: tranhCan(c2), w: 220 }, { t: 'text', text: `Quả táo = ${o(tong(c2))}`, center: true }],
-      ],
-    }], `Cân thứ nhất: ${c1.map((k) => KY[k]).join(' + ')} = ${c1.map((k) => gia[k]).join(' + ')} = ${tong(c1)}. Cân thứ hai: ${c2.map((k) => KY[k]).join(' + ')} = ${c2.map((k) => gia[k]).join(' + ')} = ${tong(c2)}.`);
+    return bai(6, 1, 'Biết giá trị mỗi hình như dưới đây. Hai cân đều thăng bằng. Quả táo bằng mấy?', [
+      { t: 'svg', svg: tranhGiaHinh([['vuong', gia.vuong], ['tamgiac', gia.tamgiac], ['tron', gia.tron]]), w: 300 },
+      {
+        t: 'row', widths: ['1fr', '1fr'], cols: [
+          [{ t: 'svg', svg: tranhCan(c1), w: 290 }, { t: 'text', text: `Quả táo = ${o(tong(c1))}`, center: true }],
+          [{ t: 'svg', svg: tranhCan(c2), w: 290 }, { t: 'text', text: `Quả táo = ${o(tong(c2))}`, center: true }],
+        ],
+      },
+    ], `Cân thứ nhất: ${c1.map((k) => KY[k]).join(' + ')} = ${c1.map((k) => gia[k]).join(' + ')} = ${tong(c1)}. Cân thứ hai: ${c2.map((k) => KY[k]).join(' + ')} = ${c2.map((k) => gia[k]).join(' + ')} = ${tong(c2)}.`);
   });
 }
 

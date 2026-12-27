@@ -261,14 +261,20 @@ export function tranhManhGhep(thieu: Manh, lua: Manh[]) {
 }
 
 /* ─── Cân thăng bằng ─── */
-export type HinhNho = 'vuong' | 'tamgiac' | 'tron';
-const hinhNho = (k: HinhNho, x: number, y: number) =>
-  k === 'vuong' ? `<rect x="${x - 9}" y="${y - 18}" width="18" height="18" fill="#a5d8ff"/>` : k === 'tron' ? `<circle cx="${x}" cy="${y - 9}" r="9" fill="#ffe066"/>` : `<path d="M${x} ${y - 19} L${x + 10} ${y} L${x - 10} ${y}z" fill="#ffa8a8"/>`;
-/** Cân thăng bằng: bên trái một quả táo, bên phải các hình nhỏ. */
+export type HinhNho = HinhSo;
+/** Phóng to / thu nhỏ một hình quanh (x, y), giữ nét vẽ dày 2. */
+const phong = (x: number, y: number, k: number, ve: string) => `<g transform="translate(${x} ${y}) scale(${k})" stroke-width="${2 / k}">${ve}</g>`;
+/** Cân thăng bằng: bên trái một quả táo to, bên phải các hình (tối đa 3 hình một hàng, hàng sau chồng lên trên). */
 export function tranhCan(phai: HinhNho[]) {
-  const ben = (cx: number, noiDung: string) => `<path d="M${cx - 34} 60 h68 l-8 10 h-52z" fill="#dee2e6"/><path d="M${cx} 30 L${cx - 30} 60 M${cx} 30 L${cx + 30} 60" fill="none" stroke="#868e96"/>${noiDung}`;
-  const hinhs = phai.map((k, i) => hinhNho(k, 170 - ((phai.length - 1) * 11) + i * 22, 60)).join('');
-  return svg(220, 120, `<path d="M110 30 v70" stroke-width="4"/><path d="M90 110 h40 l-20 -12z" fill="#adb5bd"/><path d="M50 30 h120" stroke-width="5"/>${ben(50, tao(50, 49))}${ben(170, hinhs)}`);
+  const dia = (cx: number) => `<path d="M${cx} 40 L${cx - 48} 140 M${cx} 40 L${cx + 48} 140" fill="none" stroke="#868e96" stroke-width="2.5"/><path d="M${cx - 56} 140 h112 l-12 14 h-88z" fill="#dee2e6"/>`;
+  const hang = [phai.slice(0, 3), phai.slice(3)];
+  const hinhs = hang.map((h, r) => h.map((k, i) => phong(260 - ((h.length - 1) * 34) / 2 + i * 34, 124 - r * 32, 0.85, hinhTo(k, 0, 0))).join('')).join('');
+  return svg(320, 200, `<path d="M160 40 v140" stroke-width="6"/><path d="M128 192 h64 l-32 -20z" fill="#adb5bd"/>${dia(60)}${dia(260)}<path d="M50 40 h220" stroke-width="7"/><circle cx="160" cy="40" r="6" fill="${NET}"/>${phong(60, 122, 2, tao(0, 0))}${hinhs}`);
+}
+/** Bảng giá trị các hình: □ = 2   △ = 3   ○ = 1 (hình to, có màu). */
+export function tranhGiaHinh(gia: [HinhNho, number][]) {
+  const body = gia.map(([k, v], i) => `${hinhTo(k, 30 + i * 130, 26)}<text x="${76 + i * 130}" y="38" font-size="32" text-anchor="middle" stroke="none" fill="${NET}" font-family="serif" font-weight="bold">= ${v}</text>`).join('');
+  return svg(gia.length * 130, 52, body);
 }
 
 /* ─── Ếch nhảy lá sen ─── */

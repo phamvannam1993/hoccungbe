@@ -468,3 +468,31 @@ export function tranhTrungNo(n: number, k: number) {
   const o = `<ellipse cx="150" cy="128" rx="${Math.max(80, (n * D) / 2 + 26)}" ry="34" fill="#c08a50"/><path d="M60 118 q30 10 60 0 M150 140 q30 10 60 0 M90 146 q20 6 40 0" fill="none" stroke="#8d5a2b"/>`;
   return svg(300, 172, `${o}${vat}`);
 }
+
+/* ─── Đường đi nhiều chặng (Câu 8 "đi mấy bước chân") ─── */
+export type DichDen = 'carot' | 'xuong' | 'ca';
+const veDich = (k: DichDen, x: number, y: number) =>
+  k === 'carot'
+    ? `<path d="M${x - 9} ${y - 22} L${x + 9} ${y - 22} L${x} ${y + 22}z" fill="#ff922b"/><path d="M${x - 4} ${y - 8} h6 M${x - 2} ${y + 4} h5" fill="none" stroke="#d9480f" stroke-width="1.5"/><path d="M${x} ${y - 22} q-10 -14 -4 -20 q4 8 4 20 q2 -14 10 -18 q0 10 -10 18z" fill="#51cf66"/>`
+    : k === 'xuong'
+      ? `<g transform="rotate(-25 ${x} ${y})"><rect x="${x - 18}" y="${y - 5}" width="36" height="10" fill="#fff8e7"/><circle cx="${x - 20}" cy="${y - 6}" r="7" fill="#fff8e7"/><circle cx="${x - 20}" cy="${y + 6}" r="7" fill="#fff8e7"/><circle cx="${x + 20}" cy="${y - 6}" r="7" fill="#fff8e7"/><circle cx="${x + 20}" cy="${y + 6}" r="7" fill="#fff8e7"/><rect x="${x - 17}" y="${y - 4}" width="34" height="8" fill="#fff8e7" stroke="none"/></g>`
+      : `<path d="M${x - 22} ${y} q14 -16 32 0 q-18 16 -32 0z" fill="#74c0fc"/><path d="M${x + 10} ${y} l12 -10 v20z" fill="#4dabf7"/><circle cx="${x - 13}" cy="${y - 2}" r="2" fill="${NET}" stroke="none"/>`;
+/** Con vật (ảnh `img`) ở đầu đường, đi qua các chặng (số bước ghi trong vòng tròn trên mỗi chặng) đến đích. */
+export function tranhDuongDi(img: string, dich: DichDen, chang: number[]) {
+  const D = 100;
+  const x0 = 70;
+  const diem = Array.from({ length: chang.length + 1 }, (_, i) => x0 + i * D);
+  const W = diem[diem.length - 1] + 50;
+  const da = diem.slice(1, -1).map((x) => `<ellipse cx="${x}" cy="122" rx="20" ry="8" fill="#ced4da"/>`).join('');
+  const cung = chang
+    .map((n, i) => {
+      const a = diem[i] + 12;
+      const b = diem[i + 1] - 12;
+      const g = (a + b) / 2;
+      return `<path d="M${a} 114 Q${g} 58 ${b} 114" fill="none" stroke-dasharray="5 4"/><path d="M${b - 9} 106 L${b} 114 L${b - 11} 116" fill="none"/>` +
+        `<circle cx="${g}" cy="76" r="14" fill="#fff3bf"/><text x="${g}" y="83" font-size="19" font-weight="bold" text-anchor="middle" stroke="none" fill="${NET}" font-family="serif">${n}</text>`;
+    })
+    .join('');
+  const conVat = `<image href="${img}" x="${x0 - 62}" y="74" width="62" height="62" preserveAspectRatio="xMidYMid meet"/>`;
+  return svg(W, 146, `<path d="M4 132 H${W - 4}" stroke="#8ce99a" stroke-width="5"/>${da}${cung}${conVat}${veDich(dich, diem[diem.length - 1] + 14, 106)}`);
+}

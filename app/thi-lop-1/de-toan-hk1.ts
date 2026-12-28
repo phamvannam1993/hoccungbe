@@ -23,7 +23,7 @@ import type { RawBai, RawBlock, RawPhieu } from './kieu';
 import { int, khacNhau, mcSo, pick, rngOf, tron, xep, type R } from './de-toan-them';
 import { chuoiMoi, hinhBlock, khac, m, matchBlock, noiBangNhau, phep2, phep3, thapMoi, thu, trees6 } from './de-toan';
 import { ANH_DA_CO, AO_VIT, AO_VIT_3, BONG_BAY, CANH_CHIM, CAY_TAO, CHUOI, DIA_BANH, GA_CON, GIO_TRUNG, HAI_GIO, KEO_CO, NHAY_DAY, NHAY_LA, ONG_HOA, TRUNG_NO, duongAnh, type CanhCong } from './tranh-anh';
-import { DO_VAT, luoiHaiBa, tamGiacBon, anhDoVat, anhKhoi, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhBongBay, tranhChuoi, tranhGaCon, tranhKeoCo, tranhNhayDay, tranhOngHoa, tranhTrungNo, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhGiaHinh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
+import { DO_VAT, luoiHaiBa, tamGiacBon, anhDoVat, anhKhoi, tranhAoVit, tranhAoVit3, tranhBaDoVat, tranhBongBay, tranhChuoi, tranhGaCon, tranhKeoCo, tranhNhayDay, tranhOngHoa, tranhTrungNo, tranhCan, tranhCanhChim, tranhCayTao, tranhChuThap, tranhDayHinh, tranhDiaBanh, tranhDuongDi, tranhGiaHinh, tranhGioTrung, tranhHaiGio, tranhManhGhep, tranhMotHinh, tranhNhayLa, tranhPhepHinh, type DichDen, type DoVat, type HinhSo, type HinhNho, type KieuHinh, type Manh } from './tranh';
 
 const hat = (n: number) => rngOf(n * 104729 + 9001);
 const CHU = 'abcdef';
@@ -917,6 +917,28 @@ function nhayLa(r: R): RawBai {
     `Từ lá ếch đang đứng, đếm các lá phía trước đến lá có hoa: có ${k + 1} lá, nên ếch nhảy ${k + 1} bước.`);
 }
 
+/** Câu 8 — con vật đi qua ba chặng, mỗi chặng ghi số bước chân: cộng ba số. */
+const DUONG_DI: { vat: (typeof CON_VAT)[number]; dich: DichDen; ten: string }[] = [
+  { vat: CON_VAT[0], dich: 'carot', ten: 'củ cà rốt' },
+  { vat: CON_VAT[1], dich: 'xuong', ten: 'khúc xương' },
+  { vat: CON_VAT[2], dich: 'ca', ten: 'con cá' },
+];
+function duongDi(r: R, j: number): RawBai {
+  return thu(() => {
+    const d = DUONG_DI[j % DUONG_DI.length];
+    const chang = [int(r, 1, 5), int(r, 1, 5), int(r, 1, 5)];
+    const tong = chang[0] + chang[1] + chang[2];
+    const sai = [chang.length, chang[0] + chang[1], chang[1] + chang[2], tong - 1, tong + 1].filter((x) => x !== tong);
+    const hai = [...new Set(sai)].slice(0, 2);
+    if (tong < 6 || tong > 10 || hai.length < 2 || new Set(chang).size < 2) throw new Error('lệch');
+    const ten = hoaDau(d.vat.ten);
+    return cau(8, `Số ghi trên mỗi chặng đường là số bước chân. ${ten} phải đi tất cả mấy bước chân mới đến được chỗ ${d.ten}?`, [
+      { t: 'svg', svg: tranhDuongDi(d.vat.img, d.dich, chang), w: 460 },
+      { t: 'mc', opts: tron(r, [tong, ...hai]).map((x) => `${x} bước`), ans: `${tong} bước` },
+    ], `Cộng số bước của ba chặng: ${chang.join(' + ')} = ${tong} (bước chân).`);
+  });
+}
+
 /** Câu 8 — đếm hình ghép thêm: tam giác chia 4, lưới 2 × 3 ô vuông. */
 function hinhGhepThem(r: R, j: number): RawBai {
   if (j % 2 === 0)
@@ -1158,6 +1180,7 @@ const DANG: { ten: string; sinh: Sinh }[][] = [
     { ten: 'mảnh ghép', sinh: (r) => manhGhep(r) },
     { ten: 'đếm hình ghép', sinh: hinhGhepThem },
     { ten: 'nhảy lá sen', sinh: (r) => nhayLa(r) },
+    { ten: 'đi mấy bước chân', sinh: (r, j) => duongDi(r, j) },
     { ten: 'vị trí', sinh: (r, j) => cau8Sinh(r, 3 + 4 * j) },
   ],
   // Bài 1

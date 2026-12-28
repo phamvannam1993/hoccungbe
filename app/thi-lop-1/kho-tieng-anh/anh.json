@@ -85,7 +85,7 @@
 },
 "hair": {
 "khoa": "co-the:hair",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/de7d87a9-8ee4-49d5-9838-ab0e94821099.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/a77ba45d-2ca3-4a0d-8df6-65c65e728cb2.jpg"
 },
 "head": {
 "khoa": "co-the:head",
@@ -505,7 +505,7 @@
 },
 "crayon": {
 "khoa": "do-dung-hoc-tap:crayon",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/01ec5e35-74b8-4da1-afa7-6ff89773781f.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/18a634407cd585e299951c345b3bb35e-v1.png"
 },
 "desk": {
 "khoa": "do-dung-hoc-tap:desk",
@@ -1169,11 +1169,11 @@
 },
 "pig": {
 "khoa": "dong-vat:pig",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/250ad936-4b29-414a-8e8b-95befed9e4e4.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f0ff3b05-fdc6-4a21-8bf6-2c0bdfa3f009.webp"
 },
 "piglet": {
 "khoa": "dong-vat:piglet",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/28ea99b6-c57d-42b0-9973-9942e1ff10ba.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/8993270e-e070-4a11-800d-2c67c861b0bd.webp"
 },
 "piranha": {
 "khoa": "dong-vat:piranha",
@@ -1245,7 +1245,7 @@
 },
 "sheep": {
 "khoa": "dong-vat:sheep",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/abe0d7dc-04a5-4e88-aff9-73baa95f60ff.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e7a84b78-10a1-440d-ae87-23553ee92496.webp"
 },
 "silkworm": {
 "khoa": "dong-vat:silkworm",
@@ -1401,7 +1401,7 @@
 },
 "family": {
 "khoa": "gia-dinh:family",
-"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/e17038ec-f55d-430f-a5f2-ac9f9efe0f54.jpg"
+"url": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/anh-tu-ve/455f29293bf317a552db28b4ce468f7c-v1.png"
 },
 "father": {
 "khoa": "gia-dinh:father",

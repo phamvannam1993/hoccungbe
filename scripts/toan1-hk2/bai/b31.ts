@@ -99,9 +99,9 @@ export default {
       hinh: { h: 140, ve: cotKhuyet(122, 18, '5?', '-', ' 3', '54') },
       giai: 'Hàng đơn vị: mấy trừ 3 còn 4? 7 − 3 = 4. Chữ số còn thiếu là 7 (57 − 3 = 54).',
     }),
-    dien(3, 'Dùng ba số 49, 7, 42 viết phép trừ đúng: 49 − ___ = ___', [7, tru(49, 7)], {
+    dien(3, 'Từ ba số 49, 7, 42 viết được hai phép trừ: 49 − 7 = ___ và 49 − 42 = ___', [tru(49, 7), tru(49, 42)], {
       hinh: { h: 90, ve: [49, 7, 42].map((n, i) => `<rect x="${70 + i * 66}" y="20" width="54" height="50" rx="10" fill="${C.sun}" stroke="${C.ink}" stroke-width="2"/>` + chu(97 + i * 66, 54, n, { s: 24, w: 800, a: 'middle' })).join('') },
-      giai: '49 − 7 = 42.',
+      giai: '42 + 7 = 49, nên 49 − 7 = 42 và 49 − 42 = 7.',
     }),
     chon(3, 'Số nào trừ đi 4 thì được 35?', ['31', '34', '39', '40'], 2, {
       giai: '39 − 4 = 35 (hàng đơn vị 9 − 4 = 5).',

@@ -9260,7 +9260,7 @@
     "chang": 3,
     "sortOrder": 22,
     "questionType": "fill_blank",
-    "questionText": "Dùng ba số 49, 7, 42 viết phép trừ đúng: 49 − [b1] = [b2]",
+    "questionText": "Từ ba số 49, 7, 42 viết được hai phép trừ: 49 − 7 = [b1] và 49 − 42 = [b2]",
     "optionsJson": [
      {
       "key": "b1",
@@ -9272,10 +9272,10 @@
      }
     ],
     "correctAnswerJson": {
-     "b1": "7",
-     "b2": "42"
+     "b1": "42",
+     "b2": "7"
     },
-    "explanation": "49 − 7 = 42.",
+    "explanation": "42 + 7 = 49, nên 49 − 7 = 42 và 49 − 42 = 7.",
     "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/03cadb2340eff89649ac.png"
    },
    {

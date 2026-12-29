@@ -118,16 +118,19 @@ export const muiTen = (x1: number, y1: number, x2: number, y2: number, mau = C.b
 export const que = (x: number, y: number, h = 70) => `<rect x="${x}" y="${y}" width="5" height="${h}" rx="2" fill="${C.sun}" stroke="#c99a00" stroke-width="1.2"/>`;
 export const bo = (x: number, y: number, h = 70, rong = 33) => {
   const b = (rong - 4) / 9;
-  return `<g transform="translate(${x} ${y})">${Array.from({ length: 10 }, (_, i) => `<rect x="${(i * b).toFixed(1)}" y="0" width="4" height="${h}" rx="1.6" fill="${C.sun}" stroke="#c99a00" stroke-width="0.8"/>`).join('')}<rect x="-2" y="${h / 2 - 5}" width="${rong + 4}" height="10" rx="3" fill="${C.red}"/></g>`;
+  // Dây buộc ghi "10": bé đếm theo bó (mỗi bó 1 chục), không phải đếm từng que.
+  return `<g transform="translate(${x} ${y})">${Array.from({ length: 10 }, (_, i) => `<rect x="${(i * b).toFixed(1)}" y="0" width="4" height="${h}" rx="1.6" fill="${C.sun}" stroke="#c99a00" stroke-width="0.8"/>`).join('')}` +
+    `<rect x="-3" y="${h / 2 - 8}" width="${rong + 6}" height="16" rx="5" fill="${C.red}"/>` +
+    `<text x="${rong / 2}" y="${h / 2 + 4.5}" font-family="${F}" font-size="${rong >= 26 ? 13 : 11}" font-weight="800" fill="#fff" text-anchor="middle">10</text></g>`;
 };
 /** `chuc` bó và `dv` que lẻ, căn giữa trong bề rộng w (mặc định 320). */
 export const queTinh = (chuc: number, dv: number, y = 20, h = 80, w = 320) => {
   const le = dv ? 16 + dv * 11 : 0;
-  const buoc = Math.min(38, chuc ? (w - 16 - le) / chuc : 38);
+  const buoc = Math.min(50, chuc ? (w - 16 - le) / chuc : 50);
   const rong = chuc * buoc + le;
-  let x = (w - rong) / 2 + (38 - buoc) / 2;
+  let x = (w - rong) / 2 + 4;
   let s = '';
-  for (let i = 0; i < chuc; i++, x += buoc) s += bo(x, y, h, Math.min(33, buoc - 8));
+  for (let i = 0; i < chuc; i++, x += buoc) s += bo(x, y, h, Math.min(42, buoc - 9));
   x += 16;
   for (let i = 0; i < dv; i++, x += 11) s += que(x, y, h);
   return s;

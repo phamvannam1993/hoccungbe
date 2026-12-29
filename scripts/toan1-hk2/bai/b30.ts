@@ -1,6 +1,10 @@
-import { bang, chon, chonO, dien, dungSai, ghep, noi, xep, type Bai } from '../kieu';
+import { bang, chon, chonCanh, chonO, dien, dienHinh, dungSai, ghep, noi, noiNgang, xep, type Bai } from '../kieu';
 import { C, chu, datCot, hangAnh, tachSo } from '../ve';
-import { chuoi, cong, cotKhuyet, pt, queCong, vatSo } from './_cong-tru';
+import { cong, pt, queCong, vatSo } from './_cong-tru';
+import { canhBong, chuoiO, cotKhuyetO, datCotO, gopO, hangO, theSo, type CoO } from './_tren-hinh';
+
+/** Câu điền ngay trên hình: `v` đã có sẵn ô nét đứt và khung ô. */
+const dh = (chang: 1 | 2 | 3, de: string, h: number, v: CoO, giai: string) => dienHinh(chang, de, { h, ve: v.ve }, v.o, { giai });
 
 /* Bài 30. Phép cộng số có hai chữ số với số có hai chữ số (không nhớ). */
 
@@ -11,30 +15,30 @@ const chonPhep = (ds: [number, number][], dk: (k: number) => boolean) => ({
 const p7 = chonPhep([[25, 34], [31, 28], [40, 19], [26, 32], [17, 42], [33, 25]], (k) => k === 59);
 const p14 = chonPhep([[35, 32], [41, 28], [52, 16], [24, 45], [60, 10], [33, 33]], (k) => k > 68);
 const so25 = [20, 35, 30, 12, 41, 26];
+const bong25 = canhBong(so25);
 
 export default {
   so: 30,
   ten: 'Bài 30: Phép cộng số có hai chữ số với số có hai chữ số',
   cau: [
     /* ───── Chặng 1 · Làm quen ───── */
-    dien(1, 'Có 23 que tính, thêm 14 que tính. Có tất cả ___ que tính.', [cong(23, 14)], {
-      hinh: { ve: queCong(2, 3, 1, 4) },
-      giai: '2 chục thêm 1 chục là 3 chục. 3 que thêm 4 que là 7 que. 23 + 14 = 37.',
-    }),
-    dien(1, 'Đặt tính rồi tính: 41 + 36 = ___', [cong(41, 36)], {
-      hinh: { h: 140, ve: datCot(122, 18, 41, '+', 36) },
-      giai: 'Cộng hàng đơn vị: 1 + 6 = 7. Cộng hàng chục: 4 + 3 = 7. Được 77.',
-    }),
+    dh(1, 'Có 23 que tính, thêm 14 que tính. Có tất cả bao nhiêu que tính? Điền vào ô.', 176,
+      gopO(queCong(2, 3, 1, 4, 20), hangO(118, ['23 + 14 =', { dap: cong(23, 14) }])),
+      '2 chục thêm 1 chục là 3 chục. 3 que thêm 4 que là 7 que. 23 + 14 = 37.'),
+    dh(1, 'Đặt tính rồi tính: 41 + 36', 146, datCotO(122, 18, 41, '+', 36, cong(41, 36)),
+      'Cộng hàng đơn vị: 1 + 6 = 7. Cộng hàng chục: 4 + 3 = 7. Được 77.'),
     chon(1, 'Kết quả của phép tính 30 + 40 là:', ['7', '34', '70', '74'], 2, {
       hinh: { ve: queCong(3, 0, 4, 0) },
       giai: '3 chục thêm 4 chục là 7 chục: 30 + 40 = 70.',
     }),
-    dien(1, 'Tính nhẩm: 20 + 50 = ___ và 60 + 30 = ___', [cong(20, 50), cong(60, 30)], {
-      giai: '2 chục + 5 chục = 7 chục = 70. 6 chục + 3 chục = 9 chục = 90.',
-    }),
-    noi(1, 'Tính rồi nối mỗi phép tính với kết quả.', [[pt(12, '+', 25), String(cong(12, 25))], [pt(34, '+', 51), String(cong(34, 51))], [pt(60, '+', 18), String(cong(60, 18))], [pt(43, '+', 43), String(cong(43, 43))]], {
-      giai: '12 + 25 = 37, 34 + 51 = 85, 60 + 18 = 78, 43 + 43 = 86.',
-    }),
+    dh(1, 'Tính nhẩm rồi điền vào ô.', 116, gopO(hangO(8, ['20 + 50 =', { dap: cong(20, 50) }]), hangO(64, ['60 + 30 =', { dap: cong(60, 30) }])),
+      '2 chục + 5 chục = 7 chục = 70. 6 chục + 3 chục = 9 chục = 90.'),
+    noiNgang(1, 'Thỏ nào ăn củ cà rốt nào? Tính rồi nối thỏ với cà rốt ghi kết quả.', [
+      [{ t: pt(12, '+', 25), anh: 'rabbit' }, { t: String(cong(12, 25)), anh: 'carrot' }],
+      [{ t: pt(34, '+', 51), anh: 'rabbit' }, { t: String(cong(34, 51)), anh: 'carrot' }],
+      [{ t: pt(60, '+', 18), anh: 'rabbit' }, { t: String(cong(60, 18)), anh: 'carrot' }],
+      [{ t: pt(43, '+', 43), anh: 'rabbit' }, { t: String(cong(43, 43)), anh: 'carrot' }],
+    ], { giai: '12 + 25 = 37, 34 + 51 = 85, 60 + 18 = 78, 43 + 43 = 86.' }),
     dungSai(1, 'Phép tính trong hình đúng hay sai?', true, {
       hinh: { h: 140, ve: datCot(122, 18, 52, '+', 34, String(cong(52, 34))) },
       giai: 'Đúng. 2 + 4 = 6, 5 + 3 = 8: 52 + 34 = 86.',
@@ -43,10 +47,10 @@ export default {
       cot: 3,
       giai: '25 + 34, 31 + 28, 40 + 19, 17 + 42 đều bằng 59. Còn 26 + 32 = 58, 33 + 25 = 58.',
     }),
-    dien(1, 'Lớp 1A trồng được 32 cây hoa, lớp 1B trồng được 25 cây hoa. Cả hai lớp trồng được ___ cây hoa.', [cong(32, 25)], {
-      hinh: { h: 120, ve: vatSo('flower', 40, 10, 96, 32) + chu(160, 66, '+', { s: 34, w: 800, a: 'middle', c: C.blue }) + vatSo('flower', 190, 10, 96, 25) },
-      giai: '32 + 25 = 57 cây hoa.',
-    }),
+    dh(1, 'Lớp 1A trồng được 32 cây hoa, lớp 1B trồng được 25 cây hoa. Cả hai lớp trồng được bao nhiêu cây hoa? Điền vào ô.', 170,
+      gopO(vatSo('flower', 40, 10, 96, 32) + chu(160, 66, '+', { s: 34, w: 800, a: 'middle', c: C.blue }) + vatSo('flower', 190, 10, 96, 25),
+        hangO(120, ['Cả hai lớp:', { dap: cong(32, 25) }, 'cây hoa'], { s: 20 })),
+      '32 + 25 = 57 cây hoa.'),
     chon(1, 'Chọn dấu đúng: 24 + 13 ___ 37', ['>', '<', '='], 2, {
       giai: '24 + 13 = 37, nên 37 = 37.',
     }),
@@ -55,14 +59,10 @@ export default {
     }),
 
     /* ───── Chặng 2 · Luyện tập ───── */
-    dien(2, 'Đặt tính rồi tính: 15 + 72 = ___', [cong(15, 72)], {
-      hinh: { h: 140, ve: datCot(122, 18, 15, '+', 72) },
-      giai: '5 + 2 = 7, 1 + 7 = 8. Được 87.',
-    }),
-    dien(2, 'Điền số theo mũi tên: 21 → ___ → ___', [cong(21, 30), cong(cong(21, 30), 15)], {
-      hinh: { h: 110, ve: chuoi([21, '?', '?'], ['+ 30', '+ 15'], 40) },
-      giai: '21 + 30 = 51, rồi 51 + 15 = 66.',
-    }),
+    dh(2, 'Đặt tính rồi tính: 15 + 72', 146, datCotO(122, 18, 15, '+', 72, cong(15, 72)),
+      '5 + 2 = 7, 1 + 7 = 8. Được 87.'),
+    dh(2, 'Điền số vào ô theo mũi tên.', 110, chuoiO([21, { dap: cong(21, 30) }, { dap: cong(cong(21, 30), 15) }], ['+ 30', '+ 15'], 40),
+      '21 + 30 = 51, rồi 51 + 15 = 66.'),
     bang(2, 'Điền số vào ô trống.', ['Số', 'Thêm', 'Được'], [['34', '25', null], [null, '21', '63'], ['50', null, '88']], [cong(34, 25), 42, 38], {
       giai: '34 + 25 = 59. 42 + 21 = 63. 50 + 38 = 88.',
     }),
@@ -70,17 +70,16 @@ export default {
       cot: 3,
       giai: '41 + 28 = 69, 24 + 45 = 69, 60 + 10 = 70 lớn hơn 68. Còn lại bằng 67, 68, 66.',
     }),
-    dien(2, 'Rổ thứ nhất có 45 quả trứng, rổ thứ hai có 30 quả trứng. Viết phép tính tìm số trứng cả hai rổ: 45 + ___ = ___', [30, cong(45, 30)], {
-      hinh: { h: 120, ve: vatSo('egg', 50, 12, 90, 45) + chu(160, 66, '+', { s: 34, w: 800, a: 'middle', c: C.blue }) + vatSo('egg', 190, 12, 90, 30) },
-      giai: 'Gộp hai rổ: 45 + 30 = 75 quả trứng.',
-    }),
+    dh(2, 'Rổ thứ nhất có 45 quả trứng, rổ thứ hai có 30 quả trứng. Điền phép tính tìm số trứng cả hai rổ.', 170,
+      gopO(vatSo('egg', 50, 12, 90, 45) + chu(160, 66, '+', { s: 34, w: 800, a: 'middle', c: C.blue }) + vatSo('egg', 190, 12, 90, 30),
+        hangO(118, ['45 +', { dap: 30 }, '=', { dap: cong(45, 30) }])),
+      'Gộp hai rổ: 45 + 30 = 75 quả trứng.'),
     xep(2, 'Xếp các phép tính theo kết quả từ bé đến lớn.', [pt(10, '+', 15), pt(20, '+', 11), pt(34, '+', 12), pt(51, '+', 20)], {
       giai: '10 + 15 = 25, 20 + 11 = 31, 34 + 12 = 46, 51 + 20 = 71.',
     }),
-    dien(2, '___ + 23 = 68', [cong(45, 23) === 68 ? 45 : -1], {
-      hinh: { h: 140, ve: tachSo(160, 6, 68, '?', 23) },
-      giai: '45 + 23 = 68 nên số cần điền là 45.',
-    }),
+    dienHinh(2, 'Số nào cộng với 23 thì được 68? Điền vào ô trống trên sơ đồ.', { h: 140, ve: tachSo(160, 6, 68, '?', 23) },
+      [{ x: 74, y: 80, w: 52, h: 52, dap: cong(45, 23) === 68 ? 45 : -1 }],
+      { giai: '45 + 23 = 68 nên số cần điền là 45.' }),
     dungSai(2, 'Bạn Hà đặt tính rồi tính như hình. Bạn Hà làm đúng hay sai?', false, {
       hinh: { h: 140, ve: datCot(122, 18, 26, '+', 31, '47') },
       giai: 'Sai. 6 + 1 = 7, 2 + 3 = 5: 26 + 31 = 57, không phải 47.',
@@ -94,42 +93,33 @@ export default {
     }),
 
     /* ───── Chặng 3 · Thử thách ───── */
-    dien(3, 'Điền chữ số còn thiếu: ô ở số trên là ___, ô ở số dưới là ___.', [4, 3], {
-      hinh: { h: 140, ve: cotKhuyet(122, 18, '4?', '+', '?2', String(cong(44, 32))) },
-      giai: 'Hàng đơn vị: mấy cộng 2 bằng 6? Là 4. Hàng chục: 4 cộng mấy bằng 7? Là 3. Phép tính 44 + 32 = 76.',
-    }),
-    dien(3, 'Dùng ba số 24, 53, 77 viết phép cộng đúng: 24 + ___ = ___', [53, cong(24, 53)], {
-      hinh: { h: 90, ve: [24, 53, 77].map((n, i) => `<rect x="${70 + i * 66}" y="20" width="54" height="50" rx="10" fill="${C.sun}" stroke="${C.ink}" stroke-width="2"/>` + chu(97 + i * 66, 54, n, { s: 24, w: 800, a: 'middle' })).join('') },
-      giai: '24 + 53 = 77.',
-    }),
+    dh(3, 'Điền chữ số còn thiếu vào ô.', 150, cotKhuyetO(106, 10, '4?', '+', '?2', String(cong(44, 32)), [4, 3]),
+      'Hàng đơn vị: mấy cộng 2 bằng 6? Là 4. Hàng chục: 4 cộng mấy bằng 7? Là 3. Phép tính 44 + 32 = 76.'),
+    dh(3, 'Dùng ba số 24, 53, 77 viết phép cộng đúng.', 130, gopO(theSo([24, 53, 77]), hangO(76, ['24 +', { dap: 53 }, '=', { dap: cong(24, 53) }])),
+      '24 + 53 = 77.'),
     chon(3, 'Số nào cộng với 30 được 85?', ['50', '55', '58', '115'], 1, {
       giai: '55 + 30 = 85 (5 chục thêm 3 chục là 8 chục, hàng đơn vị giữ 5).',
     }),
-    dien(3, 'Bến xe có 21 ô tô. Có thêm 13 ô tô vào bến, rồi thêm 4 ô tô nữa. Bến xe có tất cả ___ ô tô.', [cong(cong(21, 13), 4)], {
-      hinh: { h: 120, ve: vatSo('car', 20, 14, 90, 21) + chu(128, 66, '+', { s: 30, w: 800, a: 'middle', c: C.blue }) + vatSo('car', 146, 14, 70, 13) + chu(232, 66, '+', { s: 30, w: 800, a: 'middle', c: C.blue }) + hangAnh('car', 4, 2, 250, 30, 30, 4) },
-      giai: '21 + 13 = 34, rồi 34 + 4 = 38 ô tô.',
-    }),
-    chonO(3, 'Chạm vào hai quả bóng có tổng bằng 50.', so25.map((t) => ({ anh: 'balloon', t })), [0, 2], {
-      cot: 3, kieu: 'vat',
+    dh(3, 'Bến xe có 21 ô tô. Có thêm 13 ô tô vào bến, rồi thêm 4 ô tô nữa. Bến xe có tất cả bao nhiêu ô tô? Điền vào ô.', 170,
+      gopO(vatSo('car', 20, 14, 90, 21) + chu(128, 66, '+', { s: 30, w: 800, a: 'middle', c: C.blue }) + vatSo('car', 146, 14, 70, 13) + chu(232, 66, '+', { s: 30, w: 800, a: 'middle', c: C.blue }) + hangAnh('car', 4, 2, 250, 30, 30, 4),
+        hangO(120, ['Có tất cả', { dap: cong(cong(21, 13), 4) }, 'ô tô'], { s: 20 })),
+      '21 + 13 = 34, rồi 34 + 4 = 38 ô tô.'),
+    chonCanh(3, 'Bé cầm chùm bóng. Chạm vào hai quả bóng có tổng bằng 50.', bong25.hinh, bong25.vat, [so25.indexOf(20), so25.indexOf(30)], {
       giai: '20 + 30 = 50. Các cặp khác không có tổng bằng 50.',
     }),
     chon(3, 'Số lớn nhất điền được vào ô để 52 + ? < 60 là:', ['6', '7', '8', '9'], 1, {
       giai: '52 + 7 = 59 bé hơn 60. 52 + 8 = 60 không bé hơn 60. Vậy số lớn nhất là 7.',
     }),
-    dien(3, 'Tính: 30 + 20 + 40 = ___', [cong(cong(30, 20), 40)], {
-      hinh: { h: 110, ve: chuoi([30, '?', '?'], ['+ 20', '+ 40'], 40) },
-      giai: '30 + 20 = 50, rồi 50 + 40 = 90.',
-    }),
+    dh(3, 'Tính 30 + 20 + 40: điền số vào ô theo mũi tên.', 110, chuoiO([30, { dap: cong(30, 20) }, { dap: cong(cong(30, 20), 40) }], ['+ 20', '+ 40'], 40),
+      '30 + 20 = 50, rồi 50 + 40 = 90.'),
     dungSai(3, 'Đổi chỗ hai số trong phép cộng thì kết quả không đổi: 45 + 32 = 32 + 45.', cong(45, 32) === cong(32, 45), {
       giai: 'Đúng. 45 + 32 = 77 và 32 + 45 = 77.',
     }),
     ghep(3, 'Kéo chữ số đúng vào mỗi chỗ trống.', [{ nhan: '2_ + 54 = 77', dung: '3' }, { nhan: '_1 + 16 = 57', dung: '4' }], ['5', '2'], {
       giai: '23 + 54 = 77. 41 + 16 = 57.',
     }),
-    dien(3, 'Một số cộng với 26 thì được 89. Số đó là ___.', [cong(63, 26) === 89 ? 63 : -1], {
-      hinh: { h: 110, ve: `<g transform="translate(50 0)">${chuoi(['?', 89], ['+ 26'], 40, 220)}</g>` },
-      giai: '63 + 26 = 89. Số đó là 63.',
-    }),
+    dh(3, 'Một số cộng với 26 thì được 89. Điền số đó vào ô.', 110, chuoiO([{ dap: cong(63, 26) === 89 ? 63 : -1 }, 89], ['+ 26'], 40, 220, 50),
+      '63 + 26 = 89. Số đó là 63.'),
   ],
 } satisfies Bai;
 

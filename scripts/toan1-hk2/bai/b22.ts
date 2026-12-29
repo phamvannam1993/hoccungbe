@@ -1,5 +1,5 @@
-import { bang, chon, chonO, dien, dungSai, noi, xep, type Bai } from '../kieu';
-import { anh, C, chu, hangAnh, queTinh, tiaVe } from '../ve';
+import { chon, chonCanh, chonO, dien, dienHinh, dungSai, noi, xep, type Bai } from '../kieu';
+import { anh, C, chu, hangAnh, nhan, o, queTinh, tiaVe } from '../ve';
 
 /* Bài 22. So sánh số có hai chữ số — Chặng 1: so sánh bằng que tính, đồ vật · Chặng 2: so sánh, sắp xếp · Chặng 3: vận dụng, nâng cao. */
 
@@ -13,6 +13,12 @@ const khay = (x: number, y: number) =>
   `<rect x="${x}" y="${y}" width="90" height="52" rx="8" fill="#f3e6c9" stroke="#c9a66b" stroke-width="1.6"/>` +
   Array.from({ length: 10 }, (_, k) => anh('egg', x + 6 + (k % 5) * 16.5, y + 4 + Math.floor(k / 5) * 23, 14, 21)).join('');
 
+/** Chùm bóng bay: [tâm x, tâm y, số]. Dây bóng chụm về tay cầm ở dưới. */
+const BONG: [number, number, number][] = [[58, 64, 38], [130, 50, 83], [200, 68, 58], [266, 52, 80]];
+/** Bể cá: [tâm x, tâm y, số]. */
+const CA: [number, number, number][] = [[64, 58, 44], [160, 52, 54], [256, 62, 40], [82, 132, 47], [180, 128, 39], [262, 136, 61]];
+const HANG_SO: [string, number][] = [['27 và 72', 72], ['56 và 65', 65], ['81 và 18', 81]];
+
 export default {
   so: 22,
   ten: 'Bài 22: So sánh số có hai chữ số',
@@ -25,14 +31,18 @@ export default {
       hinh: { h: 116, ve: haiQue(25, 52) },
       giai: '25 có 2 chục, 52 có 5 chục. 2 chục ít hơn 5 chục nên 25 < 52.',
     }),
-    chonO(1, 'Chạm vào quả bóng ghi số lớn nhất.', [38, 83, 58, 80].map((t) => ({ anh: 'balloon', t })), [1], {
-      cot: 4, kieu: 'vat',
+    chonCanh(1, 'Chạm vào quả bóng ghi số lớn nhất.', {
+        h: 200,
+        ve: `<rect x="6" y="6" width="308" height="188" rx="20" fill="#fff" stroke="${C.sky}" stroke-width="2"/>` +
+          BONG.map(([x, y]) => `<path d="M${x} ${y + 30} Q${x + 8} ${y + 90} 160 182" fill="none" stroke="${C.mute}" stroke-width="1.5"/>`).join('') +
+          `<circle cx="160" cy="182" r="6" fill="${C.red}"/>` + BONG.map(([x, y, t]) => anh('balloon', x - 34, y - 34, 68) + nhan(x, y - 4, t, 15)).join(''),
+      }, BONG.map(([x, y, t]) => ({ x: x - 32, y: y - 34, w: 64, h: 66, t: String(t) })), [1], {
       giai: 'So sánh hàng chục trước: 83 và 80 cùng có 8 chục; 83 có 3 đơn vị nhiều hơn 0 đơn vị. Số lớn nhất là 83.',
     }),
-    dien(1, 'Trong hai số 47 và 74, số lớn hơn là ___.', [74], {
-      hinh: { h: 116, ve: haiQue(47, 74) },
-      giai: '74 có 7 chục, 47 có 4 chục. 7 chục nhiều hơn nên 74 lớn hơn.',
-    }),
+    dienHinh(1, 'Trong hai số 47 và 74, số nào lớn hơn? Điền vào ô.',
+      { h: 172, ve: haiQue(47, 74) + chu(150, 152, 'Số lớn hơn là', { s: 18, a: 'end' }) + o(160, 120, 62, 46, '', 'trong') },
+      [{ x: 160, y: 120, w: 62, h: 46, dap: 74 }],
+      { giai: '74 có 7 chục, 47 có 4 chục. 7 chục nhiều hơn nên 74 lớn hơn.' }),
     dungSai(1, '36 > 63', false, {
       hinh: { h: 116, ve: haiQue(36, 63) },
       giai: 'Sai. 36 có 3 chục, 63 có 6 chục nên 36 < 63.',
@@ -78,10 +88,11 @@ export default {
     xep(2, 'Xếp các số theo thứ tự từ lớn đến bé.', ['88', '80', '58', '50', '8'], {
       giai: '88 và 80 có 8 chục (88 lớn hơn), 58 và 50 có 5 chục (58 lớn hơn), 8 chỉ có một chữ số nên bé nhất.',
     }),
-    dien(2, 'Điền số: 40 < ___ < 42', [41], {
-      hinh: { h: 90, ve: tiaVe(16, 296, 34, 38, 44, 1, { 41: '?' }) },
-      giai: 'Số lớn hơn 40 và bé hơn 42 là 41.',
-    }),
+    dienHinh(2, 'Điền số vào ô cho đúng. Nhìn tia số để kiểm tra.',
+      { h: 136, ve: chu(132, 48, '40 <', { s: 30, w: 800, a: 'end' }) + o(140, 12, 58, 48, '', 'trong') + chu(206, 48, '< 42', { s: 30, w: 800 }) +
+        tiaVe(16, 296, 96, 38, 44, 1, {}, [38, 39, 40, 42, 43, 44]) },
+      [{ x: 140, y: 12, w: 58, h: 48, dap: 41 }],
+      { giai: 'Số lớn hơn 40 và bé hơn 42 là 41. Trên tia số, 41 nằm giữa 40 và 42.' }),
     chon(2, 'An có 35 viên bi, Bình có 53 viên bi. Bạn nào có nhiều bi hơn?', ['An', 'Bình'], 1, {
       hinh: {
         h: 130,
@@ -89,15 +100,23 @@ export default {
       },
       giai: '53 có 5 chục, 35 có 3 chục nên 53 > 35. Bình có nhiều bi hơn.',
     }),
-    bang(2, 'Trong mỗi cặp, viết số lớn hơn.', ['Hai số', 'Số lớn hơn'], [['27 và 72', null], ['56 và 65', null], ['81 và 18', null]], [72, 65, 81], {
-      giai: 'So sánh hàng chục: 72 > 27, 65 > 56, 81 > 18.',
-    }),
+    dienHinh(2, 'Trong mỗi cặp, viết số lớn hơn vào ô.', {
+        h: 204,
+        ve: `<rect x="30" y="6" width="260" height="32" fill="#eef5ff" stroke="${C.line}"/>` + chu(100, 28, 'Hai số', { s: 15, a: 'middle', c: C.mute }) + chu(228, 28, 'Số lớn hơn', { s: 15, a: 'middle', c: C.mute }) +
+          HANG_SO.map(([t], i) => `<rect x="30" y="${38 + i * 54}" width="260" height="54" fill="#fff" stroke="${C.line}"/>` + chu(100, 72 + i * 54, t, { s: 21, a: 'middle' }) + o(196, 43 + i * 54, 64, 44, '', 'trong')).join('') +
+          `<line x1="166" y1="6" x2="166" y2="200" stroke="${C.line}"/>`,
+      }, HANG_SO.map(([, d], i) => ({ x: 196, y: 43 + i * 54, w: 64, h: 44, dap: d })),
+      { giai: 'So sánh hàng chục: 72 > 27, 65 > 56, 81 > 18.' }),
     dungSai(2, 'Số 70 bé hơn số 69.', false, {
       hinh: { h: 90, ve: tiaVe(16, 296, 34, 66, 72, 1) },
       giai: 'Sai. 70 có 7 chục, 69 có 6 chục nên 70 > 69. Trên tia số, 70 đứng sau 69.',
     }),
-    chonO(2, 'Chạm vào các con cá ghi số lớn hơn 45.', [44, 54, 40, 47, 39, 61].map((t) => ({ anh: 'fish', t })), [1, 3, 5], {
-      cot: 3, kieu: 'vat',
+    chonCanh(2, 'Chạm vào các con cá ghi số lớn hơn 45.', {
+        h: 190,
+        ve: `<rect x="8" y="10" width="304" height="172" rx="16" fill="#fff" stroke="${C.blue}" stroke-width="2.5"/><path d="M10 22 Q 84 12 160 22 T 310 22" fill="none" stroke="${C.sky}" stroke-width="3"/>` +
+          `<path d="M30 182 q10 -30 0 -50 M44 182 q-8 -24 4 -40 M290 182 q-10 -28 2 -46" fill="none" stroke="${C.green}" stroke-width="3" stroke-linecap="round"/>` +
+          CA.map(([x, y, t]) => anh('fish', x - 34, y - 28, 68, 56) + nhan(x, y, t, 14)).join(''),
+      }, CA.map(([x, y, t]) => ({ x: x - 34, y: y - 30, w: 68, h: 60, t: String(t) })), [1, 3, 5], {
       giai: 'Các số lớn hơn 45: 54, 47, 61. Số 44, 40, 39 bé hơn 45.',
     }),
 

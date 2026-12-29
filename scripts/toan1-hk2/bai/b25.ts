@@ -1,8 +1,24 @@
-import { chon, chonNhieu, dien, dungSai, ghep, xep, type Bai } from '../kieu';
-import { C } from '../ve';
-import { cacBang, doBangVat, hangCay, luoiBang, motBang, motBut, thap } from './ve-do-dai';
+import { chon, chonNhieu, dien, dienHinh, dungSai, ghep, xep, type Bai, type Chang, type Hinh } from '../kieu';
+import { C, chu, o } from '../ve';
+import { cacBang, dienDuoi, doBangVat, hangCay, luoiBang, luoiBangO, motBang, motBut, thap, type ODien } from './ve-do-dai';
 
 /* Bài 25. Dài hơn, ngắn hơn (cả cao hơn, thấp hơn) — so sánh trực tiếp, đếm ô, đo bằng vật đơn vị. */
+
+const dh = (chang: Chang, de: string, r: { hinh: Hinh; o: ODien[] }, giai: string) => dienHinh(chang, de, r.hinh, r.o, { giai });
+
+/** Một hàng lưới `soO` ô có các băng [từ ô, đến ô, màu]; ngoặc ôm các ô [tu, den) và ô nét đứt ngay dưới ngoặc. */
+function luoiNgoac(soO: number, bang: [number, number, string][], ngoac: [number, number], dap: number): { hinh: Hinh; o: ODien[] } {
+  const c = 26;
+  const x0 = Math.round((320 - soO * c) / 2);
+  let ve = '';
+  for (let k = 0; k < soO; k++) ve += `<rect x="${x0 + k * c}" y="10" width="${c}" height="${c}" fill="#fff" stroke="${C.line}"/>`;
+  for (const [a, b, mau] of bang) ve += `<rect x="${x0 + a * c + 1}" y="16" width="${(b - a) * c - 2}" height="14" rx="5" fill="${mau}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  const xa = x0 + ngoac[0] * c, xb = x0 + ngoac[1] * c, cx = (xa + xb) / 2;
+  ve += `<path d="M${xa + 2} 42 v6 H${xb - 2} v-6 M${cx} 48 v6" fill="none" stroke="${C.blue}" stroke-width="1.8"/>`;
+  const k = { x: cx - 26, y: 58, w: 44, h: 40, dap };
+  ve += o(k.x, k.y, k.w, k.h, '', 'trong') + chu(k.x + 50, k.y + 27, 'ô', { s: 17 });
+  return { hinh: { h: 106, ve }, o: [k] };
+}
 
 export default {
   so: 25,
@@ -56,10 +72,8 @@ export default {
       hinh: luoiBang([{ dai: 5, tu: 0, mau: C.red, ten: 'A' }, { dai: 6, tu: 3, mau: C.sky, ten: 'B' }], 10),
       giai: 'Đếm ô: băng A dài 5 ô, băng B dài 6 ô. Băng B dài hơn.',
     }),
-    dien(2, 'Băng xanh dài ___ ô. Băng đỏ dài ___ ô.', [7, 4], {
-      hinh: luoiBang([{ dai: 7, mau: C.sky, ten: 'X' }, { dai: 4, mau: C.red, ten: 'Đ' }], 9),
-      giai: 'Đếm từng ô băng phủ lên: băng xanh 7 ô, băng đỏ 4 ô.',
-    }),
+    dh(2, 'Băng xanh (X) và băng đỏ (Đ) dài mấy ô? Điền vào ô cuối mỗi hàng.', luoiBangO([{ dai: 7, mau: C.sky, ten: 'X', dap: 7 }, { dai: 4, mau: C.red, ten: 'Đ', dap: 4 }], 9),
+      'Đếm từng ô băng phủ lên: băng xanh 7 ô, băng đỏ 4 ô.'),
     chon(2, 'Băng xanh dài hơn băng đỏ mấy ô?', ['2 ô', '3 ô', '5 ô', '8 ô'], 1, {
       hinh: luoiBang([{ dai: 8, mau: C.sky, ten: 'X' }, { dai: 5, mau: C.red, ten: 'Đ' }], 9),
       giai: 'Băng xanh 8 ô, băng đỏ 5 ô: 8 − 5 = 3. Băng xanh dài hơn 3 ô.',
@@ -85,10 +99,8 @@ export default {
       hinh: hangCay([{ cao: 70, ten: 'A' }, { cao: 120, ten: 'B' }]),
       giai: 'Ngọn cây B cao hơn: cây A thấp hơn cây B, cây B cao hơn cây A.',
     }),
-    dien(2, 'Bút chì dài bằng ___ cục tẩy.', [6], {
-      hinh: doBangVat(6, 'eraser'),
-      giai: 'Đếm số cục tẩy xếp liền nhau từ đầu đến cuối bút chì: 6 cục tẩy.',
-    }),
+    dienDuoi(2, 'Bút chì dài bằng mấy cục tẩy?', doBangVat(6, 'eraser'), [['Bút chì dài bằng', 6, 'cục tẩy']],
+      'Đếm số cục tẩy xếp liền nhau từ đầu đến cuối bút chì: 6 cục tẩy.', { cx: 192 }),
     chon(2, 'Băng nào dài bằng băng mẫu M?', ['Băng A', 'Băng B', 'Băng C'], 2, {
       hinh: luoiBang([{ dai: 5, mau: C.mute, ten: 'M' }, { dai: 4, tu: 1, mau: C.red, ten: 'A' }, { dai: 6, tu: 2, mau: C.sun, ten: 'B' }, { dai: 5, tu: 3, mau: C.sky, ten: 'C' }], 9),
       giai: 'Băng mẫu dài 5 ô. Băng A 4 ô, băng B 6 ô, băng C 5 ô. Băng C dài bằng băng mẫu.',
@@ -120,16 +132,12 @@ export default {
       hinh: luoiBang([{ dai: 3, mau: C.red, ten: 'A' }, { dai: 5, mau: C.sun, ten: 'B' }, { dai: 4, mau: C.sky, ten: 'C' }, { dai: 6, mau: C.green, ten: 'D' }], 8),
       giai: 'A 3 ô, B 5 ô, C 4 ô, D 6 ô. Dài hơn 4 ô là B và D (C dài bằng 4 ô).',
     }),
-    dien(3, 'Con sâu bò dọc băng giấy dài 8 ô. Sâu đã bò được 5 ô. Sâu còn phải bò ___ ô nữa mới đến cuối băng.', [3], {
-      hinh: luoiBang([{ dai: 5, mau: C.green }], 8),
-      giai: 'Băng dài 8 ô, đã bò 5 ô: 8 − 5 = 3 ô.',
-    }),
+    dh(3, 'Con sâu bò dọc băng giấy dài 8 ô. Sâu đã bò được 5 ô (phần tô xanh). Sâu còn phải bò mấy ô nữa mới đến cuối băng?', luoiNgoac(8, [[0, 5, C.green]], [5, 8], 3),
+      'Băng dài 8 ô, đã bò 5 ô: 8 − 5 = 3 ô.'),
     chon(3, 'Bút chì dài bằng 6 cục tẩy. Thước kẻ dài bằng 9 cục tẩy (cùng loại). Vật nào dài hơn?', ['Bút chì', 'Thước kẻ'], 1, {
       giai: 'Cùng đo bằng một loại cục tẩy: 9 cục nhiều hơn 6 cục, nên thước kẻ dài hơn.',
     }),
-    dien(3, 'Nối băng dài 3 ô với băng dài 4 ô thành một băng. Băng mới dài ___ ô.', [7], {
-      hinh: luoiBang([{ dai: 3, mau: C.red }, { dai: 4, tu: 3, mau: C.sky }], 8),
-      giai: 'Nối tiếp nhau thì cộng lại: 3 + 4 = 7 ô.',
-    }),
+    dh(3, 'Nối băng đỏ dài 3 ô với băng xanh dài 4 ô thành một băng. Băng mới dài mấy ô?', luoiNgoac(8, [[0, 3, C.red], [3, 7, C.sky]], [0, 7], 7),
+      'Nối tiếp nhau thì cộng lại: 3 + 4 = 7 ô.'),
   ],
 } satisfies Bai;

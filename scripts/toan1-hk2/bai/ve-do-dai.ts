@@ -1,6 +1,6 @@
 /* Hình dùng chung cho các bài độ dài (Bài 25–28). Không phải file bài (tao.ts chỉ đọc bNN.ts). */
-import type { Hinh } from '../kieu';
-import { anh, bang, butChi, C, chu, thuoc } from '../ve';
+import { dienHinh, type Cau, type Chang, type Hinh } from '../kieu';
+import { anh, bang, butChi, C, chu, o as oVe, thuoc, tiaVe } from '../ve';
 
 /** 1 cm trên hình = 24 px (khớp vạch của thuoc()). */
 export const CM = 24;
@@ -145,4 +145,103 @@ export function cotDo(ds: { cao: number; ten: string; mau: string }[], max = 10)
     s += `<rect x="${x}" y="${day - c.cao * d}" width="36" height="${c.cao * d}" fill="${c.mau}" stroke="${C.ink}" stroke-width="1.4"/>` + chu(x + 18, day + 18, c.ten, { s: 14, a: 'middle' });
   });
   return { h: day + 26, ve: s };
+}
+
+/* ─────────── Ô điền đặt ngay trên hình (dienHinh) — dùng cho Bài 22–27 ─────────── */
+
+/** Khung ô điền (toạ độ vẽ) kèm đáp án. */
+export type ODien = { x: number; y: number; w: number; h: number; dap: string | number };
+
+/** Thêm các dòng "chữ trước [ô] chữ sau" ngay dưới hình. `cx` = tâm ô; chữ trước canh phải sát ô, chữ sau canh trái sát ô. */
+export function themO(h: Hinh, dong: [string, string | number, string][], t: { cx?: number; s?: number; rong?: number } = {}): { hinh: Hinh; o: ODien[] } {
+  const cx = t.cx ?? 160;
+  const s = t.s ?? 18;
+  const rong = t.rong ?? 56;
+  const cao = 42;
+  const H0 = h.h ?? 160;
+  let ve = h.ve;
+  const ds: ODien[] = [];
+  dong.forEach(([truoc, dap, sau], i) => {
+    const x = cx - rong / 2;
+    const y = H0 + 4 + i * 50;
+    ve += oVe(x, y, rong, cao, '', 'trong');
+    if (truoc) ve += chu(x - 8, y + cao / 2 + s * 0.36, truoc, { s, a: 'end' });
+    if (sau) ve += chu(x + rong + 8, y + cao / 2 + s * 0.36, sau, { s });
+    ds.push({ x, y, w: rong, h: cao, dap });
+  });
+  return { hinh: { w: h.w, h: H0 + 2 + dong.length * 50, ve }, o: ds };
+}
+
+/** Câu điền với các dòng ô nằm ngay dưới hình (xem themO). */
+export function dienDuoi(chang: Chang, de: string, h: Hinh, dong: [string, string | number, string][], giai: string, t: { cx?: number; s?: number; rong?: number } = {}): Cau {
+  const r = themO(h, dong, t);
+  return dienHinh(chang, de, r.hinh, r.o, { giai });
+}
+
+/** Sơ đồ đoạn thẳng như soDo(), nhưng phần "?" là ô nét đứt để bé điền ngay trên sơ đồ. `dap` = số cần điền. */
+export function soDoO(a: number | string, b: number | string, tong: number | string, ty: [number, number], dap: number): { hinh: Hinh; o: ODien[] } {
+  const W = 260;
+  const wa = Math.round((W * ty[0]) / (ty[0] + ty[1]));
+  const x0 = 30;
+  const ds: ODien[] = [];
+  const nhan = (v: number | string, cx: number, y: number) => {
+    if (v !== '?') return chu(cx, y + 27, `${v} cm`, { s: 17, a: 'middle' });
+    const x = cx - 38;
+    ds.push({ x, y, w: 44, h: 40, dap });
+    return oVe(x, y, 44, 40, '', 'trong') + chu(x + 50, y + 27, 'cm', { s: 17 });
+  };
+  const ve =
+    nhan(a, x0 + wa / 2, 4) + nhan(b, x0 + wa + (W - wa) / 2, 4) +
+    `<rect x="${x0}" y="52" width="${wa}" height="18" fill="${C.sky}" stroke="${C.ink}" stroke-width="1.5"/>` +
+    `<rect x="${x0 + wa}" y="52" width="${W - wa}" height="18" fill="${C.peach}" stroke="${C.ink}" stroke-width="1.5"/>` +
+    `<path d="M${x0} 78 v8 h${W} v-8 M${x0 + W / 2} 86 v8" fill="none" stroke="${C.ink}" stroke-width="1.8"/>` +
+    nhan(tong, x0 + W / 2, 100);
+  return { hinh: { h: 146, ve }, o: ds };
+}
+
+/** Các băng trên lưới ô vuông, mỗi băng một hàng, ô điền số ô ở cuối hàng ("[ ] ô"). */
+export function luoiBangO(ds: { dai: number; mau: string; ten: string; dap: number }[], soO = 9): { hinh: Hinh; o: ODien[] } {
+  const c = 24;
+  const x0 = 34;
+  let ve = '';
+  const os: ODien[] = [];
+  ds.forEach((d, i) => {
+    const y = 8 + i * 52;
+    for (let k = 0; k < soO; k++) ve += `<rect x="${x0 + k * c}" y="${y + 9}" width="${c}" height="${c}" fill="#fff" stroke="${C.line}"/>`;
+    ve += `<rect x="${x0 + 1}" y="${y + 14}" width="${d.dai * c - 2}" height="14" rx="5" fill="${d.mau}" stroke="${C.ink}" stroke-width="1.2"/>`;
+    ve += chu(x0 - 16, y + 27, d.ten, { s: 15, w: 800, a: 'middle' });
+    const x = x0 + soO * c + 10;
+    ve += oVe(x, y, 40, 42, '', 'trong') + chu(x + 46, y + 27, 'ô', { s: 17 });
+    os.push({ x, y, w: 40, h: 42, dap: d.dap });
+  });
+  return { hinh: { h: 12 + ds.length * 52, ve }, o: os };
+}
+
+/** Tia số có ô nét đứt ngay dưới các vạch còn thiếu (`an`), số khác ghi dưới vạch. */
+export function tiaDien(tu: number, den: number, buoc: number, an: number[], y = 34): { hinh: Hinh; o: ODien[] } {
+  const x0 = 10, x1 = 300;
+  const n = Math.round((den - tu) / buoc);
+  const dx = (x1 - x0 - 16) / n;
+  const X = (v: number) => x0 + 8 + ((v - tu) / buoc) * dx;
+  const hien = Array.from({ length: n + 1 }, (_, i) => tu + i * buoc).filter((v) => !an.includes(v));
+  const ds = an.map((v) => ({ x: Math.round((X(v) - 16) * 10) / 10, y: y + 12, w: 32, h: 40, dap: v }));
+  return { hinh: { h: y + 60, ve: tiaVe(x0, x1, y, tu, den, buoc, {}, hien) + ds.map((k) => oVe(k.x, k.y, k.w, k.h, '', 'trong')).join('') }, o: ds };
+}
+
+/** Thêm ô số đo phía trên hình (Bài 26–27): ngoặc ôm đoạn [xa, xb], ô nét đứt ở giữa, đơn vị bên phải.
+ *  Hình cũ dời xuống `len` (22 hợp với trenThuoc/doanTrenThuoc vì phần trên cùng của chúng để trống 34). */
+export function oTrenDoan(h: Hinh, xa: number, xb: number, dap: number, don = 'cm', len = 22): { hinh: Hinh; o: ODien[] } {
+  const cx = (xa + xb) / 2;
+  const k = { x: cx - 24, y: 4, w: 48, h: 42, dap };
+  const ve = `<path d="M${xa} 54 v-6 H${xb} v6 M${cx} 48 v-2" fill="none" stroke="${C.blue}" stroke-width="1.8"/>` +
+    oVe(k.x, k.y, k.w, k.h, '', 'trong') + chu(k.x + k.w + 6, 32, don, { s: 17 }) + `<g transform="translate(0 ${len})">${h.ve}</g>`;
+  return { hinh: { w: h.w, h: (h.h ?? 160) + len, ve }, o: [k] };
+}
+
+/** trenThuoc() kèm ô điền số đo ngay trên vật (Bài 26–27). */
+export function thuocCoO(dai: number, t: { tu?: number; vat?: 'but' | 'bang'; mau?: string; soCm?: number } = {}): { hinh: Hinh; o: ODien[] } {
+  const tu = t.tu ?? 0;
+  const soCm = t.soCm ?? Math.min(11, Math.max(tu + dai + 1, 8));
+  const x0 = Math.round((320 - soCm * CM) / 2);
+  return oTrenDoan(trenThuoc(dai, { ...t, soCm }), x0 + tu * CM, x0 + (tu + dai) * CM, dai);
 }

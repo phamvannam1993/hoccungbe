@@ -293,6 +293,7 @@ function cau5Sinh(r: R, n: number): RawBai {
     return thu(() => {
       const phai = phep2(r);
       const v = kq(phai);
+      if (v + 2 > 10) throw new Error('vượt 10');
       const a = int(r, v + 2, 10);
       const x = a - v - 1;
       if (coSo0(phai) || x < 1) throw new Error('lệch');
@@ -308,6 +309,7 @@ function cau5Sinh(r: R, n: number): RawBai {
     let trai: string, x: number, cach: string;
     switch (n % 3) {
       case 0: {
+        if (v + 1 > 10) throw new Error('vượt 10');
         const a = int(r, v + 1, 10);
         x = a - v;
         trai = `${a} - ☐`;
@@ -546,6 +548,7 @@ function bai4Sinh(r: R, n: number): RawBai {
       const phai = phep2(r);
       const v = kq(phai);
       if (coSo0(phai) || v < 1) throw new Error('0');
+      if (i === 3 && v >= 10) throw new Error('vượt 10');
       const mau = [() => `? + ${int(r, 1, v)} = ${phai}`, () => `${int(r, v, 10)} - ? = ${phai}`, () => `${int(r, 0, v)} + ? = ${phai}`, () => `? - ${int(r, 1, 10 - v)} = ${phai}`][i];
       const de = mau();
       // Không ra câu "lộ" kiểu ☐ + 3 = 7 + 3 (số đã cho ở vế trái trùng số ở vế phải)

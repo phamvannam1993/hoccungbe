@@ -93,6 +93,11 @@ export function answerText(q: Quiz): string {
   if (typeof a === 'number') return String(a);
   if (typeof a === 'string') return labelWithKey(a);
 
+  if (q.questionType === 'chon_o') {
+    if (Array.isArray(a)) return a.map((k) => label(String(k)) || String(k)).join(' ; ');
+    if (a && typeof a === 'object' && 'dem' in (a as Record<string, unknown>)) return `Khoanh đủ ${(a as { dem: unknown }).dem} hình`;
+  }
+
   if (Array.isArray(a)) {
     const keys = a.map(String);
     if (q.questionType === 'drag_drop' || q.questionType === 'sorting') {
@@ -243,6 +248,27 @@ function QuestionBody({ q }: { q: Quiz }) {
 
   // Điền vào chỗ trống → ô trống đã nằm trong đề bài
   if (type === 'fill_blank') return null;
+
+  // Chạm ô → in bảng / đồ vật để bé khoanh (bản in không chạm được)
+  if (type === 'chon_o') {
+    const cot = Math.max(1, Number(opts.find((o) => o.key === 'cot')?.text) || 5);
+    const vat = opts.find((o) => o.key === 'kieu')?.text === 'vat';
+    const o = opts.filter((x) => /^o\d+$/.test(x.key));
+    return (
+      <div className="ml-8 mt-2">
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))`, width: `min(100%, ${cot * (vat ? 64 : 40)}px)`, gap: vat ? 4 : 0 }}>
+          {o.map((x) => (
+            <div key={x.key} className={`relative flex aspect-square items-center justify-center text-[13px] font-bold text-slate-800 ${vat ? '' : 'border border-slate-300'}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {x.imageUrl && <img src={x.imageUrl} alt="" className="absolute inset-0.5 h-[calc(100%-4px)] w-[calc(100%-4px)] object-contain" />}
+              {x.text && <span className={x.imageUrl ? 'absolute bottom-0 right-0 rounded-full border border-slate-700 bg-white px-1 text-[11px]' : ''}>{x.text}</span>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-1 text-[11px] text-slate-500">Bé khoanh vào các ô đúng.</div>
+      </div>
+    );
+  }
 
   // Đếm số lượng → in các hình để bé đếm (optionsJson dạng {d1:"🐶",...} là OBJECT)
   if (type === 'counting') {

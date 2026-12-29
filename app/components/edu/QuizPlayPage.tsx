@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
@@ -245,7 +245,27 @@ function HangAnhDem({ nhom }: { nhom: NhomDem[] }) {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type OptionItem = { key: string; text: string; audioUrl?: string; imageUrl?: string; pair?: string; pairImageUrl?: string };
+type OptionItem = {
+  key: string; text: string; audioUrl?: string; imageUrl?: string; pair?: string; pairImageUrl?: string;
+  /** Vị trí trên ảnh câu hỏi, % theo [trái, trên, rộng, cao] — ô điền / vật chạm nằm ngay trên hình. */
+  vt?: number[];
+  /** Kiểu hiển thị riêng (đặt ở lựa chọn đầu): matching 'ngang' | 'phanloai'. */
+  kieu?: string;
+};
+
+/** Ảnh câu hỏi kèm các ô/vật đặt chồng lên theo % (vt). `tl` = cao / rộng của ảnh, dùng tính cỡ chữ theo cqw. */
+function AnhCoO({ src, children }: { src: string; children: (tl: number) => ReactNode }) {
+  const [tl, setTl] = useState(0.5);
+  return (
+    <div className="relative mx-auto w-full" style={{ maxWidth: 460, containerType: 'inline-size' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" className="block w-full select-none rounded-xl border border-gray-100" draggable={false}
+        onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth) setTl(i.naturalHeight / i.naturalWidth); }} />
+      {children(tl)}
+    </div>
+  );
+}
+const viTriO = (vt: number[]): CSSProperties => ({ position: 'absolute', left: `${vt[0]}%`, top: `${vt[1]}%`, width: `${vt[2]}%`, height: `${vt[3]}%` });
 
 type QuizItem = {
   id: number;
@@ -721,6 +741,8 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
 }) {
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
+  // 'ngang': hàng trên nối xuống hàng dưới (mèo câu cá); 'phanloai': chạm vật rồi chạm rổ.
+  const kieu = options[0]?.kieu;
   const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -772,17 +794,100 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
       if (!leftEl || !rightEl) return;
       const lRect = leftEl.getBoundingClientRect();
       const rRect = rightEl.getBoundingClientRect();
-      const x1 = lRect.right - cRect.left, y1 = lRect.top + lRect.height / 2 - cRect.top;
-      const x2 = rRect.left - cRect.left, y2 = rRect.top + rRect.height / 2 - cRect.top;
+      const ngang = kieu === 'ngang';
+      const x1 = ngang ? lRect.left + lRect.width / 2 - cRect.left : lRect.right - cRect.left;
+      const y1 = ngang ? lRect.bottom - cRect.top : lRect.top + lRect.height / 2 - cRect.top;
+      const x2 = ngang ? rRect.left + rRect.width / 2 - cRect.left : rRect.left - cRect.left;
+      const y2 = ngang ? rRect.top - cRect.top : rRect.top + rRect.height / 2 - cRect.top;
       let color = '#3b82f6';
       if (checked) color = correctMap[opt.key] === userMap[opt.key] ? '#22c55e' : '#ef4444';
       newLines.push({ x1, y1, x2, y2, color });
     });
-    setLines(newLines);
-  }, [posMap, checked, options, rightItems, correctMap, userMap]);
+    setLines(kieu === 'phanloai' ? [] : newLines);
+  }, [posMap, checked, options, rightItems, correctMap, userMap, kieu]);
 
   const connectedPositions = new Set(Object.values(posMap));
 
+  const chonPhai = (pos: number) => {
+    if (checked || !selectedLeft) return;
+    const item = rightItems[pos];
+    setPosMap({ ...posMap, [selectedLeft]: pos });
+    onChange({ ...userMap, [selectedLeft]: item.text || item.imageUrl || '' });
+    setSelectedLeft(null);
+  };
+  const trangThai = (k: string) => {
+    const m = userMap[k];
+    return { m, ok: checked && !!m && correctMap[k] === m, sai: checked && !!m && correctMap[k] !== m };
+  };
+
+  if (kieu === 'ngang' || kieu === 'phanloai') {
+    const phanLoai = kieu === 'phanloai';
+    const nhan = (t: string, mau = '#1e293b') => (
+      <span style={{ fontSize: isMathText(t) ? 22 : 15, fontWeight: 800, color: mau, lineHeight: 1.15 }} className="text-center">{formatMath(t)}</span>
+    );
+    return (
+      <div className="space-y-2">
+        <p className="text-xs text-gray-400">{phanLoai ? 'Chạm một hình rồi chạm rổ để thả vào' : 'Chạm hình hàng trên rồi chạm hình hàng dưới để nối'}</p>
+        <div ref={containerRef} className="relative flex flex-col" style={{ gap: phanLoai ? 28 : 56 }}>
+          <svg className="pointer-events-none absolute inset-0" width={svgSize.w} height={svgSize.h} style={{ overflow: 'visible' }}>
+            {lines.map((ln, i) => (
+              <g key={i}>
+                <path d={`M ${ln.x1} ${ln.y1} C ${ln.x1} ${(ln.y1 + ln.y2) / 2} ${ln.x2} ${(ln.y1 + ln.y2) / 2} ${ln.x2} ${ln.y2}`} fill="none" stroke={ln.color} strokeWidth={3} strokeLinecap="round" />
+                <circle cx={ln.x1} cy={ln.y1} r={5} fill={ln.color} /><circle cx={ln.x2} cy={ln.y2} r={5} fill={ln.color} />
+              </g>
+            ))}
+          </svg>
+          <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${phanLoai && options.length > 4 ? Math.ceil(options.length / 2) : options.length}, minmax(0, 1fr))` }}>
+            {options.map((opt, idx) => {
+              const { m, ok, sai } = trangThai(opt.key);
+              const daTha = phanLoai && !!m && !checked;
+              const dangChon = selectedLeft === opt.key;
+              return (
+                <button key={opt.key} type="button" ref={(el) => { leftRefs.current[idx] = el; }} disabled={checked}
+                  onClick={() => setSelectedLeft((p) => (p === opt.key ? null : opt.key))}
+                  className="relative flex flex-col items-center justify-end gap-1 rounded-2xl p-1.5 transition-all"
+                  style={{ border: `3px solid ${ok ? '#22c55e' : sai ? '#ef4444' : dangChon ? '#f59e0b' : m ? '#93c5fd' : 'transparent'}`,
+                    background: dangChon ? '#fffbeb' : 'transparent', opacity: daTha ? 0.35 : 1 }}>
+                  {opt.imageUrl && <img src={opt.imageUrl} alt="" className="w-full object-contain" style={{ height: phanLoai ? 'clamp(64px, 20vw, 100px)' : 'clamp(56px, 18vw, 96px)' }} />}
+                  {opt.text && (phanLoai && opt.imageUrl
+                    ? <span className="rounded-full border-2 border-slate-800 bg-white px-2.5 text-xl font-black text-slate-800">{opt.text}</span>
+                    : nhan(opt.text))}
+                </button>
+              );
+            })}
+          </div>
+          <div className={`grid gap-2 ${phanLoai ? '' : 'rounded-2xl bg-sky-100 p-2'}`} style={{ gridTemplateColumns: `repeat(${rightItems.length}, minmax(0, 1fr))` }}>
+            {rightItems.map((item, pos) => {
+              const chu = Object.keys(posMap).filter((k) => posMap[k] === pos);
+              const anyWrong = checked && chu.some((k) => correctMap[k] !== (item.text || item.imageUrl));
+              const allOk = checked && chu.length > 0 && !anyWrong;
+              return (
+                <button key={pos} type="button" ref={(el) => { rightRefs.current[pos] = el; }} disabled={checked} onClick={() => chonPhai(pos)}
+                  className="relative flex flex-col items-center justify-start gap-1 rounded-2xl p-1.5 transition-all"
+                  style={{ border: `3px solid ${allOk ? '#22c55e' : anyWrong ? '#ef4444' : !checked && selectedLeft ? '#f59e0b' : 'transparent'}`, background: phanLoai ? '#fff' : 'transparent' }}>
+                  <span className="relative block w-full">
+                    {item.imageUrl && <img src={item.imageUrl} alt="" className="w-full object-contain" style={{ height: phanLoai ? 'clamp(64px, 20vw, 104px)' : 'clamp(60px, 19vw, 96px)' }} />}
+                    {phanLoai && chu.length > 0 && (
+                      <span className="absolute inset-x-0 top-[30%] flex flex-wrap justify-center gap-1">
+                        {chu.map((k) => { const o = options.find((x) => x.key === k); const sai2 = checked && correctMap[k] !== (item.text || item.imageUrl);
+                          return <span key={k} className="rounded-full border-2 bg-white px-1.5 text-sm font-black" style={{ borderColor: sai2 ? '#ef4444' : '#1e293b', color: sai2 ? '#b91c1c' : '#1e293b' }}>{o?.text}</span>; })}
+                      </span>
+                    )}
+                    {!phanLoai && item.text && item.imageUrl && (
+                      <span className="absolute bottom-0 right-0 rounded-full border-2 border-slate-800 bg-white px-1.5 text-base font-black text-slate-800">{item.text}</span>
+                    )}
+                  </span>
+                  {(phanLoai || !item.imageUrl) && item.text && nhan(item.text, '#334155')}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const coAnhTrai = options.some((o) => !!o.imageUrl) && !rightItems.some((i) => !!i.imageUrl);
   return (
     <div className="space-y-2">
       <p className="text-xs text-gray-400 mb-1">Chọn vế trái rồi chọn vế phải để nối</p>
@@ -792,14 +897,16 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
             const mx = (ln.x1 + ln.x2) / 2;
             return (
               <g key={i}>
-                <path d={`M ${ln.x1} ${ln.y1} C ${mx} ${ln.y1} ${mx} ${ln.y2} ${ln.x2} ${ln.y2}`} fill="none" stroke={ln.color} strokeWidth={2.5} strokeLinecap="round" opacity={0.85} />
+                <path d={kieu === 'ngang'
+                  ? `M ${ln.x1} ${ln.y1} C ${ln.x1} ${(ln.y1 + ln.y2) / 2} ${ln.x2} ${(ln.y1 + ln.y2) / 2} ${ln.x2} ${ln.y2}`
+                  : `M ${ln.x1} ${ln.y1} C ${mx} ${ln.y1} ${mx} ${ln.y2} ${ln.x2} ${ln.y2}`} fill="none" stroke={ln.color} strokeWidth={3} strokeLinecap="round" opacity={0.9} />
                 <circle cx={ln.x1} cy={ln.y1} r={4} fill={ln.color} opacity={0.9} />
                 <circle cx={ln.x2} cy={ln.y2} r={4} fill={ln.color} opacity={0.9} />
               </g>
             );
           })}
         </svg>
-        <div className="flex-1 space-y-2 min-w-0 flex flex-col">
+        <div className="space-y-2 min-w-0 flex flex-col" style={{ flex: coAnhTrai ? 1.6 : 1 }}>
           {options.map((opt, idx) => {
             const isSelected = selectedLeft === opt.key;
             const matched = userMap[opt.key];
@@ -820,7 +927,7 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
                 className={`w-full flex items-center justify-center px-3 py-2.5 transition-all flex-1 ${opt.imageUrl ? 'min-h-[96px]' : 'min-h-[52px]'}`}
               >
                 {opt.imageUrl
-                  ? <div className="flex flex-col items-center justify-center gap-1 flex-1"><img src={opt.imageUrl} alt={opt.text} style={{ width: 96, height: 72, objectFit: 'contain' }} /><span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : '#1e293b', textAlign: 'center' }}>{opt.text}</span></div>
+                  ? <div className="flex flex-col items-center justify-center gap-1 flex-1"><img src={opt.imageUrl} alt={opt.text} style={{ width: '100%', maxWidth: coAnhTrai ? 220 : 120, height: coAnhTrai ? 'clamp(80px, 24vw, 120px)' : 80, objectFit: 'contain' }} /><span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : '#1e293b', textAlign: 'center' }}>{opt.text}</span></div>
                   : <span style={{ fontSize: isMathText(opt.text) ? 32 : 17, fontWeight: isMathText(opt.text) ? 900 : 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : isMathText(opt.text) ? col : '#1e293b', textShadow: (isMathText(opt.text) && !checked && !isSelected && !matched) ? `1px 2px 0 ${col}44` : undefined }} className="text-center">{formatMath(opt.text)}</span>
                 }
                 {isCorrect && <span className="text-green-600 font-black text-lg shrink-0">✓</span>}
@@ -1112,7 +1219,7 @@ const FillBlank = memo(function FillBlank({ questionText, blanks, answers, check
       )}
 
       {/* If no inline placeholders, render blanks below */}
-      {!questionText.includes('[') && blanks.length > 0 && (
+      {!questionText.includes('[') && blanks.length > 0 && !blanks.some((b) => Array.isArray(b.vt)) && (
         <div className="flex flex-wrap gap-3 pt-2">
           {blanks.map((blank, idx) => {
             const val = answers[blank.key] ?? '';
@@ -1356,9 +1463,33 @@ function chonODung(cj: unknown, sel: string[]): boolean {
   return false;
 }
 
-function ChonO({ options, selected, checked, correct, onToggle }: {
-  options: OptionItem[]; selected: string[]; checked: boolean; correct: unknown; onToggle: (k: string) => void;
+function ChonO({ options, anh, selected, checked, correct, onToggle }: {
+  options: OptionItem[]; anh?: string; selected: string[]; checked: boolean; correct: unknown; onToggle: (k: string) => void;
 }) {
+  // Kiểu 'canh': vật nằm sẵn trong tranh (ảnh câu hỏi), ô chạm đặt chồng lên theo vt.
+  if (anh && options.some((x) => x.key === 'kieu' && x.text === 'canh')) {
+    let cc = correct;
+    if (typeof cc === 'string' && /^[[{]/.test(cc)) { try { cc = JSON.parse(cc); } catch { /* để nguyên */ } }
+    const ds = Array.isArray(cc) ? cc.map(String) : null;
+    const can = ds ? ds.length : Number((cc as { dem?: unknown } | null)?.dem) || 0;
+    return (
+      <div className="flex flex-col items-center gap-2">
+        <p className="text-sm font-bold text-green-700">{can ? `Đã chọn ${selected.length} / ${can}` : 'Chạm vào hình để chọn'}</p>
+        <AnhCoO src={anh}>{() => options.filter((x) => /^o\d+$/.test(x.key) && Array.isArray(x.vt)).map((x) => {
+          const chon = selected.includes(x.key);
+          const dung = ds ? ds.includes(x.key) : chon;
+          const ok = checked && chon && dung, sai = checked && chon && !dung, sot = checked && !chon && !!ds && dung;
+          const mau = ok || sot ? '#22c55e' : sai ? '#ef4444' : chon ? '#16a34a' : 'transparent';
+          return (
+            <button key={x.key} type="button" aria-pressed={chon} aria-label={x.text || 'Hình'} onClick={() => !checked && onToggle(x.key)}
+              style={{ ...viTriO(x.vt as number[]), padding: 0, borderRadius: '50%', cursor: checked ? 'default' : 'pointer',
+                border: `4px ${sot ? 'dashed' : 'solid'} ${mau}`, background: sai ? 'rgba(239,68,68,0.15)' : chon ? 'rgba(34,197,94,0.12)' : 'transparent',
+                transition: 'all .15s' }} />
+          );
+        })}</AnhCoO>
+      </div>
+    );
+  }
   const lay = (k: string) => options.find((o) => o.key === k);
   const cot = Math.max(1, Number(lay('cot')?.text) || 5);
   const vat = lay('kieu')?.text === 'vat';
@@ -2551,6 +2682,11 @@ export default function QuizPlayPage({
     () => (q ? (shuffledOpts[q.id] ?? (Array.isArray(q.optionsJson) ? q.optionsJson : [])) : []),
     [shuffledOpts, q],
   );
+  // Ảnh câu hỏi có ô điền / vật chạm đặt chồng lên → vẽ ảnh to ở phần trả lời, không vẽ ảnh nhỏ phía trên.
+  const anhCoO = !!q?.questionImageUrl && (
+    (q.questionType === 'fill_blank' && options.some((o) => Array.isArray(o.vt)))
+    || (q.questionType === 'chon_o' && options.some((o) => o.key === 'kieu' && o.text === 'canh'))
+  );
   const totalPoints = useMemo(
     () => (exercise ? exercise.quizzes.reduce((s, qz) => s + (qz.points || 10), 0) : 0),
     [exercise],
@@ -3286,10 +3422,43 @@ export default function QuizPlayPage({
 
             {hinhDem && <HangAnhDem nhom={hinhDem} />}
 
-            {q.questionImageUrl && (
+            {q.questionImageUrl && !anhCoO && (
               <div className="flex justify-center mb-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={q.questionImageUrl} alt="question" className="rounded-xl object-contain border border-gray-100 shadow-sm" style={{ maxHeight: 'min(28vh, 200px)' }} />
+              </div>
+            )}
+
+            {/* Ô điền nằm ngay trên hình (sơ đồ tách số, tia số, bảng số…) */}
+            {q.questionImageUrl && q.questionType === 'fill_blank' && anhCoO && (
+              <div className="mb-3">
+                <AnhCoO src={q.questionImageUrl}>{(tl) => options.filter((b) => b.vt).map((b) => {
+                  const val = (fillBlankAns[q.id] ?? {})[b.key] ?? '';
+                  const dung = correctMatchMap[b.key];
+                  const ok = isChecked ? khopDien(val, dung) : null;
+                  const dangChon = !isChecked && activeBlankKey?.qid === q.id && activeBlankKey.bkey === b.key;
+                  const vt = b.vt as number[];
+                  return (
+                    <span key={b.key} style={viTriO(vt)}>
+                      <input type="text" inputMode="numeric" value={val} disabled={isChecked} aria-label="Ô điền số"
+                        onClick={() => !isChecked && setActiveBlankKey({ qid: q.id, bkey: b.key })}
+                        onFocus={() => !isChecked && setActiveBlankKey({ qid: q.id, bkey: b.key })}
+                        onChange={(e) => !isChecked && setFillBlankAns((p) => ({ ...p, [q.id]: { ...(p[q.id] ?? {}), [b.key]: e.target.value } }))}
+                        style={{
+                          width: '100%', height: '100%', padding: 0, textAlign: 'center', outline: 'none',
+                          fontSize: `${Math.min(vt[2] * 0.5, vt[3] * tl * 0.62)}cqw`, fontWeight: 900, lineHeight: 1,
+                          borderRadius: 12, borderWidth: 3, borderStyle: val || isChecked ? 'solid' : 'dashed',
+                          borderColor: isChecked ? (ok ? '#22c55e' : '#ef4444') : dangChon ? '#1d4ed8' : '#3b82f6',
+                          background: isChecked ? (ok ? '#f0fdf4' : '#fef2f2') : '#fff',
+                          color: isChecked ? (ok ? '#15803d' : '#b91c1c') : '#1e3a8a',
+                          boxShadow: dangChon ? '0 0 0 4px rgba(29,78,216,0.22)' : 'none',
+                        }} />
+                      {isChecked && !ok && (
+                        <span className="absolute left-1/2 top-full -translate-x-1/2 whitespace-nowrap rounded-md bg-green-600 px-1.5 text-xs font-bold text-white">{dung}</span>
+                      )}
+                    </span>
+                  );
+                })}</AnhCoO>
               </div>
             )}
 
@@ -3313,7 +3482,7 @@ export default function QuizPlayPage({
                   }} />
               )}
               {q.questionType === 'chon_o' && (
-                <ChonO options={options} selected={multiSel[q.id] ?? []} checked={isChecked} correct={q.correctAnswerJson}
+                <ChonO options={options} anh={q.questionImageUrl} selected={multiSel[q.id] ?? []} checked={isChecked} correct={q.correctAnswerJson}
                   onToggle={(k) => {
                     const cur2 = multiSel[q.id] ?? [];
                     setMultiSel((p) => ({ ...p, [q.id]: cur2.includes(k) ? cur2.filter((x) => x !== k) : [...cur2, k] }));

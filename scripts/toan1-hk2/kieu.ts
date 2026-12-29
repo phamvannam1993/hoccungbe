@@ -206,3 +206,79 @@ export function chonO(
     hinh: t.hinh,
   };
 }
+
+/* ─────────── Thao tác ngay trên hình (giống bản vẽ) ─────────── */
+
+/** Khung toạ độ (theo đơn vị vẽ SVG) → % trên ảnh. */
+type Khung = { x: number; y: number; w: number; h: number };
+const phanTram = (hinh: Hinh, k: Khung) => {
+  const W = hinh.w ?? 320, H = hinh.h ?? 160;
+  const r = (n: number) => Math.round(n * 100) / 100;
+  return [r((k.x / W) * 100), r((k.y / H) * 100), r((k.w / W) * 100), r((k.h / H) * 100)];
+};
+
+/** Điền số thẳng vào ô trên hình: `o` là khung từng ô (toạ độ vẽ) kèm đáp án. Ô trên hình nên vẽ sẵn viền nét đứt. */
+export function dienHinh(chang: Chang, de: string, hinh: Hinh, o: (Khung & { dap: string | number })[], t: { giai: string }): Cau {
+  if (/\[b\d+\]/.test(de)) throw new Error(`dienHinh: đề không được có [bN] — ${de}`);
+  if (!o.length) throw new Error(`dienHinh: chưa có ô — ${de}`);
+  return {
+    chang,
+    questionType: 'fill_blank',
+    questionText: de,
+    optionsJson: o.map((x, i) => ({ key: `b${i + 1}`, text: '', vt: phanTram(hinh, x) })),
+    correctAnswerJson: Object.fromEntries(o.map((x, i) => [`b${i + 1}`, String(x.dap)])),
+    explanation: t.giai,
+    hinh,
+  };
+}
+
+/** Chạm vật trên tranh: `vat` là khung từng vật (toạ độ vẽ); `dung` là chỉ số vật đúng (0-based) hoặc {dem}. */
+export function chonCanh(chang: Chang, de: string, hinh: Hinh, vat: (Khung & { t?: string })[], dung: number[] | { dem: number }, t: { giai: string }): Cau {
+  if (Array.isArray(dung) && (!dung.length || dung.some((k) => k < 0 || k >= vat.length))) throw new Error(`chonCanh: đáp án sai vị trí — ${de}`);
+  return {
+    chang,
+    questionType: 'chon_o',
+    questionText: de,
+    optionsJson: [{ key: 'kieu', text: 'canh' }, ...vat.map((v, i) => ({ key: `o${i + 1}`, text: v.t ?? '', vt: phanTram(hinh, v) }))],
+    correctAnswerJson: Array.isArray(dung) ? [...dung].sort((a, b) => a - b).map((k) => `o${k + 1}`) : { dem: dung.dem },
+    explanation: t.giai,
+    hinh,
+  };
+}
+
+type The = { t: string; anh?: string };
+/** Nối hàng trên với hàng dưới bằng dây (mèo câu cá). `cap`: [trên, dưới]; hàng dưới hiện bị xáo. */
+export function noiNgang(chang: Chang, de: string, cap: [The, The][], t: { giai: string }): Cau {
+  if (new Set(cap.map((c) => c[1].t)).size !== cap.length) throw new Error(`noiNgang: hàng dưới trùng — ${de}`);
+  return {
+    chang,
+    questionType: 'matching',
+    questionText: de,
+    optionsJson: cap.map(([a, b], i) => ({
+      key: KHOA[i], text: a.t, ...(a.anh ? { imageUrl: `kho:${a.anh}` } : {}),
+      pair: b.t, ...(b.anh ? { pairImageUrl: `kho:${b.anh}` } : {}), ...(i === 0 ? { kieu: 'ngang' } : {}),
+    })),
+    correctAnswerJson: Object.fromEntries(cap.map(([, b], i) => [KHOA[i], b.t])),
+    explanation: t.giai,
+  };
+}
+
+/** Thả vật vào rổ: mỗi vật thuộc một rổ (`ro` = tên rổ). Rổ hiện ở hàng dưới, vật ở hàng trên. */
+export function phanLoai(chang: Chang, de: string, vat: (The & { ro: string })[], ro: The[], t: { giai: string }): Cau {
+  const ten = new Set(ro.map((r) => r.t));
+  if (vat.some((v) => !ten.has(v.ro))) throw new Error(`phanLoai: vật thuộc rổ không có — ${de}`);
+  // Mỗi rổ phải có ít nhất một vật để hiện ra (vế phải lấy từ pair); rổ không vật nào sẽ không hiện.
+  if (ro.some((r) => !vat.some((v) => v.ro === r.t))) throw new Error(`phanLoai: rổ trống — ${de}`);
+  const anhRo = Object.fromEntries(ro.map((r) => [r.t, r.anh]));
+  return {
+    chang,
+    questionType: 'matching',
+    questionText: de,
+    optionsJson: vat.map((v, i) => ({
+      key: KHOA[i] ?? `V${i}`, text: v.t, ...(v.anh ? { imageUrl: `kho:${v.anh}` } : {}),
+      pair: v.ro, ...(anhRo[v.ro] ? { pairImageUrl: `kho:${anhRo[v.ro]}` } : {}), ...(i === 0 ? { kieu: 'phanloai' } : {}),
+    })),
+    correctAnswerJson: Object.fromEntries(vat.map((v, i) => [KHOA[i] ?? `V${i}`, v.ro])),
+    explanation: t.giai,
+  };
+}

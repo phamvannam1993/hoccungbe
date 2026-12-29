@@ -45,7 +45,7 @@ function kiemTra(b: Bai): string[] {
       if (c.hinhLuaChon && !coAnh) loi.push(`${ten}: số hình lựa chọn khác số lựa chọn`);
     }
     if (c.questionType === 'fill_blank') {
-      const o2 = (c.questionText.match(/\[b\d+\]/g) || []).length;
+      const o2 = (c.questionText.match(/\[b\d+\]/g) || []).length + (c.optionsJson as { vt?: number[] }[]).filter((x) => x.vt).length;
       if (o2 !== Object.keys(c.correctAnswerJson as object).length) loi.push(`${ten}: số ô điền lệch đáp án`);
     }
   });

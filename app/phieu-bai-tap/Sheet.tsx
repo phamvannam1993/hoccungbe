@@ -251,6 +251,8 @@ function QuestionBody({ q }: { q: Quiz }) {
 
   // Chạm ô → in bảng / đồ vật để bé khoanh (bản in không chạm được)
   if (type === 'chon_o') {
+    // Vật nằm sẵn trong tranh (ảnh câu hỏi đã in ở trên) → chỉ nhắc khoanh.
+    if (opts.some((o) => o.key === 'kieu' && o.text === 'canh')) return <p className="ml-8 mt-1 text-[12px] italic text-slate-500">Bé khoanh vào các hình đúng trong tranh.</p>;
     const cot = Math.max(1, Number(opts.find((o) => o.key === 'cot')?.text) || 5);
     const vat = opts.find((o) => o.key === 'kieu')?.text === 'vat';
     const o = opts.filter((x) => /^[ox]\d+$/.test(x.key));
@@ -606,7 +608,7 @@ export function QuestionItem({
 
       {q.questionImageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={q.questionImageUrl} alt="" className="ml-8 mt-2 max-h-24 object-contain" />
+        <img src={q.questionImageUrl} alt="" className={`ml-8 mt-2 object-contain ${Array.isArray(q.optionsJson) && (q.optionsJson as { vt?: unknown; text?: string; key?: string }[]).some((o) => o.vt || (o.key === 'kieu' && o.text === 'canh')) ? 'max-h-44' : 'max-h-24'}`} />
       )}
 
       <QuestionBody q={q} />

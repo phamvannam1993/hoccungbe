@@ -116,8 +116,10 @@ export const muiTen = (x1: number, y1: number, x2: number, y2: number, mau = C.b
 
 /* ── Que tính ── */
 export const que = (x: number, y: number, h = 70) => `<rect x="${x}" y="${y}" width="5" height="${h}" rx="2" fill="${C.sun}" stroke="#c99a00" stroke-width="1.2"/>`;
-export const bo = (x: number, y: number, h = 70) =>
-  `<g transform="translate(${x} ${y})">${[0, 6, 12, 18, 24].map((d) => que(d, 0, h)).join('')}<rect x="-2" y="${h / 2 - 5}" width="33" height="10" rx="3" fill="${C.red}"/></g>`;
+export const bo = (x: number, y: number, h = 70, rong = 33) => {
+  const b = (rong - 4) / 9;
+  return `<g transform="translate(${x} ${y})">${Array.from({ length: 10 }, (_, i) => `<rect x="${(i * b).toFixed(1)}" y="0" width="4" height="${h}" rx="1.6" fill="${C.sun}" stroke="#c99a00" stroke-width="0.8"/>`).join('')}<rect x="-2" y="${h / 2 - 5}" width="${rong + 4}" height="10" rx="3" fill="${C.red}"/></g>`;
+};
 /** `chuc` bó và `dv` que lẻ, căn giữa trong bề rộng w (mặc định 320). */
 export const queTinh = (chuc: number, dv: number, y = 20, h = 80, w = 320) => {
   const le = dv ? 16 + dv * 11 : 0;
@@ -125,7 +127,7 @@ export const queTinh = (chuc: number, dv: number, y = 20, h = 80, w = 320) => {
   const rong = chuc * buoc + le;
   let x = (w - rong) / 2 + (38 - buoc) / 2;
   let s = '';
-  for (let i = 0; i < chuc; i++, x += buoc) s += bo(x, y, h);
+  for (let i = 0; i < chuc; i++, x += buoc) s += bo(x, y, h, Math.min(33, buoc - 8));
   x += 16;
   for (let i = 0; i < dv; i++, x += 11) s += que(x, y, h);
   return s;

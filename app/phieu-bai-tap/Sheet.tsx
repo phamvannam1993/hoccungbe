@@ -253,7 +253,7 @@ function QuestionBody({ q }: { q: Quiz }) {
   if (type === 'chon_o') {
     const cot = Math.max(1, Number(opts.find((o) => o.key === 'cot')?.text) || 5);
     const vat = opts.find((o) => o.key === 'kieu')?.text === 'vat';
-    const o = opts.filter((x) => /^o\d+$/.test(x.key));
+    const o = opts.filter((x) => /^[ox]\d+$/.test(x.key));
     return (
       <div className="ml-8 mt-2">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))`, width: `min(100%, ${cot * (vat ? 64 : 40)}px)`, gap: vat ? 4 : 0 }}>

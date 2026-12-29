@@ -171,7 +171,7 @@ export function bang(chang: Chang, de: string, cot: string[], hang: (string | nu
 }
 
 /** Ô của câu chạm: số/chữ, hoặc ảnh kho (có thể kèm số gắn lên ảnh). */
-export type OChon = string | number | { anh: string; t?: string | number };
+export type OChon = string | number | { anh: string; t?: string | number } | { tinh: string | number };
 
 /** Chạm ô / đồ vật trên hình. `dung`: vị trí các ô đúng, hoặc { dem: n } = chạm đủ n ô bất kỳ.
  *  kieu 'luoi' = bảng ô có viền (bảng số, mê cung); 'vat' = đồ vật rời (bóng bay, quả táo, ngôi sao). */
@@ -185,9 +185,15 @@ export function chonO(
   const meta: Record<string, unknown>[] = [{ key: 'cot', text: String(t.cot) }, { key: 'kieu', text: t.kieu ?? 'luoi' }];
   if (t.dau) meta.push({ key: 'dau', text: '', imageUrl: `kho:${t.dau}` });
   if (t.cuoi) meta.push({ key: 'cuoi', text: '', imageUrl: `kho:${t.cuoi}` });
+  // { tinh } = ô chỉ để nhìn, không chạm được (tên thứ trên lịch, ô trống đầu tháng) → key 'x…'.
   const cells = o.map((x, i) =>
-    typeof x === 'object' ? { key: `o${i + 1}`, text: x.t != null ? String(x.t) : '', imageUrl: `kho:${x.anh}` } : { key: `o${i + 1}`, text: String(x) },
+    typeof x === 'object' && 'tinh' in x
+      ? { key: `x${i + 1}`, text: String(x.tinh) }
+      : typeof x === 'object'
+        ? { key: `o${i + 1}`, text: x.t != null ? String(x.t) : '', imageUrl: `kho:${x.anh}` }
+        : { key: `o${i + 1}`, text: String(x) },
   );
+  if (Array.isArray(dung) && dung.some((k) => typeof o[k] === 'object' && 'tinh' in (o[k] as object))) throw new Error(`chonO: đáp án rơi vào ô tĩnh — ${de}`);
   if (Array.isArray(dung) && (!dung.length || dung.some((k) => k < 0 || k >= o.length))) throw new Error(`chonO: đáp án sai vị trí — ${de}`);
   if (!Array.isArray(dung) && (dung.dem < 1 || dung.dem > o.length)) throw new Error(`chonO: số lượng ngoài khoảng — ${de}`);
   return {

@@ -1364,19 +1364,35 @@ function ChonO({ options, selected, checked, correct, onToggle }: {
   const vat = lay('kieu')?.text === 'vat';
   const dau = lay('dau')?.imageUrl;
   const cuoi = lay('cuoi')?.imageUrl;
-  const o = options.filter((x) => /^o\d+$/.test(x.key));
+  // Ô 'x…' chỉ để nhìn (tên thứ trên lịch, ô trống), không chạm được.
+  const o = options.filter((x) => /^[ox]\d+$/.test(x.key));
   let c = correct;
   if (typeof c === 'string' && /^[[{]/.test(c)) { try { c = JSON.parse(c); } catch { /* để nguyên */ } }
   const dsDung = Array.isArray(c) ? c.map(String) : null;
   const dem = !dsDung && c && typeof c === 'object' ? Number((c as { dem?: unknown }).dem) : 0;
-  const rong = vat ? 'min(100%, ' + cot * 96 + 'px)' : 'min(100%, ' + cot * 64 + 'px)';
+  // Ô chứa phép tính ("35 + 3") cần rộng hơn ô một số.
+  const dai = Math.max(0, ...o.map((x) => (x.text || '').length));
+  const rongO = vat ? 96 : dai > 3 ? 104 : 64;
+  const tiLe = !vat && dai > 3 ? '2 / 1' : '1 / 1';
+  const rong = 'min(100%, ' + cot * rongO + 'px)';
   return (
     <div className="flex flex-col items-center gap-2">
       <p className="text-xs text-gray-400">{dem ? `Chạm để chọn đủ ${dem} · đã chọn ${selected.length}` : 'Chạm vào ô để chọn, chạm lại để bỏ'}</p>
       <div className="flex w-full items-end justify-center gap-2">
         {dau && <img src={dau} alt="" className="h-14 w-14 shrink-0 self-start object-contain sm:h-16 sm:w-16" />}
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))`, width: rong, gap: vat ? 8 : 0 }}>
+        {/* Hàng cao đều theo bề rộng khung (cqw): ô vuông theo aspect-ratio bị lệch khi cột rộng lẻ pixel. */}
+        <div style={{ width: rong, containerType: 'inline-size' }}>
+        <div className="grid" style={{
+          gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))`, gap: vat ? 8 : 0,
+          gridAutoRows: `calc((100cqw - ${(cot - 1) * (vat ? 8 : 0)}px) / ${cot} * ${tiLe === '2 / 1' ? 0.5 : 1})`,
+        }}>
           {o.map((x) => {
+            if (x.key.startsWith('x')) {
+              return (
+                <div key={x.key} className="flex items-center justify-center text-xs font-bold text-slate-400 sm:text-sm"
+                  style={{ minWidth: 0, border: vat ? 'none' : '1px solid #cbd5e1', background: '#f8fafc' }}>{x.text}</div>
+              );
+            }
             const chon = selected.includes(x.key);
             const dung = dsDung ? dsDung.includes(x.key) : chon;
             const ok = checked && chon && dung;
@@ -1386,9 +1402,9 @@ function ChonO({ options, selected, checked, correct, onToggle }: {
             const nen = ok ? '#dcfce7' : sai ? '#fee2e2' : chon ? '#ffe58a' : '#fff';
             return (
               <button key={x.key} type="button" onClick={() => !checked && onToggle(x.key)} aria-pressed={chon}
-                className="relative flex aspect-square items-center justify-center transition-all"
+                className="relative flex items-center justify-center transition-all"
                 style={{
-                  background: nen, cursor: checked ? 'default' : 'pointer',
+                  padding: 0, minWidth: 0, lineHeight: 1, background: nen, cursor: checked ? 'default' : 'pointer',
                   border: vat ? `3px ${sot ? 'dashed' : 'solid'} ${vien}` : `1px solid #cbd5e1`,
                   outline: !vat && (chon || sot || ok || sai) ? `3px ${sot ? 'dashed' : 'solid'} ${vien}` : 'none', outlineOffset: -3,
                   borderRadius: vat ? 16 : 0,
@@ -1402,6 +1418,7 @@ function ChonO({ options, selected, checked, correct, onToggle }: {
               </button>
             );
           })}
+        </div>
         </div>
         {cuoi && <img src={cuoi} alt="" className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16" />}
       </div>

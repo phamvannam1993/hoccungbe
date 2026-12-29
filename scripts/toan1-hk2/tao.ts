@@ -148,7 +148,10 @@ async function main() {
       }));
       if (c.hinhLuaChon) {
         const ds = optionsJson as Record<string, unknown>[];
-        optionsJson = await Promise.all(ds.map(async (o, k) => (c.hinhLuaChon![k] ? { ...o, imageUrl: await anhCua(c.hinhLuaChon![k]!) } : o)));
+        // Vẽ LẦN LƯỢT: các ảnh dùng chung một trang Chrome, vẽ song song sẽ chụp lẫn hình của nhau.
+        const ra: Record<string, unknown>[] = [];
+        for (const [k, o] of ds.entries()) ra.push(c.hinhLuaChon[k] ? { ...o, imageUrl: await anhCua(c.hinhLuaChon[k]!) } : o);
+        optionsJson = ra;
       }
       cau.push({
         chang: c.chang,

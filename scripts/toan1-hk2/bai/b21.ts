@@ -15,7 +15,7 @@ export default {
   ten: 'Bài 21: Số có hai chữ số',
   cau: [
     /* ───── Chặng 1 · Làm quen ───── */
-    chon(1, 'Có bao nhiêu quả táo?', ['31', '13', '10', '3'], 1, {
+    chon(1, 'Có bao nhiêu quả táo?', ['3', '10', '13', '31'], 2, {
       hinh: { h: 140, ve: khayTao(13) },
       giai: '1 khay là 1 chục quả, thêm 3 quả nữa: 1 chục và 3 là 13.',
     }),
@@ -44,7 +44,7 @@ export default {
     tiaSo(1, 'Bấm vào các số còn thiếu trên tia số.', 10, 20, 1, [13, 16, 19], {
       giai: 'Đếm thêm 1 từ 10: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.',
     }),
-    chon(1, 'Có bao nhiêu que tính?', ['5', '50', '15', '55'], 1, {
+    chon(1, 'Có bao nhiêu que tính?', ['5', '15', '50', '55'], 2, {
       hinh: { ve: queTinh(5, 0, 30, 100) },
       giai: 'Có 5 bó, mỗi bó 10 que: 5 chục là 50 (năm mươi).',
     }),
@@ -71,7 +71,7 @@ export default {
     ghep(2, 'Ghép thẻ để được cách đọc số 65.', [{ nhan: 'sáu mươi _', dung: 'lăm' }], ['năm', 'sáu'], {
       giai: '65 đọc là "sáu mươi lăm". Chữ số 5 đứng cuối đọc là "lăm".',
     }),
-    chon(2, 'Trong số 47, chữ số 4 chỉ:', ['4', '40', '47', '7'], 1, {
+    chon(2, 'Trong số 47, chữ số 4 chỉ:', ['4', '7', '40', '47'], 2, {
       hinh: { ve: chu(160, 52, '47', { s: 54, w: 800, a: 'middle', c: C.blue }) + queTinh(4, 7, 66, 64) },
       giai: 'Chữ số 4 đứng ở hàng chục, chỉ 4 chục, tức là 40.',
     }),
@@ -87,7 +87,7 @@ export default {
       },
       giai: '3 khay, mỗi khay 10 quả là 30 quả, thêm 6 quả: 36 quả trứng.',
     }),
-    dien(2, '76 = 70 + ___     53 = ___ + 3', [6, 50], {
+    dien(2, '76 = 70 + ___ và 53 = ___ + 3', [6, 50], {
       giai: '76 gồm 7 chục và 6 đơn vị: 76 = 70 + 6. 53 gồm 5 chục và 3 đơn vị: 53 = 50 + 3.',
     }),
     dien(2, 'Các ô A, B, C trong bảng là số mấy? A = ___, B = ___, C = ___', [63, 69, 74], {
@@ -126,7 +126,7 @@ export default {
       cot: 4, kieu: 'vat',
       giai: 'Số có hai chữ số: 34, 66, 15, 99. Các số 5, 9, 0, 7 chỉ có một chữ số.',
     }),
-    chon(3, 'Số lớn nhất có hai chữ số khác nhau là:', ['99', '98', '90', '89'], 1, {
+    chon(3, 'Số lớn nhất có hai chữ số khác nhau là:', ['89', '90', '98', '99'], 2, {
       giai: '99 có hai chữ số giống nhau nên không được chọn. Số lớn nhất còn lại là 98.',
     }),
     dien(3, 'Số liền trước của 60 là ___. Số liền sau của 60 là ___.', [59, 61], {

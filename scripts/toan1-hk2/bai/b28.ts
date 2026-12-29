@@ -105,11 +105,11 @@ export default {
     chon(3, 'Hà cao hơn Mai. Mai cao hơn Lan. Bạn nào thấp nhất?', ['Hà', 'Mai', 'Lan'], 2, {
       giai: 'Hà cao hơn Mai, Mai cao hơn Lan. Vậy Lan thấp nhất.',
     }),
-    dien(3, 'Con cào cào nhảy 3 lần, mỗi lần 4 cm. Cào cào nhảy được tất cả ___ cm.', [12], {
-      giai: '4 + 4 + 4 = 12 cm.',
+    dien(3, 'Con cào cào nhảy 3 lần, mỗi lần 3 cm. Cào cào nhảy được tất cả ___ cm.', [9], {
+      giai: '3 + 3 + 3 = 9 cm.',
     }),
-    chonNhieu(3, 'Có 3 băng giấy dài 3 cm, 5 cm, 6 cm. Nối 2 băng khác nhau thành một băng. Băng mới có thể dài bao nhiêu?', ['8 cm', '9 cm', '10 cm', '11 cm', '14 cm'], [0, 1, 3], {
-      giai: '3 + 5 = 8, 3 + 6 = 9, 5 + 6 = 11. Không ghép được 10 cm hay 14 cm.',
+    chonNhieu(3, 'Có 3 băng giấy dài 2 cm, 4 cm, 5 cm. Nối 2 băng khác nhau thành một băng. Băng mới có thể dài bao nhiêu? Chọn tất cả.', ['6 cm', '7 cm', '8 cm', '9 cm', '10 cm'], [0, 1, 3], {
+      giai: '2 + 4 = 6, 2 + 5 = 7, 4 + 5 = 9. Không ghép được 8 cm hay 10 cm (chỉ có một băng 4 cm, một băng 5 cm).',
     }),
     chon(3, 'Bút chì dài bao nhiêu xăng-ti-mét?', ['2 cm', '7 cm', '9 cm', '11 cm'], 1, {
       hinh: trenThuoc(7, { tu: 2, mau: C.green, soCm: 10 }),
@@ -118,9 +118,9 @@ export default {
     dien(3, 'Thước kẻ dài 30 cm. Bút chì ngắn hơn thước kẻ 10 cm. Bút chì dài ___ cm.', [20], {
       giai: '30 − 10 = 20 cm.',
     }),
-    dien(3, 'Từ nhà đến gốc cây có 9 bước chân. Từ gốc cây đến cổng có 6 bước chân. Đi từ nhà qua gốc cây ra cổng hết ___ bước chân.', [15], {
-      hinh: { h: 100, ve: anh('tree', 166, 6, 44) + `<rect x="20" y="56" width="168" height="14" rx="4" fill="${C.sky}" stroke="${C.ink}" stroke-width="1.2"/><rect x="188" y="56" width="112" height="14" rx="4" fill="${C.peach}" stroke="${C.ink}" stroke-width="1.2"/>` + chu(104, 90, '9 bước chân', { s: 14, a: 'middle' }) + chu(244, 90, '6 bước chân', { s: 14, a: 'middle' }) + chu(20, 46, 'Nhà', { s: 14 }) + chu(300, 46, 'Cổng', { s: 14, a: 'end' }) },
-      giai: '9 + 6 = 15 bước chân.',
+    dien(3, 'Từ nhà đến gốc cây có 12 bước chân. Từ gốc cây đến cổng có 6 bước chân. Đi từ nhà qua gốc cây ra cổng hết ___ bước chân.', [18], {
+      hinh: { h: 100, ve: anh('tree', 166, 6, 44) + `<rect x="20" y="56" width="168" height="14" rx="4" fill="${C.sky}" stroke="${C.ink}" stroke-width="1.2"/><rect x="188" y="56" width="112" height="14" rx="4" fill="${C.peach}" stroke="${C.ink}" stroke-width="1.2"/>` + chu(104, 90, '12 bước chân', { s: 14, a: 'middle' }) + chu(244, 90, '6 bước chân', { s: 14, a: 'middle' }) + chu(20, 46, 'Nhà', { s: 14 }) + chu(300, 46, 'Cổng', { s: 14, a: 'end' }) },
+      giai: '12 + 6 = 18 bước chân.',
     }),
     chon(3, 'Bút chì dài bằng 8 cục tẩy. Nếu đo bằng kẹp giấy (kẹp giấy ngắn hơn cục tẩy) thì bút chì dài:', ['ít hơn 8 kẹp giấy', 'đúng 8 kẹp giấy', 'nhiều hơn 8 kẹp giấy'], 2, {
       giai: 'Vật dùng để đo càng ngắn thì phải xếp càng nhiều cái. Nên cần nhiều hơn 8 kẹp giấy.',

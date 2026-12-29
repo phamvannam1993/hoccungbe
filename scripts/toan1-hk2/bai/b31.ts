@@ -78,7 +78,7 @@ export default {
       cot: 3,
       giai: '38 − 5, 36 − 3, 39 − 6, 34 − 1 đều bằng 33. Còn 37 − 5 = 32, 35 − 3 = 32.',
     }),
-    dien(2, 'Cửa hàng có 58 quả bóng, đã bán đi 6 quả. Viết phép tính tìm số bóng còn lại: ___ − ___ = ___', [58, 6, tru(58, 6)], {
+    dien(2, 'Cửa hàng có 58 quả bóng, đã bán đi 6 quả. Viết phép tính tìm số bóng còn lại: ___ − 6 = ___', [58, tru(58, 6)], {
       hinh: { h: 120, ve: vatSo('ball', 50, 10, 96, 58) + chu(170, 66, '−', { s: 36, w: 800, a: 'middle', c: C.red }) + hangAnh('ball', 6, 3, 200, 20, 30, 6) },
       giai: 'Có 58 quả, bán đi 6 quả: 58 − 6 = 52 quả bóng.',
     }),

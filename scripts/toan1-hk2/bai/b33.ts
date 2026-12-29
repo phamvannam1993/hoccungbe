@@ -63,7 +63,7 @@ export default {
     bang(2, 'Tính rồi viết kết quả vào bảng.', ['Phép tính', 'Kết quả'], [[pt(56, '+', 3), null], [pt(87, '-', 25), null], [pt(44, '+', 44), null]], [cong(56, 3), tru(87, 25), cong(44, 44)], {
       giai: '56 + 3 = 59. 87 − 25 = 62. 44 + 44 = 88.',
     }),
-    dien(2, 'Hộp có 48 cái bút chì, các bạn lấy đi 16 cái. Viết phép tính tìm số bút chì còn lại: ___ − ___ = ___', [48, 16, tru(48, 16)], {
+    dien(2, 'Hộp có 48 cái bút chì, các bạn lấy đi 16 cái. Viết phép tính tìm số bút chì còn lại: ___ − 16 = ___', [48, tru(48, 16)], {
       hinh: { h: 120, ve: vatSo('pencil', 50, 10, 96, 48) + chu(170, 66, '−', { s: 36, w: 800, a: 'middle', c: C.red }) + vatSo('pencil', 200, 20, 76, 16) },
       giai: 'Có 48 cái, lấy đi 16 cái: 48 − 16 = 32 cái bút chì.',
     }),

@@ -88,7 +88,7 @@ export default {
     dien(3, 'Số có hai chữ số giống nhau, lớn hơn 80 và bé hơn 90 là ___.', [88], {
       giai: 'Số lớn hơn 80 và bé hơn 90 có 8 chục. Hai chữ số giống nhau thì là 88.',
     }),
-    chonNhieu(3, 'Dùng 2 trong 3 thẻ 2, 5, 7 để lập số có hai chữ số khác nhau. Chọn các số lập được và lớn hơn 50.', ['52', '57', '25', '72', '75', '27'], [0, 1, 3, 4], {
+    chonNhieu(3, 'Dùng 2 trong 3 thẻ 2, 5, 7 để lập số có hai chữ số khác nhau. Chọn tất cả các số lập được mà lớn hơn 50.', ['52', '57', '25', '72', '75', '27'], [0, 1, 3, 4], {
       giai: 'Số lớn hơn 50 phải có hàng chục là 5 hoặc 7: 52, 57, 72, 75.',
     }),
     dien(3, 'Số liền trước của số tròn chục bé nhất có hai chữ số là ___.', [9], {

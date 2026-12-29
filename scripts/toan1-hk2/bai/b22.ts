@@ -105,7 +105,7 @@ export default {
     dien(3, 'Số tròn chục lớn hơn 40 và bé hơn 60 là ___.', [50], {
       giai: 'Các số tròn chục: 10, 20, 30, 40, 50, 60… Số nằm giữa 40 và 60 là 50.',
     }),
-    chon(3, 'Có bao nhiêu chữ số điền được vào ô trống để có 6☐ > 65?', ['3', '4', '5', '6'], 1, {
+    chon(3, 'Có bao nhiêu chữ số điền được vào ô trống để có 6☐ > 65?', ['3', '4', '5', '6'], 1, {
       giai: 'Cùng 6 chục nên chữ số hàng đơn vị phải lớn hơn 5: 6, 7, 8, 9. Có 4 chữ số.',
     }),
     chon(3, 'Số lớn nhất có hai chữ số giống nhau là:', ['88', '90', '98', '99'], 3, {

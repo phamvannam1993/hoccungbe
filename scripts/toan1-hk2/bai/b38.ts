@@ -95,7 +95,7 @@ export default {
     dien(3, 'Hai số cộng lại bằng 7. Số lớn hơn số bé 1. Số lớn là ___.', [4], {
       giai: 'Thử: 4 + 3 = 7 và 4 hơn 3 đúng 1. Số lớn là 4.',
     }),
-    chon(3, 'Số cần điền vào ô trống: 9 − ☐ = 5', ['3', '5', '4', '14'], 2, {
+    chon(3, '9 − ☐ = 5. Số cần điền vào ô trống là:', ['3', '5', '4', '14'], 2, {
       giai: '9 bớt mấy còn 5? 5 thêm 4 là 9, nên 9 − 4 = 5.',
     }),
     dien(3, 'Mẹ có 10 quả cam. Mẹ cho bà 3 quả, cho bé 2 quả. Mẹ còn ___ quả cam.', [5], {

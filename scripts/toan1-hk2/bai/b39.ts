@@ -1,5 +1,5 @@
 import { bang, chon, chonNhieu, chonO, dien, dungSai, ghep, noi, xep, type Bai } from '../kieu';
-import { anh, C, chu, datCot, hangAnh, muiTen, queTinh } from '../ve';
+import { anh, C, chu, datCot, muiTen, queTinh } from '../ve';
 
 /* Bài 39. Ôn tập các số và phép tính trong phạm vi 100 — Chặng 1: số, cộng trừ không nhớ · Chặng 2: đặt tính, bài toán · Chặng 3: vận dụng, nâng cao. */
 
@@ -59,7 +59,7 @@ export default {
       giai: 'Gộp hai lớp: 32 + 35 = 67 bạn.',
     }),
     dien(2, 'Cửa hàng có 68 quả bóng, đã bán 25 quả. Cửa hàng còn ___ quả bóng.', [43], {
-      hinh: { h: 90, ve: hangAnh('ball', 10, 10, 12, 20, 26, 4) + chu(160, 80, 'Có 68 quả, bán 25 quả', { s: 13, a: 'middle', c: C.mute }) },
+      hinh: { h: 110, ve: anh('ball', 125, 6, 70) + chu(160, 102, 'Có 68 quả, bán 25 quả', { s: 14, a: 'middle', c: C.mute }) },
       giai: 'Bán đi thì bớt: 68 − 25 = 43 quả bóng.',
     }),
     chon(2, 'Phép tính nào đúng?', ['42 + 6 = 47', '42 + 6 = 66', '42 + 6 = 48', '42 + 6 = 102'], 2, {
@@ -90,7 +90,7 @@ export default {
       giai: 'Số nào bớt 12 còn 34? Lấy 34 + 12 = 46. Thử lại: 46 − 12 = 34.',
     }),
     dien(3, 'Có 45 quả trứng, đã bán 2 chục quả. Còn lại ___ quả trứng.', [25], {
-      hinh: { h: 90, ve: hangAnh('egg', 10, 10, 12, 20, 26, 4) + chu(160, 80, 'Có 45 quả, bán 2 chục quả', { s: 13, a: 'middle', c: C.mute }) },
+      hinh: { h: 110, ve: anh('egg', 125, 6, 70) + chu(160, 102, 'Có 45 quả, bán 2 chục quả', { s: 14, a: 'middle', c: C.mute }) },
       giai: '2 chục là 20. 45 − 20 = 25 quả trứng.',
     }),
     chonNhieu(3, 'Những phép tính nào có kết quả lớn hơn 60?', ['30 + 25', '80 − 10', '44 + 22', '99 − 40', '52 + 7'], [1, 2], {

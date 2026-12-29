@@ -70,7 +70,7 @@ export default {
       cot: 3,
       giai: 'Số lớn nhất có một chữ số là 9. 39 − 30, 29 − 20, 19 − 10, 49 − 40 đều bằng 9. Còn 68 − 50 = 18, 57 − 47 = 10.',
     }),
-    dien(2, 'Cửa hàng có 68 quyển vở, đã bán 35 quyển. Viết phép tính tìm số vở còn lại: ___ − ___ = ___', [68, 35, tru(68, 35)], {
+    dien(2, 'Cửa hàng có 68 quyển vở, đã bán 35 quyển. Viết phép tính tìm số vở còn lại: ___ − 35 = ___', [68, tru(68, 35)], {
       hinh: { h: 120, ve: vatSo('notebook', 50, 10, 96, 68) + chu(170, 66, '−', { s: 36, w: 800, a: 'middle', c: C.red }) + vatSo('notebook', 196, 18, 76, 35) },
       giai: 'Có 68 quyển, bán đi 35 quyển: 68 − 35 = 33 quyển vở.',
     }),

@@ -1795,7 +1795,7 @@
     "chang": 3,
     "sortOrder": 22,
     "questionType": "single_choice",
-    "questionText": "Có bao nhiêu chữ số điền được vào ô trống để có 6☐ > 65?",
+    "questionText": "Có bao nhiêu chữ số điền được vào ô trống để có 6☐ > 65?",
     "optionsJson": [
      {
       "key": "A",
@@ -3716,7 +3716,7 @@
     "chang": 3,
     "sortOrder": 28,
     "questionType": "multiple_choice",
-    "questionText": "Những số nào nằm giữa 46 và 52?",
+    "questionText": "Chọn tất cả các số nằm giữa 46 và 52 (lớn hơn 46 và bé hơn 52).",
     "optionsJson": [
      {
       "key": "A",
@@ -4394,7 +4394,7 @@
     "chang": 3,
     "sortOrder": 23,
     "questionType": "multiple_choice",
-    "questionText": "Dùng 2 trong 3 thẻ 2, 5, 7 để lập số có hai chữ số khác nhau. Chọn các số lập được và lớn hơn 50.",
+    "questionText": "Dùng 2 trong 3 thẻ 2, 5, 7 để lập số có hai chữ số khác nhau. Chọn tất cả các số lập được mà lớn hơn 50.",
     "optionsJson": [
      {
       "key": "A",
@@ -6546,7 +6546,7 @@
      "b1": "3"
     },
     "explanation": "Hai bạn bước tất cả 3 + 3 = 6 ô. Còn cách nhau 9 − 6 = 3 ô.",
-    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/b53ec7f0729b421b719a.png"
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/ffef38f90ca5ea4dee5a.png"
    },
    {
     "chang": 3,
@@ -7073,7 +7073,7 @@
     "chang": 3,
     "sortOrder": 24,
     "questionType": "fill_blank",
-    "questionText": "Con cào cào nhảy 3 lần, mỗi lần 4 cm. Cào cào nhảy được tất cả [b1] cm.",
+    "questionText": "Con cào cào nhảy 3 lần, mỗi lần 3 cm. Cào cào nhảy được tất cả [b1] cm.",
     "optionsJson": [
      {
       "key": "b1",
@@ -7081,36 +7081,36 @@
      }
     ],
     "correctAnswerJson": {
-     "b1": "12"
+     "b1": "9"
     },
-    "explanation": "4 + 4 + 4 = 12 cm.",
+    "explanation": "3 + 3 + 3 = 9 cm.",
     "questionImageUrl": null
    },
    {
     "chang": 3,
     "sortOrder": 25,
     "questionType": "multiple_choice",
-    "questionText": "Có 3 băng giấy dài 3 cm, 5 cm, 6 cm. Nối 2 băng khác nhau thành một băng. Băng mới có thể dài bao nhiêu?",
+    "questionText": "Có 3 băng giấy dài 2 cm, 4 cm, 5 cm. Nối 2 băng khác nhau thành một băng. Băng mới có thể dài bao nhiêu? Chọn tất cả.",
     "optionsJson": [
      {
       "key": "A",
-      "text": "8 cm"
+      "text": "6 cm"
      },
      {
       "key": "B",
-      "text": "9 cm"
+      "text": "7 cm"
      },
      {
       "key": "C",
-      "text": "10 cm"
+      "text": "8 cm"
      },
      {
       "key": "D",
-      "text": "11 cm"
+      "text": "9 cm"
      },
      {
       "key": "E",
-      "text": "14 cm"
+      "text": "10 cm"
      }
     ],
     "correctAnswerJson": [
@@ -7118,7 +7118,7 @@
      "B",
      "D"
     ],
-    "explanation": "3 + 5 = 8, 3 + 6 = 9, 5 + 6 = 11. Không ghép được 10 cm hay 14 cm.",
+    "explanation": "2 + 4 = 6, 2 + 5 = 7, 4 + 5 = 9. Không ghép được 8 cm hay 10 cm (chỉ có một băng 4 cm, một băng 5 cm).",
     "questionImageUrl": null
    },
    {
@@ -7169,7 +7169,7 @@
     "chang": 3,
     "sortOrder": 28,
     "questionType": "fill_blank",
-    "questionText": "Từ nhà đến gốc cây có 9 bước chân. Từ gốc cây đến cổng có 6 bước chân. Đi từ nhà qua gốc cây ra cổng hết [b1] bước chân.",
+    "questionText": "Từ nhà đến gốc cây có 12 bước chân. Từ gốc cây đến cổng có 6 bước chân. Đi từ nhà qua gốc cây ra cổng hết [b1] bước chân.",
     "optionsJson": [
      {
       "key": "b1",
@@ -7177,10 +7177,10 @@
      }
     ],
     "correctAnswerJson": {
-     "b1": "15"
+     "b1": "18"
     },
-    "explanation": "9 + 6 = 15 bước chân.",
-    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/d595a94cfd3c143f8f44.png"
+    "explanation": "12 + 6 = 18 bước chân.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/e359068a7d4e9ea2c29e.png"
    },
    {
     "chang": 3,
@@ -9159,7 +9159,7 @@
     "chang": 2,
     "sortOrder": 17,
     "questionType": "fill_blank",
-    "questionText": "Cửa hàng có 58 quả bóng, đã bán đi 6 quả. Viết phép tính tìm số bóng còn lại: [b1] − [b2] = [b3]",
+    "questionText": "Cửa hàng có 58 quả bóng, đã bán đi 6 quả. Viết phép tính tìm số bóng còn lại: [b1] − 6 = [b2]",
     "optionsJson": [
      {
       "key": "b1",
@@ -9168,16 +9168,11 @@
      {
       "key": "b2",
       "text": "?"
-     },
-     {
-      "key": "b3",
-      "text": "?"
      }
     ],
     "correctAnswerJson": {
      "b1": "58",
-     "b2": "6",
-     "b3": "52"
+     "b2": "52"
     },
     "explanation": "Có 58 quả, bán đi 6 quả: 58 − 6 = 52 quả bóng.",
     "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/11db879fe68654b5ac3d.png"
@@ -9847,7 +9842,7 @@
     "chang": 2,
     "sortOrder": 15,
     "questionType": "fill_blank",
-    "questionText": "Cửa hàng có 68 quyển vở, đã bán 35 quyển. Viết phép tính tìm số vở còn lại: [b1] − [b2] = [b3]",
+    "questionText": "Cửa hàng có 68 quyển vở, đã bán 35 quyển. Viết phép tính tìm số vở còn lại: [b1] − 35 = [b2]",
     "optionsJson": [
      {
       "key": "b1",
@@ -9856,16 +9851,11 @@
      {
       "key": "b2",
       "text": "?"
-     },
-     {
-      "key": "b3",
-      "text": "?"
      }
     ],
     "correctAnswerJson": {
      "b1": "68",
-     "b2": "35",
-     "b3": "33"
+     "b2": "33"
     },
     "explanation": "Có 68 quyển, bán đi 35 quyển: 68 − 35 = 33 quyển vở.",
     "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/cae0dc4f6c1a58792f9f.png"
@@ -10550,7 +10540,7 @@
     "chang": 2,
     "sortOrder": 13,
     "questionType": "fill_blank",
-    "questionText": "Hộp có 48 cái bút chì, các bạn lấy đi 16 cái. Viết phép tính tìm số bút chì còn lại: [b1] − [b2] = [b3]",
+    "questionText": "Hộp có 48 cái bút chì, các bạn lấy đi 16 cái. Viết phép tính tìm số bút chì còn lại: [b1] − 16 = [b2]",
     "optionsJson": [
      {
       "key": "b1",
@@ -10559,16 +10549,11 @@
      {
       "key": "b2",
       "text": "?"
-     },
-     {
-      "key": "b3",
-      "text": "?"
      }
     ],
     "correctAnswerJson": {
      "b1": "48",
-     "b2": "16",
-     "b3": "32"
+     "b2": "32"
     },
     "explanation": "Có 48 cái, lấy đi 16 cái: 48 − 16 = 32 cái bút chì.",
     "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/c8c0f8b8b43bea05f6a3.png"
@@ -15032,7 +15017,7 @@
     "chang": 3,
     "sortOrder": 24,
     "questionType": "single_choice",
-    "questionText": "Số cần điền vào ô trống: 9 − ☐ = 5",
+    "questionText": "9 − ☐ = 5. Số cần điền vào ô trống là:",
     "optionsJson": [
      {
       "key": "A",
@@ -15508,7 +15493,7 @@
      "b1": "43"
     },
     "explanation": "Bán đi thì bớt: 68 − 25 = 43 quả bóng.",
-    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/e4ceda9a043b88ff2431.png"
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/3425e988e8ad78f014a3.png"
    },
    {
     "chang": 2,
@@ -15741,7 +15726,7 @@
      "b1": "25"
     },
     "explanation": "2 chục là 20. 45 − 20 = 25 quả trứng.",
-    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/90946284b668dcee6fc8.png"
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/a4f7d3f42231fd2e31f4.png"
    },
    {
     "chang": 3,
@@ -16085,7 +16070,7 @@
     "chang": 1,
     "sortOrder": 4,
     "questionType": "fill_blank",
-    "questionText": "Đặt tính rồi tính: 23 + 5 = [b1]",
+    "questionText": "Tính: 23 + 5 = [b1]",
     "optionsJson": [
      {
       "key": "b1",

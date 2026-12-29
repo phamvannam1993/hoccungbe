@@ -110,7 +110,7 @@ export default {
     xep(3, 'Xếp các số theo thứ tự từ lớn đến bé.', ['100', '91', '19', '10', '1'], {
       giai: '100 lớn nhất; 91 > 19 > 10; 1 bé nhất.',
     }),
-    chonNhieu(3, 'Những số nào nằm giữa 46 và 52?', ['45', '47', '50', '52', '51', '40'], [1, 2, 4], {
+    chonNhieu(3, 'Chọn tất cả các số nằm giữa 46 và 52 (lớn hơn 46 và bé hơn 52).', ['45', '47', '50', '52', '51', '40'], [1, 2, 4], {
       giai: 'Các số lớn hơn 46 và bé hơn 52: 47, 48, 49, 50, 51. Trong các lựa chọn có 47, 50, 51.',
     }),
     dien(3, 'Trong bảng các số từ 1 đến 100, số lớn nhất là ___, số bé nhất là ___.', [100, 1], {

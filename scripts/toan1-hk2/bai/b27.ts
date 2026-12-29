@@ -1,6 +1,6 @@
 import { chon, chonNhieu, dien, dungSai, ghep, noi, xep, type Bai } from '../kieu';
-import { anh, C, chu } from '../ve';
-import { chongThuoc, cotDo, doanTrenThuoc, luoiBang, soDo, trenThuoc } from './ve-do-dai';
+import { anh, C, chu, muiTen } from '../ve';
+import { chongThuoc, cotDo, doanTrenThuoc, soDo, trenThuoc } from './ve-do-dai';
 
 /* Bài 27. Thực hành ước lượng và đo độ dài — đặt thước đúng, đọc số đo, ước lượng, giải toán có cm. */
 
@@ -113,7 +113,13 @@ export default {
       giai: 'Xếp từ ngắn đến dài: 8 cm, 10 cm, 12 cm. Băng vàng (10 cm) ở giữa.',
     }),
     dien(3, 'Hai bạn đứng cách nhau 9 ô. Mỗi bạn bước 3 ô về phía bạn kia. Lúc đó hai bạn còn cách nhau ___ ô.', [3], {
-      hinh: luoiBang([{ dai: 3, tu: 0, mau: C.sky }, { dai: 3, tu: 6, mau: C.peach }], 9),
+      hinh: {
+        h: 100,
+        ve: anh('rabbit', 2, 40, 40) + anh('bear', 278, 40, 40) +
+          Array.from({ length: 9 }, (_, k) => `<rect x="${43 + k * 26}" y="52" width="26" height="26" fill="${k < 3 ? C.sky : k > 5 ? C.peach : '#fff'}" stroke="${C.ink}" stroke-width="1.4"/>`).join('') +
+          muiTen(46, 38, 43 + 3 * 26, 38, C.blue) + muiTen(43 + 9 * 26 - 3, 38, 43 + 6 * 26, 38, C.red) +
+          chu(43 + 1.5 * 26, 28, '3 ô', { s: 14, a: 'middle', c: C.blue }) + chu(43 + 7.5 * 26, 28, '3 ô', { s: 14, a: 'middle', c: C.red }),
+      },
       giai: 'Hai bạn bước tất cả 3 + 3 = 6 ô. Còn cách nhau 9 − 6 = 3 ô.',
     }),
     dien(3, 'Đoạn đỏ dài ___ cm. Đoạn xanh dài ___ cm.', [4, 6], {

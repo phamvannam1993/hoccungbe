@@ -28,7 +28,7 @@ export default {
     chon(1, 'Số nào lớn nhất?', ['67', '76', '59', '70'], 1, {
       giai: 'So hàng chục trước: 7 chục là lớn nhất (76 và 70). 76 có 6 đơn vị nhiều hơn 70, nên 76 lớn nhất.',
     }),
-    dien(1, 'Đặt tính rồi tính: 23 + 5 = ___', [28], {
+    dien(1, 'Tính: 23 + 5 = ___', [28], {
       hinh: { h: 120, ve: datCot(122, 4, 23, '+', 5) },
       giai: 'Viết 5 thẳng cột với 3. 3 cộng 5 bằng 8, hạ 2: 28.',
     }),

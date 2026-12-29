@@ -1,0 +1,1164 @@
+[
+ {
+  "so": 21,
+  "ten": "Bài 21: Số có hai chữ số",
+  "cau": [
+   {
+    "chang": 1,
+    "sortOrder": 1,
+    "questionType": "single_choice",
+    "questionText": "Có bao nhiêu quả táo?",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "31"
+     },
+     {
+      "key": "B",
+      "text": "13"
+     },
+     {
+      "key": "C",
+      "text": "10"
+     },
+     {
+      "key": "D",
+      "text": "3"
+     }
+    ],
+    "correctAnswerJson": "B",
+    "explanation": "1 khay là 1 chục quả, thêm 3 quả nữa: 1 chục và 3 là 13.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/02d4cd60988a71fa4e34.png"
+   },
+   {
+    "chang": 1,
+    "sortOrder": 2,
+    "questionType": "fill_blank",
+    "questionText": "Có [b1] chục và [b2] que tính rời. Có tất cả [b3] que tính.",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     },
+     {
+      "key": "b2",
+      "text": "?"
+     },
+     {
+      "key": "b3",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "1",
+     "b2": "6",
+     "b3": "16"
+    },
+    "explanation": "1 bó là 1 chục que, thêm 6 que rời: 16 que tính.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/9c6e89879e4b7a8a0cb8.png"
+   },
+   {
+    "chang": 1,
+    "sortOrder": 3,
+    "questionType": "fill_blank",
+    "questionText": "Có tất cả [b1] chấm tròn.",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "17"
+    },
+    "explanation": "Một khung đầy là 10 chấm, khung kia có 7 chấm: 10 và 7 là 17.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/f3045d30c9f8109c17e6.png"
+   },
+   {
+    "chang": 1,
+    "sortOrder": 4,
+    "questionType": "single_choice",
+    "questionText": "Số 15 đọc là:",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "mười năm"
+     },
+     {
+      "key": "B",
+      "text": "mười lăm"
+     },
+     {
+      "key": "C",
+      "text": "một năm"
+     },
+     {
+      "key": "D",
+      "text": "năm mươi"
+     }
+    ],
+    "correctAnswerJson": "B",
+    "explanation": "Số 15 đọc là \"mười lăm\". Chữ số 5 đứng sau \"mười\" thì đọc là \"lăm\".",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 1,
+    "sortOrder": 5,
+    "questionType": "matching",
+    "questionText": "Nối mỗi nhóm gà con với số đúng.",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "Nhóm 1",
+      "pair": "12",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/f8c152903b91a4bf65b4.png"
+     },
+     {
+      "key": "B",
+      "text": "Nhóm 2",
+      "pair": "15",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/e34068614029f5303ded.png"
+     },
+     {
+      "key": "C",
+      "text": "Nhóm 3",
+      "pair": "11",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/d3c60b154295ba643a8f.png"
+     }
+    ],
+    "correctAnswerJson": {
+     "A": "12",
+     "B": "15",
+     "C": "11"
+    },
+    "explanation": "Đếm theo hàng 5: nhóm 1 có 12 con, nhóm 2 có 15 con, nhóm 3 có 11 con.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 1,
+    "sortOrder": 6,
+    "questionType": "fill_blank",
+    "questionText": "18 = 10 + [b1]",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "8"
+    },
+    "explanation": "18 gồm 1 chục và 8 đơn vị, nên 18 = 10 + 8.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/24a1f4b07b97f36a076f.png"
+   },
+   {
+    "chang": 1,
+    "sortOrder": 7,
+    "questionType": "chon_o",
+    "questionText": "Chạm để tô đủ 14 ngôi sao.",
+    "optionsJson": [
+     {
+      "key": "cot",
+      "text": "5"
+     },
+     {
+      "key": "kieu",
+      "text": "vat"
+     },
+     {
+      "key": "o1",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o2",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o3",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o4",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o5",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o6",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o7",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o8",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o9",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o10",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o11",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o12",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o13",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o14",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o15",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o16",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o17",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o18",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o19",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     },
+     {
+      "key": "o20",
+      "text": "",
+      "imageUrl": "/icons/12_ngoi_sao_nho.png"
+     }
+    ],
+    "correctAnswerJson": {
+     "dem": 14
+    },
+    "explanation": "Tô theo hàng 5 cho dễ đếm: 5, 10, rồi thêm 4 là 14 ngôi sao.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 1,
+    "sortOrder": 8,
+    "questionType": "number_line",
+    "questionText": "Bấm vào các số còn thiếu trên tia số.",
+    "optionsJson": [
+     {
+      "key": "min",
+      "text": "10"
+     },
+     {
+      "key": "max",
+      "text": "20"
+     },
+     {
+      "key": "step",
+      "text": "1"
+     },
+     {
+      "key": "hidden",
+      "text": "13|16|19"
+     }
+    ],
+    "correctAnswerJson": [
+     "13",
+     "16",
+     "19"
+    ],
+    "explanation": "Đếm thêm 1 từ 10: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 1,
+    "sortOrder": 9,
+    "questionType": "single_choice",
+    "questionText": "Có bao nhiêu que tính?",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "5"
+     },
+     {
+      "key": "B",
+      "text": "50"
+     },
+     {
+      "key": "C",
+      "text": "15"
+     },
+     {
+      "key": "D",
+      "text": "55"
+     }
+    ],
+    "correctAnswerJson": "B",
+    "explanation": "Có 5 bó, mỗi bó 10 que: 5 chục là 50 (năm mươi).",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/5691281b00847ce062c0.png"
+   },
+   {
+    "chang": 1,
+    "sortOrder": 10,
+    "questionType": "matching",
+    "questionText": "Nối cách đọc với số.",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "ba chục",
+      "pair": "30"
+     },
+     {
+      "key": "B",
+      "text": "bảy chục",
+      "pair": "70"
+     },
+     {
+      "key": "C",
+      "text": "sáu chục",
+      "pair": "60"
+     },
+     {
+      "key": "D",
+      "text": "chín chục",
+      "pair": "90"
+     }
+    ],
+    "correctAnswerJson": {
+     "A": "30",
+     "B": "70",
+     "C": "60",
+     "D": "90"
+    },
+    "explanation": "Ba chục là 30, bảy chục là 70, sáu chục là 60, chín chục là 90.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 2,
+    "sortOrder": 11,
+    "questionType": "fill_blank",
+    "questionText": "Mỗi bó có 10 củ cà rốt. 4 bó có [b1] củ cà rốt.",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "40"
+    },
+    "explanation": "Đếm thêm 10 mỗi bó: 10, 20, 30, 40.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/8e1416a9fe3f7f7cb42b.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 12,
+    "questionType": "table_fill",
+    "questionText": "Viết số theo số que tính trong hình.",
+    "optionsJson": [
+     {
+      "key": "headers",
+      "text": "Chục|Đơn vị|Viết số"
+     },
+     {
+      "key": "r1",
+      "text": "_o1|_o2|_o3"
+     }
+    ],
+    "correctAnswerJson": {
+     "o1": "6",
+     "o2": "5",
+     "o3": "65"
+    },
+    "explanation": "6 bó là 6 chục, 5 que rời là 5 đơn vị: viết là 65.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/433ec88cb0f3f6e40a24.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 13,
+    "questionType": "puzzle",
+    "questionText": "Ghép thẻ để được cách đọc số 65.",
+    "optionsJson": [
+     {
+      "key": "slot_1",
+      "text": "sáu mươi _"
+     },
+     {
+      "key": "token_1",
+      "text": "lăm"
+     },
+     {
+      "key": "token_2",
+      "text": "năm"
+     },
+     {
+      "key": "token_3",
+      "text": "sáu"
+     }
+    ],
+    "correctAnswerJson": {
+     "slot_1": "token_1"
+    },
+    "explanation": "65 đọc là \"sáu mươi lăm\". Chữ số 5 đứng cuối đọc là \"lăm\".",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 2,
+    "sortOrder": 14,
+    "questionType": "single_choice",
+    "questionText": "Trong số 47, chữ số 4 chỉ:",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "4"
+     },
+     {
+      "key": "B",
+      "text": "40"
+     },
+     {
+      "key": "C",
+      "text": "47"
+     },
+     {
+      "key": "D",
+      "text": "7"
+     }
+    ],
+    "correctAnswerJson": "B",
+    "explanation": "Chữ số 4 đứng ở hàng chục, chỉ 4 chục, tức là 40.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/80919098735d3117e181.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 15,
+    "questionType": "puzzle",
+    "questionText": "Kéo thẻ để viết số \"bảy mươi mốt\".",
+    "optionsJson": [
+     {
+      "key": "slot_1",
+      "text": "Chục: _"
+     },
+     {
+      "key": "slot_2",
+      "text": "Đơn vị: _"
+     },
+     {
+      "key": "token_3",
+      "text": "0"
+     },
+     {
+      "key": "token_2",
+      "text": "1"
+     },
+     {
+      "key": "token_4",
+      "text": "4"
+     },
+     {
+      "key": "token_1",
+      "text": "7"
+     }
+    ],
+    "correctAnswerJson": {
+     "slot_1": "token_1",
+     "slot_2": "token_2"
+    },
+    "explanation": "Bảy mươi mốt gồm 7 chục và 1 đơn vị: viết là 71 (chữ số 7 đứng trước).",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 2,
+    "sortOrder": 16,
+    "questionType": "fill_blank",
+    "questionText": "Có tất cả [b1] quả trứng.",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "36"
+    },
+    "explanation": "3 khay, mỗi khay 10 quả là 30 quả, thêm 6 quả: 36 quả trứng.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/9edb4b7d044470cb20fe.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 17,
+    "questionType": "fill_blank",
+    "questionText": "76 = 70 + [b1]     53 = [b2] + 3",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     },
+     {
+      "key": "b2",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "6",
+     "b2": "50"
+    },
+    "explanation": "76 gồm 7 chục và 6 đơn vị: 76 = 70 + 6. 53 gồm 5 chục và 3 đơn vị: 53 = 50 + 3.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 2,
+    "sortOrder": 18,
+    "questionType": "fill_blank",
+    "questionText": "Các ô A, B, C trong bảng là số mấy? A = [b1], B = [b2], C = [b3]",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     },
+     {
+      "key": "b2",
+      "text": "?"
+     },
+     {
+      "key": "b3",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "63",
+     "b2": "69",
+     "b3": "74"
+    },
+    "explanation": "Mỗi hàng đếm thêm 1; cùng cột thì hàng dưới hơn hàng trên 10: A = 63, B = 69, C = 74.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/bef786ffbcff3180e402.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 19,
+    "questionType": "fill_blank",
+    "questionText": "Điền số còn thiếu (đếm lùi): 84, 83, [b1], [b2], 80",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     },
+     {
+      "key": "b2",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "82",
+     "b2": "81"
+    },
+    "explanation": "Đếm lùi bớt 1 mỗi toa: 84, 83, 82, 81, 80.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/6d33cbc9a48384fcd473.png"
+   },
+   {
+    "chang": 2,
+    "sortOrder": 20,
+    "questionType": "true_false",
+    "questionText": "Số 57 gồm 7 chục và 5 đơn vị.",
+    "optionsJson": null,
+    "correctAnswerJson": false,
+    "explanation": "Sai. Số 57 gồm 5 chục và 7 đơn vị (5 bó và 7 que rời).",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/1df61027806aba56e58d.png"
+   },
+   {
+    "chang": 3,
+    "sortOrder": 21,
+    "questionType": "chon_o",
+    "questionText": "Thỏ chỉ đi qua các ô có số tròn chục. Chạm vào các ô thỏ đi qua để về hang.",
+    "optionsJson": [
+     {
+      "key": "cot",
+      "text": "5"
+     },
+     {
+      "key": "kieu",
+      "text": "luoi"
+     },
+     {
+      "key": "dau",
+      "text": "",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/44dbc2f2-eca0-4bfe-ad02-65b23268b059.jpg"
+     },
+     {
+      "key": "cuoi",
+      "text": "",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/dd3844c3-8c4d-4d71-97b7-32b4db11ba71.jpg"
+     },
+     {
+      "key": "o1",
+      "text": "30"
+     },
+     {
+      "key": "o2",
+      "text": "14"
+     },
+     {
+      "key": "o3",
+      "text": "25"
+     },
+     {
+      "key": "o4",
+      "text": "8"
+     },
+     {
+      "key": "o5",
+      "text": "61"
+     },
+     {
+      "key": "o6",
+      "text": "50"
+     },
+     {
+      "key": "o7",
+      "text": "70"
+     },
+     {
+      "key": "o8",
+      "text": "19"
+     },
+     {
+      "key": "o9",
+      "text": "33"
+     },
+     {
+      "key": "o10",
+      "text": "12"
+     },
+     {
+      "key": "o11",
+      "text": "16"
+     },
+     {
+      "key": "o12",
+      "text": "20"
+     },
+     {
+      "key": "o13",
+      "text": "47"
+     },
+     {
+      "key": "o14",
+      "text": "5"
+     },
+     {
+      "key": "o15",
+      "text": "28"
+     },
+     {
+      "key": "o16",
+      "text": "9"
+     },
+     {
+      "key": "o17",
+      "text": "80"
+     },
+     {
+      "key": "o18",
+      "text": "60"
+     },
+     {
+      "key": "o19",
+      "text": "90"
+     },
+     {
+      "key": "o20",
+      "text": "40"
+     }
+    ],
+    "correctAnswerJson": [
+     "o1",
+     "o6",
+     "o7",
+     "o12",
+     "o17",
+     "o18",
+     "o19",
+     "o20"
+    ],
+    "explanation": "Số tròn chục có chữ số hàng đơn vị là 0. Đường đi: 30, 50, 70, 20, 80, 60, 90, 40.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 22,
+    "questionType": "chon_o",
+    "questionText": "Chạm vào các quả bóng ghi số có hai chữ số giống nhau.",
+    "optionsJson": [
+     {
+      "key": "cot",
+      "text": "3"
+     },
+     {
+      "key": "kieu",
+      "text": "vat"
+     },
+     {
+      "key": "o1",
+      "text": "58",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     },
+     {
+      "key": "o2",
+      "text": "66",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     },
+     {
+      "key": "o3",
+      "text": "90",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     },
+     {
+      "key": "o4",
+      "text": "77",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     },
+     {
+      "key": "o5",
+      "text": "13",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     },
+     {
+      "key": "o6",
+      "text": "44",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/155c42cd-5d76-44c9-8a21-a190dced8c99.jpg"
+     }
+    ],
+    "correctAnswerJson": [
+     "o2",
+     "o4",
+     "o6"
+    ],
+    "explanation": "66, 77, 44 có chữ số hàng chục và hàng đơn vị giống nhau.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 23,
+    "questionType": "chon_o",
+    "questionText": "Chạm vào các quả táo ghi số có hai chữ số.",
+    "optionsJson": [
+     {
+      "key": "cot",
+      "text": "4"
+     },
+     {
+      "key": "kieu",
+      "text": "vat"
+     },
+     {
+      "key": "o1",
+      "text": "5",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o2",
+      "text": "34",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o3",
+      "text": "9",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o4",
+      "text": "66",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o5",
+      "text": "0",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o6",
+      "text": "15",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o7",
+      "text": "99",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     },
+     {
+      "key": "o8",
+      "text": "7",
+      "imageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/articles/images/f861c4f9-64ed-43ef-afc8-b3ca9f59f946.jpg"
+     }
+    ],
+    "correctAnswerJson": [
+     "o2",
+     "o4",
+     "o6",
+     "o7"
+    ],
+    "explanation": "Số có hai chữ số: 34, 66, 15, 99. Các số 5, 9, 0, 7 chỉ có một chữ số.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 24,
+    "questionType": "single_choice",
+    "questionText": "Số lớn nhất có hai chữ số khác nhau là:",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "99"
+     },
+     {
+      "key": "B",
+      "text": "98"
+     },
+     {
+      "key": "C",
+      "text": "90"
+     },
+     {
+      "key": "D",
+      "text": "89"
+     }
+    ],
+    "correctAnswerJson": "B",
+    "explanation": "99 có hai chữ số giống nhau nên không được chọn. Số lớn nhất còn lại là 98.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 25,
+    "questionType": "fill_blank",
+    "questionText": "Số liền trước của 60 là [b1]. Số liền sau của 60 là [b2].",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     },
+     {
+      "key": "b2",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "59",
+     "b2": "61"
+    },
+    "explanation": "Liền trước 60 là số bớt đi 1: 59. Liền sau 60 là số thêm 1: 61.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/6d87c4b5db45d494599c.png"
+   },
+   {
+    "chang": 3,
+    "sortOrder": 26,
+    "questionType": "fill_blank",
+    "questionText": "Số có chữ số hàng chục là 3, chữ số hàng đơn vị hơn hàng chục 2 đơn vị. Số đó là [b1].",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "35"
+    },
+    "explanation": "Hàng chục là 3. Hàng đơn vị: 3 thêm 2 là 5. Số đó là 35.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 27,
+    "questionType": "multiple_choice",
+    "questionText": "Dùng 2 trong 3 thẻ số 3, 0, 8 để lập số có hai chữ số khác nhau. Chọn tất cả các số lập được.",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "30"
+     },
+     {
+      "key": "B",
+      "text": "38"
+     },
+     {
+      "key": "C",
+      "text": "03"
+     },
+     {
+      "key": "D",
+      "text": "80"
+     },
+     {
+      "key": "E",
+      "text": "83"
+     },
+     {
+      "key": "F",
+      "text": "08"
+     }
+    ],
+    "correctAnswerJson": [
+     "A",
+     "B",
+     "D",
+     "E"
+    ],
+    "explanation": "Lập được 30, 38, 80, 83. Không có 03 và 08 vì số 0 không đứng đầu số có hai chữ số.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/43b202599864a7e9466f.png"
+   },
+   {
+    "chang": 3,
+    "sortOrder": 28,
+    "questionType": "chon_o",
+    "questionText": "Chạm vào tất cả các số có chữ số hàng đơn vị là 8.",
+    "optionsJson": [
+     {
+      "key": "cot",
+      "text": "10"
+     },
+     {
+      "key": "kieu",
+      "text": "luoi"
+     },
+     {
+      "key": "o1",
+      "text": "50"
+     },
+     {
+      "key": "o2",
+      "text": "51"
+     },
+     {
+      "key": "o3",
+      "text": "52"
+     },
+     {
+      "key": "o4",
+      "text": "53"
+     },
+     {
+      "key": "o5",
+      "text": "54"
+     },
+     {
+      "key": "o6",
+      "text": "55"
+     },
+     {
+      "key": "o7",
+      "text": "56"
+     },
+     {
+      "key": "o8",
+      "text": "57"
+     },
+     {
+      "key": "o9",
+      "text": "58"
+     },
+     {
+      "key": "o10",
+      "text": "59"
+     },
+     {
+      "key": "o11",
+      "text": "60"
+     },
+     {
+      "key": "o12",
+      "text": "61"
+     },
+     {
+      "key": "o13",
+      "text": "62"
+     },
+     {
+      "key": "o14",
+      "text": "63"
+     },
+     {
+      "key": "o15",
+      "text": "64"
+     },
+     {
+      "key": "o16",
+      "text": "65"
+     },
+     {
+      "key": "o17",
+      "text": "66"
+     },
+     {
+      "key": "o18",
+      "text": "67"
+     },
+     {
+      "key": "o19",
+      "text": "68"
+     },
+     {
+      "key": "o20",
+      "text": "69"
+     },
+     {
+      "key": "o21",
+      "text": "70"
+     },
+     {
+      "key": "o22",
+      "text": "71"
+     },
+     {
+      "key": "o23",
+      "text": "72"
+     },
+     {
+      "key": "o24",
+      "text": "73"
+     },
+     {
+      "key": "o25",
+      "text": "74"
+     },
+     {
+      "key": "o26",
+      "text": "75"
+     },
+     {
+      "key": "o27",
+      "text": "76"
+     },
+     {
+      "key": "o28",
+      "text": "77"
+     },
+     {
+      "key": "o29",
+      "text": "78"
+     },
+     {
+      "key": "o30",
+      "text": "79"
+     },
+     {
+      "key": "o31",
+      "text": "80"
+     },
+     {
+      "key": "o32",
+      "text": "81"
+     },
+     {
+      "key": "o33",
+      "text": "82"
+     },
+     {
+      "key": "o34",
+      "text": "83"
+     },
+     {
+      "key": "o35",
+      "text": "84"
+     },
+     {
+      "key": "o36",
+      "text": "85"
+     },
+     {
+      "key": "o37",
+      "text": "86"
+     },
+     {
+      "key": "o38",
+      "text": "87"
+     },
+     {
+      "key": "o39",
+      "text": "88"
+     },
+     {
+      "key": "o40",
+      "text": "89"
+     }
+    ],
+    "correctAnswerJson": [
+     "o9",
+     "o19",
+     "o29",
+     "o39"
+    ],
+    "explanation": "Chữ số hàng đơn vị là chữ số đứng sau: 58, 68, 78, 88.",
+    "questionImageUrl": null
+   },
+   {
+    "chang": 3,
+    "sortOrder": 29,
+    "questionType": "single_choice",
+    "questionText": "An nói: \"Số 90 có 9 chục\". Mai nói: \"Số 90 có 0 chục\". Bạn nào nói đúng?",
+    "optionsJson": [
+     {
+      "key": "A",
+      "text": "An"
+     },
+     {
+      "key": "B",
+      "text": "Mai"
+     }
+    ],
+    "correctAnswerJson": "A",
+    "explanation": "Số 90 gồm 9 chục và 0 đơn vị (9 bó que tính). An nói đúng.",
+    "questionImageUrl": "https://dev2025-songtute.s3.ap-southeast-1.amazonaws.com/tmp/dev-test/toan1-hk2/66893da24200689a4aa8.png"
+   },
+   {
+    "chang": 3,
+    "sortOrder": 30,
+    "questionType": "fill_blank",
+    "questionText": "Có [b1] số có hai chữ số mà hai chữ số cộng lại bằng 3.",
+    "optionsJson": [
+     {
+      "key": "b1",
+      "text": "?"
+     }
+    ],
+    "correctAnswerJson": {
+     "b1": "3"
+    },
+    "explanation": "Hàng chục 1 thì hàng đơn vị 2: 12. Hàng chục 2: 21. Hàng chục 3: 30. Có 3 số.",
+    "questionImageUrl": null
+   }
+  ]
+ }
+]

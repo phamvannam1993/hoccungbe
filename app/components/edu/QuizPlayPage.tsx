@@ -253,7 +253,7 @@ type QuizItem = {
   questionImageUrl?: string;
   questionAudioUrl?: string;
   questionType:
-    | 'single_choice' | 'multiple_choice' | 'true_false'
+    | 'single_choice' | 'multiple_choice' | 'true_false' | 'chon_o'
     | 'drag_drop' | 'image_choice' | 'matching'
     | 'fill_blank' | 'table_fill' | 'number_line'
     | 'sorting' | 'cross_out' | 'coloring'
@@ -820,7 +820,7 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
                 className={`w-full flex items-center justify-center px-3 py-2.5 transition-all flex-1 ${opt.imageUrl ? 'min-h-[96px]' : 'min-h-[52px]'}`}
               >
                 {opt.imageUrl
-                  ? <div className="flex flex-col items-center justify-center gap-1 flex-1"><img src={opt.imageUrl} alt={opt.text} style={{ width: 56, height: 56, objectFit: 'contain' }} /><span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : '#1e293b', textAlign: 'center' }}>{opt.text}</span></div>
+                  ? <div className="flex flex-col items-center justify-center gap-1 flex-1"><img src={opt.imageUrl} alt={opt.text} style={{ width: 96, height: 72, objectFit: 'contain' }} /><span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : '#1e293b', textAlign: 'center' }}>{opt.text}</span></div>
                   : <span style={{ fontSize: isMathText(opt.text) ? 32 : 17, fontWeight: isMathText(opt.text) ? 900 : 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : isMathText(opt.text) ? col : '#1e293b', textShadow: (isMathText(opt.text) && !checked && !isSelected && !matched) ? `1px 2px 0 ${col}44` : undefined }} className="text-center">{formatMath(opt.text)}</span>
                 }
                 {isCorrect && <span className="text-green-600 font-black text-lg shrink-0">✓</span>}
@@ -874,7 +874,7 @@ function Matching({ options, userMap, checked, correctMap, onChange }: {
                 className={`w-full px-3 py-2.5 text-center transition-all flex-1 flex flex-col items-center justify-center ${item.imageUrl ? 'min-h-[96px]' : 'min-h-[52px]'}`}
               >
                 {item.imageUrl
-                  ? <div className="flex flex-col items-center justify-center gap-1"><img src={item.imageUrl} alt={text} style={{ width: 56, height: 56, objectFit: 'contain' }} />{text && !text.includes('http') && <span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : isConnected ? col : '#374151', textAlign: 'center' }}>{text}</span>}</div>
+                  ? <div className="flex flex-col items-center justify-center gap-1"><img src={item.imageUrl} alt={text} style={{ width: 96, height: 72, objectFit: 'contain' }} />{text && !text.includes('http') && <span style={{ fontSize: 13, fontWeight: 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : isConnected ? col : '#374151', textAlign: 'center' }}>{text}</span>}</div>
                   : <span style={{ fontSize: isMathText(text) ? 32 : 17, fontWeight: isMathText(text) ? 900 : 600, color: isCorrect ? '#15803d' : isWrong ? '#b91c1c' : isConnected ? col : '#374151' }}>{formatMath(text)}</span>
                 }
                 {isCorrect && <span className="ml-2 text-green-600 font-black">✓</span>}
@@ -1339,6 +1339,72 @@ function NumberLine({ options, selected, checked, correctAnswers, onSelect }: {
       {checked && (
         <div className="text-xs text-gray-500">Đáp án đúng: <strong className="text-green-600">{correctAnswers.join(', ')}</strong></div>
       )}
+    </div>
+  );
+}
+
+// ─── ChonO: chạm thẳng vào ô / đồ vật trên hình (thay cho danh sách đáp án) ──────────
+// optionsJson: [{ key:'cot', text:'5' }, { key:'kieu', text:'luoi' | 'vat' },
+//               { key:'dau', imageUrl } (hình đứng trước bảng, vd con thỏ), { key:'cuoi', imageUrl } (vd cái hang),
+//               { key:'o1', text:'30', imageUrl? }, …]  ← ô có key bắt đầu bằng 'o' + số
+// correctAnswerJson: ['o1','o6'] (đúng đúng các ô đó) hoặc { dem: 14 } (chạm đủ 14 ô bất kỳ)
+function chonODung(cj: unknown, sel: string[]): boolean {
+  let c = cj;
+  if (typeof c === 'string' && /^[[{]/.test(c)) { try { c = JSON.parse(c); } catch { /* để nguyên */ } }
+  if (Array.isArray(c)) { const d = c.map(String); return new Set(sel).size === d.length && d.every((k) => sel.includes(k)); }
+  if (c && typeof c === 'object' && 'dem' in (c as Record<string, unknown>)) return sel.length === Number((c as { dem: unknown }).dem);
+  return false;
+}
+
+function ChonO({ options, selected, checked, correct, onToggle }: {
+  options: OptionItem[]; selected: string[]; checked: boolean; correct: unknown; onToggle: (k: string) => void;
+}) {
+  const lay = (k: string) => options.find((o) => o.key === k);
+  const cot = Math.max(1, Number(lay('cot')?.text) || 5);
+  const vat = lay('kieu')?.text === 'vat';
+  const dau = lay('dau')?.imageUrl;
+  const cuoi = lay('cuoi')?.imageUrl;
+  const o = options.filter((x) => /^o\d+$/.test(x.key));
+  let c = correct;
+  if (typeof c === 'string' && /^[[{]/.test(c)) { try { c = JSON.parse(c); } catch { /* để nguyên */ } }
+  const dsDung = Array.isArray(c) ? c.map(String) : null;
+  const dem = !dsDung && c && typeof c === 'object' ? Number((c as { dem?: unknown }).dem) : 0;
+  const rong = vat ? 'min(100%, ' + cot * 96 + 'px)' : 'min(100%, ' + cot * 64 + 'px)';
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <p className="text-xs text-gray-400">{dem ? `Chạm để chọn đủ ${dem} · đã chọn ${selected.length}` : 'Chạm vào ô để chọn, chạm lại để bỏ'}</p>
+      <div className="flex w-full items-end justify-center gap-2">
+        {dau && <img src={dau} alt="" className="h-14 w-14 shrink-0 self-start object-contain sm:h-16 sm:w-16" />}
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${cot}, minmax(0, 1fr))`, width: rong, gap: vat ? 8 : 0 }}>
+          {o.map((x) => {
+            const chon = selected.includes(x.key);
+            const dung = dsDung ? dsDung.includes(x.key) : chon;
+            const ok = checked && chon && dung;
+            const sai = checked && chon && !dung;
+            const sot = checked && !chon && !!dsDung && dung;
+            const vien = ok ? '#22c55e' : sai ? '#ef4444' : sot ? '#22c55e' : chon ? '#f59e0b' : vat ? 'transparent' : '#cbd5e1';
+            const nen = ok ? '#dcfce7' : sai ? '#fee2e2' : chon ? '#ffe58a' : '#fff';
+            return (
+              <button key={x.key} type="button" onClick={() => !checked && onToggle(x.key)} aria-pressed={chon}
+                className="relative flex aspect-square items-center justify-center transition-all"
+                style={{
+                  background: nen, cursor: checked ? 'default' : 'pointer',
+                  border: vat ? `3px ${sot ? 'dashed' : 'solid'} ${vien}` : `1px solid #cbd5e1`,
+                  outline: !vat && (chon || sot || ok || sai) ? `3px ${sot ? 'dashed' : 'solid'} ${vien}` : 'none', outlineOffset: -3,
+                  borderRadius: vat ? 16 : 0,
+                }}>
+                {x.imageUrl && <img src={x.imageUrl} alt={x.text} className="absolute inset-1 h-[calc(100%-8px)] w-[calc(100%-8px)] object-contain" style={{ opacity: dem && !chon && !checked ? 0.35 : 1 }} />}
+                {x.text && (
+                  <span className={x.imageUrl ? 'relative rounded-full border-2 border-slate-800 bg-white px-1.5 text-sm font-black text-slate-800 sm:text-base' : 'text-base font-black text-slate-800 sm:text-lg'}
+                    style={x.imageUrl ? { position: 'absolute', bottom: 2, right: 2 } : undefined}>{x.text}</span>
+                )}
+                {ok && <span className="absolute right-0.5 top-0 text-xs font-black text-green-600">✓</span>}
+              </button>
+            );
+          })}
+        </div>
+        {cuoi && <img src={cuoi} alt="" className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16" />}
+      </div>
     </div>
   );
 }
@@ -2542,6 +2608,8 @@ export default function QuizPlayPage({
         const sel = multiSel[q.id] ?? [];
         return new Set(sel).size === new Set(correctKeys).size && correctKeys.every((k) => sel.includes(k));
       }
+      case 'chon_o':
+        return chonODung(q.correctAnswerJson, multiSel[q.id] ?? []);
       case 'true_false':
         return (tfSel[q.id] === 'true') === correctBool;
       case 'drag_drop':
@@ -2624,7 +2692,8 @@ export default function QuizPlayPage({
     switch (q.questionType) {
       case 'single_choice':
       case 'image_choice': return !!singleSel[q.id];
-      case 'multiple_choice': return (multiSel[q.id]?.length ?? 0) > 0;
+      case 'multiple_choice':
+      case 'chon_o': return (multiSel[q.id]?.length ?? 0) > 0;
       case 'true_false': return !!tfSel[q.id];
       case 'drag_drop':
       case 'sorting': return true;
@@ -2706,6 +2775,7 @@ export default function QuizPlayPage({
     drag_drop: 'Kéo thả sắp xếp',
     sorting: 'Sắp xếp thứ tự',
     multiple_choice: 'Chọn tất cả đáp án đúng',
+    chon_o: 'Chạm vào hình để chọn',
     matching: 'Nối các cặp tương ứng',
     fill_blank: 'Điền vào chỗ trống',
     table_fill: 'Điền vào bảng',
@@ -2736,6 +2806,7 @@ export default function QuizPlayPage({
         const sel = multiSel[qz.id] ?? [];
         return sel.length === cks.length && cks.every((k) => sel.includes(k));
       }
+      case 'chon_o': return chonODung(qz.correctAnswerJson, multiSel[qz.id] ?? []);
       case 'drag_drop': case 'sorting': {
         return sortingMatches(dragOrder[qz.id] ?? [], cks, qz.optionsJson);
       }
@@ -2955,7 +3026,7 @@ export default function QuizPlayPage({
           {allExercises.length > 0 && (
             <div className="flex items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="shrink-0 text-xs font-bold text-slate-500">Bài:</span>
-              {allExercises.map((ex) => {
+              {allExercises.map((ex, idx) => {
                 const colors: Record<string, string> = { easy: '#0e7490', medium: '#c0392b', hard: '#b45309' };
                 const isActive = ex.exerciseNumber === exerciseNumber;
                 return (
@@ -2966,7 +3037,8 @@ export default function QuizPlayPage({
                       color: isActive ? 'white' : '#64748b',
                       border: isActive ? 'none' : '1px solid #e2e8f0',
                     }}>
-                    {ex.exerciseNumber}
+                    {/* Số thứ tự chặng, không phải mã exerciseNumber (Toán 1 HK2 dùng mã 11–13). */}
+                    {idx + 1}
                   </button>
                 );
               })}
@@ -3218,6 +3290,13 @@ export default function QuizPlayPage({
               {q.questionType === 'multiple_choice' && (
                 <MultipleChoice options={options} selected={multiSel[q.id] ?? []} checked={isChecked} correctKeys={correctKeys}
                   compact={!!q.questionImageUrl}
+                  onToggle={(k) => {
+                    const cur2 = multiSel[q.id] ?? [];
+                    setMultiSel((p) => ({ ...p, [q.id]: cur2.includes(k) ? cur2.filter((x) => x !== k) : [...cur2, k] }));
+                  }} />
+              )}
+              {q.questionType === 'chon_o' && (
+                <ChonO options={options} selected={multiSel[q.id] ?? []} checked={isChecked} correct={q.correctAnswerJson}
                   onToggle={(k) => {
                     const cur2 = multiSel[q.id] ?? [];
                     setMultiSel((p) => ({ ...p, [q.id]: cur2.includes(k) ? cur2.filter((x) => x !== k) : [...cur2, k] }));

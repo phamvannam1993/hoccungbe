@@ -254,6 +254,12 @@ const GAN: Record<string, string[]> = {
   g: ['q', 'j', 'y'],
 };
 const XA = ['a', 'o', 'e', 'i', 'm', 't', 'n', 'd', 'k', 'c', 'p', 's'];
+/** Từ điền sai mà đọc lên giống hệt / gần như giống từ đúng (hoặc là từ khác hợp tranh): không dùng làm nhiễu.
+ *  mothar / mothir / mothor: âm cuối -er đọc nhẹ, nghe như mother. */
+const DOC_GIONG = [
+  'moose', 'son', 'horce', 'mouce', 'muther', 'munkey', 'monkee', 'monkei', 'runnyng',
+  'mothar', 'mothir', 'mothor', 'mothur',
+];
 
 // Dễ: chỉ che chữ u (âm chung của bài), chữ đầu hoặc chữ cuối của 4 từ Unit 11, 2 lựa chọn khác hẳn.
 // Vừa: che bất kỳ chữ nào của 4 từ Unit 11, 3 lựa chọn.
@@ -265,14 +271,14 @@ function raChu(bac: Bac): CauChu[] {
     const che = bac === 1 ? mot([0, tu.indexOf('u'), tu.length - 1]) : mot(viTri);
     const dung = tu[che];
     let nhieu: string[];
-    /** Chữ nhiễu không được tạo ra từ khác cũng hợp tranh / đọc giống hệt (mouse → moose, sun → son). */
-    const cam = (x: string) => ['moose', 'son'].includes(tu.slice(0, che) + x + tu.slice(che + 1)) || (dung === 'c' && x === 'k') || (dung === 'k' && x === 'c');
+    /** Chữ nhiễu không được tạo ra từ khác cũng hợp tranh / đọc giống hệt (mouse → moose, sun → son,
+     *  horse → horce, mother → muther, monkey → munkey / monkee, running → runnyng), và c / k không thay nhau. */
+    const cam = (x: string) =>
+      DOC_GIONG.includes(tu.slice(0, che) + x + tu.slice(che + 1)) || (dung === 'c' && x === 'k') || (dung === 'k' && x === 'c');
+    const g = (GAN[dung] ?? []).filter((x) => x !== dung && !cam(x));
     if (bac === 1) nhieu = [mot(XA.filter((x) => x !== dung && !cam(x) && !(GAN[dung] ?? []).slice(0, 1).includes(x)))];
     else if (bac === 2) nhieu = tron(XA.filter((x) => x !== dung && !cam(x))).slice(0, 2);
-    else {
-      const g = (GAN[dung] ?? []).filter((x) => x !== dung && !cam(x));
-      nhieu = [...g, ...tron(XA.filter((x) => x !== dung && !g.includes(x) && !cam(x)))].slice(0, 3);
-    }
+    else nhieu = [...g, ...tron(XA.filter((x) => x !== dung && !g.includes(x) && !cam(x)))].slice(0, 3);
     // Bong bóng chỉ hiện từ đã che chữ (đọc được cả từ thì lộ đáp án); Hổ vẫn đọc đủ câu.
     const cauDu = TEN11[tu].cau;
     const de = cauDu.replace(tu, tu.slice(0, che) + '_' + tu.slice(che + 1));
@@ -288,7 +294,7 @@ function raChu(bac: Bac): CauChu[] {
       en: cauDu,
       goiY: [
         'Con bấm nút con rùa, nghe thật chậm từng âm của từ nhé.',
-        bac === 3 ? `Chữ ${dung} với chữ ${(GAN[dung] ?? ['?'])[0]} dễ nhầm lắm. Nhìn tranh ${TEN11[tu].vi}, thử từng chữ rồi đọc lên.` : `Nhìn tranh ${TEN11[tu].vi}, thử từng chữ vào ô trống rồi đọc lên.`,
+        bac === 3 ? `${g.length ? `Chữ ${dung} với chữ ${g[0]} dễ nhầm lắm. ` : ''}Nhìn tranh ${TEN11[tu].vi}, thử từng chữ rồi đọc lên.` : `Nhìn tranh ${TEN11[tu].vi}, thử từng chữ vào ô trống rồi đọc lên.`,
       ],
       khen: `Giỏi quá! Con điền chữ ${dung.toUpperCase()} là đủ từ ${tu} rồi.`,
     };
@@ -340,7 +346,10 @@ function raHo(bac: Bac): CauHo[] {
   return namCau((i) => {
     if (i >= 3) return cauTimL(3, mot(BO_L), 5);
     const chiMot = mot(['lake', 'leaf', 'lemons'] as const);
-    const L: Vat12[] = mot([['lemons', 'leaf1'], ['lemons', 'leaf1', 'leaf2'], ['lemons', 'leaf2']]);
+    // "Look at the leaf." (số ít) thì cảnh chỉ có MỘT chiếc lá — hai lá mà bắt chạm đủ cả hai là không khớp câu.
+    const L: Vat12[] = chiMot === 'leaf'
+      ? mot([['lemons', 'leaf1'], ['lemons', 'leaf2']])
+      : mot([['lemons', 'leaf1'], ['lemons', 'leaf1', 'leaf2'], ['lemons', 'leaf2']]);
     const co: Vat12[] = ['lake', ...L, ...tron(NHIEU12).slice(0, 3)];
     const de = `Look at the ${chiMot}.`;
     const vi = chiMot === 'lake' ? 'hồ nước' : chiMot === 'leaf' ? 'chiếc lá' : 'quả chanh';
@@ -354,7 +363,7 @@ function raHo(bac: Bac): CauHo[] {
       doc: en(de),
       en: de,
       goiY: ['Con nghe từ cuối câu: lake, leaf hay lemons? Chỉ chạm thứ đó thôi.', 'Lake là hồ nước, leaf là chiếc lá, lemons là quả chanh.'],
-      khen: chiMot === 'leaf' && L.includes('leaf2') ? 'Giỏi quá! Con tìm đủ hai chiếc lá: leaf.' : `Giỏi quá! Con nghe ra ${chiMot}, là ${vi}.`,
+      khen: `Giỏi quá! Con nghe ra ${chiMot}, là ${vi}.`,
     };
   });
 }
@@ -412,7 +421,7 @@ function raKhay(bac: Bac): CauKhay[] {
         : ['Con nghe từ cuối câu là tên món ăn, rồi chạm món đó trên khay.', 'Bấm nút con rùa để nghe chậm nhé.'],
       khen: dung.length > 1
         ? `Đúng rồi! ${ai.vi} ${TEN13[dung[0]].vi} và ${TEN13[dung[1]].vi}.`
-        : `Đúng rồi! ${ai.vi} ${TEN13[dung[0]].vi}: ${TEN13[dung[0]].nhieu}.`,
+        : `Đúng rồi! ${ai.vi} ${TEN13[dung[0]].vi}: ${tenMon(dung[0], ai.en)}.`,
     };
   });
 }

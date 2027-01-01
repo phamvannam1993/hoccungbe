@@ -201,7 +201,7 @@ function cauSoSanhKep(n: number, n2: number, hoi: 'dai-hon' | 'ngan-hon' | 'hon-
     : ['Đếm số kẹp dưới mỗi bút chì.', hoi === 'dai-hon' ? 'Bút nào nhiều kẹp hơn thì dài hơn.' : 'Bút nào ít kẹp hơn thì ngắn hơn.'];
   const khen = hoi === 'hon-may'
     ? `Đúng rồi! ${lon} kẹp trừ ${be} kẹp còn ${hieu} kẹp. ${dai[0].toUpperCase()}${dai.slice(1)} dài hơn ${ngan} ${hieu} kẹp giấy.`
-    : `Đúng rồi! ${dai[0].toUpperCase()}${dai.slice(1)} dài ${lon} kẹp, ${ngan} dài ${be} kẹp.`;
+    : `Đúng rồi! ${dai[0].toUpperCase()}${dai.slice(1)} dài ${lon} kẹp, ${ngan} dài ${be} kẹp. ${hoi === 'dai-hon' ? `${dai[0].toUpperCase()}${dai.slice(1)} dài hơn` : `${ngan[0].toUpperCase()}${ngan.slice(1)} ngắn hơn`}.`;
   return {
     loai: 'kep-giay', kieu: 'so-sanh', n, n2, mau, mau2, hoi, chon, cach: [], de, goiY, khen,
     maCau: `kep:ss:${hoi}:${n}-${n2}`,

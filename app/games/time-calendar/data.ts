@@ -392,7 +392,9 @@ function cauSauTruoc(kieu: 'sau' | 'truoc', x: number, soChon: number): CauTau {
     chon: boChon(dung, tron([m7(kieu === 'sau' ? x - 1 : x + 1), m7(kieu === 'sau' ? x + 2 : x - 2), x]), soChon, () => rand(0, 6)),
     de: `${kieu === 'sau' ? 'Sau' : 'Trước'} ${thu(x)} là thứ mấy?`,
     goiY: vong
-      ? ['Hết Chủ nhật là hết một tuần, tuần mới lại bắt đầu.', kieu === 'sau' ? 'Sau Chủ nhật, tàu quay lại toa đầu tiên.' : 'Trước thứ Hai là ngày cuối của tuần trước.']
+      ? (kieu === 'sau'
+        ? ['Hết Chủ nhật là hết một tuần, tuần mới lại bắt đầu.', 'Sau Chủ nhật, tàu quay lại toa đầu tiên.']
+        : ['Thứ Hai là ngày đầu tuần. Trước thứ Hai là ngày cuối của tuần trước.', 'Ngày cuối tuần là toa cuối cùng của đoàn tàu.'])
       : [`Tìm toa ${thu(x)} trên đoàn tàu.`, kieu === 'sau' ? `Nhìn toa ngay phía sau toa ${thu(x)}.` : `Nhìn toa ngay phía trước toa ${thu(x)}, gần đầu tàu hơn.`],
     khen: vong
       ? `Đúng rồi! ${kieu === 'sau' ? 'Sau Chủ nhật là thứ Hai của tuần mới' : 'Trước thứ Hai là Chủ nhật của tuần trước'}.`

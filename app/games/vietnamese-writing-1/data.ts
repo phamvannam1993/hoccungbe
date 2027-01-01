@@ -209,10 +209,10 @@ const DIEN_3: MucDien[] = [
   ['am-van:rễ', 'rễ cây', '[r]ễ', 'd gi', 'Tiếng "rễ" viết bằng r. Con nhớ mặt chữ: rễ cây.'],
   ['am-van:giỏ', 'cái giỏ', '[gi]ỏ', 'd r', 'Tiếng "giỏ" viết bằng gi. Con nhớ mặt chữ: cái giỏ.'],
   ['am-van:dơi', 'con dơi', '[d]ơi', 'gi r', 'Tiếng "dơi" viết bằng d. Con nhớ mặt chữ: con dơi.'],
-  ['am-van:lợn', 'con lợn', '[l]ợn', 'n', 'Đọc "lợn" lưỡi cong lên chạm hàm trên: âm l.'],
+  ['am-van:lợn', 'con lợn', '[l]ợn', 'n', 'Tiếng "lợn" viết bằng l. Con nhớ mặt chữ: con lợn.'],
   ['am-van:búp-bê', 'búp bê', 'búp b[ê]', 'ế e'],
   ['am-van:xích-đu', 'xích đu', '[x]ích đu', 's', 'Tiếng "xích" viết bằng x. Con nhớ mặt chữ: xích đu.'],
-  ['am-van:đu-đủ', 'quả đu đủ', 'đu đ[ủ]', 'ũ ú', 'Tiếng "đủ" có dấu hỏi, đọc giọng đi lên rồi xuống.'],
+  ['am-van:đu-đủ', 'quả đu đủ', 'đu đ[ủ]', 'ũ ú', 'Tiếng "đủ" có dấu hỏi, giọng đọc đi xuống rồi vút lên.'],
   ['am-van:găng-tay', 'găng tay', '[g]ăng tay', 'gh ng'],
   ['am-van:đồng-hồ', 'đồng hồ', 'đồng h[ồ]', 'ổ ỗ'],
   ['am-van:đám-mây', 'đám mây', 'đám m[ây]', 'ay âu', 'Vần "ây" như trong "cây", "mây".'],
@@ -274,7 +274,7 @@ const XEP_3 = [
   'Bé giúp mẹ quét nhà', 'Mẹ đưa bé đến trường', 'Bà đọc truyện cho bé nghe|Bà đọc cho bé nghe truyện', 'Đàn vịt bơi dưới ao',
   'Em tưới nước cho cây', 'Bố dạy em đi xe đạp|Bố dạy em đi đạp xe', 'Cả lớp chào cô giáo', 'Chim sẻ hót trên cành cây|Chim sẻ trên cành cây hót',
   'Mùa xuân cây cối đâm chồi', 'Em rửa tay trước khi ăn', 'Chú gà trống gáy vang', 'Mèo con nằm sưởi nắng',
-  'Mẹ nấu canh cua rất ngon', 'Em xếp sách vở gọn gàng', 'Đèn đỏ thì phải dừng lại', 'Cô giáo khen em chăm ngoan',
+  'Mẹ nấu canh cua rất ngon', 'Em xếp sách vở gọn gàng|Em xếp gọn gàng sách vở', 'Đèn đỏ thì phải dừng lại', 'Cô giáo khen em chăm ngoan',
   'Em đi bộ trên vỉa hè', 'Bầy chim bay về tổ',
 ];
 export const KHO_XEP: Record<Bac, string[]> = { 1: XEP_1, 2: XEP_2, 3: XEP_3 };

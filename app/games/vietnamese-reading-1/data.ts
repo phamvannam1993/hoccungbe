@@ -101,7 +101,7 @@ export const TRANH: Record<string, Tranh> = {
   xoay: { ma: 'xoay', ten: 'chong chóng xoay', van: ['oay'], svg: 'chongChong' },
   khuya: { ma: 'khuya', ten: 'đêm khuya', van: ['uya'], svg: 'dem' },
   khuyu: { ma: 'khuyu', ten: 'khuỷu tay', van: ['uyu'], anh: 'co-the:elbow' },
-  ngoan: { ma: 'ngoan', ten: 'đường ngoằn ngoèo', van: ['oăn'], anh: 'hinh-khoi:zigzag' },
+  ngoan: { ma: 'ngoan', ten: 'đường ngoằn ngoèo', van: ['oăn'], anh: 'hinh-khoi:zigzag', ne: ['oe'] },
   nhonHoat: { ma: 'nhonHoat', ten: 'bút chì nhọn hoắt', van: ['oăt'], anh: 'do-dung-hoc-tap:pencil', chiGhep: true },
 };
 
@@ -490,7 +490,7 @@ const DOAN_2: Doan[] = [
   { doan: ['Bé đứng trên núi và gọi: Bạn ơi!', 'Núi đáp lại: Bạn ơi!', 'Bé cười vì núi nói giống hệt bé.'], hoi: 'Bé đứng ở đâu để gọi?', dung: 'trên núi', sai: ['bên sông', 'ngoài đồng'], cauKhoa: 0, tuKhoa: 'trên núi', anh: 'thien-nhien:mountain' },
   { doan: ['Hổ là chúa tể rừng xanh.', 'Lông hổ có vằn đen.', 'Hổ đi lại rất nhẹ nhàng.'], hoi: 'Lông hổ có gì?', dung: 'vằn đen', sai: ['chấm trắng', 'sọc đỏ'], cauKhoa: 1, tuKhoa: 'vằn đen', anh: 'dong-vat:tiger' },
   { doan: ['Rừng xanh mở hội thi tài.', 'Công múa rất đẹp.', 'Sóc nhảy từ cành này sang cành khác.'], hoi: 'Con gì múa rất đẹp?', dung: 'công', sai: ['gấu', 'voi'], cauKhoa: 1, tuKhoa: 'Công múa' },
-  { doan: ['Sáng nay, Bin mơ thấy mình bay trên mây.', 'Bin gặp ông mặt trời.', 'Ông mặt trời cười rất tươi.'], hoi: 'Bin mơ thấy mình bay ở đâu?', dung: 'trên mây', sai: ['trên biển', 'trên núi'], cauKhoa: 0, tuKhoa: 'trên mây', anh: 'am-van:đám-mây' },
+  { doan: ['Đêm qua, Bin mơ thấy mình bay trên mây.', 'Bin gặp ông mặt trời.', 'Ông mặt trời cười rất tươi.'], hoi: 'Bin mơ thấy mình bay ở đâu?', dung: 'trên mây', sai: ['trên biển', 'trên núi'], cauKhoa: 0, tuKhoa: 'trên mây', anh: 'am-van:đám-mây' },
   { doan: ['Cánh đồng lúa xanh mướt.', 'Từng đàn cò trắng bay qua.', 'Cò tìm mồi bên bờ ruộng.'], hoi: 'Đàn cò màu gì?', dung: 'màu trắng', sai: ['màu đen', 'màu nâu'], cauKhoa: 1, tuKhoa: 'cò trắng', anh: 'dong-vat:heron' },
   { doan: ['Quê nội em ở gần biển.', 'Hè nào em cũng về quê.', 'Em cùng ông đi nhặt vỏ sò.'], hoi: 'Em cùng ông đi làm gì?', dung: 'nhặt vỏ sò', sai: ['câu cá', 'thả diều'], cauKhoa: 2, tuKhoa: 'nhặt vỏ sò', anh: 'thien-nhien:beach' },
   { doan: ['Ngày Tết, phố phường treo cờ đỏ.', 'Nhà nhà cắm hoa đào.', 'Em mặc áo mới đi chúc Tết ông bà.'], hoi: 'Nhà nhà cắm hoa gì?', dung: 'hoa đào', sai: ['hoa sen', 'hoa cúc'], cauKhoa: 1, tuKhoa: 'hoa đào' },
@@ -766,7 +766,7 @@ const VIET_2: Viet[] = [
   ['Ngày Tết, bà gói bánh chưng và làm', 'chả.', 'giò', ['dò', 'rò'], 'gi', 'o', 'huyền', 'Giò chả viết bằng gi.'],
   ['Mẹ gọi, bé vâng', 'thật to.', 'dạ', ['rạ'], 'd', 'a', 'nặng', 'Vâng dạ viết bằng d.'],
   ['Em đọc', 'tranh.', 'truyện', ['chuyện', 'truyền'], 'tr', 'uyên', 'nặng', 'Truyện tranh viết bằng tr, dấu nặng.'],
-  ['Bé', 'bóng cho bạn.', 'chuyền', ['truyền', 'chuyện'], 'ch', 'uyên', 'huyền', 'Chuyền bóng viết bằng ch, dấu huyền.'],
+  ['Bé', 'bóng cho bạn.', 'chuyền', ['chuyện', 'truyện'], 'ch', 'uyên', 'huyền', 'Chuyền bóng viết bằng ch, dấu huyền.'],
   ['Giọt', 'long lanh trên lá.', 'sương', ['xương', 'sườn'], 's', 'ương', '', 'Giọt sương viết bằng s.'],
   ['Con cá có nhiều', '.', 'xương', ['sương', 'xưởng'], 'x', 'ương', '', 'Xương cá viết bằng x.'],
   ['Hôm nay là', 'nhật của bé.', 'sinh', ['xinh'], 's', 'inh', '', 'Sinh nhật viết bằng s.'],

@@ -175,7 +175,7 @@ function phepTrong100(dang: number): PhepTinh {
 
 function loiLeo({ a, b, dau }: PhepTinh, kq: number): Pick<CauChung, 'goiY' | 'khen'> {
   const cong = dau === '+';
-  if (a <= 10 && b <= 10) {
+  if ((cong ? a + b : a) <= 10) {
     return {
       goiY: [
         cong ? `Nhẩm đếm thêm: từ ${a} đếm tiếp ${b} bước.` : `Nhẩm đếm lùi: từ ${a} lùi lại ${b} bước.`,
@@ -238,7 +238,7 @@ function raLeoThap(bac: Bac): CauLeoThap[] {
   return namCau('leo-thap', soTang, (tang) => {
     const p = ke[tang]();
     const kq = tinh(p.a, p.dau, p.b);
-    const lon = p.a > 10 || p.b > 10;
+    const lon = p.a > 10 || p.b > 10 || kq > 10;
     const dapAn = p.an ? p.b : kq;
     return {
       loai: 'leo-thap', tang, soTang, a: p.a, b: p.b, dau: p.dau, kq, an: p.an,
@@ -395,7 +395,7 @@ function raXeBuyt(bac: Bac): CauXeBuyt[] {
       de: `Xe có ${dau} bạn. Bến 1 ${t(d1, s1)}, bến 2 ${t(d2, s2)}. Tính lần lượt từ trái sang phải.`,
       goiY: [
         `Tính từ trái sang phải: lấy ${dau} ${d1} ${s1} trước. Lên xe là cộng, xuống xe là trừ.`,
-        `${dau} ${d1} ${s1} = ${giua}. Rồi lấy ${giua} ${d2} ${s2}.`,
+        `Bến 1: từ ${dau} đếm ${d1 === '+' ? 'thêm' : 'lùi'} ${s1}. Bến 2: từ số vừa tìm được, đếm ${d2 === '+' ? 'thêm' : 'lùi'} ${s2}.`,
       ],
       khen: `Giỏi quá! ${bieuThuc} = ${cuoi}. Con tính lần lượt từ trái sang phải.`,
     };
@@ -574,7 +574,22 @@ function tramTinh(bac: Bac): PhanDao {
   };
 }
 
-const CANH: Record<Hinh, string> = { tron: 'không có cạnh nào', vuong: '4 cạnh dài bằng nhau', tamGiac: '3 cạnh', chuNhat: '2 cạnh dài và 2 cạnh ngắn' };
+/** Cụm vị ngữ đứng sau "Hình nào …", "hình …", "Hình tròn …". */
+const CANH: Record<Hinh, string> = { tron: 'không có cạnh nào', vuong: 'có 4 cạnh dài bằng nhau', tamGiac: 'có 3 cạnh', chuNhat: 'có 2 cạnh dài và 2 cạnh ngắn' };
+/** Gợi ý ở trạm hình (chỉ có hình vẽ, không có đồ vật trong phòng). */
+const GOI_Y_TRAM: Record<Hinh, [string, string]> = {
+  tron: ['Hình tròn không có cạnh, không có góc.', 'Tìm hình có viền cong đều, tròn như quả bóng.'],
+  vuong: ['Hình vuông có 4 cạnh dài bằng nhau.', 'Hình dài ra một bên là hình chữ nhật, không phải hình vuông.'],
+  tamGiac: ['Hình tam giác có 3 cạnh và 3 góc.', 'Tìm hình có 3 góc nhọn như chiếc nón.'],
+  chuNhat: ['Hình chữ nhật có 2 cạnh dài và 2 cạnh ngắn.', 'Hình có 4 cạnh bằng nhau là hình vuông, không chọn nhé.'],
+};
+/** Tả hình mà không nói tên (câu "Đây là hình gì?"). */
+const TA_HINH: Record<Hinh, string> = {
+  tron: 'Hình này không có cạnh nào, không có góc nào.',
+  vuong: 'Hình này có 4 cạnh, các cạnh dài bằng nhau.',
+  tamGiac: 'Hình này có 3 cạnh và 3 góc.',
+  chuNhat: 'Hình này có 4 cạnh: 2 cạnh dài và 2 cạnh ngắn.',
+};
 
 function tramHinh(bac: Bac): PhanDao {
   const TAT: Hinh[] = ['tron', 'vuong', 'tamGiac', 'chuNhat'];
@@ -583,10 +598,11 @@ function tramHinh(bac: Bac): PhanDao {
     // Tìm hình theo số cạnh, 4 hình để chọn.
     const bo = tron(TAT);
     return {
-      hoi: `Hình nào có ${CANH[h]}?`, tranh: { t: 'hinh', hinh: bo }, chon: bo, dung: h,
-      de: `Trạm hình. Chạm vào hình có ${CANH[h]}.`,
-      goiY: ['Con đếm số cạnh của từng hình.', h === 'vuong' || h === 'chuNhat' ? 'Hình vuông và hình chữ nhật đều có 4 cạnh: nhìn xem cạnh có dài bằng nhau không.' : GOI_Y_HINH[h][0]],
-      khen: `Đúng rồi! ${TEN_HINH[h][0].toUpperCase()}${TEN_HINH[h].slice(1)} có ${CANH[h]}.`,
+      hoi: `Hình nào ${CANH[h]}?`, tranh: { t: 'hinh', hinh: bo }, chon: bo, dung: h,
+      de: `Trạm hình. Chạm vào hình ${CANH[h]}.`,
+      goiY: ['Con đếm số cạnh của từng hình.', h === 'vuong' || h === 'chuNhat' ? 'Hình vuông và hình chữ nhật đều có 4 cạnh: nhìn xem cạnh có dài bằng nhau không.'
+        : h === 'tron' ? 'Tìm hình có viền cong đều, không có góc nào.' : 'Hình có 3 cạnh thì có 3 góc nhọn.'],
+      khen: `Đúng rồi! ${TEN_HINH[h][0].toUpperCase()}${TEN_HINH[h].slice(1)} ${CANH[h]}.`,
     };
   }
   if (bac === 1 || Math.random() < 0.5) {
@@ -595,8 +611,8 @@ function tramHinh(bac: Bac): PhanDao {
     return {
       hoi: `Hình nào là ${TEN_HINH[h]}?`, tranh: { t: 'hinh', hinh: bo }, chon: bo, dung: h,
       de: `Trạm hình. Chạm vào ${TEN_HINH[h]}.`,
-      goiY: GOI_Y_HINH[h],
-      khen: `Đúng rồi! ${GOI_Y_HINH[h][0]}`,
+      goiY: GOI_Y_TRAM[h],
+      khen: `Đúng rồi! ${GOI_Y_TRAM[h][0]}`,
     };
   }
   const ten = tron(TAT.filter((x) => x !== h)).slice(0, 2);
@@ -604,7 +620,7 @@ function tramHinh(bac: Bac): PhanDao {
     hoi: 'Đây là hình gì?', tranh: { t: 'hinh', hinh: [h] },
     chon: tron([h, ...ten]).map((x) => TEN_HINH[x]), dung: TEN_HINH[h],
     de: 'Trạm hình. Đây là hình gì?',
-    goiY: GOI_Y_HINH[h],
+    goiY: [TA_HINH[h], 'Hình tròn không có cạnh. Hình tam giác có 3 cạnh. Hình vuông và hình chữ nhật có 4 cạnh.'],
     khen: `Đúng! Đây là ${TEN_HINH[h]}.`,
   };
 }
@@ -665,7 +681,7 @@ function tramGio(bac: Bac): PhanDao {
   // Bậc 3: có cả ngày theo hướng ngược lại (dễ nhầm hôm qua/ngày mai).
   const nguoc = mai ? THU[i - 1] : THU[i + 1];
   const sai = tron(THU.filter((x) => x !== kq && x !== THU[i] && x !== nguoc));
-  const bo = bac === 3 && nguoc ? [nguoc, ...sai.slice(0, 2)] : sai.slice(0, 2);
+  const bo = bac === 3 ? (nguoc ? [nguoc, ...sai.slice(0, 2)] : sai.slice(0, 3)) : sai.slice(0, 2);
   return {
     hoi: `Hôm nay là ${trongCau(THU[i])}. ${mai ? 'Ngày mai' : 'Hôm qua'} là thứ mấy?`, tranh: { t: 'lich', thu: THU[i] },
     chon: tron([kq, ...bo]), dung: kq,

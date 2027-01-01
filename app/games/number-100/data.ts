@@ -154,7 +154,9 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
     const c = chuc(n);
     const d = dv(n);
     const goiY: [string, string] = [
-      `Đọc hàng chục trước: ${c} chục đọc là "${c === 1 ? 'mười' : docSo(c * 10)}".`,
+      d === 0
+        ? 'Chữ số hàng đơn vị là 0, đây là số tròn chục.'
+        : `Đọc hàng chục trước: ${c} chục đọc là "${c === 1 ? 'mười' : docSo(c * 10)}".`,
       d === 1 && c > 1
         ? 'Số 1 đứng sau "mươi" đọc là "mốt".'
         : d === 5
@@ -188,7 +190,7 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
       maCau: `${kieu}:${n}`,
       de: `Tìm số đọc là: ${docSo(n)}.`,
       goiY,
-      khen: `Đúng rồi! ${docSo(n)} viết là ${n}.`,
+      khen: `Đúng rồi! ${docSo(n)[0].toUpperCase()}${docSo(n).slice(1)} viết là ${n}.`,
     };
   });
 }
@@ -199,8 +201,9 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
 
 function capCaSau(bac: Bac, i: number): [number, number] {
   if (bac === 1) {
-    const a = rand(1, 4); const b = rand(a + 1, 5);
-    return [a * 10 + rand(0, 9), Math.min(50, b * 10 + rand(0, 9))];
+    // Chục 1–4 (số 10–49), thỉnh thoảng số lớn là 50 — trước đây kẹp Math.min(50, …) làm nửa số câu ra 50.
+    const a = rand(1, 3); const b = rand(a + 1, 4);
+    return [a * 10 + rand(0, 9), Math.random() < 0.1 ? 50 : b * 10 + rand(0, 9)];
   }
   if (bac === 2) {
     switch (i % 5) {
@@ -247,7 +250,7 @@ function raCaSau(bac: Bac): CauCaSau[] {
    Bậc 3: 4 toa nhiễu sát: cùng chục, đảo chữ số (45, 54, 44, 55). */
 
 function boSoTau(bac: Bac, k: number): number[] {
-  if (bac === 1) return khacNhau(5, () => rand(1, 5)).slice(0, k).map((c) => Math.min(50, c * 10 + rand(0, 9)));
+  if (bac === 1) return khacNhau(4, () => rand(1, 4)).slice(0, k).map((c) => c * 10 + rand(0, 9));
   if (bac === 2) return khacNhau(k, () => rand(10, 99));
   if (Math.random() < 0.5) {
     const c = rand(1, 8); const d = rand(c + 1, 9);
@@ -315,7 +318,7 @@ function raBangSo(bac: Bac): CauBangSo[] {
     const goiY: [string, string] = bac === 3
       ? [
         cot === 10 ? 'Lá sáng ở cột cuối: các số ở cột này đều là số tròn chục.' : `Các số ở cột này đều có ${cot} đơn vị.`,
-        cot === 10 ? `Số tròn chục ở cuối hàng bắt đầu từ ${hang + 1}.` : `Các số ở hàng này đều có ${chuc(hoi)} chục.`,
+        cot === 10 ? `Số tròn chục ở cuối hàng bắt đầu từ ${hang + 1}.` : `Các số ở hàng này (trừ ô cuối là số tròn chục) đều có ${chuc(hoi)} chục.`,
       ]
       : [
         // Chỉ nhắc ô bên cạnh nào đang nhìn thấy (không bị lá che).
@@ -330,7 +333,11 @@ function raBangSo(bac: Bac): CauBangSo[] {
                 : cot === 10 ? 'Cột cuối là các số tròn chục.' : `Các số ở cột này đều có ${cot} đơn vị.`,
         hoi === hang + 10
           ? 'Cuối hàng là số tròn chục.'
-          : `Hàng này bắt đầu từ ${hang + 1}. Các số trong hàng đều có ${chuc(hoi)} chục, cột ${cot} nghĩa là ${dv(hoi)} đơn vị.`,
+          : hoi < 10
+            ? 'Hàng đầu tiên đếm 1, 2, 3… Con đếm tới ô lá sáng.'
+            : cot === 1
+              ? `Ô đầu hàng có 1 đơn vị. Các số trong hàng này (trừ ô cuối) đều có ${chuc(hoi)} chục.`
+              : `Hàng này bắt đầu từ ${hang + 1}. Cột ${cot} nghĩa là ${dv(hoi)} đơn vị.`,
       ];
     la.sort((a, b) => a - b);
     return {

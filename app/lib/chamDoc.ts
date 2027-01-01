@@ -40,19 +40,51 @@ export function chuanHoa(s: string): string[] {
     .map(motKieuDau);
 }
 
+/* ── Tiếng có vần hiếm ──
+ * Máy nhận giọng (Google, Whisper) đoán chữ theo từ hay gặp, nên tiếng có vần hiếm như "choắt", "loắt",
+ * "ngoằn", "xoong" gần như không bao giờ được viết ra đúng dù bé đọc chuẩn: máy ra "chuốt", "chuất", "nuốt".
+ * Với riêng những tiếng này, nghe ra tiếng CÙNG THANH, CÙNG ÂM CUỐI và âm đầu thuộc nhóm hay lẫn thì tính đúng. */
+const VAN_HIEM = /oă|oo|oe[ont]|uy(?:ch|nh|t|p)|uơ|oach/;
+const AM_DAU = /^(ngh|ng|nh|ch|tr|gh|gi|kh|ph|qu|th|[bcdđghklmnpqrstvx])?/;
+const AM_CUOI = /(ch|nh|ng|[cmnpt])$/;
+const NHOM_DAU: Record<string, string> = { tr: 'ch', n: 'l', x: 's', gi: 'd', r: 'd', k: 'c', q: 'c', qu: 'c', gh: 'g', ngh: 'ng' };
+const thanhCua = (t: string) => t.normalize('NFD').match(THANH)?.[0] ?? '';
+
+export function laTiengHiem(t: string): boolean {
+  return VAN_HIEM.test(boThanh(t).replace(AM_DAU, ''));
+}
+
+function ganTiengHiem(goc: string, nghe: string, deThanh: boolean): boolean {
+  const a = boThanh(goc), b = boThanh(nghe);
+  const dauA = a.match(AM_DAU)?.[0] ?? '', dauB = b.match(AM_DAU)?.[0] ?? '';
+  if ((NHOM_DAU[dauA] ?? dauA) !== (NHOM_DAU[dauB] ?? dauB)) return false;
+  if ((a.match(AM_CUOI)?.[0] ?? '') !== (b.match(AM_CUOI)?.[0] ?? '')) return false;
+  const tb = thanhCua(nghe);
+  return tb === thanhCua(goc) || (deThanh && tb === '');
+}
+
 /**
  * `deThanh`: chấm dễ — nhận đúng cả khi trình duyệt nghe ra tiếng KHÔNG dấu thanh ("hoa" cho "hoạ").
  * Nhận giọng nói của trình duyệt hay làm rơi dấu với giọng trẻ nhỏ, nên trò chơi cho bé bật cờ này;
  * nghe ra một thanh KHÁC (vd "hóa") thì vẫn là sai.
+ * `deTuHiem` (mặc định theo deThanh): tiếng có vần hiếm được nhận cả khi máy viết ra tiếng gần giống (xem trên).
  */
-export function chamDoc(baiDoc: string, nghe: string, { deThanh = false }: { deThanh?: boolean } = {}): { tieng: TiengCham[]; diem: number; tuSai: string[] } {
+export function chamDoc(
+  baiDoc: string,
+  nghe: string,
+  { deThanh = false, deTuHiem = deThanh }: { deThanh?: boolean; deTuHiem?: boolean } = {},
+): { tieng: TiengCham[]; diem: number; tuSai: string[] } {
   const gocTho = baiDoc.split(/\s+/).filter(Boolean);
   const goc = gocTho.map((t) => chuanHoa(t)[0] ?? '');
+  const hiem = deTuHiem ? goc.filter((g) => g && laTiengHiem(g)) : [];
   const be = chuanHoa(nghe).map((t) => {
-    if (!deThanh || t !== boThanh(t)) return t;
+    if (goc.includes(t)) return t;
     // Tiếng nghe được không có thanh: nếu khớp với một tiếng của bài khi bỏ thanh thì coi là tiếng đó.
-    const trung = goc.find((g) => g && boThanh(g) === t);
-    return trung ?? t;
+    if (deThanh && t === boThanh(t)) {
+      const trung = goc.find((g) => g && boThanh(g) === t);
+      if (trung) return trung;
+    }
+    return hiem.find((g) => ganTiengHiem(g, t, deThanh)) ?? t;
   });
   const n = goc.length;
   const m = be.length;

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import BanInPhieu from './BanInPhieu';
 import type { Phieu } from './kieu';
 
-function laAdmin(): boolean {
+export function laAdmin(): boolean {
   const token = localStorage.getItem('bhh_admin_token');
   if (!token) return false;
   try {

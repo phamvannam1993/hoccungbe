@@ -5,6 +5,15 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { syncAccess } from '../actions';
 import { getAccountToken } from '../lib/account';
 
+/** Token trang quản trị (chỉ lưu khi đăng nhập admin) — để admin mở mọi gói mà không nhập mã. */
+function getAdminToken(): string | null {
+  try {
+    return localStorage.getItem('bhh_admin_token');
+  } catch {
+    return null;
+  }
+}
+
 const POLL_MS = 60 * 1000;
 
 /**
@@ -21,14 +30,14 @@ export default function AccessSync() {
   useEffect(() => {
     let alive = true;
     const run = (force = false) =>
-      syncAccess(getAccountToken(), force)
+      syncAccess(getAccountToken(), force, getAdminToken())
         .then((changed) => {
           if (alive && changed) router.refresh();
         })
         .catch(() => {});
     run(needUnlock);
     const onStorage = (e: StorageEvent) => {
-      if (e.key === 'bhh_token' || e.key === null) run(true);
+      if (e.key === 'bhh_token' || e.key === 'bhh_admin_token' || e.key === null) run(true);
     };
     const onVisible = () => {
       if (document.visibilityState === 'visible') run();

@@ -103,21 +103,32 @@ export async function activateCode(_prev: ActivateState, formData: FormData): Pr
 const SYNC_EVERY_MS = 60 * 1000;
 
 /**
- * Gọi từ trình duyệt khi mở khu /khoa-hoc-iq: đăng nhập máy mới → lấy lại các khóa của tài khoản;
+ * Gọi từ trình duyệt khi mở khu /khoa-hoc-iq, /goi-tai-lieu: đăng nhập máy mới → lấy lại các khóa của tài khoản;
  * đổi tài khoản / đăng xuất → bỏ quyền của tài khoản cũ. Trả true nếu quyền thay đổi (cần tải lại trang).
+ * `adminToken` = token trang quản trị (bhh_admin_token): admin chỉ đăng nhập trang quản trị vẫn mở được mọi gói,
+ * in / tải bản in không phải nhập mã. Quyền admin do API xác nhận (laAdmin), không tin token phía trình duyệt.
  */
-export async function syncAccess(token: string | null, force = false): Promise<boolean> {
+export async function syncAccess(token: string | null, force = false, adminToken: string | null = null): Promise<boolean> {
   const prev = await readAccessCookie();
-  const userId = token ? tokenUserId(token.slice(0, 2048)) : null;
+  let userId = token ? tokenUserId(token.slice(0, 2048)) : null;
+  const adminId = adminToken ? tokenUserId(adminToken.slice(0, 2048)) : null;
+  if (!userId && adminId) {
+    if (!force && prev?.u === adminId && Date.now() - prev.t < SYNC_EVERY_MS) return false;
+    if (await laAdmin(adminToken!.slice(0, 2048))) {
+      userId = adminId;
+      token = null;
+    }
+  }
   if (!userId) {
     if (!prev) return false;
     await clearAccessCookie();
     revalidatePath('/khoa-hoc-iq', 'layout');
     return Object.keys(prev.a).length > 0;
   }
-  if (!force && prev?.u === userId && Date.now() - prev.t < SYNC_EVERY_MS) return false;
+  if (token && !force && prev?.u === userId && Date.now() - prev.t < SYNC_EVERY_MS) return false;
 
-  const account = await fetchAccount(token!);
+  // Chỉ có token quản trị (đã xác nhận admin ở trên): không có khóa mua riêng, chỉ mở hết theo quyền admin.
+  const account = token ? await fetchAccount(token) : {};
   if (account === 'error') return false; // API trục trặc → giữ nguyên quyền đang có.
   if (account === null) {
     // Token hết hạn: coi như đăng xuất.
@@ -127,7 +138,7 @@ export async function syncAccess(token: string | null, force = false): Promise<b
     return Object.keys(prev.a).length > 0;
   }
   // Admin: mở mọi khóa / gói (in được toàn bộ); gói đã mua thật giữ hạn xa hơn nếu có.
-  if (await laAdmin(token!)) {
+  if (!token || (await laAdmin(token)) || (adminId && (await laAdmin(adminToken!.slice(0, 2048))))) {
     for (const [slug, exp] of Object.entries(adminAccessMap())) account[slug] = Math.max(account[slug] ?? 0, exp);
   }
   const before = prev?.u === userId ? JSON.stringify(Object.keys(prev.a).sort()) : '';

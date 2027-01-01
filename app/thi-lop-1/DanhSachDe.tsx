@@ -7,6 +7,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import UpsellLink from '../components/upsell/UpsellLink';
+import InBoAdmin from './InBoAdmin';
 
 export type BoDe = {
   key: string;
@@ -107,6 +108,7 @@ export default function DanhSachDe({ bo, base = '/thi-lop-1', spot = 'thi-lop-1-
                   </li>
                 ))}
               </ul>
+              <InBoAdmin base={base} slugs={b.items.map((e) => e.slug)} ten={b.title} />
               {b.goi ? (
                 <UpsellLink spot={spot} href={`/goi-tai-lieu/${b.goi.slug}`} className="mt-3 flex items-center gap-2 rounded-2xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800 hover:bg-amber-100">
                   <span aria-hidden>🖨️</span>

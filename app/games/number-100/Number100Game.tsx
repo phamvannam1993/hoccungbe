@@ -39,11 +39,17 @@ export default function Number100Game() {
   const [sao, setSao] = useState<Record<string, number>>({});
   const [lanChoi, setLanChoi] = useState(0);
   const hen = useRef<number | undefined>(undefined);
+  const vaoManRef = useRef<(ma: MaMan) => void>(() => {});
 
   useThuongSao(trangThai === 'xong');
 
   useEffect(() => {
-    const t = window.setTimeout(() => setSao(docLuu()), 0);
+    const t = window.setTimeout(() => {
+      setSao(docLuu());
+      // Vào từ trang bài học: /tro-choi/so-den-100?man=ca-sau → mở thẳng màn đó.
+      const ma = new URLSearchParams(window.location.search).get('man');
+      if (ma && MAN.some((m) => m.ma === ma)) vaoManRef.current(ma as MaMan);
+    }, 0);
     return () => {
       window.clearTimeout(t);
       stopSpeaking();
@@ -73,6 +79,10 @@ export default function Number100Game() {
     setLanChoi((x) => x + 1);
     noi(moi[0].de);
   };
+
+  useEffect(() => {
+    vaoManRef.current = vaoMan;
+  });
 
   const veBang = () => {
     window.clearTimeout(hen.current);

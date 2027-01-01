@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import LessonDetailPage from '../../components/edu/LessonDetailPage';
+import ChoiSoDen100, { manTheoBai } from '../../games/number-100/LoiVao';
 import QuizPlayPage from '../../components/edu/QuizPlayPage';
 import ExamGroupPage from '../../components/edu/ExamGroupPage';
 import { parseExerciseParam } from '../../lib/quiz-slug';
@@ -443,6 +444,11 @@ export default async function Page({ params }: Props) {
       {videoLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(videoLd) }} />}
 
       <LessonDetailPage lessonSlug={lesson.slug} />
+
+      {(() => {
+        const man = manTheoBai(lesson.course?.slug ?? cSlug, lesson.slug);
+        return man ? <ChoiSoDen100 man={man} /> : null;
+      })()}
 
       <section className="mx-auto w-full max-w-3xl px-4 pb-16 pt-2">
         <div className="rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 overflow-hidden">

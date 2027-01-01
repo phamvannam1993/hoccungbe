@@ -150,6 +150,7 @@
   color: #d61f63; font-size: clamp(24px, 5vw, 34px); font-weight: 900; box-shadow: 0 4px 0 rgba(60, 20, 80, 0.12);
 }
 .luoiTranh:not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 640px; }
+.luoiBon:not(#\#):not(#\#) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; }
 .theChon:not(#\#):not(#\#) {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 8px; border: 0; border-radius: 22px; background: #fff; cursor: pointer; font-family: inherit;
@@ -277,6 +278,8 @@
 .tayChi:not(#\#):not(#\#) { position: absolute; right: -18px; top: -26px; animation: boi 1.6s ease-in-out infinite; pointer-events: none; }
 
 @media (max-width: 560px) {
+  .luoiBon:not(#\#):not(#\#) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .luoiBon .khungAnh:not(#\#):not(#\#) { aspect-ratio: 4 / 3; }
   .canhXanh:not(#\#):not(#\#) { background: linear-gradient(#c9f3e2, #f3fffa); }
   .o:not(#\#):not(#\#) { min-width: 58px; height: 60px; font-size: 30px; padding: 0 10px; border-radius: 15px; }
   .oNho:not(#\#):not(#\#) { font-size: 17px; min-width: 50px; }
@@ -306,3 +309,5 @@
   .choQua i:not(#\#):not(#\#) { min-width: 24px; height: 26px; font-size: 16px; }
   .chuTieng:not(#\#):not(#\#) { font-size: 36px; }
 }
+
+.nhanNghe:not(#\#):not(#\#) { font-size: 13px; font-weight: 800; color: #8a7fa3; margin-right: 4px; }

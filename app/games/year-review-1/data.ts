@@ -1,7 +1,7 @@
 // Chủ đề 9 – Ôn tập cuối năm (Toán 1 Kết nối tri thức, Bài 38–40) và các bài Luyện tập chung.
-// Mỗi màn là một chặng câu sinh ngẫu nhiên lúc bé bấm vào màn (chỉ chạy ở trình duyệt).
+// Mỗi màn là một chặng câu sinh ngẫu nhiên lúc bé bấm vào màn (chỉ chạy ở trình duyệt), theo 3 bậc Dễ – Vừa – Khó.
 
-import type { CauChung, ThongTinMan } from '../_khung/KhungTroChoi';
+import type { Bac, CauChung, ThongTinMan } from '../_khung/KhungTroChoi';
 
 export type MaMan = 'leo-thap' | 'cho-qua' | 'xe-buyt' | 'san-hinh' | 'dao-kho-bau';
 
@@ -15,13 +15,17 @@ export const MAN: ThongTinMan[] = [
 
 export type Dau = '+' | '−';
 
-export type CauLeoThap = CauChung & { loai: 'leo-thap'; tang: number; soTang: number; a: number; b: number; dau: Dau; kq: number; chon: number[] };
+/** an: bậc Khó, che số thứ hai (a ± ? = kq), đáp án là b. */
+export type CauLeoThap = CauChung & { loai: 'leo-thap'; tang: number; soTang: number; a: number; b: number; dau: Dau; kq: number; chon: number[]; an?: boolean };
 
 export type Qua = 'cam' | 'tao' | 'chanh';
 export type CauChoQua = CauChung & {
   loai: 'cho-qua';
-  kieu: 'them' | 'bot';
+  /** them/bot: thêm vào, bớt đi; gop: gộp hai loại quả; tach: biết tất cả và một loại, tìm loại kia. */
+  kieu: 'them' | 'bot' | 'gop' | 'tach';
   qua: Qua;
+  /** Loại quả thứ hai (gop, tach). */
+  qua2?: Qua;
   a: number;
   b: number;
   kq: number;
@@ -77,22 +81,57 @@ const tron = <T,>(xs: T[]): T[] => {
 const chuc = (n: number) => Math.floor(n / 10);
 const dv = (n: number) => n % 10;
 const tinh = (a: number, d: Dau, b: number) => (d === '+' ? a + b : a - b);
+const docDau = (d: Dau) => (d === '+' ? 'cộng' : 'trừ');
 
 /** 3 lựa chọn số quanh đáp án (không âm, không trùng). */
-function chonSo(kq: number, k = 3, xa: number[] = [1, -1, 2, -2, 10, -10], max = 100): number[] {
+function chonSo(kq: number, k = 3, xa: number[] = [1, -1, 2, -2, 10, -10], max = 100, min = 0): number[] {
   const bo = new Set<number>([kq]);
   for (const d of tron(xa)) {
     if (bo.size >= k) break;
-    if (kq + d >= 0 && kq + d <= max) bo.add(kq + d);
+    if (kq + d >= min && kq + d <= max) bo.add(kq + d);
   }
   for (let x = 1; bo.size < k && x < 20; x++) {
-    if (kq - x >= 0) bo.add(kq - x);
+    if (kq - x >= min) bo.add(kq - x);
     if (bo.size < k && kq + x <= max) bo.add(kq + x);
   }
   return tron([...bo]);
 }
 
-/* ─────────── 1. Leo tháp 10 tầng ─────────── */
+const KHOA_LUU = 'year-review-1:sao';
+const maCua = (c: CauChung) => c.maCau ?? c.de;
+
+/** Mã câu bé đã gặp gần đây ở màn (khung lưu ở `${khoaLuu}:da-gap:${ma}`). */
+function daGap(ma: string): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    return new Set(JSON.parse(localStorage.getItem(`${KHOA_LUU}:da-gap:${ma}`) || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+
+/**
+ * Sinh n câu cho từng vị trí (tầng tháp, trạm đảo… phụ thuộc vị trí), tránh câu trùng trong lượt và câu bé vừa gặp.
+ * Khung thay câu trùng bằng câu lấy từ lượt khác — câu đó mang sai số tầng/trạm — nên ở đây tự tránh trước;
+ * nếu kho đã cạn thì gắn thêm đuôi ngẫu nhiên vào mã để khung không thay.
+ */
+function namCau<C extends CauChung>(ma: string, n: number, sinh: (i: number) => C): C[] {
+  const gap = daGap(ma);
+  const ds: C[] = [];
+  const dung = new Set<string>();
+  for (let i = 0; i < n; i++) {
+    let c = sinh(i);
+    for (let lan = 0; lan < 80 && (dung.has(maCua(c)) || gap.has(maCua(c))); lan++) c = sinh(i);
+    if (dung.has(maCua(c)) || gap.has(maCua(c))) c = { ...c, maCau: `${maCua(c)}#${Math.random().toString(36).slice(2, 8)}` };
+    dung.add(maCua(c));
+    ds.push(c);
+  }
+  return ds;
+}
+
+/* ─────────── 1. Leo tháp 10 tầng ───────────
+   Bậc 1: tính nhẩm trong 10 và số tròn chục. Bậc 2: trong 10 rồi cộng, trừ không nhớ trong 100.
+   Bậc 3: hai chữ số ± hai chữ số và tìm số còn thiếu (45 − ? = 23), 4 lựa chọn nhiễu sát (±1, ±10). */
 
 type PhepTinh = { a: number; b: number; dau: Dau };
 
@@ -105,7 +144,7 @@ function phepTrong10(): PhepTinh {
   return { a, b: rand(1, a - 1), dau: '−' };
 }
 
-/** Cộng, trừ không nhớ trong 100, theo 4 dạng của Chủ đề 7. */
+/** Cộng, trừ không nhớ trong 100, theo 3 dạng của Chủ đề 7 (0 tròn chục, 1 hai chữ số ± một chữ số, 2 hai chữ số ± hai chữ số). */
 function phepTrong100(dang: number): PhepTinh {
   switch (dang) {
     case 0: { // tròn chục
@@ -142,14 +181,14 @@ function loiLeo({ a, b, dau }: PhepTinh, kq: number): Pick<CauChung, 'goiY' | 'k
         cong ? `Nhẩm đếm thêm: từ ${a} đếm tiếp ${b} bước.` : `Nhẩm đếm lùi: từ ${a} lùi lại ${b} bước.`,
         cong ? `Con nhớ bảng cộng: ${a} cộng ${b} bằng mấy?` : `Con nghĩ: mấy cộng ${b} thì được ${a}?`,
       ],
-      khen: `Đúng rồi! ${a} ${cong ? 'cộng' : 'trừ'} ${b} bằng ${kq}.`,
+      khen: `Đúng rồi! ${a} ${docDau(dau)} ${b} bằng ${kq}.`,
     };
   }
   if (dv(a) === 0 && dv(b) === 0) {
     return {
       goiY: [
         `${a} là ${chuc(a)} chục, ${b} là ${chuc(b)} chục.`,
-        `${chuc(a)} chục ${cong ? 'cộng' : 'trừ'} ${chuc(b)} chục bằng ${cong ? chuc(a) + chuc(b) : chuc(a) - chuc(b)} chục.`,
+        `${chuc(a)} chục ${docDau(dau)} ${chuc(b)} chục bằng mấy chục?`,
       ],
       khen: `Đúng! Con tính theo chục: ${a} ${dau} ${b} = ${kq}.`,
     };
@@ -165,52 +204,127 @@ function loiLeo({ a, b, dau }: PhepTinh, kq: number): Pick<CauChung, 'goiY' | 'k
   }
   return {
     goiY: [
-      `Tính đơn vị trước: ${dv(a)} ${dau} ${dv(b)} = ${tinh(dv(a), dau, dv(b))}.`,
-      `Rồi tính chục: ${chuc(a)} ${dau} ${chuc(b)} = ${tinh(chuc(a), dau, chuc(b))}.`,
+      `Tính đơn vị trước: ${dv(a)} ${dau} ${dv(b)} bằng mấy?`,
+      `Rồi tính chục: ${chuc(a)} ${dau} ${chuc(b)} bằng mấy?`,
     ],
     khen: `Đúng! Đơn vị trước, chục sau: ${a} ${dau} ${b} = ${kq}.`,
   };
 }
 
-function raLeoThap(): CauLeoThap[] {
-  // 10 tầng, dễ dần lên khó: 4 câu trong 10 rồi 6 câu không nhớ trong 100.
-  const phep: PhepTinh[] = [
-    phepTrong10(), phepTrong10(), phepTrong10(), phepTrong10(),
-    phepTrong100(0), phepTrong100(1), phepTrong100(1), phepTrong100(0), phepTrong100(2), phepTrong100(2),
-  ];
-  return phep.map((p, tang) => {
+/** Lời cho câu tìm số còn thiếu: a ± ? = kq. */
+function loiTim({ a, b, dau }: PhepTinh, kq: number): Pick<CauChung, 'goiY' | 'khen'> {
+  const cong = dau === '+';
+  return {
+    goiY: dv(a) === 0 && dv(kq) === 0
+      ? [cong ? `${a} thêm mấy thì được ${kq}? Con lấy ${kq} trừ ${a}.` : `${a} bớt mấy thì còn ${kq}? Con lấy ${a} trừ ${kq}.`,
+        cong ? `${chuc(a)} chục thêm mấy chục thì được ${chuc(kq)} chục?` : `${chuc(a)} chục bớt mấy chục thì còn ${chuc(kq)} chục?`]
+      : cong
+        ? [`${a} thêm mấy thì được ${kq}? Con lấy ${kq} trừ ${a}.`, `So từng hàng: đơn vị ${dv(a)} lên ${dv(kq)}, chục ${chuc(a)} lên ${chuc(kq)}.`]
+        : [`${a} bớt mấy thì còn ${kq}? Con lấy ${a} trừ ${kq}.`, `So từng hàng: đơn vị ${dv(a)} còn ${dv(kq)}, chục ${chuc(a)} còn ${chuc(kq)}.`],
+    khen: `Đúng! ${a} ${dau} ${b} = ${kq}. Số còn thiếu là ${b}.`,
+  };
+}
+
+function raLeoThap(bac: Bac): CauLeoThap[] {
+  type Tang = PhepTinh & { an?: boolean };
+  const trong10 = (): Tang => phepTrong10();
+  const d = (dang: number, an = false) => (): Tang => ({ ...phepTrong100(dang), an });
+  const ke: (() => Tang)[] = bac === 1
+    ? [trong10, trong10, trong10, d(0), trong10, d(0), trong10, d(0), trong10, d(0)]
+    : bac === 2
+      ? [trong10, trong10, trong10, trong10, d(0), d(1), d(1), d(0), d(2), d(2)]
+      : [d(1), d(2), d(2), d(0, true), d(2), d(1, true), d(2), d(0, true), d(2), d(1, true)];
+  const soTang = ke.length;
+  return namCau('leo-thap', soTang, (tang) => {
+    const p = ke[tang]();
     const kq = tinh(p.a, p.dau, p.b);
+    const lon = p.a > 10 || p.b > 10;
+    const dapAn = p.an ? p.b : kq;
     return {
-      loai: 'leo-thap', tang, soTang: phep.length, ...p, kq,
-      chon: chonSo(kq, 3, tang >= 4 ? [1, -1, 10, -10] : [1, -1, 2], tang >= 4 ? 99 : 10),
-      de: `Tầng ${tang + 1}. ${p.a} ${p.dau === '+' ? 'cộng' : 'trừ'} ${p.b} bằng mấy?`,
-      ...loiLeo(p, kq),
+      loai: 'leo-thap', tang, soTang, a: p.a, b: p.b, dau: p.dau, kq, an: p.an,
+      chon: bac === 3 ? chonSo(dapAn, 4, dapAn % 10 === 0 && dapAn >= 10 ? [10, -10, 20, -20] : [1, -1, 10, -10], 99, 1) : chonSo(dapAn, 3, lon ? [1, -1, 10, -10] : [1, -1, 2], lon ? 99 : 10),
+      maCau: `${p.a}${p.dau}${p.an ? '?' : p.b}=${p.an ? kq : '?'}`,
+      de: p.an ? `Tầng ${tang + 1}. ${p.a} ${docDau(p.dau)} mấy bằng ${kq}?` : `Tầng ${tang + 1}. ${p.a} ${docDau(p.dau)} ${p.b} bằng mấy?`,
+      ...(p.an ? loiTim(p, kq) : loiLeo(p, kq)),
     };
   });
 }
 
-/* ─────────── 2. Chợ quả của Hổ con ─────────── */
+/* ─────────── 2. Chợ quả của Hổ con ───────────
+   Bậc 1: thêm/bớt số nhỏ (≤ 6, thêm bớt 1–3), chọn 1 trong 2 phép tính.
+   Bậc 2: thêm/bớt trong 10, 3 phép tính. Bậc 3: gộp hai loại quả và tách (biết tất cả, tìm một loại), 3 phép tính. */
 
 const TEN_QUA: Record<Qua, string> = { cam: 'cam', tao: 'táo', chanh: 'chanh' };
+/** Việc làm hợp với từng loại quả (không ai "ăn mất" chanh). */
+const VIEC_BOT: Record<Qua, ((b: number) => string)[]> = {
+  cam: [(b) => `Hổ cho bạn Thỏ ${b} quả.`, (b) => `Hổ ăn mất ${b} quả.`, (b) => `Hổ bán đi ${b} quả.`],
+  tao: [(b) => `Hổ cho bạn Thỏ ${b} quả.`, (b) => `Hổ ăn mất ${b} quả.`, (b) => `Hổ bán đi ${b} quả.`],
+  chanh: [(b) => `Hổ cho bạn Thỏ ${b} quả.`, (b) => `Hổ bán đi ${b} quả.`],
+};
 
-function raChoQua(): CauChoQua[] {
-  const kieu: CauChoQua['kieu'][] = ['them', 'bot', 'them', 'bot', Math.random() < 0.5 ? 'them' : 'bot'];
-  const qua = tron<Qua>(['cam', 'tao', 'chanh', 'cam', 'tao']);
-  return kieu.map((k, i) => {
-    const q = qua[i];
+/** Phép tính nhiễu: đúng hai số nhưng sai dấu, hoặc đúng dấu nhưng sai một số. */
+function phepNhieu(a: number, b: number, cong: boolean, k: number): string[] {
+  const sai = [cong ? (a >= b ? `${a} − ${b}` : `${b} − ${a}`) : `${a} + ${b}`];
+  if (cong) sai.push(a + b + 1 <= 10 ? `${a} + ${b + 1}` : `${a - 1} + ${b}`);
+  else {
+    // Số trừ nhầm: không trùng số bị trừ, không trùng đáp án (để khỏi lộ đáp án trên nút).
+    const x = [b + 1, b - 1, b + 2, b - 2].find((n) => n >= 1 && n < a && n !== a - b);
+    sai.push(x ? `${a} − ${x}` : `${b} + ${a}`);
+  }
+  return sai.slice(0, k);
+}
+
+function raChoQua(bac: Bac): CauChoQua[] {
+  const kieu: CauChoQua['kieu'][] = bac === 3
+    ? tron<CauChoQua['kieu']>(['gop', 'tach', 'gop', 'tach', Math.random() < 0.5 ? 'gop' : 'tach'])
+    : ['them', 'bot', 'them', 'bot', Math.random() < 0.5 ? 'them' : 'bot'];
+  const soNhieu = bac === 1 ? 1 : 2;
+  return namCau('cho-qua', 5, (i) => {
+    const k = kieu[i];
+    const q = tron<Qua>(['cam', 'tao', 'chanh'])[0];
     const ten = TEN_QUA[q];
+    if (k === 'gop' || k === 'tach') {
+      const q2 = tron((['cam', 'tao', 'chanh'] as Qua[]).filter((x) => x !== q))[0];
+      const ten2 = TEN_QUA[q2];
+      if (k === 'gop') {
+        const a = rand(2, 6);
+        const b = rand(1, 10 - a);
+        const kq = a + b;
+        const dung = `${a} + ${b}`;
+        return {
+          loai: 'cho-qua', kieu: k, qua: q, qua2: q2, a, b, kq,
+          truyen: [`Hổ có ${a} quả ${ten}.`, `Hổ có ${b} quả ${ten2}.`, 'Hổ có tất cả mấy quả?'],
+          chon: tron([dung, ...phepNhieu(a, b, true, soNhieu)]), dung,
+          traLoi: `Hổ có tất cả ${kq} quả.`,
+          de: `Hổ có ${a} quả ${ten} và ${b} quả ${ten2}. Hỏi Hổ có tất cả mấy quả? Con chọn phép tính.`,
+          goiY: ['"Tất cả" là gộp hai nhóm lại. Con làm tính cộng.', `Gộp ${a} quả ${ten} với ${b} quả ${ten2}: đếm tiếp từ ${a}.`],
+          khen: `Đúng rồi! ${a} + ${b} = ${kq}. Gộp hai nhóm thì con làm tính cộng.`,
+        };
+      }
+      const a = rand(5, 10);
+      const b = rand(1, a - 1);
+      const kq = a - b;
+      const dung = `${a} − ${b}`;
+      return {
+        loai: 'cho-qua', kieu: k, qua: q, qua2: q2, a, b, kq,
+        truyen: [`Rổ có ${a} quả ${ten} và ${ten2}.`, `Có ${b} quả ${ten}.`, `Có mấy quả ${ten2}?`],
+        chon: tron([dung, ...phepNhieu(a, b, false, soNhieu)]), dung,
+        traLoi: `Có ${kq} quả ${ten2}.`,
+        de: `Rổ có ${a} quả ${ten} và ${ten2}. Có ${b} quả ${ten}. Hỏi có mấy quả ${ten2}? Con chọn phép tính.`,
+        goiY: [`Cả rổ có ${a} quả. Bớt đi ${b} quả ${ten} thì còn lại là ${ten2}. Con làm tính trừ.`, `Lấy ${a} trừ ${b}. Đếm lùi từ ${a}.`],
+        khen: `Đúng rồi! ${a} − ${b} = ${kq}. Có ${kq} quả ${ten2}.`,
+      };
+    }
     if (k === 'them') {
-      const a = rand(2, 7);
-      const b = rand(1, Math.min(5, 10 - a));
+      const a = bac === 1 ? rand(2, 5) : rand(2, 7);
+      const b = bac === 1 ? rand(1, Math.min(3, 6 - a)) : rand(1, Math.min(5, 10 - a));
       const kq = a + b;
       const nguoi = tron(['Mẹ cho thêm', 'Bà cho thêm', 'Hổ hái thêm'])[0];
       const dung = `${a} + ${b}`;
-      const sai2 = a >= b ? `${a} − ${b}` : `${b} − ${a}`;
       return {
         loai: 'cho-qua', kieu: k, qua: q, a, b, kq,
         truyen: [`Hổ có ${a} quả ${ten}.`, `${nguoi} ${b} quả.`, 'Hổ có tất cả mấy quả?'],
-        chon: tron([dung, sai2, `${kq} + ${b}`]),
-        dung,
+        chon: tron([dung, ...phepNhieu(a, b, true, soNhieu)]), dung,
         traLoi: `Hổ có tất cả ${kq} quả ${ten}.`,
         de: `Hổ có ${a} quả ${ten}. ${nguoi} ${b} quả. Hỏi Hổ có tất cả mấy quả ${ten}? Con chọn phép tính.`,
         goiY: [
@@ -220,20 +334,19 @@ function raChoQua(): CauChoQua[] {
         khen: `Đúng rồi! ${a} + ${b} = ${kq}. Thêm vào thì con làm tính cộng.`,
       };
     }
-    const a = rand(4, 10);
-    const b = rand(1, a - 1);
+    const a = bac === 1 ? rand(3, 6) : rand(4, 10);
+    const b = bac === 1 ? rand(1, Math.min(3, a - 1)) : rand(1, a - 1);
     const kq = a - b;
-    const viec = tron([`Hổ cho bạn Thỏ ${b} quả.`, `Hổ ăn mất ${b} quả.`, `Hổ bán đi ${b} quả.`])[0];
+    const viec = tron(VIEC_BOT[q])[0](b);
     const dung = `${a} − ${b}`;
     return {
       loai: 'cho-qua', kieu: k, qua: q, a, b, kq,
       truyen: [`Hổ có ${a} quả ${ten}.`, viec, 'Hổ còn lại mấy quả?'],
-      chon: tron([dung, `${a} + ${b}`, `${kq} + ${b}`]),
-      dung,
+      chon: tron([dung, ...phepNhieu(a, b, false, soNhieu)]), dung,
       traLoi: `Hổ còn lại ${kq} quả ${ten}.`,
       de: `Hổ có ${a} quả ${ten}. ${viec} Hỏi Hổ còn lại mấy quả ${ten}? Con chọn phép tính.`,
       goiY: [
-        '"Cho đi", "ăn mất", "còn lại" là bớt đi, ít đi. Con làm tính trừ.',
+        '"Cho đi", "ăn mất", "bán đi", "còn lại" là bớt đi, ít đi. Con làm tính trừ.',
         `Lấy ${a} quả lúc đầu trừ đi ${b} quả. Đếm lùi từ ${a}.`,
       ],
       khen: `Đúng rồi! ${a} − ${b} = ${kq}. Bớt đi thì con làm tính trừ.`,
@@ -241,29 +354,47 @@ function raChoQua(): CauChoQua[] {
   });
 }
 
-/* ─────────── 3. Xe buýt lên xuống ─────────── */
+/* ─────────── 3. Xe buýt lên xuống ───────────
+   Bậc 1: ít bạn (lúc đầu 2–6), mỗi bến lên/xuống 1–2 bạn, 3 lựa chọn.
+   Bậc 2: trong 10, mỗi bến 1–4 bạn, 4 lựa chọn. Bậc 3: mỗi bến 2–5 bạn, lựa chọn có cả số nhầm dấu (lên mà trừ). */
 
-function raXeBuyt(): CauXeBuyt[] {
-  const mau: [Dau, Dau][] = [['+', '−'], ['−', '+'], ['+', '+'], ['+', '−'], ['−', '−']];
-  return mau.map(([d1, d2]) => {
+function raXeBuyt(bac: Bac): CauXeBuyt[] {
+  const mau: [Dau, Dau][] = bac === 1
+    ? [['+', '−'], ['+', '+'], ['−', '+'], ['+', '−'], ['+', '+']]
+    : tron<[Dau, Dau]>([['+', '−'], ['−', '+'], ['+', '+'], ['−', '−'], ['+', '−'], ['−', '+']]).slice(0, 5);
+  const [lo, hi] = bac === 1 ? [1, 2] : bac === 2 ? [1, 4] : [2, 5];
+  const [dauLo, dauHi] = bac === 1 ? [2, 6] : bac === 2 ? [2, 8] : [3, 9];
+  return namCau('xe-buyt', 5, (i) => {
+    const [d1, d2] = mau[i];
     let dau = 0; let s1 = 0; let s2 = 0; let lan = 0;
     do {
-      dau = rand(2, 8);
-      s1 = d1 === '+' ? rand(1, Math.min(4, 10 - dau)) : rand(1, Math.min(4, dau - 1));
-      const giua = tinh(dau, d1, s1);
-      s2 = d2 === '+' ? rand(1, Math.min(4, Math.max(1, 10 - giua))) : rand(1, Math.min(4, Math.max(1, giua)));
+      dau = rand(dauLo, dauHi);
+      s1 = rand(lo, hi);
+      s2 = rand(lo, hi);
       lan++;
-    } while (lan < 200 && !hopLe(dau, d1, s1, d2, s2));
+    } while (lan < 500 && !hopLe(dau, d1, s1, d2, s2));
+    if (!hopLe(dau, d1, s1, d2, s2)) { dau = 5; s1 = 2; s2 = 1; }
     const giua = tinh(dau, d1, s1);
     const cuoi = tinh(giua, d2, s2);
+    const nguoc = (d: Dau): Dau => (d === '+' ? '−' : '+');
+    const nhieu = (kq: number, a: number, d: Dau, s: number): number[] => {
+      if (bac === 1) return chonSo(kq, 3, [1, -1, 2, -2], 10);
+      if (bac === 2) return chonSo(kq, 4, [1, -1, 2, -2], 10);
+      // Bậc 3: thêm số nhầm dấu nếu hợp lệ, còn lại ±1.
+      const sai = tinh(a, nguoc(d), s);
+      const bo = new Set<number>([kq]);
+      if (sai >= 0 && sai <= 10) bo.add(sai);
+      for (const x of tron([1, -1, 2, -2])) if (bo.size < 4 && kq + x >= 0 && kq + x <= 10) bo.add(kq + x);
+      return tron([...bo]);
+    };
     const t = (d: Dau, n: number) => (d === '+' ? `lên ${n} bạn` : `xuống ${n} bạn`);
     const bieuThuc = `${dau} ${d1} ${s1} ${d2} ${s2}`;
     return {
       loai: 'xe-buyt', dau, ben: [{ dau: d1, so: s1 }, { dau: d2, so: s2 }], buoc: [giua, cuoi],
-      chon: [chonSo(giua, 4, [1, -1, 2, -2], 10), chonSo(cuoi, 4, [1, -1, 2, -2], 10)],
+      chon: [nhieu(giua, dau, d1, s1), nhieu(cuoi, giua, d2, s2)],
       de: `Xe có ${dau} bạn. Bến 1 ${t(d1, s1)}, bến 2 ${t(d2, s2)}. Tính lần lượt từ trái sang phải.`,
       goiY: [
-        `Tính từ trái sang phải: lấy ${dau} ${d1} ${s1} trước.`,
+        `Tính từ trái sang phải: lấy ${dau} ${d1} ${s1} trước. Lên xe là cộng, xuống xe là trừ.`,
         `${dau} ${d1} ${s1} = ${giua}. Rồi lấy ${giua} ${d2} ${s2}.`,
       ],
       khen: `Giỏi quá! ${bieuThuc} = ${cuoi}. Con tính lần lượt từ trái sang phải.`,
@@ -274,7 +405,7 @@ function raXeBuyt(): CauXeBuyt[] {
 function hopLe(a: number, d1: Dau, b: number, d2: Dau, c: number) {
   const giua = tinh(a, d1, b);
   const cuoi = tinh(giua, d2, c);
-  return b >= 1 && c >= 1 && giua >= 0 && giua <= 10 && cuoi >= 0 && cuoi <= 10 && !(d1 === '−' && b >= a) && !(d2 === '−' && c > giua);
+  return b >= 1 && c >= 1 && giua >= 1 && giua <= 10 && cuoi >= 0 && cuoi <= 10 && !(d1 === '−' && b >= a) && !(d2 === '−' && c > giua);
 }
 
 /* ─────────── 4. Săn hình trong phòng ─────────── */
@@ -307,20 +438,31 @@ const GOI_Y_HINH: Record<Hinh, [string, string]> = {
   chuNhat: ['Hình chữ nhật có 2 cạnh dài và 2 cạnh ngắn.', 'Hình có 4 cạnh bằng nhau là hình vuông, không tính nhé.'],
 };
 
-function raSanHinh(): CauSanHinh[] {
-  const thu = tron<Hinh>(['tron', 'vuong', 'tamGiac', 'chuNhat']);
-  const hinh = [...thu, thu[0] === 'tron' ? 'vuong' : 'tron'] as Hinh[];
-  return hinh.map((h) => {
+/* Bậc 1: chỉ tìm hình tròn, hình tam giác (khác hẳn nhau), 2–3 đồ vật.
+   Bậc 2: cả 4 hình, 2–4 đồ vật. Bậc 3: hình vuông và hình chữ nhật (dễ nhầm), 3–4 đồ vật, phòng luôn có hình gây nhầm. */
+
+const NHAM: Partial<Record<Hinh, Hinh>> = { vuong: 'chuNhat', chuNhat: 'vuong' };
+
+function raSanHinh(bac: Bac): CauSanHinh[] {
+  let hinh: Hinh[];
+  if (bac === 1) hinh = tron<Hinh>(['tron', 'tamGiac', 'tron', 'tamGiac', Math.random() < 0.5 ? 'tron' : 'tamGiac']);
+  else if (bac === 2) { const thu = tron<Hinh>(['tron', 'vuong', 'tamGiac', 'chuNhat']); hinh = [...thu, thu[0] === 'tron' ? 'vuong' : 'tron']; }
+  else hinh = tron<Hinh>(['vuong', 'chuNhat', 'vuong', 'chuNhat', Math.random() < 0.5 ? 'vuong' : 'chuNhat']);
+  const [it, nhieu] = bac === 1 ? [2, 3] : bac === 2 ? [2, 4] : [3, 4];
+  return namCau('san-hinh', 5, (i) => {
+    const h = hinh[i];
     let doVat: DoVat[] = [];
-    for (let lan = 0; lan < 400; lan++) {
+    for (let lan = 0; lan < 600; lan++) {
       doVat = CHO.map((c) => c[rand(0, c.length - 1)]);
       const dem = doVat.filter((d) => HINH_CUA[d] === h).length;
+      const nham = NHAM[h] ? doVat.filter((d) => HINH_CUA[d] === NHAM[h]).length : 2;
       // Chỗ 3 và 4 đều trên kệ: không để hai đồ giống hệt nhau.
-      if (dem >= 2 && dem <= 4 && doVat[3] !== doVat[4] && new Set(doVat).size >= 6) break;
+      if (dem >= it && dem <= nhieu && (bac < 3 || nham >= 2) && doVat[3] !== doVat[4] && new Set(doVat).size >= 6) break;
     }
     const n = doVat.filter((d) => HINH_CUA[d] === h).length;
     return {
       loai: 'san-hinh', hinh: h, doVat,
+      maCau: `${h}:${doVat.join(',')}`,
       de: `Chạm vào mọi đồ vật có dạng ${TEN_HINH[h]}.`,
       goiY: GOI_Y_HINH[h],
       khen: `Con tìm đủ ${n} đồ vật ${TEN_HINH[h]} rồi! ${GOI_Y_HINH[h][0]}`,
@@ -328,7 +470,10 @@ function raSanHinh(): CauSanHinh[] {
   });
 }
 
-/* ─────────── 5. Đảo kho báu ─────────── */
+/* ─────────── 5. Đảo kho báu ───────────
+   Mỗi lượt đủ 5 trạm theo thứ tự. Bậc 1: số đến 50, tính trong 10 / tròn chục, chọn hình, đo bút, xem giờ.
+   Bậc 2: số đến 100, cộng trừ không nhớ, ngày hôm qua/ngày mai. Bậc 3: nhiễu sát (45/54, cùng chục),
+   tìm số còn thiếu, hình theo số cạnh, cộng trừ số đo, đồng hồ có kim dễ nhầm (3 giờ/9 giờ), 4 lựa chọn. */
 
 export const TRAM: { kieu: Tram; ten: string }[] = [
   { kieu: 'so', ten: 'Số đến 100' },
@@ -340,59 +485,112 @@ export const TRAM: { kieu: Tram; ten: string }[] = [
 
 type PhanDao = Omit<CauDao, 'loai' | 'tram' | 'kieu'>;
 const chuoi = (xs: number[]) => xs.map(String);
+/** Thêm số vào bộ lựa chọn tới đủ k (trong 10–99, không trùng). */
+function duSo(bo: number[], k: number, gan: number): number[] {
+  const s = [...new Set(bo.filter((x) => x >= 10 && x <= 99))];
+  for (let d = 1; s.length < k && d < 60; d++) {
+    if (gan + d <= 99 && !s.includes(gan + d)) s.push(gan + d);
+    if (s.length < k && gan - d >= 10 && !s.includes(gan - d)) s.push(gan - d);
+  }
+  return s.slice(0, k);
+}
 
-function tramSo(): PhanDao {
+function tramSo(bac: Bac): PhanDao {
   const k = rand(0, 2);
+  const max = bac === 1 ? 50 : 99;
   if (k === 0) {
-    const so = tron([...new Set([rand(10, 99), rand(10, 99), rand(10, 99)])]);
-    while (so.length < 3) { const x = rand(10, 99); if (!so.includes(x)) so.push(x); }
-    const lon = Math.max(...so);
+    const lon = Math.random() < 0.5;
+    let so: number[];
+    if (bac === 3) {
+      // 4 số nhiễu sát: cùng chục, đảo chữ số.
+      const c = rand(1, 8); const d = rand(c + 1, 9);
+      so = duSo([c * 10 + d, d * 10 + c, c * 10 + rand(0, 9), d * 10 + rand(0, 9)], 4, c * 10 + d);
+    } else {
+      so = [];
+      while (so.length < 3) { const x = rand(10, max); if (!so.includes(x) && (bac === 2 || !so.some((y) => chuc(y) === chuc(x)))) so.push(x); }
+    }
+    so = tron(so);
+    const x = lon ? Math.max(...so) : Math.min(...so);
+    const tu = lon ? 'lớn nhất' : 'bé nhất';
     return {
-      hoi: 'Số nào lớn nhất?', tranh: { t: 'so', so }, chon: chuoi(so), dung: String(lon),
-      de: 'Trạm số. Chạm vào số lớn nhất.',
-      goiY: ['So hàng chục trước: số nào nhiều chục nhất?', 'Nếu cùng chục thì so tiếp hàng đơn vị.'],
-      khen: `Đúng! ${lon} là số lớn nhất. Con so hàng chục trước.`,
+      hoi: `Số nào ${tu}?`, tranh: { t: 'so', so }, chon: chuoi(so), dung: String(x),
+      de: `Trạm số. Chạm vào số ${tu}.`,
+      goiY: [`So hàng chục trước: số nào ${lon ? 'nhiều' : 'ít'} chục nhất?`, 'Nếu cùng chục thì so tiếp hàng đơn vị.'],
+      khen: `Đúng! ${x} là số ${tu}. Con so hàng chục trước.`,
     };
   }
   if (k === 1) {
-    const n = rand(11, 89);
-    const sau = Math.random() < 0.5;
+    // Bậc 3: số sát tròn chục (39 → 40, 60 → 59).
+    const n = bac === 3 ? (Math.random() < 0.5 ? rand(1, 8) * 10 + 9 : rand(2, 9) * 10) : rand(11, max - 1);
+    const sau = bac === 3 ? dv(n) === 9 : Math.random() < 0.5;
     const kq = sau ? n + 1 : n - 1;
+    const sai = bac === 3
+      ? duSo([sau ? n - 1 : n + 1, kq + (sau ? 10 : -10), sau ? chuc(n) * 10 + 10 + 9 : n - 10 + 1], 3, kq)
+      : [sau ? n - 1 : n + 1, kq + (sau ? 10 : -10)];
     return {
       hoi: `Số liền ${sau ? 'sau' : 'trước'} của ${n} là số nào?`, tranh: { t: 'so', so: [n] },
-      chon: chuoi(tron([kq, sau ? n - 1 : n + 1, kq + (sau ? 10 : -10)])), dung: String(kq),
+      chon: chuoi(tron(duSo([kq, ...sai.filter((x) => x !== kq)], bac === 3 ? 4 : 3, kq))), dung: String(kq),
       de: `Trạm số. Số liền ${sau ? 'sau' : 'trước'} của ${n} là số nào?`,
       goiY: [sau ? 'Liền sau là thêm 1.' : 'Liền trước là bớt đi 1.', `${n} ${sau ? 'thêm' : 'bớt'} 1 là số mấy?`],
       khen: `Đúng! Số liền ${sau ? 'sau' : 'trước'} của ${n} là ${kq}.`,
     };
   }
-  const c = rand(1, 9); const d = rand(1, 9);
+  const c = rand(1, bac === 1 ? 4 : 9);
+  const d = bac === 1 ? 0 : rand(1, 9);
   const n = c * 10 + d;
+  const dao = d * 10 + c;
+  const sai = bac === 1
+    ? [n + 10, c * 10 + c === n ? n + 1 : c * 10 + c]
+    : [d !== c ? dao : n + 10 > 99 ? n - 10 : n + 10, c * 10 + (d === 9 ? 8 : d + 1), ...(bac === 3 ? [c * 10 + (d === 1 ? 2 : d - 1)] : [])];
   return {
-    hoi: `Số gồm ${c} chục và ${d} đơn vị là số nào?`, tranh: { t: 'so', so: [] },
-    chon: chuoi(tron([n, c === d ? n + 10 > 99 ? n - 10 : n + 10 : d * 10 + c, c * 10 + (d === 9 ? 8 : d + 1)])), dung: String(n),
-    de: `Trạm số. Số gồm ${c} chục và ${d} đơn vị là số nào?`,
-    goiY: [`Chữ số hàng chục viết trước: ${c}.`, `Rồi viết chữ số đơn vị: ${d}.`],
-    khen: `Đúng! ${c} chục ${d} đơn vị là ${n}.`,
+    hoi: d === 0 ? `Số gồm ${c} chục là số nào?` : `Số gồm ${c} chục và ${d} đơn vị là số nào?`, tranh: { t: 'so', so: [] },
+    chon: chuoi(tron(duSo([n, ...sai.filter((x) => x !== n)], bac === 3 ? 4 : 3, n))), dung: String(n),
+    de: d === 0 ? `Trạm số. Số gồm ${c} chục là số nào?` : `Trạm số. Số gồm ${c} chục và ${d} đơn vị là số nào?`,
+    goiY: d === 0 ? [`${c} chục là số tròn chục.`, `Viết ${c} rồi viết chữ số 0.`] : [`Chữ số hàng chục viết trước: ${c}.`, `Rồi viết chữ số đơn vị: ${d}.`],
+    khen: d === 0 ? `Đúng! ${c} chục là ${n}.` : `Đúng! ${c} chục ${d} đơn vị là ${n}.`,
   };
 }
 
-function tramTinh(): PhanDao {
-  const p = phepTrong100(rand(1, 2));
+function tramTinh(bac: Bac): PhanDao {
+  if (bac === 3 && Math.random() < 0.5) {
+    const p = phepTrong100(rand(0, 1));
+    const kq = tinh(p.a, p.dau, p.b);
+    const l = loiTim(p, kq);
+    return {
+      hoi: 'Tìm số còn thiếu:', tranh: { t: 'phep', phep: `${p.a} ${p.dau} ? = ${kq}` },
+      chon: chuoi(chonSo(p.b, 4, p.b % 10 === 0 ? [10, -10, 20, -20] : [1, -1, 10, -10], 99, 1)), dung: String(p.b),
+      de: `Trạm cộng trừ. ${p.a} ${docDau(p.dau)} mấy bằng ${kq}?`,
+      goiY: l.goiY, khen: l.khen,
+    };
+  }
+  const p = bac === 1 ? (Math.random() < 0.5 ? phepTrong10() : phepTrong100(0)) : phepTrong100(bac === 2 ? rand(1, 2) : 2);
   const kq = tinh(p.a, p.dau, p.b);
   const l = loiLeo(p, kq);
   return {
     hoi: 'Tính nhẩm:', tranh: { t: 'phep', phep: `${p.a} ${p.dau} ${p.b} = ?` },
-    chon: chuoi(chonSo(kq, 3, [1, -1, 10, -10])), dung: String(kq),
-    de: `Trạm cộng trừ. ${p.a} ${p.dau === '+' ? 'cộng' : 'trừ'} ${p.b} bằng mấy?`,
+    chon: chuoi(chonSo(kq, bac === 3 ? 4 : 3, [1, -1, 10, -10])), dung: String(kq),
+    de: `Trạm cộng trừ. ${p.a} ${docDau(p.dau)} ${p.b} bằng mấy?`,
     goiY: l.goiY, khen: l.khen,
   };
 }
 
-function tramHinh(): PhanDao {
-  const h = tron<Hinh>(['tron', 'vuong', 'tamGiac', 'chuNhat'])[0];
-  if (Math.random() < 0.5) {
-    const khac = tron((['tron', 'vuong', 'tamGiac', 'chuNhat'] as Hinh[]).filter((x) => x !== h)).slice(0, 2);
+const CANH: Record<Hinh, string> = { tron: 'không có cạnh nào', vuong: '4 cạnh dài bằng nhau', tamGiac: '3 cạnh', chuNhat: '2 cạnh dài và 2 cạnh ngắn' };
+
+function tramHinh(bac: Bac): PhanDao {
+  const TAT: Hinh[] = ['tron', 'vuong', 'tamGiac', 'chuNhat'];
+  const h = tron<Hinh>(bac === 1 ? ['tron', 'vuong', 'tamGiac'] : TAT)[0];
+  if (bac === 3) {
+    // Tìm hình theo số cạnh, 4 hình để chọn.
+    const bo = tron(TAT);
+    return {
+      hoi: `Hình nào có ${CANH[h]}?`, tranh: { t: 'hinh', hinh: bo }, chon: bo, dung: h,
+      de: `Trạm hình. Chạm vào hình có ${CANH[h]}.`,
+      goiY: ['Con đếm số cạnh của từng hình.', h === 'vuong' || h === 'chuNhat' ? 'Hình vuông và hình chữ nhật đều có 4 cạnh: nhìn xem cạnh có dài bằng nhau không.' : GOI_Y_HINH[h][0]],
+      khen: `Đúng rồi! ${TEN_HINH[h][0].toUpperCase()}${TEN_HINH[h].slice(1)} có ${CANH[h]}.`,
+    };
+  }
+  if (bac === 1 || Math.random() < 0.5) {
+    const khac = tron((bac === 1 ? ['tron', 'vuong', 'tamGiac'] as Hinh[] : TAT).filter((x) => x !== h)).slice(0, 2);
     const bo = tron([h, ...khac]);
     return {
       hoi: `Hình nào là ${TEN_HINH[h]}?`, tranh: { t: 'hinh', hinh: bo }, chon: bo, dung: h,
@@ -401,7 +599,7 @@ function tramHinh(): PhanDao {
       khen: `Đúng rồi! ${GOI_Y_HINH[h][0]}`,
     };
   }
-  const ten = tron((['tron', 'vuong', 'tamGiac', 'chuNhat'] as Hinh[]).filter((x) => x !== h)).slice(0, 2);
+  const ten = tron(TAT.filter((x) => x !== h)).slice(0, 2);
   return {
     hoi: 'Đây là hình gì?', tranh: { t: 'hinh', hinh: [h] },
     chon: tron([h, ...ten]).map((x) => TEN_HINH[x]), dung: TEN_HINH[h],
@@ -411,9 +609,9 @@ function tramHinh(): PhanDao {
   };
 }
 
-function tramDo(): PhanDao {
-  if (Math.random() < 0.5) {
-    const cm = rand(3, 10);
+function tramDo(bac: Bac): PhanDao {
+  if (bac === 1 || (bac === 2 && Math.random() < 0.5)) {
+    const cm = bac === 1 ? rand(3, 8) : rand(3, 10);
     return {
       hoi: 'Bút chì dài mấy xăng-ti-mét?', tranh: { t: 'thuoc', cm },
       chon: tron([cm, cm + 1, cm - 1]).map((x) => `${x} cm`), dung: `${cm} cm`,
@@ -422,15 +620,23 @@ function tramDo(): PhanDao {
       khen: `Đúng! Bút chì dài ${cm} cm. Con đọc vạch ở đầu kia của bút.`,
     };
   }
-  const a = rand(1, 2) * 10 + rand(0, 5); const b = rand(1, 9 - dv(a));
-  const cong = Math.random() < 0.5;
-  const x = cong ? a : a + b;
-  const kq = cong ? a + b : a;
+  // Cộng, trừ số đo (bậc 3: hai chữ số ± hai chữ số).
+  let x: number; let b: number; let cong: boolean;
+  if (bac === 2) {
+    const a = rand(1, 2) * 10 + rand(0, 5); b = rand(1, 9 - dv(a));
+    cong = Math.random() < 0.5;
+    x = cong ? a : a + b;
+  } else {
+    const p = phepTrong100(2);
+    x = p.a; b = p.b; cong = p.dau === '+';
+  }
+  const kq = cong ? x + b : x - b;
+  const nhieu = bac === 3 ? [kq, kq + 1, kq - 1, kq + 10 <= 99 ? kq + 10 : kq - 10] : [kq, kq + 1, kq + 10];
   return {
     hoi: 'Tính:', tranh: { t: 'phep', phep: `${x} cm ${cong ? '+' : '−'} ${b} cm = ?` },
-    chon: tron([kq, kq + 1, kq + 10]).map((n) => `${n} cm`), dung: `${kq} cm`,
+    chon: tron(nhieu).map((n) => `${n} cm`), dung: `${kq} cm`,
     de: `Trạm độ dài. ${x} xăng-ti-mét ${cong ? 'cộng' : 'trừ'} ${b} xăng-ti-mét bằng bao nhiêu?`,
-    goiY: ['Con tính như tính với số, rồi ghi thêm "cm".', `${x} ${cong ? '+' : '−'} ${b} = ?`],
+    goiY: ['Con tính như tính với số, rồi ghi thêm "cm".', `Tính đơn vị trước, rồi tính chục: ${x} ${cong ? '+' : '−'} ${b}.`],
     khen: `Đúng! ${x} cm ${cong ? '+' : '−'} ${b} cm = ${kq} cm.`,
   };
 }
@@ -439,43 +645,52 @@ function tramDo(): PhanDao {
 const trongCau = (x: string) => x.replace('Thứ ', 'thứ ');
 const THU = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
 
-function tramGio(): PhanDao {
-  if (Math.random() < 0.5) {
+function tramGio(bac: Bac): PhanDao {
+  if (bac === 1 || Math.random() < 0.5) {
     const gio = rand(1, 12);
-    const sai = tron([gio === 12 ? 1 : gio + 1, gio === 1 ? 12 : gio - 1, (gio + 5) % 12 || 12].filter((x) => x !== gio));
+    const quanh = (g: number) => ((g - 1 + 12) % 12) + 1;
+    // Bậc 3: thêm giờ "đối xứng" (kim ngắn ở 3 hay 9) mà bé hay nhầm.
+    const sai = [...new Set([quanh(gio + 1), quanh(gio - 1), bac === 3 ? quanh(12 - gio) : quanh(gio + 5), quanh(gio + 6)].filter((x) => x !== gio))];
     return {
       hoi: 'Đồng hồ chỉ mấy giờ?', tranh: { t: 'dongHo', gio },
-      chon: tron([gio, ...[...new Set(sai)].slice(0, 2)]).map((x) => `${x} giờ`), dung: `${gio} giờ`,
+      chon: tron([gio, ...sai.slice(0, bac === 3 ? 3 : 2)]).map((x) => `${x} giờ`), dung: `${gio} giờ`,
       de: 'Trạm giờ. Đồng hồ chỉ mấy giờ?',
       goiY: ['Kim dài chỉ số 12 là giờ đúng.', 'Nhìn kim ngắn chỉ vào số mấy thì là mấy giờ.'],
       khen: `Đúng! Kim ngắn chỉ số ${gio}, kim dài chỉ số 12: ${gio} giờ.`,
     };
   }
-  const i = rand(0, 5);
-  const mai = Math.random() < 0.5 || i === 0;
+  const i = rand(0, 6);
+  const mai = i === 0 ? true : i === 6 ? false : Math.random() < 0.5;
   const kq = mai ? THU[i + 1] : THU[i - 1];
-  const sai = THU.filter((x) => x !== kq && x !== THU[i]);
+  // Bậc 3: có cả ngày theo hướng ngược lại (dễ nhầm hôm qua/ngày mai).
+  const nguoc = mai ? THU[i - 1] : THU[i + 1];
+  const sai = tron(THU.filter((x) => x !== kq && x !== THU[i] && x !== nguoc));
+  const bo = bac === 3 && nguoc ? [nguoc, ...sai.slice(0, 2)] : sai.slice(0, 2);
   return {
     hoi: `Hôm nay là ${trongCau(THU[i])}. ${mai ? 'Ngày mai' : 'Hôm qua'} là thứ mấy?`, tranh: { t: 'lich', thu: THU[i] },
-    chon: tron([kq, ...tron(sai).slice(0, 2)]), dung: kq,
+    chon: tron([kq, ...bo]), dung: kq,
     de: `Trạm ngày. Hôm nay là ${trongCau(THU[i])}. ${mai ? 'Ngày mai' : 'Hôm qua'} là thứ mấy?`,
     goiY: ['Con đọc các ngày: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật.', mai ? 'Ngày mai là ngày ngay sau hôm nay.' : 'Hôm qua là ngày ngay trước hôm nay.'],
     khen: `Đúng! Hôm nay ${trongCau(THU[i])} thì ${mai ? 'ngày mai' : 'hôm qua'} là ${trongCau(kq)}.`,
   };
 }
 
-function raDao(): CauDao[] {
-  const sinh: Record<Tram, () => PhanDao> = { so: tramSo, tinh: tramTinh, hinh: tramHinh, do: tramDo, gio: tramGio };
-  return TRAM.map((t, tram) => ({ loai: 'dao-kho-bau', tram, kieu: t.kieu, ...sinh[t.kieu]() }));
+function raDao(bac: Bac): CauDao[] {
+  const sinh: Record<Tram, (b: Bac) => PhanDao> = { so: tramSo, tinh: tramTinh, hinh: tramHinh, do: tramDo, gio: tramGio };
+  return namCau('dao-kho-bau', TRAM.length, (tram) => {
+    const t = TRAM[tram];
+    const p = sinh[t.kieu](bac);
+    return { loai: 'dao-kho-bau', tram, kieu: t.kieu, ...p, maCau: `${t.kieu}:${p.hoi}:${JSON.stringify(p.tranh)}` };
+  });
 }
 
-export function raCau(ma: string): Cau[] {
+export function raCau(ma: string, bac: Bac = 1): Cau[] {
   switch (ma as MaMan) {
-    case 'leo-thap': return raLeoThap();
-    case 'cho-qua': return raChoQua();
-    case 'xe-buyt': return raXeBuyt();
-    case 'san-hinh': return raSanHinh();
-    case 'dao-kho-bau': return raDao();
+    case 'leo-thap': return raLeoThap(bac);
+    case 'cho-qua': return raChoQua(bac);
+    case 'xe-buyt': return raXeBuyt(bac);
+    case 'san-hinh': return raSanHinh(bac);
+    case 'dao-kho-bau': return raDao(bac);
     default: return [];
   }
 }

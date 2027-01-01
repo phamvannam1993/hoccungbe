@@ -98,3 +98,12 @@
   .phepDien:not(#\#):not(#\#) { font-size: 21px; }
   .cauHoi:not(#\#):not(#\#) { font-size: 17px; }
 }
+
+/* ba cách đo (bậc Khó) */
+.luoiBa:not(#\#):not(#\#) { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+@media (max-width: 900px) { .luoiBa:not(#\#):not(#\#) { grid-template-columns: 1fr; max-width: 520px; } }
+@media (max-width: 900px) {
+  .luoiBa:not(#\#):not(#\#) { gap: 10px; }
+  .luoiBa .theCach:not(#\#):not(#\#) { position: relative; padding: 4px 6px; }
+  .luoiBa .nhanCach:not(#\#):not(#\#) { position: absolute; top: 6px; right: 8px; font-size: 14px; padding: 1px 10px; z-index: 1; }
+}

@@ -275,7 +275,93 @@ function DienThoai() {
   );
 }
 
-export function HinhSvg({ ma, size = 90 }: { ma: MaSvg; size?: number }) {
+/* ─── thêm cho bậc Vừa/Khó (từ chưa có ảnh trong kho) ─── */
+
+function CanhDao() {
+  return (
+    <g>
+      <circle cx={50} cy={50} r={46} fill="#fff1f6" />
+      <path d="M10 82 Q40 62 60 44 T92 14" stroke="#8a5a2e" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M44 56 q-6 -14 -20 -16" stroke="#8a5a2e" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      {[[26, 40], [48, 50], [64, 38], [80, 24], [36, 66], [72, 52]].map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx={x} cy={y - 6} rx={4.2} ry={6} fill={g('pink')} transform={`rotate(${a} ${x} ${y})`} />
+          ))}
+          <circle cx={x} cy={y} r={2.6} fill="#ffc531" />
+        </g>
+      ))}
+      <ellipse cx={56} cy={62} rx={7} ry={3.2} fill={g('rG')} transform="rotate(-30 56 62)" />
+    </g>
+  );
+}
+
+function Dem() {
+  return (
+    <g>
+      <rect x={0} y={0} width={100} height={100} rx={16} fill="#2c2760" />
+      {[[14, 16], [40, 10], [86, 30], [70, 12], [20, 44]].map(([x, y]) => <Star key={`${x}-${y}`} cx={x} cy={y} r={3.6} fill="#ffe07a" />)}
+      <circle cx={74} cy={46} r={14} fill={g('sun')} />
+      <circle cx={80} cy={41} r={12} fill="#2c2760" />
+      <path d="M8 96 V62 l18 -14 l18 14 V96z" fill="#4b4390" />
+      <path d="M50 96 V68 l16 -12 l16 12 V96z" fill="#5a51a6" />
+      <rect x={18} y={70} width={10} height={10} rx={2} fill="#ffd84d" />
+      <rect x={60} y={76} width={9} height={9} rx={2} fill="#3b3470" />
+    </g>
+  );
+}
+
+function ChongChong() {
+  const canh = [['pink', 0], ['blue', 90], ['sun', 180], ['mint', 270]] as const;
+  return (
+    <g>
+      <Bong x={50} y={94} w={16} />
+      <path d="M50 50 V94" stroke="#a86b36" strokeWidth="4.5" strokeLinecap="round" />
+      {canh.map(([c, a]) => (
+        <path key={a} d="M50 50 L50 14 Q70 22 50 50z" fill={g(c)} transform={`rotate(${a} 50 50)`} />
+      ))}
+      <circle cx={50} cy={50} r={5} fill="#fff" stroke="#d9cde2" strokeWidth="1.5" />
+      <path d="M78 20 q8 6 6 16 M22 80 q-8 -6 -6 -16" stroke="#9157d6" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function BangToan() {
+  return (
+    <g>
+      <Bong x={50} y={92} w={36} />
+      <rect x={8} y={14} width={84} height={64} rx={8} fill="#a86b36" />
+      <rect x={13} y={19} width={74} height={54} rx={5} fill="#2f7d5b" />
+      <text x={50} y={48} textAnchor="middle" dominantBaseline="central" fontFamily="'Baloo 2',Nunito,sans-serif" fontWeight={800} fontSize={24} fill="#fff">1 + 2 = 3</text>
+      <rect x={60} y={80} width={20} height={5} rx={2} fill="#fff" />
+    </g>
+  );
+}
+
+function Quat() {
+  const mau = ['pink', 'sun', 'blue', 'mint', 'pur', 'or'];
+  return (
+    <g>
+      <Bong x={50} y={92} w={18} />
+      {mau.map((c, i) => (
+        <path key={c} d="M50 84 L30 18 Q40 12 50 12 z" fill={g(c)} stroke="#fff" strokeWidth="1.5" transform={`rotate(${-50 + i * 20} 50 84)`} />
+      ))}
+      <circle cx={50} cy={84} r={5} fill="#8a5a2e" />
+    </g>
+  );
+}
+
+function ChoAnh() {
+  return (
+    <g>
+      <rect x={8} y={8} width={84} height={84} rx={18} fill="#f4eefb" />
+      <circle cx={36} cy={38} r={8} fill="#e1d3f2" />
+      <path d="M16 80 l22 -24 l14 14 l12 -10 l20 20z" fill="#e1d3f2" />
+    </g>
+  );
+}
+
+export function HinhSvg({ ma, size = 90 }: { ma?: MaSvg; size?: number }) {
   const ve = () => {
     switch (ma) {
       case 'hoa': return <Hoa />;
@@ -295,6 +381,12 @@ export function HinhSvg({ ma, size = 90 }: { ma: MaSvg; size?: number }) {
       case 'chim': return <Chim than="pur" bung="#fff" />;
       case 'chimXanh': return <Chim than="rG" bung="#fff2a8" />;
       case 'dienThoai': return <DienThoai />;
+      case 'canhDao': return <CanhDao />;
+      case 'dem': return <Dem />;
+      case 'chongChong': return <ChongChong />;
+      case 'bangToan': return <BangToan />;
+      case 'quat': return <Quat />;
+      default: return <ChoAnh />;
     }
   };
   return (

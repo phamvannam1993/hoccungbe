@@ -167,6 +167,14 @@
 }
 .muiTenChuc:not(#\#):not(#\#) { color: #6d2fc4; }
 .muiTenChuc path:not(#\#):not(#\#) { stroke: #6d2fc4; }
+.anMuiTen:not(#\#):not(#\#) { visibility: hidden; }
+/* Bậc Khó (tìm số thiếu): chỗ bó chưa biết. */
+.boHoi:not(#\#):not(#\#) {
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 84px; border-radius: 12px;
+  outline: 3px dashed #ff8fb2; outline-offset: 2px; background: rgba(255, 92, 146, 0.08);
+  font-size: 44px; font-weight: 900; color: #d61f63;
+}
 
 /* ─── hũ kẹo ─── */
 .hangKeo:not(#\#):not(#\#) {

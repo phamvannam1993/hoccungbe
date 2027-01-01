@@ -283,7 +283,7 @@
   box-shadow: 0 6px 0 #be185d;
 }
 .theChuCot:not(#\#):not(#\#) { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 440px; }
-.theSoHang:not(#\#):not(#\#) { display: flex; gap: 16px; }
+.theSoHang:not(#\#):not(#\#) { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 .theChu:not(#\#):not(#\#), .theSo:not(#\#):not(#\#) {
   border: 4px solid #f9a8d4;
   border-radius: 20px;
@@ -484,6 +484,11 @@
   .choToa:not(#\#):not(#\#) { width: 64px; height: 64px; }
   .toa b:not(#\#):not(#\#) { font-size: 26px; }
   .theSo:not(#\#):not(#\#) { width: 88px; height: 88px; font-size: 38px; }
+  /* Bậc Khó có 4 thẻ số: thu nhỏ để vừa một hàng ở 390px. */
+  .theSoHang:not(#\#):not(#\#) { gap: 10px; }
+  .hangDau .nutDa:not(#\#):not(#\#) { min-width: 64px; height: 64px; padding: 0 8px; font-size: 28px; }
+  .hangDau:has(.nutDa):not(#\#):not(#\#) { gap: 8px; }
+  .theSoHang .theSo:not(#\#):not(#\#) { width: 76px; height: 76px; font-size: 34px; }
   .dau:not(#\#):not(#\#) { grid-template-columns: auto 1fr auto; gap: 6px; }
   .tieuDe:not(#\#):not(#\#) { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nutVe:not(#\#):not(#\#) { padding: 6px 10px; font-size: 13px; }

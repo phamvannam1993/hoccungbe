@@ -40,7 +40,7 @@ const quicksand = Quicksand({
 const andika = Andika({
   subsets: ['latin', 'vietnamese'],
   weight: ['400', '700'],
-  variable: '--font-chu-mau',
+  variable: '--font-chu-mau-src',
   display: 'swap',
 });
 

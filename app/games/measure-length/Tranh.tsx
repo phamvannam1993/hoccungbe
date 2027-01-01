@@ -214,7 +214,7 @@ export function Phong({ w, h, san, cuaSo = true }: { w: number; h: number; san: 
 }
 
 /** Đồ vật dài `dai` bắt đầu ở x; trả mặt trên (yMat) để đặt gang tay. */
-export const Y_MAT: Record<DoVat, number> = { ban: 112, ghe: 136, bang: 38 };
+export const Y_MAT: Record<DoVat, number> = { ban: 112, ghe: 136, bang: 38, ke: 96, tham: 168, giuong: 126 };
 
 export function DoVatDo({ vat, x, dai }: { vat: DoVat; x: number; dai: number }) {
   if (vat === 'ban') {
@@ -226,6 +226,51 @@ export function DoVatDo({ vat, x, dai }: { vat: DoVat; x: number; dai: number })
         <rect x={x + 18} y={150} width={dai - 36} height={8} rx={3} fill="#b97b43" />
         <rect x={x} y={112} width={dai} height={18} rx={5} fill="url(#dd-wood)" />
         <rect x={x + 4} y={113} width={dai - 8} height={5} rx={3} fill="url(#dd-gloss)" />
+      </g>
+    );
+  }
+  if (vat === 'ke') {
+    // giá sách thấp hai tầng, sách màu đứng san sát
+    const sach = ['#ff5c92', '#2f93ea', '#ffc531', '#1fb487', '#9157d6', '#ff8a3d'];
+    const tang = [104, 150];
+    return (
+      <g>
+        <Bong x={x + dai / 2} y={197} w={dai / 2 + 8} />
+        <rect x={x} y={96} width={dai} height={100} rx={6} fill="url(#dd-wood)" />
+        <rect x={x + 4} y={97} width={dai - 8} height={5} rx={3} fill="url(#dd-gloss)" />
+        {tang.map((ty) => (
+          <g key={ty}>
+            <rect x={x + 8} y={ty} width={dai - 16} height={38} rx={3} fill="#7a4a22" />
+            {Array.from({ length: Math.floor((dai - 20) / 13) }, (_, i) => (
+              <rect key={i} x={x + 11 + i * 13} y={ty + 6 + ((i * 7) % 3) * 3} width={10} height={32 - ((i * 7) % 3) * 3} rx={2} fill={sach[(i + ty) % sach.length]} />
+            ))}
+          </g>
+        ))}
+      </g>
+    );
+  }
+  if (vat === 'giuong') {
+    return (
+      <g>
+        <Bong x={x + dai / 2} y={197} w={dai / 2 + 8} />
+        <rect x={x - 8} y={96} width={10} height={100} rx={4} fill="#a86b36" />
+        <rect x={x + dai - 2} y={116} width={10} height={80} rx={4} fill="#a86b36" />
+        <rect x={x} y={146} width={dai} height={20} rx={4} fill="url(#dd-wood)" />
+        <rect x={x} y={126} width={dai} height={22} rx={8} fill="url(#dd-tblue)" />
+        <rect x={x + 4} y={127} width={dai - 8} height={6} rx={3} fill="url(#dd-gloss)" />
+        <rect x={x + 6} y={112} width={44} height={16} rx={8} fill="#fff" stroke="#c9c2d4" strokeWidth={1.5} />
+      </g>
+    );
+  }
+  if (vat === 'tham') {
+    return (
+      <g>
+        <Bong x={x + dai / 2} y={182} w={dai / 2 + 6} />
+        <rect x={x} y={168} width={dai} height={12} rx={4} fill="url(#dd-tpink)" />
+        <rect x={x + 3} y={169} width={dai - 6} height={4} rx={2} fill="url(#dd-gloss)" />
+        {Array.from({ length: Math.floor(dai / 10) }, (_, i) => (
+          <line key={i} x1={x + 5 + i * 10} y1={180} x2={x + 5 + i * 10} y2={186} stroke="#ff4f88" strokeWidth={2} strokeLinecap="round" />
+        ))}
       </g>
     );
   }

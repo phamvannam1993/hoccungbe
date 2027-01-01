@@ -376,3 +376,18 @@
   .tenCot:not(#\#):not(#\#) { font-size: 15px; }
   .dauThang:not(#\#):not(#\#) { font-size: 22px; padding: 8px; }
 }
+
+/* ─── thêm cho 3 bậc ─── */
+.toaRong:not(#\#):not(#\#) { opacity: 0.6; }
+.cauViec:not(#\#):not(#\#) { margin: 0; font-size: 21px; font-weight: 800; color: #2b2140; text-align: center; }
+.cauViec b:not(#\#):not(#\#) { color: #d61f63; }
+.luoiDongHo:not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.luoiDongHo4:not(#\#):not(#\#) { grid-template-columns: repeat(4, 1fr); }
+.haiViec:not(#\#):not(#\#) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 520px; }
+.theTruoc:not(#\#):not(#\#) { padding-top: 12px; }
+.theTruoc svg:not(#\#):not(#\#) { width: min(124px, 32vw); height: auto; }
+.buoiSang:not(#\#):not(#\#) { background: #fff3d1; border-radius: 999px; padding: 0 10px; }
+@media (max-width: 560px) {
+  .luoiDongHo4:not(#\#):not(#\#) { grid-template-columns: repeat(2, 1fr); }
+  .cauViec:not(#\#):not(#\#) { font-size: 18px; }
+}

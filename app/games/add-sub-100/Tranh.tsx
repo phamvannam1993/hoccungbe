@@ -119,10 +119,10 @@ function BongG({ x, y, mau, dx, dy }: { x: number; y: number; mau: Mau; dx: numb
 }
 
 /** Cảnh "Bóng bay bay mất": Hổ cầm chùm bóng (số conLai), chùm bóng bay đi (số bayDi). */
-export function CanhBongBay({ cam, bayDi, lopBay }: { cam: number; bayDi: number; lopBay?: string }) {
+export function CanhBongBay({ cam, bayDi, lopBay }: { cam: number; bayDi: number | string; lopBay?: string }) {
   const chum: [number, number, Mau][] = [[38, 40, 'pink'], [70, 30, 'sun'], [102, 38, 'mint'], [54, 66, 'pur'], [88, 64, 'or']];
   const bay: [number, number, Mau][] = [[272, 34, 'blue'], [304, 26, 'pur'], [292, 58, 'or']];
-  const the = (x: number, y: number, so: number, mau: string) => (
+  const the = (x: number, y: number, so: number | string, mau: string) => (
     <g>
       <rect x={x - 26} y={y + 3} width="52" height="30" rx="12" fill="rgba(60,20,80,.15)" />
       <rect x={x - 26} y={y} width="52" height="30" rx="12" fill="#fff" />

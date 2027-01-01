@@ -3,11 +3,11 @@
 // Sáu màn của "Viết câu và kể chuyện". Mỗi màn chỉ lo một câu: bé làm đúng → onDung, sai → onSai.
 // `goiY` = số lần sai ở câu này (0–3); từ 3 trở lên màn tự chỉ ra đáp án cho bé làm theo.
 
-import { useRef, useState, type PointerEvent as PE } from 'react';
+import { useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { cx, khungCss as k, type PropsMan } from '../_khung/KhungTroChoi';
 import { speakText } from '../../components/edu/utils/speech';
-import { TRACE_LETTERS } from '../letter-tracing/letters';
-import { KHOA_CHU_HOA, THU_TU_CHU_HOA, type CauChuHoa, type CauDien, type CauGio, type CauHoanThanh, type CauKe, type CauXep } from './data';
+import { chuTo } from './chuTo';
+import { type CauChuHoa, type CauDien, type CauGio, type CauHoanThanh, type CauKe, type CauXep } from './data';
 import { CanhCau, Gio, HinhTu, Mic, Sticker, TranhTruyen } from './Tranh';
 import s from './VietnameseWriting1Game.module.css';
 
@@ -73,11 +73,23 @@ export function ManXep({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauXep>) {
   const n = cau.tu.length;
   const [o, setO] = useState<number[]>([]); // chỉ số từ (trong cau.tu) đã đặt vào hàng
   const [rung, setRung] = useState(false);
-  const xong = o.length === n && o.every((x, i) => cau.tu[x] === cau.tu[i]);
-  // số từ đầu đúng liên tiếp
-  let dungDau = 0;
-  while (dungDau < o.length && cau.tu[o[dungDau]] === cau.tu[dungDau]) dungDau++;
-  const canChi = goiY >= 3 && dungDau === o.length ? dungDau : -1;
+  // Mọi cách xếp được chấp nhận (cách chính + các cách khác cũng đúng).
+  const cacCach = [cau.tu, ...(cau.khac ?? [])];
+  /** Số từ đầu của `ds` khớp liên tiếp với một cách xếp đúng nào đó (lấy cách khớp dài nhất). */
+  const khopDau = (ds: number[]) => Math.max(...cacCach.map((c) => {
+    let d = 0;
+    while (d < ds.length && cau.tu[ds[d]] === c[d]) d++;
+    return d;
+  }));
+  const dungHet = (ds: number[]) => ds.length === n && khopDau(ds) === n;
+  const xong = dungHet(o);
+  const dungDau = khopDau(o);
+  // Gợi ý mức 3: chỉ thẻ tiếp theo của một cách đúng đang khớp với phần bé đã xếp.
+  let canChi = -1;
+  if (goiY >= 3 && dungDau === o.length && o.length < n) {
+    const cach = cacCach.find((c) => o.every((x, i) => cau.tu[x] === c[i])) ?? cau.tu;
+    canChi = cau.tu.findIndex((t, i) => t === cach[o.length] && !o.includes(i));
+  }
 
   const dat = (idx: number) => {
     if (khoa || xong || o.includes(idx)) return;
@@ -85,10 +97,9 @@ export function ManXep({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauXep>) {
     setO(moi);
     speakText(cau.tu[idx]);
     if (moi.length === n) {
-      if (moi.every((x, i) => cau.tu[x] === cau.tu[i])) onDung();
+      if (dungHet(moi)) onDung();
       else {
-        let giu = 0;
-        while (cau.tu[moi[giu]] === cau.tu[giu]) giu++;
+        const giu = khopDau(moi);
         setRung(true);
         window.setTimeout(() => {
           setRung(false);
@@ -108,7 +119,7 @@ export function ManXep({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauXep>) {
       <div className={s.khayThe}>
         {cau.xao.map((idx) => {
           const daDat = o.includes(idx);
-          const laChi = canChi >= 0 && idx === canChi;
+          const laChi = idx === canChi;
           return (
             <button
               key={idx}
@@ -143,7 +154,7 @@ export function ManXep({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauXep>) {
 
 /* ─────────── 3. Hoàn thành câu theo tranh ─────────── */
 
-export function ManHoanThanh({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauHoanThanh>) {
+export function ManHoanThanh({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauHoanThanh>) {
   const [da, setDa] = useState<string | null>(null);
   const [sai, setSai] = useState<string | null>(null);
   const chon = (x: string) => {
@@ -159,9 +170,15 @@ export function ManHoanThanh({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauHoa
   };
   return (
     <div className={k.manCot}>
-      <div className={s.canhKhung}>
-        <CanhCau canh={cau.canh} />
-      </div>
+      {cau.khoaAnh ? (
+        <div className={cx(s.canhKhung, s.canhAnh)}>
+          <AnhKho url={anh[cau.khoaAnh]} hinh="" alt="" />
+        </div>
+      ) : (
+        <div className={s.canhKhung}>
+          <CanhCau canh={cau.canh} />
+        </div>
+      )}
       <p className={s.cauDien}>
         {cau.truoc}{' '}
         <span className={cx(s.oTrong, s.oTrongChu, da && s.oDa)}>{da ?? (goiY >= 3 ? <i>{cau.dung}</i> : '')}</span>
@@ -218,7 +235,7 @@ export function ManGio({ cau, goiY, khoa, onDung, onSai, nhac, anh }: PropsMan<C
       onSai();
     }
   };
-  const anhTu = (tu: string) => anh[`am-van:${tu}`];
+  const anhTu = (tu: string) => anh[`am-van:${tu.replace(/ /g, '-')}`];
 
   return (
     <div className={k.manCot}>
@@ -244,7 +261,7 @@ export function ManGio({ cau, goiY, khoa, onDung, onSai, nhac, anh }: PropsMan<C
       <div className={s.haiGio}>
         {([0, 1] as const).map((gi) => {
           const ds = trongGio(gi);
-          const day = ds.length === 3;
+          const day = ds.length === cau.the.filter((t) => t.gio === gi).length;
           return (
             <button
               key={gi}
@@ -315,9 +332,10 @@ function ThuAm() {
 }
 
 export function ManKe({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauKe>) {
-  const [o, setO] = useState<number[]>([]); // bước truyện đã đặt vào ô 1..4
+  const n = cau.cau.length;
+  const [o, setO] = useState<number[]>([]); // bước truyện đã đặt vào ô 1..n
   const [rung, setRung] = useState(false);
-  const xong = o.length === 4 && o.every((b, i) => b === i);
+  const xong = o.length === n && o.every((b, i) => b === i);
   const dungDau = (() => {
     let d = 0;
     while (d < o.length && o[d] === d) d++;
@@ -329,7 +347,7 @@ export function ManKe({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauKe>)
     if (khoa || xong || o.includes(b)) return;
     const moi = [...o, b];
     setO(moi);
-    if (moi.length === 4) {
+    if (moi.length === n) {
       if (moi.every((x, i) => x === i)) {
         nhac(`Đúng rồi! ${cau.cau.join(' ')} Con bấm micro để kể lại nhé, hoặc bấm "Truyện tiếp".`);
       } else {
@@ -352,23 +370,24 @@ export function ManKe({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauKe>)
   return (
     <div className={k.manCot}>
       {!xong && (
-        <div className={s.khayTranh}>
+        <div className={cx(s.khayTranh, n === 3 && s.baTranh)}>
           {cau.tron.map((b) => (
             <button
               key={b}
               type="button"
-              className={cx(s.theTranh, o.includes(b) && s.theAn, chi === b && k.chiRa)}
+              className={cx(s.theTranh, cau.chu && s.theTranhChu, o.includes(b) && s.theAn, chi === b && k.chiRa)}
               disabled={khoa || o.includes(b)}
               onClick={() => dat(b)}
               aria-label={`Tranh: ${cau.cau[b]}`}
             >
-              <TranhTruyen truyen={cau.truyen} buoc={b} />
+              <span className={s.oHinh}><TranhTruyen truyen={cau.truyen} buoc={cau.buoc[b]} /></span>
+              {cau.chu && <span className={s.chuTranh}>{cau.cau[b]}</span>}
             </button>
           ))}
         </div>
       )}
-      <div className={cx(s.hangTranh, rung && k.rung)}>
-        {[0, 1, 2, 3].map((i) => {
+      <div className={cx(s.hangTranh, n === 3 && s.baTranh, rung && k.rung)}>
+        {Array.from({ length: n }, (_, i) => {
           const b = o[i];
           return (
             <div key={i} className={s.oTranhCot}>
@@ -377,7 +396,7 @@ export function ManKe({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauKe>)
               ) : (
                 <button type="button" className={cx(s.theTranh, s.theTranhDat, xong && s.theTranhXong)} onClick={() => bo(i)} disabled={khoa || xong}>
                   <span className={s.soTranh}>{i + 1}</span>
-                  <TranhTruyen truyen={cau.truyen} buoc={b} />
+                  <TranhTruyen truyen={cau.truyen} buoc={cau.buoc[b]} />
                 </button>
               )}
               {xong && <small className={cx(s.loiTranh, k.hienRa)}>{cau.cau[i]}</small>}
@@ -407,7 +426,7 @@ const diemDau = (d: string): Diem => {
 };
 
 export function ManToChu({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauChuHoa>) {
-  const chu = TRACE_LETTERS.find((l) => l.key === cau.chu) ?? TRACE_LETTERS[0];
+  const chu = useMemo(() => chuTo(cau.chu), [cau.chu]);
   const [net, setNet] = useState(0);
   const [muc, setMuc] = useState(0); // % phủ nét đang tô
   const [vet, setVet] = useState<Diem[]>([]); // vết mực nét đang tô
@@ -461,13 +480,7 @@ export function ManToChu({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauChuHoa>
     setMuc(0);
     const moi = net + 1;
     setNet(moi);
-    if (moi >= chu.paths.length) {
-      try {
-        const vt = THU_TU_CHU_HOA.indexOf(cau.chu);
-        localStorage.setItem(KHOA_CHU_HOA, String(vt + 1));
-      } catch { /* bỏ qua */ }
-      onDung();
-    }
+    if (moi >= chu.paths.length) onDung();
   };
   const down = (e: PE<SVGSVGElement>) => {
     if (khoa || xong) return;
@@ -560,7 +573,7 @@ export function ManToChu({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauChuHoa>
           {dauNet && <circle cx={dauNet.x} cy={dauNet.y} r="16" fill="#1fb487" stroke="#fff" strokeWidth="5" className={s.chamXanh} />}
         </svg>
         <div className={s.toBen}>
-          <span className={cx(s.chuMau, xong && s.chuMauXong)}>{cau.chu}</span>
+          <span className={cx(s.chuMau, cau.chu.length > 1 && s.chuMauTu, xong && s.chuMauXong)}>{cau.chu}</span>
           <div className={s.thanhPhu}><span style={{ width: `${Math.round((xong ? 1 : (net + Math.min(1, muc / DAT)) / chu.paths.length) * 100)}%` }} /></div>
           <small>Nét {Math.min(net + 1, chu.paths.length)}/{chu.paths.length}</small>
         </div>

@@ -6,9 +6,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { cx, type PropsMan } from '../_khung/KhungTroChoi';
 import { speakSequence, speakText, unlockAudio } from '../../components/edu/utils/speech';
-import { chamDoc } from '../../lib/chamDoc';
 import { useNoi } from '../../lib/useNoi';
-import { boThanh, type CauBeDoc, type CauCauCa, type CauCong, type CauDocDoan, type CauGhep, type CauNgheVan, type CauNgheViet } from './data';
+import { boThanh, chamCongDon, type CauBeDoc, type CauCauCa, type CauCong, type CauDocDoan, type CauGhep, type CauNgheVan, type CauNgheViet } from './data';
 import { AnhTranh, Ca, Cong, LoaTo, Mic, NgonTay, TaiNghe } from './Tranh';
 import s from './VietnameseReading1Game.module.css';
 
@@ -21,32 +20,38 @@ export function ManGhep({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauGhe
   const [thu, setThu] = useState<string | null>(null);
   const [bo, setBo] = useState<string[]>([]);
   const [doi, setDoi] = useState<string | null>(null);
+  // Bậc Khó: âm đầu cho sẵn, bé chọn vần (phân biệt các vần gần giống nhau).
+  const chonVan = cau.an === 'van';
+  const dapAn = chonVan ? cau.van : cau.am;
 
-  const chon = (am: string) => {
-    if (khoa || xong || bo.includes(am)) return;
+  const chon = (x: string) => {
+    if (khoa || xong || bo.includes(x)) return;
     unlockAudio();
-    if (am === cau.am) {
+    if (x === dapAn) {
       setXong(true);
       setThu(null);
       onDung();
     } else {
-      setThu(am);
-      setBo((b) => [...b, am]);
+      setThu(x);
+      setBo((b) => [...b, x]);
       onSai();
     }
   };
 
-  const ketQua = doi ?? (xong ? cau.tieng : thu ? `${thu}${cau.van}` : '');
+  const ketQua = doi ?? (xong ? cau.tieng : thu ? (chonVan ? `${cau.am}${thu}` : `${thu}${cau.van}`) : '');
+  const oChon = (
+    <span className={cx(s.o, chonVan ? s.oXanh : s.oHong, !xong && !thu && s.oTrong, thu && !xong && s.rung)} key={thu ?? 'chon'}>
+      {xong ? dapAn : thu ?? '?'}
+    </span>
+  );
 
   return (
     <div className={s.manCot}>
       <div className={cx(s.canh, s.canhXanh)}>
         <div className={s.hangGhep}>
-          <span className={cx(s.o, s.oHong, !xong && !thu && s.oTrong, thu && !xong && s.rung)} key={thu ?? 'am'}>
-            {xong ? cau.am : thu ?? '?'}
-          </span>
+          {chonVan ? <span className={cx(s.o, s.oHong)}>{cau.am}</span> : oChon}
           <b className={s.dauCong}>+</b>
-          <span className={cx(s.o, s.oXanh)}>{cau.van}</span>
+          {chonVan ? oChon : <span className={cx(s.o, s.oXanh)}>{cau.van}</span>}
           {cau.thanh && (
             <>
               <b className={s.dauCong}>+</b>
@@ -61,38 +66,40 @@ export function ManGhep({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauGhe
           <span>{cau.tranh.ten}</span>
         </div>
       </div>
-      <p className={s.chuThich}>Chọn âm đầu:</p>
+      <p className={s.chuThich}>{chonVan ? 'Chọn vần:' : 'Chọn âm đầu:'}</p>
       <div className={s.hangNgang}>
-        {cau.chon.map((am) => (
+        {cau.chon.map((x) => (
           <button
-            key={am}
+            key={x}
             type="button"
-            className={cx(s.nutO, s.oHong, bo.includes(am) && s.mo, xong && am === cau.am && s.dung, goiY >= 3 && !xong && am === cau.am && s.chiRa)}
+            className={cx(s.nutO, chonVan ? s.oXanh : s.oHong, bo.includes(x) && s.mo, xong && x === dapAn && s.dung, goiY >= 3 && !xong && x === dapAn && s.chiRa)}
             disabled={khoa}
-            onClick={() => chon(am)}
+            onClick={() => chon(x)}
           >
-            {am}
+            {x}
           </button>
         ))}
       </div>
-      <div className={s.doiAm}>
-        <span>Đổi âm đầu, cùng vần {cau.van}:</span>
-        {cau.doiAm.map((d) => (
-          <button
-            key={d.tieng}
-            type="button"
-            className={cx(s.chip, doi === d.tieng && s.chipSang)}
-            onClick={() => {
-              unlockAudio();
-              setDoi(d.tieng);
-              speakText(d.tieng);
-              window.setTimeout(() => setDoi((x) => (x === d.tieng ? null : x)), 1800);
-            }}
-          >
-            <b>{d.am}</b>{d.tieng.slice(d.am.length)}
-          </button>
-        ))}
-      </div>
+      {cau.doiAm.length > 0 && (
+        <div className={s.doiAm}>
+          <span>Đổi âm đầu, cùng vần {cau.van}:</span>
+          {cau.doiAm.map((d) => (
+            <button
+              key={d.tieng}
+              type="button"
+              className={cx(s.chip, doi === d.tieng && s.chipSang)}
+              onClick={() => {
+                unlockAudio();
+                setDoi(d.tieng);
+                speakText(d.tieng);
+                window.setTimeout(() => setDoi((x) => (x === d.tieng ? null : x)), 1800);
+              }}
+            >
+              <b>{d.am}</b>{d.tieng.slice(d.am.length)}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -202,7 +209,7 @@ export function ManNgheVan({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<Cau
         </button>
         <div className={s.bongVan}>vần “{cau.van}”</div>
       </div>
-      <div className={s.luoiTranh}>
+      <div className={cx(s.luoiTranh, cau.tranh.length > 3 && s.luoiBon)}>
         {cau.tranh.map((t) => {
           const daCham = da.includes(t.ma);
           const dung = t.ma === cau.dung;
@@ -376,25 +383,44 @@ export function ManBeDoc({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauB
   const [luot, setLuot] = useState(0);
   const daXet = useRef(0);
   const [tuChamKhiLoi, setTuChamKhiLoi] = useState(false);
+  // Chữ đã đọc đúng ở các lượt trước (cộng dồn trong cùng một câu).
+  const [daDung, setDaDung] = useState<boolean[]>([]);
+  const [docTheo, setDocTheo] = useState<string[] | null>(null);
+  const hen = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(hen.current), []);
   const nghe = `${noi.chu} ${noi.tamThoi}`.trim();
-  const kq = luot > 0 && nghe ? chamDoc(cau.cau, nghe) : null;
+  const kq = chamCongDon(cau.cau, noi.dangNghe ? nghe : '', daDung);
   const xongLuot = luot > 0 && !noi.dangNghe;
-  const tuSai = xongLuot && kq ? kq.tuSai : [];
+  const tuSai = xongLuot ? kq.tuSai : [];
 
-  // Đọc trúng hết thì tự dừng nghe.
+  // Đọc đủ hết (kể cả cộng dồn) thì tự dừng nghe.
   useEffect(() => {
-    if (noi.dangNghe && kq && kq.diem === 100) noi.dung();
-  }, [noi, kq]);
+    if (noi.dangNghe && kq.soDung === kq.soChu) noi.dung();
+  }, [noi, kq.soDung, kq.soChu]);
 
-  // Mic tắt → chấm một lần cho lượt này.
+  // Mic tắt → chấm một lần cho lượt này, cộng dồn với các lượt trước.
   useEffect(() => {
     if (luot === 0 || noi.dangNghe || daXet.current === luot) return;
     daXet.current = luot;
-    const r = noi.chu ? chamDoc(cau.cau, noi.chu) : null;
-    if (!r) nhac(noi.loi || 'Hổ chưa nghe thấy gì. Con bấm micro rồi đọc to hơn nhé.');
-    else if (r.diem >= 80) onDung();
-    else onSai();
-  }, [luot, noi.dangNghe, noi.chu, noi.loi, cau.cau, onDung, onSai, nhac]);
+    if (!noi.chu) {
+      nhac(noi.loi || 'Hổ chưa nghe thấy gì. Con bấm micro rồi đọc to hơn nhé.');
+      return;
+    }
+    const r = chamCongDon(cau.cau, noi.chu, daDung);
+    const sot = r.qua || luot < 2 ? null : r.tuSai;
+    // Cập nhật trạng thái ngoài thân effect (tránh render dây chuyền).
+    window.setTimeout(() => { setDaDung(r.dung); if (sot) setDocTheo(sot); }, 0);
+    if (r.qua) {
+      onDung();
+      return;
+    }
+    onSai();
+    if (luot >= 2) {
+      // Sau 2 lượt vẫn sót: Hổ đọc mẫu riêng các chữ đó, bé đọc theo rồi qua câu.
+      window.clearTimeout(hen.current);
+      hen.current = window.setTimeout(() => nhac(`Con đọc theo Hổ nhé: ${r.tuSai.join(', ')}.`), 2200);
+    }
+  }, [luot, noi.dangNghe, noi.chu, noi.loi, cau.cau, daDung, onDung, onSai, nhac]);
 
   const batDau = () => {
     unlockAudio();
@@ -409,8 +435,7 @@ export function ManBeDoc({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauB
       <div className={s.giayDoc}>
         <div className={s.cauDoc}>
           {chu.map((t, k) => {
-            const d = kq?.tieng[k];
-            const trang = !d ? '' : d.dung ? s.chuDung : xongLuot ? s.chuLai : '';
+            const trang = kq.dung[k] ? s.chuDung : xongLuot ? s.chuLai : '';
             return (
               <button key={k} type="button" className={cx(s.chuDoc, trang)} onClick={() => { unlockAudio(); speakText(t.replace(/[.,!?]/g, '')); }}>
                 {t}
@@ -419,7 +444,19 @@ export function ManBeDoc({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauB
           })}
         </div>
         {tuSai.length > 0 && <p className={s.nhacLai}>Đọc lại chữ “{tuSai.join('”, “')}” nhé!</p>}
-        {noi.dangNghe && <p className={s.dangNghe}>Hổ đang nghe… {nghe}</p>}
+        {docTheo && docTheo.length > 0 && !noi.dangNghe && (
+          <div className={s.hangNgang}>
+            <button type="button" className={s.nutNhoLoa} onClick={() => { unlockAudio(); docCham(docTheo.join(', ')); }}>
+              <LoaTo size={26} /> Nghe Hổ đọc: {docTheo.join(', ')}
+            </button>
+            <button type="button" className={cx(s.nutTo, s.nutXanh)} disabled={khoa} onClick={onDung}>Con đã đọc theo Hổ</button>
+          </div>
+        )}
+        {noi.dangNghe && (
+          <p className={s.dangNghe}>
+            <small className={s.nhanNghe}>Hổ nghe được:</small> {nghe.length > 60 ? `…${nghe.slice(-60).replace(/^\S*\s/, '')}` : nghe || '…'}
+          </p>
+        )}
       </div>
       <button type="button" className={cx(s.nutNhoLoa, goiY >= 3 && s.chiRa)} onClick={() => { unlockAudio(); docCham(cau.cau); }}>
         <LoaTo size={26} /> Nghe Hổ đọc mẫu
@@ -492,7 +529,7 @@ export function ManNgheViet({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauNghe
           <span className={s.chuViet}>
             {cau.truoc && `${cau.truoc} `}
             <span className={cx(s.oDien, xong && s.oDienXong)}>{xong ? cau.dung : goiY >= 3 ? <i>{cau.dung}</i> : ''}</span>
-            {cau.sau === '.' ? '.' : ` ${cau.sau}`}
+            {/^[.?!]$/.test(cau.sau) ? cau.sau : ` ${cau.sau}`}
           </span>
         </div>
       </div>

@@ -330,6 +330,25 @@
 .thanhPhu:not(#\#):not(#\#) { width: 100%; height: 12px; border-radius: 6px; background: #e6dcf2; overflow: hidden; }
 .thanhPhu span:not(#\#):not(#\#) { display: block; height: 100%; background: linear-gradient(90deg, #ff95ba, #ff4f88); transition: width 0.2s; }
 
+
+/* ─── thêm cho 3 bậc ─── */
+.canhAnh:not(#\#):not(#\#) { position: relative; background: #fff; }
+.canhAnh img:not(#\#):not(#\#) { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
+.baTranh:not(#\#):not(#\#) { grid-template-columns: repeat(3, 1fr); max-width: 560px; }
+.oHinh:not(#\#):not(#\#) { display: block; width: 100%; aspect-ratio: 1; }
+.theTranhChu:not(#\#):not(#\#) { aspect-ratio: auto; }
+.chuTranh:not(#\#):not(#\#) {
+  display: block;
+  padding: 4px 6px 6px;
+  background: #fff;
+  color: #2b2140;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.chuMauTu:not(#\#):not(#\#) { font-size: 46px; }
+
 @media (max-width: 560px) {
   .dienKhung:not(#\#):not(#\#) { flex-direction: column; gap: 12px; padding: 12px; }
   .tranhTu:not(#\#):not(#\#) { width: 160px; height: 160px; }
@@ -346,7 +365,7 @@
   .theTu:not(#\#):not(#\#) { font-size: 21px; min-height: 52px; padding: 4px 12px 4px 6px; }
   .anhNho:not(#\#):not(#\#) { width: 34px; height: 34px; }
   .haiGio:not(#\#):not(#\#) { gap: 8px; }
-  .tenGio:not(#\#):not(#\#) { font-size: 16px; margin-top: -34px; }
+  .tenGio:not(#\#):not(#\#) { font-size: 15px; margin-top: -36px; line-height: 1.15; padding: 0 10px; text-align: center; }
   .chipGio:not(#\#):not(#\#) { font-size: 15px; padding: 3px 8px; }
   .khayTranh:not(#\#):not(#\#), .hangTranh:not(#\#):not(#\#) { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .loiTranh:not(#\#):not(#\#) { font-size: 13px; }
@@ -354,4 +373,7 @@
   .toBen:not(#\#):not(#\#) { flex-direction: row; width: 100%; justify-content: center; }
   .chuMau:not(#\#):not(#\#) { width: 64px; height: 64px; font-size: 44px; border-radius: 16px; }
   .thanhPhu:not(#\#):not(#\#) { width: 120px; }
+  .baTranh:not(#\#):not(#\#) { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .chuTranh:not(#\#):not(#\#) { font-size: 12px; padding: 3px 3px 5px; }
+  .chuMauTu:not(#\#):not(#\#) { font-size: 28px; }
 }

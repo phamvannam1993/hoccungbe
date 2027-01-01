@@ -130,6 +130,8 @@
   .hoiThap .oTraLoi:not(#\#):not(#\#) { min-width: 44px; height: 44px; }
   .hoiThap .hangVien:not(#\#):not(#\#) { gap: 7px; flex-wrap: nowrap; }
   .hoiThap .vien:not(#\#):not(#\#) { min-width: 56px; padding: 6px 8px; font-size: 22px; }
+  /* Bậc Khó: 4 lựa chọn xếp 2 × 2 cho vừa cột bên phải tháp. */
+  .hoiThap .hangVien4:not(#\#):not(#\#) { display: grid; grid-template-columns: repeat(2, auto); }
   .vien:not(#\#):not(#\#) { min-width: 64px; min-height: 54px; padding: 6px 14px; font-size: 24px; }
   .vienNho:not(#\#):not(#\#) { font-size: 17px; }
   .bangPhep:not(#\#):not(#\#) { font-size: 30px; padding: 8px 14px; }

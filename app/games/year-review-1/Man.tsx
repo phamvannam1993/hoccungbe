@@ -49,12 +49,15 @@ const MAU_TANG_HEX = ['#ff5c92', '#9157d6', '#2f93ea', '#ffc531', '#1fb487', '#f
 
 export function ManLeoThap({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLeoThap>) {
   const [truot, setTruot] = useState(false);
-  const { bo, da, chon } = useChon(cau.kq, onDung, () => {
+  // Bậc Khó có câu che số thứ hai (a ± ? = kq): đáp án là b.
+  const dapAn = cau.an ? cau.b : cau.kq;
+  const { bo, da, chon } = useChon(dapAn, onDung, () => {
     setTruot(true);
     window.setTimeout(() => setTruot(false), 500);
     onSai();
   }, khoa);
   const leo = da !== null;
+  const oTraLoi = <span className={cx(s.oTraLoi, leo && s.oTraLoiXong)}>{leo ? dapAn : goiY >= 3 ? <i>{dapAn}</i> : '?'}</span>;
   const tangHo = cau.tang + (leo ? 1 : 0);
   const xong = leo && cau.tang === cau.soTang - 1;
 
@@ -99,11 +102,11 @@ export function ManLeoThap({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLeoTh
       <div className={s.hoiThap}>
         <p className={s.nhanTang}>Tầng {cau.tang + 1} / {cau.soTang}</p>
         <div className={s.bangPhep}>
-          {cau.a} {cau.dau} {cau.b} = <span className={cx(s.oTraLoi, leo && s.oTraLoiXong)}>{leo ? cau.kq : goiY >= 3 ? <i>{cau.kq}</i> : '?'}</span>
+          {cau.a} {cau.dau} {cau.an ? oTraLoi : cau.b} = {cau.an ? cau.kq : oTraLoi}
         </div>
-        <div className={s.hangVien}>
+        <div className={cx(s.hangVien, cau.chon.length > 3 && s.hangVien4)}>
           {cau.chon.map((x) => (
-            <NutChon key={x} nhan={x} bo={bo.includes(x)} chi={goiY >= 3 && x === cau.kq} dung={da === x} khoa={khoa} onClick={() => chon(x)} />
+            <NutChon key={x} nhan={x} bo={bo.includes(x)} chi={goiY >= 3 && x === dapAn} dung={da === x} khoa={khoa} onClick={() => chon(x)} />
           ))}
         </div>
         {xong && <p className={cx(s.loiDinh, s.hienRa)}>Lên tới đỉnh rồi! Cắm cờ!</p>}
@@ -119,13 +122,14 @@ export function ManChoQua({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Cau
   const [bo, setBo] = useState<string[]>([]);
   const [so, setSo] = useState('');
   const can = String(cau.kq);
-  const them = cau.kieu === 'them';
+  const cong = cau.kieu === 'them' || cau.kieu === 'gop';
+  const quaKq = cau.kieu === 'tach' && cau.qua2 ? cau.qua2 : cau.qua;
 
   const chonPhep = (p: string) => {
     if (khoa || buoc !== 0 || bo.includes(p)) return;
     if (p === cau.dung) {
       setBuoc(1);
-      nhac(`Đúng rồi, ${them ? 'tính cộng' : 'tính trừ'}: ${p.replace('−', 'trừ').replace('+', 'cộng')}. Bây giờ con điền đáp số.`);
+      nhac(`Đúng rồi, ${cong ? 'tính cộng' : 'tính trừ'}: ${p.replace('−', 'trừ').replace('+', 'cộng')}. Bây giờ con điền đáp số.`);
     } else {
       setBo((b) => [...b, p]);
       onSai();
@@ -155,7 +159,15 @@ export function ManChoQua({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Cau
             <rect width="160" height="120" rx="14" fill="#fbf8ff" />
             <image href={HO} x="0" y="44" width="54" height="54" />
             <path d="M60 74 h96 l-9 34 h-78z" fill={G('wood')} />
-            <DongQua loai={cau.qua} n={cau.a} x={62} y={64} w={94} k={1.05} />
+            {cau.kieu === 'tach' ? (
+              // Tách: chỉ biết tổng số quả trong rổ (không vẽ từng quả để bé phải tính).
+              <>
+                <rect x="66" y="22" width="84" height="40" rx="14" fill="#fff3e0" stroke="#ffb46b" strokeWidth="2" />
+                <text x="108" y="43" textAnchor="middle" dominantBaseline="central" fontSize="22" fontWeight="900" fill="#c2570c" fontFamily="Baloo 2, Nunito, sans-serif">{cau.a} quả</text>
+              </>
+            ) : (
+              <DongQua loai={cau.qua} n={cau.a} x={62} y={64} w={94} k={1.05} />
+            )}
             <rect x="56" y="68" width="104" height="9" rx="4.5" fill="#9a6234" />
           </svg>
           <figcaption>{cau.truyen[0]}</figcaption>
@@ -165,13 +177,19 @@ export function ManChoQua({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Cau
           <svg viewBox="0 0 160 120" aria-hidden>
             <Defs />
             <rect width="160" height="120" rx="14" fill="#fbf8ff" />
-            {them ? (
+            {cau.kieu === 'tach' ? (
+              <>
+                <DongQua loai={cau.qua} n={cau.b} x={14} y={cau.b > 5 ? 74 : 66} w={132} k={1.2} />
+                <rect x="36" y="10" width="88" height="26" rx="13" fill="#e9ddff" />
+                <text x="80" y="23" textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="900" fill="#6d2fc4" fontFamily="Baloo 2, Nunito, sans-serif">{cau.b} quả</text>
+              </>
+            ) : cong ? (
               <>
                 <path d="M30 80 h100 l-10 30 h-80z" fill={G('wood')} opacity=".9" />
-                <DongQua loai={cau.qua} n={cau.b} x={36} y={68} w={88} k={1.15} />
+                <DongQua loai={cau.kieu === 'gop' && cau.qua2 ? cau.qua2 : cau.qua} n={cau.b} x={36} y={68} w={88} k={1.15} />
                 <rect x="26" y="74" width="108" height="9" rx="4.5" fill="#9a6234" />
                 <rect x="44" y="10" width="72" height="26" rx="13" fill="#e9ddff" />
-                <text x="80" y="23" textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="900" fill="#6d2fc4" fontFamily="Baloo 2, Nunito, sans-serif">+{cau.b} quả</text>
+                <text x="80" y="23" textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="900" fill="#6d2fc4" fontFamily="Baloo 2, Nunito, sans-serif">{cau.kieu === 'gop' ? '' : '+'}{cau.b} quả</text>
               </>
             ) : (
               <>
@@ -191,13 +209,13 @@ export function ManChoQua({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Cau
             <rect width="160" height="120" rx="14" fill="#fbf8ff" />
             {buoc === 2 ? (
               <>
-                <DongQua loai={cau.qua} n={cau.kq} x={14} y={cau.kq > 5 ? 74 : 60} w={132} k={1.2} />
+                <DongQua loai={quaKq} n={cau.kq} x={14} y={cau.kq > 5 ? 74 : 60} w={132} k={1.2} />
                 <text x="80" y="100" textAnchor="middle" dominantBaseline="central" fontSize="22" fontWeight="900" fill="#1fb487" fontFamily="Baloo 2, Nunito, sans-serif">{cau.kq} quả</text>
               </>
             ) : (
               <>
                 <text x="80" y="52" textAnchor="middle" dominantBaseline="central" fontSize="64" fontWeight="900" fill="#ff5c92" fontFamily="Baloo 2, Nunito, sans-serif">?</text>
-                <text x="80" y="100" textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" fill="#6c6282" fontFamily="Nunito, sans-serif">{them ? 'tất cả?' : 'còn lại?'}</text>
+                <text x="80" y="100" textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" fill="#6c6282" fontFamily="Nunito, sans-serif">{cong ? 'tất cả?' : cau.kieu === 'tach' ? 'quả kia?' : 'còn lại?'}</text>
               </>
             )}
           </svg>

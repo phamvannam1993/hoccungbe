@@ -4,37 +4,12 @@
 // `goiY` = số lần sai ở câu này (0–3); từ 3 trở lên màn tự chỉ ra đáp án cho bé làm theo.
 
 import { useState } from 'react';
+import { BanPhim, cx, type PropsMan } from '../_khung/KhungTroChoi';
 import type { CauBangSo, CauBoQue, CauCaSau, CauEch, CauTheDoc, CauToaTau, Dau } from './data';
 import { docSo } from '../../lib/cauTaoSo';
 import { speakText } from '../../components/edu/utils/speech';
 import { BanhXe, BoQue, DauTau, Ech, La, LaSen, Loa, MiengCaSau, Que } from './Tranh';
 import s from './Number100Game.module.css';
-
-export type PropsMan<C> = {
-  cau: C;
-  goiY: number;
-  khoa: boolean;
-  onDung: () => void;
-  onSai: () => void;
-  /** Hổ nhắc một câu, không tính là sai. */
-  nhac: (loi: string) => void;
-  anh: Record<string, string>;
-};
-
-const cx = (...xs: (string | false | undefined)[]) => xs.filter(Boolean).join(' ');
-
-/* ─────────── bàn phím số ─────────── */
-
-export function BanPhim({ onSo, onXoa, khoa }: { onSo: (d: string) => void; onXoa: () => void; khoa: boolean }) {
-  return (
-    <div className={s.banPhim}>
-      {['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map((d) => (
-        <button key={d} type="button" className={s.phim} disabled={khoa} onClick={() => onSo(d)}>{d}</button>
-      ))}
-      <button type="button" className={cx(s.phim, s.phimXoa)} disabled={khoa} onClick={onXoa} aria-label="Xoá">⌫</button>
-    </div>
-  );
-}
 
 /* ─────────── 1. Bó que tính ─────────── */
 

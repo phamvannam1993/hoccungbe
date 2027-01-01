@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { cx, khungCss as k, type PropsMan } from '../_khung/KhungTroChoi';
 import { speakText } from '../../components/edu/utils/speech';
 import {
-  LECH_THANG_5, SO_NGAY_THANG_5, THU, THU_NGAN, tenLech, thu, thuCuaNgay,
-  type Cau, type CauDongHo, type CauLich, type CauMotNgay, type CauTau, type CauToLich, type Viec,
+  THU, THU_NGAN, soNgayThang, tenLech, thu, thuCuaNgay, thuNgayMot,
+  type Cau, type CauDongHo, type CauLich, type CauMotNgay, type CauTau, type CauToLich, type Viec, type ViecNgay,
 } from './data';
 import { DauTau, DongHo, HinhViec } from './Tranh';
 import s from './TimeCalendarGame.module.css';
@@ -44,15 +44,18 @@ function useChon(dung: number, khoa: boolean, onDung: () => void, onSai: () => v
 /* ─────────── 1. Đồng hồ của Hổ ─────────── */
 
 function DongHoDoc({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauDongHo>) {
-  const { bo, da, chon } = useChon(cau.gio, khoa, onDung, onSai);
+  const kimDai = cau.kieu === 'kim-dai';
+  const dapAn = kimDai ? 12 : cau.gio;
+  const { bo, da, chon } = useChon(dapAn, khoa, onDung, onSai);
   return (
     <div className={s.hangDongHo}>
       <div className={s.dongHoTo}>
-        <DongHo gio={cau.gio} kimSang={goiY >= 1 && da === null} lopKimSang={s.nhapNhay} />
+        <DongHo gio={cau.gio} itSo={cau.itSo} kimSang={!kimDai && goiY >= 1 && da === null} lopKimSang={s.nhapNhay}
+          sang={cau.itSo && goiY >= 2 && da === null ? cau.gio : null} lopSoSang={s.nhapNhay} />
       </div>
       <div className={s.cotVien}>
         {cau.chon.map((h) => (
-          <NutChon key={h} nhan={`${h} giờ`} bo={bo.includes(h)} chiRa={goiY >= 3 && h === cau.gio} dung={da === h} khoa={khoa} onChon={() => chon(h)} />
+          <NutChon key={h} nhan={kimDai ? `Số ${h}` : `${h} giờ`} bo={bo.includes(h)} chiRa={goiY >= 3 && h === dapAn} dung={da === h} khoa={khoa} onChon={() => chon(h)} />
         ))}
       </div>
     </div>
@@ -85,6 +88,7 @@ function DongHoQuay({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauDongHo>) {
         <DongHo
           gio={gio}
           dangKeo={keo}
+          itSo={cau.itSo}
           kimSang={goiY >= 1 && !khoa}
           sang={goiY >= 3 && !khoa ? cau.gio : null}
           lopKimSang={s.nhapNhay}
@@ -93,7 +97,7 @@ function DongHoQuay({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauDongHo>) {
           onTha={tha}
         />
       </div>
-      <p className={k.chuThich}>Kéo kim ngắn màu hồng, hoặc chạm vào số.</p>
+      <p className={k.chuThich}>{cau.itSo ? 'Kéo kim ngắn màu hồng, hoặc chạm vào vạch.' : 'Kéo kim ngắn màu hồng, hoặc chạm vào số.'}</p>
       <div className={k.hangNgang}>
         <span className={s.gioDang}>{h} giờ</span>
         <button type="button" className={cx(k.nutTo, k.nutXanh)} disabled={khoa} onClick={xong}>Xong</button>
@@ -103,7 +107,7 @@ function DongHoQuay({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauDongHo>) {
 }
 
 export function ManDongHo(p: PropsMan<CauDongHo>) {
-  return p.cau.kieu === 'doc' ? <DongHoDoc {...p} /> : <DongHoQuay {...p} />;
+  return p.cau.kieu === 'quay' ? <DongHoQuay {...p} /> : <DongHoDoc {...p} />;
 }
 
 /* ─────────── 2. Một ngày của Hổ ─────────── */
@@ -205,56 +209,65 @@ function MotNgayNoi({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<Extract<Ca
   );
 }
 
-function MotNgayKhoang({ cau, goiY, khoa, onDung, onSai }: PropsMan<Extract<CauMotNgay, { kieu: 'khoang' }>>) {
-  const d = cau.den - cau.tu;
-  const { bo, da, chon } = useChon(d, khoa, onDung, onSai);
-  const buoc = Array.from({ length: d + 1 }, (_, i) => cau.tu + i);
-  const hienBuoc = goiY >= 1 || da !== null;
+/** Chạm vào đồng hồ chỉ giờ Hổ làm việc đó (3–4 đồng hồ). */
+function MotNgayDongHo({ cau, goiY, khoa, onDung, onSai }: PropsMan<Extract<CauMotNgay, { kieu: 'dong-ho-viec' }>>) {
+  const h = cau.viecNgay.gio;
+  const { bo, da, chon } = useChon(h, khoa, onDung, onSai);
   return (
     <div className={k.manCot}>
-      <div className={s.haiDongHo}>
-        <figure>
-          <DongHo gio={cau.tu} size={150} nho />
-          <figcaption>{cau.tu} giờ</figcaption>
-        </figure>
-        <svg viewBox="0 0 60 30" className={s.muiTen} aria-hidden>
-          <path d="M4 15 h46 m-10 -9 l10 9 l-10 9" stroke="#ff5c92" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <figure>
-          <DongHo gio={cau.den} size={150} nho />
-          <figcaption>{cau.den} giờ</figcaption>
-        </figure>
-      </div>
-      <div className={s.thuocGio}>
-        {buoc.map((h, i) => (
-          <span key={h} className={s.mocGio}>
-            {i > 0 && (
-              <span className={cx(s.buoc, hienBuoc && s.hienBuoc)} style={{ animationDelay: `${i * 0.25}s` }}>
-                <svg viewBox="0 0 60 24" aria-hidden><path d="M4 22 Q30 -6 56 22" stroke="#ff8a3d" strokeWidth="3.5" fill="none" strokeDasharray="6 5" strokeLinecap="round" /></svg>
-                <i>{i}</i>
-              </span>
-            )}
-            <b className={cx((i === 0 || i === d) && s.mocDauCuoi)}>{h}</b>
-          </span>
-        ))}
-      </div>
-      <div className={k.hangNgang}>
-        {cau.chon.map((x) => (
-          <NutChon key={x} nhan={`${x} giờ`} bo={bo.includes(x)} chiRa={goiY >= 3 && x === d} dung={da === x} khoa={khoa} onChon={() => chon(x)} />
+      <p className={s.cauViec}>Hổ {cau.viecNgay.viec} lúc <b>{h} giờ {cau.viecNgay.buoi}</b></p>
+      <div className={cx(s.luoiDongHo, cau.chon.length > 3 && s.luoiDongHo4)}>
+        {cau.chon.map((x, i) => (
+          <button
+            key={x}
+            type="button"
+            className={cx(s.oDongHo, bo.includes(x) && k.mo, goiY >= 3 && x === h && !khoa && k.chiRa, da === x && s.daNoi)}
+            disabled={khoa || bo.includes(x)}
+            onClick={() => chon(x)}
+            aria-label={`Đồng hồ ${i + 1}`}
+          >
+            <DongHo gio={x} size={112} nho kimSang={goiY >= 1 && da === null} lopKimSang={s.nhapNhay} />
+          </button>
         ))}
       </div>
     </div>
   );
 }
 
+/** Hai việc, mỗi việc một đồng hồ và buổi: chạm việc Hổ làm trước. */
+function MotNgayTruoc({ cau, goiY, khoa, onDung, onSai }: PropsMan<Extract<CauMotNgay, { kieu: 'truoc' }>>) {
+  const { bo, da, chon } = useChon(cau.dung, khoa, onDung, onSai);
+  const the = (v: ViecNgay, i: number) => (
+    <button
+      key={v.viec}
+      type="button"
+      className={cx(s.theViec, s.theTruoc, bo.includes(i) && k.mo, goiY >= 3 && i === cau.dung && !khoa && k.chiRa, da === i && s.daNoi)}
+      disabled={khoa || bo.includes(i)}
+      onClick={() => chon(i)}
+    >
+      <DongHo gio={v.gio} size={112} nho />
+      <b>{v.viec}</b>
+      <small className={cx(goiY >= 1 && s.buoiSang)}>buổi {v.buoi}</small>
+    </button>
+  );
+  return (
+    <div className={k.manCot}>
+      <div className={s.haiViec}>{cau.cap.map(the)}</div>
+      {goiY >= 1 && <p className={cx(k.chuThich, k.hienRa)}>Sáng → trưa → chiều → tối</p>}
+    </div>
+  );
+}
+
 export function ManMotNgay(p: PropsMan<CauMotNgay>) {
   const c = p.cau;
-  return c.kieu === 'noi' ? <MotNgayNoi {...p} cau={c} /> : <MotNgayKhoang {...p} cau={c} />;
+  if (c.kieu === 'noi') return <MotNgayNoi {...p} cau={c} />;
+  if (c.kieu === 'truoc') return <MotNgayTruoc {...p} cau={c} />;
+  return <MotNgayDongHo {...p} cau={c} />;
 }
 
 /* ─────────── 3. Tờ lịch bóc ─────────── */
 
-function ToLich({ mau, tren, so, nhan, nhat }: { mau: string; tren: string; so: number; nhan?: string; nhat?: boolean }) {
+function ToLich({ mau, tren, so, nhan, nhat }: { mau: string; tren: string; so: number | string; nhan?: string; nhat?: boolean }) {
   return (
     <div className={s.toLich}>
       <div className={s.dauLich} style={{ background: mau }}>
@@ -278,40 +291,46 @@ function HangTuan({ sang, chi, moc }: { sang: number; chi: number | null; moc?: 
 }
 
 export function ManToLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauToLich>) {
-  const dung = m7(cau.homNay + cau.lech);
+  const thuDich = m7(cau.homNay + cau.lech);
+  const thuGoc = m7(cau.homNay + cau.goc);
+  const hoiNgay = cau.hoi === 'ngay';
+  const dung = hoiNgay ? cau.ngay + cau.lech : thuDich;
   const [rung, setRung] = useState(false);
   const { bo, da, chon } = useChon(dung, khoa, onDung, (() => {
     setRung(true);
     window.setTimeout(() => setRung(false), 500);
     onSai();
   }));
-  const homNay = <ToLich key="nay" mau="#e8432f" tren={THU[cau.homNay]} so={cau.ngay} nhan="Hôm nay" />;
+  const goc = <ToLich key="goc" mau="#e8432f" tren={THU[thuGoc]} so={cau.ngay + cau.goc} nhan={tenLech(cau.goc)} />;
   const dich = (
     <div key="dich" className={cx(s.lichDich, rung && k.rung)}>
-      <ToLich mau="#2f93ea" tren={THU[dung]} so={cau.ngay + cau.lech} nhan={tenLech(cau.lech)} />
+      <ToLich mau="#2f93ea" tren={THU[thuDich]} so={cau.ngay + cau.lech} nhan={tenLech(cau.lech)} />
       <div className={cx(s.toBoc, da !== null && s.boc)}>
-        <ToLich mau="#2f93ea" tren="?" so={cau.ngay + cau.lech} nhan={tenLech(cau.lech)} nhat />
+        {hoiNgay
+          ? <ToLich mau="#2f93ea" tren={THU[thuDich]} so="?" nhan={tenLech(cau.lech)} nhat />
+          : <ToLich mau="#2f93ea" tren="?" so={cau.ngay + cau.lech} nhan={tenLech(cau.lech)} nhat />}
       </div>
     </div>
   );
-  const giua = Array.from({ length: Math.abs(cau.lech) - 1 }, (_, i) => m7(cau.homNay + Math.sign(cau.lech) * (i + 1)));
+  const huong = Math.sign(cau.lech - cau.goc);
+  const giua = Array.from({ length: Math.abs(cau.lech - cau.goc) - 1 }, (_, i) => m7(thuGoc + huong * (i + 1)));
   const muiTen = (
     <svg key="mt" viewBox="0 0 40 30" className={s.muiTenNho} aria-hidden>
       <path d="M4 15 h28 m-8 -8 l8 8 l-8 8" stroke="#ff5c92" strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
-  const hangLich = cau.lech > 0 ? [homNay, muiTen, dich] : [dich, muiTen, homNay];
+  const hangLich = huong > 0 ? [goc, muiTen, dich] : [dich, muiTen, goc];
   return (
     <div className={k.manCot}>
       <div className={s.banLich}>{hangLich}</div>
       {goiY >= 1 && (
         <div className={k.hienRa}>
-          <HangTuan sang={cau.homNay} moc={goiY >= 2 ? giua : undefined} chi={goiY >= 3 ? dung : null} />
+          <HangTuan sang={thuGoc} moc={goiY >= 2 ? giua : undefined} chi={goiY >= 3 ? thuDich : null} />
         </div>
       )}
       <div className={k.hangNgang}>
         {cau.chon.map((x) => (
-          <NutChon key={x} nhan={THU[x]} bo={bo.includes(x)} chiRa={goiY >= 3 && x === dung} dung={da === x} khoa={khoa} onChon={() => chon(x)} />
+          <NutChon key={x} nhan={hoiNgay ? `Ngày ${x}` : THU[x]} bo={bo.includes(x)} chiRa={goiY >= 3 && x === dung} dung={da === x} khoa={khoa} onChon={() => chon(x)} />
         ))}
       </div>
     </div>
@@ -330,13 +349,15 @@ export function ManTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauTau>) {
         <div className={cx(s.doanTau, da !== null && s.tauChay)}>
           <span className={s.dauTau}><DauTau /></span>
           {THU_NGAN.map((t, i) => {
-            const trong = cau.kieu === 'thieu' && i === cau.moc && da === null;
+            const trong = cau.kieu === 'thieu' && cau.trong.includes(i) && da === null;
+            const hoi = i === cau.moc;
+            const sang = goiY >= 1 && ((cau.kieu === 'sau' || cau.kieu === 'truoc') ? hoi : cau.kieu === 'giua' && (hoi || i === cau.moc + 2));
             return trong ? (
-              <span key={t} className={cx(s.toa, s.toaTrong, goiY >= 3 && k.chiRa)}>?</span>
+              <span key={t} className={cx(s.toa, s.toaTrong, !hoi && s.toaRong, hoi && goiY >= 3 && k.chiRa)}>{hoi ? '?' : ''}</span>
             ) : (
               <span
                 key={t}
-                className={cx(s.toa, cau.kieu !== 'thieu' && goiY >= 1 && i === cau.moc && s.toaSang, cau.kieu === 'thieu' && i === cau.moc && k.hienRa)}
+                className={cx(s.toa, sang && s.toaSang, cau.kieu === 'thieu' && cau.trong.includes(i) && k.hienRa)}
                 style={{ background: MAU_TOA[i] }}
               >
                 {t}
@@ -355,7 +376,7 @@ export function ManTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauTau>) {
   );
 }
 
-/* ─────────── 5. Lịch tháng 5 ─────────── */
+/* ─────────── 5. Xem lịch tháng ─────────── */
 
 export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
   const chamO = cau.kieu === 'dau-tien' || cau.kieu === 'cuoi-cung';
@@ -365,8 +386,8 @@ export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
   const [danhDau, setDanhDau] = useState<number[]>([]);
   const [daO, setDaO] = useState<number | null>(null);
 
-  const cot = cau.kieu === 'thu-may' ? thuCuaNgay(cau.moc) : cau.moc;
-  const sangCot = (cau.kieu === 'thu-may' ? goiY >= 2 : goiY >= 1) || (cau.kieu === 'dem-cn' && danhDau.length > 0);
+  const cot = cau.kieu === 'thu-may' ? thuCuaNgay(cau.moc, cau.thang, cau.nam) : cau.moc;
+  const sangCot = cau.kieu !== 'so-ngay' && ((cau.kieu === 'thu-may' ? goiY >= 2 : goiY >= 1) || (cau.kieu === 'dem-thu' && danhDau.length > 0));
 
   const cham = (n: number) => {
     if (khoa) return;
@@ -381,8 +402,8 @@ export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
         window.setTimeout(() => setRung(null), 500);
         onSai();
       }
-    } else if (cau.kieu === 'dem-cn') {
-      if (thuCuaNgay(n) !== 6) return;
+    } else if (cau.kieu === 'dem-thu') {
+      if (thuCuaNgay(n, cau.thang, cau.nam) !== cau.moc) return;
       if (!danhDau.includes(n)) {
         const moi = [...danhDau, n];
         setDanhDau(moi);
@@ -393,13 +414,14 @@ export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
     }
   };
 
-  const o: (number | null)[] = [...Array(LECH_THANG_5).fill(null), ...Array.from({ length: SO_NGAY_THANG_5 }, (_, i) => i + 1)];
+  const soNgay = soNgayThang(cau.thang, cau.nam);
+  const o: (number | null)[] = [...Array(thuNgayMot(cau.thang, cau.nam)).fill(null), ...Array.from({ length: soNgay }, (_, i) => i + 1)];
   while (o.length % 7) o.push(null);
 
   return (
     <div className={s.hangLich}>
       <div className={s.lichThang}>
-        <div className={s.dauThang}>Tháng 5</div>
+        <div className={s.dauThang}>Tháng {cau.thang} năm {cau.nam}</div>
         <div className={s.luoiLich}>
           {THU_NGAN.map((t, i) => (
             <span key={t} className={cx(s.tenCot, i === 6 && s.cn, sangCot && i === cot && s.cotSang)}>{t}</span>
@@ -417,6 +439,7 @@ export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
                   i % 7 === 6 && s.cn,
                   sangCot && i % 7 === cot && s.cotNhat,
                   cau.kieu === 'thu-may' && goiY >= 1 && n === cau.moc && s.oHoi,
+                  cau.kieu === 'so-ngay' && goiY >= 2 && n === soNgay && s.oHoi,
                   danhDau.includes(n) && s.oDem,
                   boO.includes(n) && k.mo,
                   rung === n && k.rung,
@@ -437,7 +460,7 @@ export function ManLich({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauLich>) {
           {cau.chon.map((x) => (
             <NutChon
               key={x}
-              nhan={cau.kieu === 'dem-cn' ? `${x} ngày` : THU[x]}
+              nhan={cau.kieu === 'dem-thu' || cau.kieu === 'so-ngay' ? `${x} ngày` : THU[x]}
               bo={bo.includes(x)}
               chiRa={goiY >= 3 && x === cau.dung}
               dung={da === x}

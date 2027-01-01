@@ -16,7 +16,20 @@ export const SO_CAU = 5;
 export type ThongTinMan = { ma: string; ten: string; bai: string; moTa: string; mau: string };
 
 /** Mọi câu đều có: đề (Hổ đọc), 2 lời gợi ý cách làm, lời khen nêu cách bé đã làm. */
-export type CauChung = { de: string; goiY: [string, string]; khen: string };
+export type CauChung = {
+  de: string; goiY: [string, string]; khen: string;
+  /** Mã nhận ra câu (để không hỏi lại câu vừa gặp). Mặc định dùng chính đề `de`. Câu lấy từ kho nên đặt mã riêng. */
+  maCau?: string;
+};
+
+/** Bậc luyện của một màn: 1 Dễ → 2 Vừa → 3 Khó. Được 3 sao thì lên bậc; 3 sao ở bậc Khó là "Giỏi". */
+export type Bac = 1 | 2 | 3;
+export const TEN_BAC = ['', 'Dễ', 'Vừa', 'Khó'] as const;
+type TienDo = Record<string, { bac: Bac; gioi?: boolean }>;
+/** Số câu gần nhất của mỗi màn được nhớ để không ra lại. */
+const NHO_CAU = 60;
+/** Câu sai được hỏi lại ở cuối lượt, tối đa ngần này câu mỗi lượt. */
+const LAP_LAI = 2;
 
 export type PropsMan<C> = {
   cau: C;
@@ -89,7 +102,8 @@ type Props<C extends CauChung> = {
   nhanTrai: string;
   nhanPhai: string;
   man: ThongTinMan[];
-  raCau: (ma: string) => C[];
+  /** Sinh một lượt câu cho màn ở bậc `bac` (1 dễ, 2 vừa, 3 khó). */
+  raCau: (ma: string, bac: Bac) => C[];
   veCau: (cau: C, props: PropsMan<C>) => ReactNode;
   bieuTuong: (ma: string) => ReactNode;
   /** Lời chào ở trang chọn màn. */
@@ -98,12 +112,35 @@ type Props<C extends CauChung> = {
   doc?: (cau: C) => void;
 };
 
-function docLuu(khoa: string): Record<string, number> {
+function docLuu<T = Record<string, number>>(khoa: string, macDinh = '{}'): T {
   try {
-    return JSON.parse(localStorage.getItem(khoa) || '{}');
+    return JSON.parse(localStorage.getItem(khoa) || macDinh);
   } catch {
-    return {};
+    return JSON.parse(macDinh);
   }
+}
+function ghiLuu(khoa: string, v: unknown) {
+  try { localStorage.setItem(khoa, JSON.stringify(v)); } catch { /* bỏ qua */ }
+}
+const maCauCua = (c: CauChung) => c.maCau ?? c.de;
+
+/** Sinh lượt câu, thay câu bé vừa gặp gần đây (hoặc trùng trong lượt) bằng câu khác nếu kho còn. */
+function raLuot<C extends CauChung>(raCau: (ma: string, bac: Bac) => C[], ma: string, bac: Bac, daGap: Set<string>): C[] {
+  const luot = raCau(ma, bac);
+  const dung = new Set<string>();
+  for (let k = 0; k < luot.length; k++) {
+    const key = maCauCua(luot[k]);
+    if (!daGap.has(key) && !dung.has(key)) { dung.add(key); continue; }
+    // Lấy câu CÙNG VỊ TRÍ ở lượt khác: có màn câu phụ thuộc vị trí (tầng tháp, trạm trên đảo, độ khó tăng dần).
+    let thay: C | undefined;
+    for (let lan = 0; lan < 12 && !thay; lan++) {
+      const c = raCau(ma, bac)[k];
+      if (c && !daGap.has(maCauCua(c)) && !dung.has(maCauCua(c))) thay = c;
+    }
+    if (thay) luot[k] = thay;
+    dung.add(maCauCua(luot[k]));
+  }
+  return luot;
 }
 
 export default function KhungTroChoi<C extends CauChung>({
@@ -121,6 +158,13 @@ export default function KhungTroChoi<C extends CauChung>({
   const [vui, setVui] = useState(false);
   const [sao, setSao] = useState<Record<string, number>>({});
   const [lanChoi, setLanChoi] = useState(0);
+  const [tienDo, setTienDo] = useState<TienDo>({});
+  const [bac, setBac] = useState<Bac>(1);
+  /** Kết quả bậc sau lượt vừa xong: 'len' lên bậc, 'gioi' vừa giỏi màn. */
+  const [doiBac, setDoiBac] = useState<'len' | 'gioi' | null>(null);
+  /** Chỉ số câu đã được thêm để hỏi lại hoặc chính là câu hỏi lại. */
+  const lapLai = useRef<Set<number>>(new Set());
+  const soGoc = useRef(0);
   const hen = useRef<number | undefined>(undefined);
   const vaoManRef = useRef<(ma: string) => void>(() => {});
 
@@ -141,10 +185,21 @@ export default function KhungTroChoi<C extends CauChung>({
     else speakText(c.de);
   };
 
-  const vaoMan = (ma: string) => {
+  const khoaTienDo = `${khoaLuu}:tien-do`;
+  const khoaDaGap = (ma: string) => `${khoaLuu}:da-gap:${ma}`;
+
+  const vaoMan = (ma: string, bacChon?: Bac) => {
     unlockAudio();
     window.clearTimeout(hen.current);
-    const moi = raCau(ma);
+    const td = docLuu<TienDo>(khoaTienDo);
+    const b: Bac = bacChon ?? td[ma]?.bac ?? 1;
+    const daGap = docLuu<string[]>(khoaDaGap(ma), '[]');
+    const moi = raLuot(raCau, ma, b, new Set(daGap));
+    ghiLuu(khoaDaGap(ma), [...daGap, ...moi.map(maCauCua)].slice(-NHO_CAU));
+    lapLai.current = new Set();
+    soGoc.current = moi.length;
+    setBac(b);
+    setDoiBac(null);
     setMan(ma);
     setDs(moi);
     setI(0);
@@ -162,6 +217,7 @@ export default function KhungTroChoi<C extends CauChung>({
   useEffect(() => {
     const t = window.setTimeout(() => {
       setSao(docLuu(khoaLuu));
+      setTienDo(docLuu<TienDo>(`${khoaLuu}:tien-do`));
       const ma = new URLSearchParams(window.location.search).get('man');
       if (ma && dsMan.some((m) => m.ma === ma)) vaoManRef.current(ma);
     }, 0);
@@ -193,12 +249,31 @@ export default function KhungTroChoi<C extends CauChung>({
         docDe(ds[i + 1]);
       } else {
         const d = tinhSao(soSai);
+        const ma = man as string;
         const cu = docLuu(khoaLuu);
-        const luu = { ...cu, [man as string]: Math.max(d, cu[man as string] || 0) };
-        try { localStorage.setItem(khoaLuu, JSON.stringify(luu)); } catch { /* bỏ qua */ }
+        const luu = { ...cu, [ma]: Math.max(d, cu[ma] || 0) };
+        ghiLuu(khoaLuu, luu);
         setSao(luu);
+        // Lên bậc: 3 sao ở bậc đang mở cao nhất. 3 sao ở bậc Khó → Giỏi.
+        const td = docLuu<TienDo>(khoaTienDo);
+        const hienTai = td[ma] ?? { bac: 1 as Bac };
+        let doi: 'len' | 'gioi' | null = null;
+        if (d === 3 && bac === hienTai.bac) {
+          if (bac < 3) { td[ma] = { ...hienTai, bac: (bac + 1) as Bac }; doi = 'len'; }
+          else if (!hienTai.gioi) { td[ma] = { ...hienTai, gioi: true }; doi = 'gioi'; }
+          ghiLuu(khoaTienDo, td);
+          setTienDo({ ...td });
+        }
+        setDoiBac(doi);
         setTrangThai('xong');
-        noi(d === 3 ? 'Tuyệt vời! Con được 3 sao!' : d === 2 ? 'Giỏi lắm! Con được 2 sao. Chơi lại để lấy 3 sao nhé!' : 'Con làm xong rồi! Chơi lại để được nhiều sao hơn nhé!', true);
+        noi(
+          doi === 'gioi' ? 'Hoan hô! Con làm đúng hết cả bậc Khó. Con đã giỏi màn này rồi!'
+          : doi === 'len' ? `Tuyệt vời! Con được 3 sao và lên bậc ${TEN_BAC[bac + 1]} rồi!`
+          : d === 3 ? 'Tuyệt vời! Con được 3 sao!'
+          : d === 2 ? 'Giỏi lắm! Con được 2 sao. Chơi lại để lấy 3 sao nhé!'
+          : 'Con làm xong rồi! Chơi lại để được nhiều sao hơn nhé!',
+          true,
+        );
       }
     }, 2600);
   };
@@ -208,6 +283,12 @@ export default function KhungTroChoi<C extends CauChung>({
     const g = Math.min(3, goiY + 1);
     setGoiY(g);
     setSoSai((x) => x + 1);
+    // Lần sai đầu của một câu: hỏi lại câu đó ở cuối lượt (câu hỏi lại thì không thêm nữa).
+    if (goiY === 0 && !lapLai.current.has(i) && ds.length - soGoc.current < LAP_LAI) {
+      lapLai.current.add(i);
+      lapLai.current.add(ds.length);
+      setDs((d) => [...d, cau]);
+    }
     noi(g <= 2 ? `Thử lại nhé. ${cau.goiY[g - 1]}` : 'Hổ chỉ cho con rồi đó, con làm theo nhé!');
   };
 
@@ -224,7 +305,10 @@ export default function KhungTroChoi<C extends CauChung>({
           ) : (
             <span className={s.nhanChuDe}>{nhanTrai}</span>
           )}
-          <h1 className={s.tieuDe}>{thongTin ? thongTin.ten : tieuDe}</h1>
+          <h1 className={s.tieuDe}>
+            {thongTin ? thongTin.ten : tieuDe}
+            {thongTin ? <span className={cx(s.bacDang, s[`bac${bac}`])}>{TEN_BAC[bac]}</span> : null}
+          </h1>
           {man && trangThai !== 'xong' ? (
             <div className={s.cham} aria-label={`Câu ${i + 1} trên ${ds.length}`}>
               {ds.map((_, k) => (
@@ -260,6 +344,12 @@ export default function KhungTroChoi<C extends CauChung>({
                 <span className={s.saoMan}>
                   {[1, 2, 3].map((k) => <Sao key={k} sang={(sao[m.ma] || 0) >= k} size={22} />)}
                 </span>
+                <span className={s.thangBac} aria-label={tienDo[m.ma]?.gioi ? 'Đã giỏi' : `Đang ở bậc ${TEN_BAC[tienDo[m.ma]?.bac ?? 1]}`}>
+                  {([1, 2, 3] as Bac[]).map((k) => (
+                    <i key={k} className={(tienDo[m.ma]?.bac ?? 1) > k || tienDo[m.ma]?.gioi ? s.bacQua : (tienDo[m.ma]?.bac ?? 1) === k ? s.bacMo : ''}>{TEN_BAC[k]}</i>
+                  ))}
+                </span>
+                {tienDo[m.ma]?.gioi ? <span className={s.huyHieu}>Giỏi</span> : null}
               </button>
             ))}
           </div>
@@ -277,8 +367,14 @@ export default function KhungTroChoi<C extends CauChung>({
               {[1, 2, 3].map((k) => <Sao key={k} sang={saoXong >= k} size={72} />)}
             </div>
             <p>{soSai === 0 ? 'Không sai câu nào!' : `Con đã làm xong ${ds.length} câu.`}</p>
+            {doiBac === 'len' ? <p className={s.thongBaoBac}>Lên bậc {TEN_BAC[bac + 1]}! Câu sẽ khó hơn một chút.</p> : null}
+            {doiBac === 'gioi' ? <p className={s.thongBaoBac}>Con đã <b>Giỏi</b> màn này!</p> : null}
+            {doiBac === null && bac < 3 ? <p className={s.goiBac}>Được 3 sao để lên bậc {TEN_BAC[bac + 1]} nhé!</p> : null}
             <div className={s.hangNgang}>
-              <button type="button" className={s.nutTo} onClick={() => vaoMan(man)}>Chơi lại</button>
+              {doiBac === 'len' ? (
+                <button type="button" className={cx(s.nutTo, s.nutXanh)} onClick={() => vaoMan(man, (bac + 1) as Bac)}>Chơi bậc {TEN_BAC[bac + 1]}</button>
+              ) : null}
+              <button type="button" className={s.nutTo} onClick={() => vaoMan(man, bac)}>Chơi lại bậc {TEN_BAC[bac]}</button>
               {chiSo < dsMan.length - 1 && (
                 <button type="button" className={cx(s.nutTo, s.nutXanh)} onClick={() => vaoMan(dsMan[chiSo + 1].ma)}>
                   Màn tiếp: {dsMan[chiSo + 1].ten}

@@ -407,7 +407,7 @@ export function Bong2({ r = 13 }: { r?: number }) {
 
 /* ═══════════ Unit 13: món ăn (mỗi món trong viewBox 120 × 100) ═══════════ */
 
-export function MonAn({ mon }: { mon: 'noodles' | 'nuts' | 'bananas' | 'chips' }) {
+export function MonAn({ mon }: { mon: 'noodles' | 'nuts' | 'bananas' | 'chips' | 'mango' }) {
   return (
     <svg viewBox="0 0 120 100" width="100%" height="100%" aria-hidden>
       <Defs />
@@ -450,6 +450,7 @@ export function MonAn({ mon }: { mon: 'noodles' | 'nuts' | 'bananas' | 'chips' }
           ))}
         </g>
       )}
+      {mon === 'mango' && <g transform="translate(60 46) scale(.95)"><Xoai /></g>}
       {mon === 'chips' && (
         <g>
           {[-14, -7, 0, 7, 14, -10, 4, 11].map((d, i) => (
@@ -725,6 +726,49 @@ export function CuaSo({ x, y, sang = false }: { x: number; y: number; sang?: boo
       <line x1={x + 20} y1={y} x2={x + 20} y2={y + 40} stroke="#fff" strokeWidth="3" />
       <line x1={x} y1={y + 20} x2={x + 40} y2={y + 20} stroke="#fff" strokeWidth="3" />
       {!sang && <path d={`M${x + 5} ${y + 14} l8 -8`} stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity=".8" />}
+    </g>
+  );
+}
+
+/* ═══════════ Unit 16: đồ trên bàn học (tâm 0,0; cao ~ 80) — dự phòng khi ảnh kho chưa tải ═══════════ */
+
+/** Bút mực: thân xanh, nắp có kẹp, ngòi kim loại. */
+export function ButMuc() {
+  return (
+    <g transform="rotate(35)">
+      <rect x="-7" y="-36" width="14" height="52" rx="5" fill={G('tblue')} />
+      <rect x="-8" y="-40" width="16" height="20" rx="5" fill="#1d6fc4" />
+      <rect x="6" y="-38" width="3" height="18" rx="1.5" fill="#c9c2d4" />
+      <path d="M-7 16 h14 l-4 12 h-6z" fill="#e8e2f0" />
+      <path d="M-2 28 h4 l-2 8z" fill="#8b829a" />
+      <rect x="-5" y="-14" width="3" height="26" rx="1.5" fill="#fff" opacity=".5" />
+    </g>
+  );
+}
+
+/** Bút chì: thân vàng lục giác, đầu gọt gỗ, ruột chì đen, tẩy hồng. */
+export function ButChi() {
+  return (
+    <g transform="rotate(35)">
+      <rect x="-7" y="-40" width="14" height="10" rx="3" fill="#ff95ba" />
+      <rect x="-7" y="-31" width="14" height="5" fill="#c9c2d4" />
+      <rect x="-7" y="-26" width="14" height="42" fill={G('tsun')} />
+      <rect x="-2" y="-26" width="4" height="42" fill="#ffd24d" />
+      <path d="M-7 16 h14 l-7 18z" fill="#f1c79b" />
+      <path d="M-2.6 27 h5.2 l-2.6 7z" fill={INK} />
+    </g>
+  );
+}
+
+/** Quyển sách mở hai trang. */
+export function QuyenSach() {
+  return (
+    <g>
+      <Bong y={30} w={30} />
+      <path d="M0 -20 q-18 -10 -36 -4 v46 q18 -6 36 4z" fill="#fff" stroke="#9157d6" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M0 -20 q18 -10 36 -4 v46 q-18 -6 -36 4z" fill="#fff" stroke="#9157d6" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M-28 -12 q12 -4 22 0 M-28 -2 q12 -4 22 0 M-28 8 q12 -4 22 0 M6 -12 q12 -4 22 0 M6 -2 q12 -4 22 0 M6 8 q12 -4 22 0" stroke="#c39af5" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <line x1="0" y1="-20" x2="0" y2="26" stroke="#9157d6" strokeWidth="3" />
     </g>
   );
 }

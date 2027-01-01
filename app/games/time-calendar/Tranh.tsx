@@ -47,9 +47,11 @@ type PropsDongHo = {
   dangKeo?: boolean;
   lopKimSang?: string;
   lopSoSang?: string;
+  /** Chỉ ghi số 12, 3, 6, 9 (bậc Khó); các giờ khác là vạch đậm. */
+  itSo?: boolean;
 };
 
-export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dangKeo, lopKimSang, lopSoSang }: PropsDongHo) {
+export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dangKeo, lopKimSang, lopSoSang, itSo }: PropsDongHo) {
   const goc = (gio % 12) * 30;
   const theoNgon = (e: PE<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -79,6 +81,15 @@ export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dang
       <circle cx="100" cy="100" r="96" fill="url(#tcPur)" />
       <path d="M22 78 A80 80 0 0 1 178 78 A88 70 0 0 0 22 78Z" fill="url(#tcGloss)" opacity=".7" />
       <circle cx="100" cy="100" r="81" fill="url(#tcMat)" />
+      {itSo &&
+        Array.from({ length: 12 }, (_, i) => {
+          if (i % 3 === 0) return null;
+          const a = (i * Math.PI) / 6;
+          return (
+            <line key={`v${i}`} x1={r2(100 + 56 * Math.sin(a))} y1={r2(100 - 56 * Math.cos(a))} x2={r2(100 + 70 * Math.sin(a))} y2={r2(100 - 70 * Math.cos(a))}
+              stroke="#9d94ad" strokeWidth={5} strokeLinecap="round" />
+          );
+        })}
       {!nho &&
         Array.from({ length: 60 }, (_, i) => {
           const a = (i * Math.PI) / 30;
@@ -106,9 +117,9 @@ export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dang
         return (
           <g key={n}>
             {sang === n && <circle cx={x} cy={y} r="15" fill="#fff3d1" stroke="#ff8a3d" strokeWidth="3" strokeDasharray="5 4" className={lopSoSang} style={{ transformOrigin: `${x}px ${y}px` }} />}
-            <text x={x} y={y + 1} fontFamily="'Baloo 2', Nunito, sans-serif" fontSize={nho ? 24 : 21} fontWeight="800" fill={INK} textAnchor="middle" dominantBaseline="central">
+            {(!itSo || n % 3 === 0) && <text x={x} y={y + 1} fontFamily="'Baloo 2', Nunito, sans-serif" fontSize={nho ? 24 : 21} fontWeight="800" fill={INK} textAnchor="middle" dominantBaseline="central">
               {n}
-            </text>
+            </text>}
           </g>
         );
       })}

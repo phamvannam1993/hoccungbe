@@ -9,6 +9,14 @@ import { createPortal } from 'react-dom';
 import PhieuThi from './PhieuThi';
 import type { Phieu } from './kieu';
 
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com').replace(/\/$/, '');
+
+/**
+ * Chrome tự in tiêu đề + địa chỉ trang (vd "localhost:3001/thi-lop-1" khi in ở máy chạy thử) ở lề trên/dưới.
+ * Khai báo hộp lề @page thì Chrome bỏ phần tự in đó → ghi địa chỉ behayhoc.com và số trang của mình.
+ */
+const chuoiCss = (s: string) => `"${s.replace(/["\\\n]/g, '')}"`;
+
 export default function BanInPhieu({ ds, kemDapAn, bia, xong }: { ds: Phieu[]; kemDapAn: boolean; bia?: React.ReactNode; xong: () => void }) {
   useEffect(() => {
     window.addEventListener('afterprint', xong);
@@ -28,7 +36,10 @@ export default function BanInPhieu({ ds, kemDapAn, bia, xong }: { ds: Phieu[]; k
         #in-de-admin .in-to > div { width: 100% !important; max-width: 100% !important; box-sizing: border-box;
           padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
         @media print {
-          @page { size: A4; margin: 12mm 15mm; }
+          @page { size: A4; margin: 12mm 15mm;
+            @top-left { content: "Bé Hay Học"; font: 700 9px sans-serif; color: #ec4899; }
+            @bottom-left { content: ${chuoiCss(SITE + (typeof window === 'undefined' ? '' : window.location.pathname))}; font: 9px sans-serif; color: #94a3b8; }
+            @bottom-right { content: "Trang " counter(page); font: 9px sans-serif; color: #94a3b8; } }
           html, body { min-width: 0 !important; overflow: visible !important; background: #fff !important; }
           body > *:not(#in-de-admin) { display: none !important; }
           #in-de-admin { position: static; visibility: visible; margin: 0 auto; }

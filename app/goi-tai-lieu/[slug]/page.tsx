@@ -23,8 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Khổ A4, mỗi đề sang trang mới, số trang ở chân trang (Chrome in @page margin box).
-const BOOK_CSS = `
-  @page { size: A4; margin: 12mm 12mm 14mm; @bottom-right { content: "Trang " counter(page); font: 9px sans-serif; color: #94a3b8; } }
+// Có hộp lề @page thì Chrome không tự in tiêu đề + địa chỉ trang (localhost… khi in ở máy chạy thử) → tự ghi behayhoc.com.
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://behayhoc.com').replace(/\/$/, '');
+const bookCss = (slug: string) => `
+  @page { size: A4; margin: 12mm 12mm 14mm;
+    @bottom-left { content: "${SITE}/goi-tai-lieu/${slug}"; font: 9px sans-serif; color: #94a3b8; }
+    @bottom-right { content: "Trang " counter(page); font: 9px sans-serif; color: #94a3b8; } }
   .ps, .ps * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   @media print {
     .no-print { display: none !important; }
@@ -77,7 +81,7 @@ export default async function PackPrintPage({ params, searchParams }: Props) {
   if (pack.kind === 'thi-lop-1') {
     return (
       <div className="min-h-screen bg-slate-100 pb-10 print:bg-white print:pb-0">
-        <style>{BOOK_CSS}</style>
+        <style>{bookCss(slug)}</style>
         <PackToolbar pdf={unlocked && coBanIn(slug) ? `/goi-tai-lieu/${slug}/pdf` : undefined} />
         <ThiLop1Book pack={pack} unlocked={unlocked} locked={locked} />
       </div>
@@ -86,7 +90,7 @@ export default async function PackPrintPage({ params, searchParams }: Props) {
 
   return (
     <div className="min-h-screen bg-slate-100 pb-10 print:bg-white print:pb-0">
-      <style>{BOOK_CSS}</style>
+      <style>{bookCss(slug)}</style>
       <PackToolbar pdf={unlocked && coBanIn(slug) ? `/goi-tai-lieu/${slug}/pdf` : undefined} />
       <ExamBook pack={pack} unlocked={unlocked} locked={locked} />
     </div>

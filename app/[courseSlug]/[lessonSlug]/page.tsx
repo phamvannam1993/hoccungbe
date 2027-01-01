@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import LessonDetailPage from '../../components/edu/LessonDetailPage';
-import ChoiSoDen100, { manTheoBai } from '../../games/number-100/LoiVao';
+import ChoiNgay from '../../games/_loi-vao/ChoiNgay';
+import { choiTheoBai } from '../../games/_loi-vao/theoBai';
 import QuizPlayPage from '../../components/edu/QuizPlayPage';
 import ExamGroupPage from '../../components/edu/ExamGroupPage';
 import { parseExerciseParam } from '../../lib/quiz-slug';
@@ -446,8 +447,8 @@ export default async function Page({ params }: Props) {
       <LessonDetailPage lessonSlug={lesson.slug} />
 
       {(() => {
-        const man = manTheoBai(lesson.course?.slug ?? cSlug, lesson.slug);
-        return man ? <ChoiSoDen100 man={man} /> : null;
+        const muc = choiTheoBai(lesson.course?.slug ?? cSlug, lesson.slug);
+        return muc ? <ChoiNgay muc={muc} /> : null;
       })()}
 
       <section className="mx-auto w-full max-w-3xl px-4 pb-16 pt-2">

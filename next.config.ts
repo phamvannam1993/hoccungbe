@@ -14,6 +14,13 @@ const GAME_MAP: Record<string, string> = {
   'column-lift-drag': 'keo-cot-so',
   'knowledge-race': 'dua-xe-kien-thuc',
   'number-100': 'so-den-100',
+  'english-term2-1': 'tieng-anh-lop-1-ky-2',
+  'vietnamese-writing-1': 'viet-cau-ke-chuyen-lop-1',
+  'vietnamese-reading-1': 'van-kho-doc-hieu-lop-1',
+  'year-review-1': 'on-tap-cuoi-nam-lop-1',
+  'time-calendar': 'gio-va-lich',
+  'add-sub-100': 'cong-tru-den-100',
+  'measure-length': 'do-do-dai',
 
   // Ngôn ngữ
   'fishing-letters': 'cau-ca-chu-cai',
@@ -243,7 +250,7 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=(), payment=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
         ],
       },

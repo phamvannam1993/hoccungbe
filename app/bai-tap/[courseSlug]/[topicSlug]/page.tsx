@@ -13,7 +13,8 @@ import {
 } from '../../../lib/topicSeo';
 import { SITE_NAME, SITE_URL, canonical, truncateDescription } from '../../../lib/seo';
 import { KidShell, KidCrumb, KidHero, KidCard, KidLinkList, TONES } from '../../../components/seo/kid';
-import ChoiSoDen100 from '../../../games/number-100/LoiVao';
+import ChoiNgay from '../../../games/_loi-vao/ChoiNgay';
+import { choiTheoChuDe } from '../../../games/_loi-vao/theoBai';
 
 // Landing page bài tập theo CHỦ ĐỀ — bắt các truy vấn dạng
 // "bài tập phép cộng trong phạm vi 10", "bài tập xem đồng hồ lớp 3".
@@ -202,11 +203,14 @@ export default async function Page({ params }: Props) {
         <TopicPractice quizzes={quizzes} />
       </div>
 
-      {courseSlug === 'toan-lop-1' && topicSlug === 'cac-so-den-100' ? (
-        <div className="mt-8 [&>section]:max-w-none [&>section]:px-0">
-          <ChoiSoDen100 />
-        </div>
-      ) : null}
+      {(() => {
+        const muc = choiTheoChuDe(courseSlug, topicSlug);
+        return muc ? (
+          <div className="mt-8 [&>section]:max-w-none [&>section]:px-0">
+            <ChoiNgay muc={muc} />
+          </div>
+        ) : null;
+      })()}
 
       {/* Khối điều hướng cuối trang: giữ bé ở lại site và giúp Google crawl sâu hơn. */}
       <div className="mt-8">

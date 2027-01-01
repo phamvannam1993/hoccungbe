@@ -30,6 +30,13 @@ export type PageKey =
   | 'day-so'
   | 'keo-cot-so'
   | 'so-den-100'
+  | 'tieng-anh-lop-1-ky-2'
+  | 'viet-cau-ke-chuyen-lop-1'
+  | 'van-kho-doc-hieu-lop-1'
+  | 'on-tap-cuoi-nam-lop-1'
+  | 'gio-va-lich'
+  | 'cong-tru-den-100'
+  | 'do-do-dai'
   | 'knowledge-race'
 
   // ─── Ngôn ngữ & chữ ───────────────────────────────────────

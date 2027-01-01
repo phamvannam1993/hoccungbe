@@ -67,6 +67,9 @@ export function buildEnImageIndex(map: Record<string, string>): (en: string) => 
     const cut = key.indexOf('-');
     const tail = cut >= 0 ? key.slice(cut + 1) : key;
     if (!(tail in idx)) idx[tail] = url; // ưu tiên khớp đuôi tên
+    // Khoá kho hiện nay dạng "dong-vat:monkey" → tên là phần sau dấu ':'.
+    const hai = key.indexOf(':');
+    if (hai >= 0 && !(key.slice(hai + 1) in idx)) idx[key.slice(hai + 1)] = url;
     idx[key] = url;
   }
   return (en: string) => idx[normEn(en)];

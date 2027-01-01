@@ -1,0 +1,240 @@
+/* Mọi bộ chọn có đuôi :not(#\#):not(#\#) để thắng preflight Tailwind (xem Khung.module.css). */
+
+/* ─── dòng lời dặn + nút nghe chậm ─── */
+.hangDe:not(#\#):not(#\#) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  width: 100%;
+}
+.hangDe b:not(#\#):not(#\#) { color: #1d6fc4; }
+.nutRua:not(#\#):not(#\#) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 14px 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f8a66;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #9ee7cf;
+}
+.nutRua:active:not(#\#):not(#\#) { transform: translateY(3px); box-shadow: 0 1px 0 #9ee7cf; }
+.oChuL:not(#\#):not(#\#) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 64px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #6fe6c2, #16ad80);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #0f8a66;
+}
+
+/* ─── cảnh SVG ─── */
+.vungChoi:not(#\#):not(#\#) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 22px;
+  width: 100%;
+}
+.canh:not(#\#):not(#\#) {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 2px 0 rgba(90, 40, 120, 0.05), 0 14px 30px -18px rgba(90, 40, 120, 0.45);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vungChoi .canh:not(#\#):not(#\#) { flex: 1 1 340px; max-width: 580px; }
+.canhHep:not(#\#):not(#\#) { max-width: 520px; cursor: pointer; }
+.canhGau:not(#\#):not(#\#) { max-width: 380px; }
+.chamDuoc:not(#\#):not(#\#) { cursor: pointer; }
+.moSvg:not(#\#):not(#\#) { opacity: 0.4; }
+.vongChi:not(#\#):not(#\#) { animation: nhapNhay 0.9s ease-in-out infinite; }
+@keyframes nhapNhay { 50% { opacity: 0.35; } }
+.hienSvg:not(#\#):not(#\#) { animation: hien 0.3s ease; }
+@keyframes hien { from { opacity: 0; } to { opacity: 1; } }
+.lac:not(#\#):not(#\#) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lac 0.6s ease;
+}
+@keyframes lac {
+  20% { transform: rotate(-10deg) translateY(-8px); }
+  45% { transform: rotate(8deg) translateY(-12px); }
+  70% { transform: rotate(-4deg); }
+}
+
+/* ─── thẻ chọn số (Unit 9, 16) ─── */
+.cotChon:not(#\#):not(#\#) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+.nutChon:not(#\#):not(#\#) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 64px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b2140;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(60, 20, 80, 0.16);
+  transition: transform 0.12s;
+}
+.nutChon b:not(#\#):not(#\#) { font-size: 28px; font-weight: 900; line-height: 1.1; }
+.nutChon small:not(#\#):not(#\#) { font-size: 15px; font-weight: 900; color: #d61f63; line-height: 1; }
+.nutChon:hover:not(#\#):not(#\#) { transform: translateY(-2px); }
+.nutChon:active:not(#\#):not(#\#) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(60, 20, 80, 0.16); }
+@media (max-width: 700px) {
+  .cotChon:not(#\#):not(#\#) { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .nutChon:not(#\#):not(#\#) { min-width: 100px; padding: 6px 14px; }
+  .nutChon b:not(#\#):not(#\#) { font-size: 24px; }
+}
+
+/* ─── thẻ tranh (Unit 10) ─── */
+.hangThe:not(#\#):not(#\#) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+}
+.theAnh:not(#\#):not(#\#) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 12px;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(60, 20, 80, 0.14), 0 14px 30px -18px rgba(90, 40, 120, 0.4);
+}
+.hinhThe:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  transform-origin: 50% 100%;
+}
+.hinhThe img:not(#\#):not(#\#), .hinhThe svg:not(#\#):not(#\#) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.nhay:not(#\#):not(#\#) { animation: nhay 0.6s ease; }
+@keyframes nhay {
+  30% { transform: translateY(-22px) scale(1.05, 0.95); }
+  55% { transform: translateY(0) scale(1.08, 0.9); }
+  75% { transform: translateY(-8px); }
+}
+.nhanThe:not(#\#):not(#\#) {
+  min-height: 30px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: #eaf6ff;
+  color: #1d6fc4;
+  font-size: 20px;
+  font-weight: 900;
+}
+.nhanAn:not(#\#):not(#\#) { visibility: hidden; }
+
+/* ─── điền chữ (Unit 11) ─── */
+.tuChu:not(#\#):not(#\#) { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.oChu:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 66px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #7bc9ff, #2a8be6);
+  color: #fff;
+  font-size: 38px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(20, 60, 120, 0.3);
+}
+.oTrong:not(#\#):not(#\#) {
+  background: #fff;
+  color: #d61f63;
+  border: 3px dashed #ff5c92;
+  box-shadow: none;
+}
+.oTrong i:not(#\#):not(#\#) { font-style: normal; color: #f59e0b; opacity: 0.75; }
+.oChuXong:not(#\#):not(#\#) { border: 3px solid #22c55e; color: #15803d; animation: boVao2 0.4s ease; }
+@keyframes boVao2 { from { transform: scale(0.5); } to { transform: none; } }
+.nutChu:not(#\#):not(#\#) {
+  width: 76px;
+  height: 72px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffe07a, #ffb21a);
+  color: #2b2140;
+  font-family: inherit;
+  font-size: 38px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #c98700;
+}
+.nutChu:active:not(#\#):not(#\#) { transform: translateY(3px); box-shadow: 0 2px 0 #c98700; }
+@media (max-width: 560px) {
+  .oChu:not(#\#):not(#\#) { width: 44px; height: 54px; font-size: 30px; }
+  .tuChu:not(#\#):not(#\#) { gap: 5px; }
+}
+
+/* ─── khay (Unit 13) ─── */
+.khay:not(#\#):not(#\#) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  padding: 16px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #ece2f5, #dccdea);
+  box-shadow: inset 0 0 0 8px #f7f2fb, 0 14px 30px -18px rgba(90, 40, 120, 0.5);
+}
+.mon:not(#\#):not(#\#) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 10px;
+  border: 0;
+  border-radius: 22px;
+  background: #fbf8ff;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.1);
+}
+.mon > svg:not(#\#):not(#\#) { width: 100%; aspect-ratio: 120 / 100; height: auto; }

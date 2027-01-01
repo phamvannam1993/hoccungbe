@@ -1,0 +1,100 @@
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+
+/* khung cảnh SVG theo bản vẽ: nền bạc hà, bo tròn, bóng mềm */
+.canh:not(#\#):not(#\#) {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f3fffa;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 0 rgba(15, 138, 102, 0.12), 0 14px 30px -18px rgba(15, 100, 80, 0.45);
+}
+.canh svg:not(#\#):not(#\#) { display: block; width: 100%; height: auto; }
+.canhNho:not(#\#):not(#\#) { max-width: none; border-radius: 16px; box-shadow: none; border-width: 0; }
+
+.vat:not(#\#):not(#\#) { cursor: pointer; outline: none; transition: opacity 0.2s; }
+.vat:hover:not(#\#):not(#\#) { filter: brightness(1.05); }
+.vat:focus-visible:not(#\#):not(#\#) { filter: drop-shadow(0 0 4px #9157d6); }
+.vatMo:not(#\#):not(#\#) { opacity: 0.35; }
+.nhapNhay:not(#\#):not(#\#) { animation: nhapNhay 1s ease-in-out infinite; }
+@keyframes nhapNhay { 50% { opacity: 0.3; } }
+.hienTay:not(#\#):not(#\#) { animation: datTay 0.35s ease; }
+@keyframes datTay { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
+.cauHoi:not(#\#):not(#\#) { margin: 0; font-size: 20px; font-weight: 900; color: #0f5f4a; text-align: center; }
+
+/* thẻ số to */
+.hangThe:not(#\#):not(#\#) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 640px; }
+.the:not(#\#):not(#\#) {
+  min-width: 72px;
+  height: 72px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #2b2140;
+  font-family: 'Baloo 2', Nunito, sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #9be3c9, 0 10px 18px -12px rgba(15, 100, 80, 0.5);
+  transition: transform 0.12s;
+}
+.the:active:not(#\#):not(#\#) { transform: translateY(3px); box-shadow: 0 2px 0 #9be3c9; }
+.theNho:not(#\#):not(#\#) { min-width: 58px; height: 58px; font-size: 28px; border-radius: 16px; }
+.theChon:not(#\#):not(#\#) {
+  background: linear-gradient(180deg, #c39af5, #8a4fd2);
+  color: #fff;
+  box-shadow: 0 5px 0 #6d2fc4;
+}
+.theDau:not(#\#):not(#\#) { min-width: 80px; font-size: 40px; }
+.nutDo:not(#\#):not(#\#) { min-width: 140px; }
+
+/* hai cách đo kẹp giấy */
+.luoiCach:not(#\#):not(#\#) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 860px; }
+@media (max-width: 640px) { .luoiCach:not(#\#):not(#\#) { grid-template-columns: 1fr; } }
+.theCach:not(#\#):not(#\#) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 5px 0 #9be3c9, 0 12px 22px -16px rgba(15, 100, 80, 0.5);
+}
+.nhanCach:not(#\#):not(#\#) {
+  align-self: center;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: #1fb487;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* dòng điền: "Con sâu dài [ ] cm", "12 [+] 5 = [ ] cm" */
+.phepDien:not(#\#):not(#\#) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 26px;
+  font-weight: 900;
+  color: #0c4a6e;
+}
+
+@media (max-width: 560px) {
+  .the:not(#\#):not(#\#) { min-width: 60px; height: 60px; font-size: 30px; }
+  .theNho:not(#\#):not(#\#) { min-width: 50px; height: 52px; font-size: 24px; }
+  .hangThe:not(#\#):not(#\#) { gap: 8px; }
+  .phepDien:not(#\#):not(#\#) { font-size: 21px; }
+  .cauHoi:not(#\#):not(#\#) { font-size: 17px; }
+}

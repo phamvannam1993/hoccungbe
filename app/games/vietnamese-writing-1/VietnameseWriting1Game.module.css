@@ -1,0 +1,357 @@
+/* Mỗi bộ chọn có đuôi :not(#\#):not(#\#) để thắng preflight Tailwind (xem Khung.module.css). */
+
+/* ─── chung ─── */
+.hangLuaChon:not(#\#):not(#\#) { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.nutChon:not(#\#):not(#\#) {
+  min-width: 96px;
+  min-height: 60px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b2140;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(60, 20, 80, 0.16), 0 10px 20px -12px rgba(90, 40, 120, 0.45);
+  transition: transform 0.12s;
+}
+.nutChonTo:not(#\#):not(#\#) { min-width: 88px; min-height: 76px; font-size: 38px; }
+.nutChon:active:not(#\#):not(#\#) { transform: translateY(3px); }
+.nutDung:not(#\#):not(#\#) { background: linear-gradient(180deg, #ff95ba, #ff4f88); color: #fff; box-shadow: 0 5px 0 rgba(200, 30, 90, 0.35); }
+
+.oTrong:not(#\#):not(#\#) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 72px;
+  height: 78px;
+  padding: 0 8px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px dashed #ff5c92;
+  color: #d61f63;
+  vertical-align: middle;
+}
+.oTrong i:not(#\#):not(#\#) { font-style: normal; color: #ff8a3d; opacity: 0.7; }
+.oTrongChu:not(#\#):not(#\#) { min-width: 90px; height: 54px; font-size: 28px; border-radius: 14px; }
+.oDa:not(#\#):not(#\#) { border: 3px solid #1fb487; color: #0f8a66; background: #eafaf2; animation: boVao 0.4s ease; }
+@keyframes boVao { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ─── 1. Điền âm, vần ─── */
+.dienKhung:not(#\#):not(#\#) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 640px;
+  padding: 16px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffd6e6, #fff6fa);
+  box-shadow: 0 14px 30px -18px rgba(90, 40, 120, 0.45);
+}
+.tranhTu:not(#\#):not(#\#) {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.12);
+  display: grid;
+  place-items: center;
+}
+.anhKho:not(#\#):not(#\#) { width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply; }
+.tuDien:not(#\#):not(#\#) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 22px;
+  border-radius: 22px;
+  background: #fff;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  color: #2b2140;
+  line-height: 1;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.1);
+}
+
+/* ─── 2. Xếp chữ thành câu ─── */
+.khayThe:not(#\#):not(#\#) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  min-height: 70px;
+  width: 100%;
+  max-width: 760px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.theChu:not(#\#):not(#\#) {
+  position: relative;
+  min-width: 80px;
+  min-height: 60px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--mau);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%);
+  color: #fff;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.25);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.theChu:active:not(#\#):not(#\#) { transform: translateY(3px); }
+.theHoa:not(#\#):not(#\#)::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffd84d;
+  border: 3px solid #fff;
+}
+.theAn:not(#\#):not(#\#) { opacity: 0.18; cursor: default; box-shadow: none; }
+.hangCau:not(#\#):not(#\#) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 760px;
+  padding: 18px 16px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 30px -18px rgba(90, 40, 120, 0.45);
+}
+.hangXong:not(#\#):not(#\#) { outline: 5px solid #1fb487; outline-offset: 3px; }
+.oCau:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  min-width: 86px;
+  height: 60px;
+  border-radius: 14px;
+  border: 3px dashed #c9bfd6;
+  color: #9d94ad;
+}
+.oCau small:not(#\#):not(#\#) { font-size: 14px; font-weight: 800; }
+.oCauDang:not(#\#):not(#\#) { border-color: #ff5c92; background: #fff4f8; }
+.theTrongHang:not(#\#):not(#\#) { min-width: 86px; }
+.dauCham:not(#\#):not(#\#) { font-size: 56px; font-weight: 900; line-height: 0.8; color: #2b2140; padding-bottom: 4px; }
+
+/* ─── 3. Hoàn thành câu ─── */
+.canhKhung:not(#\#):not(#\#) {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 240 / 150;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -18px rgba(90, 40, 120, 0.5);
+}
+.canhKhung svg:not(#\#):not(#\#) { display: block; }
+.cauDien:not(#\#):not(#\#) {
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 20px;
+  background: #fff;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: #2b2140;
+  text-align: center;
+  line-height: 1.6;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.1);
+}
+
+/* ─── 4. Giỏ từ ngữ ─── */
+.theTu:not(#\#):not(#\#) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 18px 6px 8px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: #fff;
+  color: #2b2140;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #93c5fd;
+}
+.theTu span:not(#\#):not(#\#) { padding-left: 8px; }
+.theTuChon:not(#\#):not(#\#) { border-color: #2f93ea; transform: translateY(-4px); box-shadow: 0 8px 0 #2f93ea; }
+.anhNho:not(#\#):not(#\#) { width: 44px; height: 44px; object-fit: contain; mix-blend-mode: multiply; }
+.haiGio:not(#\#):not(#\#) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 760px; }
+.gio:not(#\#):not(#\#) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px 12px;
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #c9f3e2, #f3fffa);
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -18px rgba(90, 40, 120, 0.5);
+}
+.gio2:not(#\#):not(#\#) { background: linear-gradient(180deg, #e2d4ff, #fbf8ff); }
+.gioCho:not(#\#):not(#\#) { box-shadow: 0 0 0 4px #bae6fd, 0 14px 30px -18px rgba(90, 40, 120, 0.5); }
+.trongGio:not(#\#):not(#\#) { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 42px; align-items: flex-end; margin-bottom: -14px; position: relative; z-index: 1; }
+.chipGio:not(#\#):not(#\#) {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7bc9ff, #2a8be6);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(60, 20, 80, 0.2);
+}
+.hinhGio:not(#\#):not(#\#) { width: 100%; max-width: 220px; aspect-ratio: 120 / 70; display: block; }
+.tenGio:not(#\#):not(#\#) {
+  margin-top: -44px;
+  position: relative;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(90, 50, 20, 0.5);
+  min-height: 40px;
+}
+.sticker:not(#\#):not(#\#) { position: absolute; top: -12px; right: -8px; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15)); }
+
+/* ─── 5. Xếp tranh kể chuyện ─── */
+.khayTranh:not(#\#):not(#\#), .hangTranh:not(#\#):not(#\#) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+.hangTranh:not(#\#):not(#\#) { padding: 12px; border-radius: 22px; background: rgba(255, 255, 255, 0.6); }
+.theTranh:not(#\#):not(#\#) {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(60, 20, 80, 0.16);
+}
+.theTranh svg:not(#\#):not(#\#) { display: block; }
+.theTranhDat:not(#\#):not(#\#) { border-color: #9157d6; }
+.theTranhXong:not(#\#):not(#\#) { border-color: #1fb487; }
+.soTranh:not(#\#):not(#\#) {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #9157d6;
+  color: #fff;
+  font-weight: 900;
+  font-size: 17px;
+}
+.oTranhCot:not(#\#):not(#\#) { display: flex; flex-direction: column; gap: 6px; }
+.oTranh:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 3px dashed #c9bfd6;
+  background: #fff;
+  color: #c9bfd6;
+  font-size: 40px;
+  font-weight: 900;
+}
+.loiTranh:not(#\#):not(#\#) { font-size: 15px; font-weight: 800; color: #2b2140; text-align: center; line-height: 1.3; }
+.sauKe:not(#\#):not(#\#) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.thuAm:not(#\#):not(#\#) { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.thuAm small:not(#\#):not(#\#) { color: #6c6282; font-weight: 700; font-size: 13px; }
+.nutMic:not(#\#):not(#\#) { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(180deg, #ff95ba, #ff4f88); box-shadow: 0 5px 0 #c2185b; }
+.dangThu:not(#\#):not(#\#) { background: #9157d6; box-shadow: 0 5px 0 #5b2c9e; }
+.chamDo:not(#\#):not(#\#) { width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: nhay 1s infinite; }
+@keyframes nhay { 50% { opacity: 0.3; } }
+.amThanh:not(#\#):not(#\#) { height: 40px; max-width: 260px; }
+
+/* ─── 6. Tô chữ hoa ─── */
+.toKhung:not(#\#):not(#\#) { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; }
+.oLi:not(#\#):not(#\#) {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 26px;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 14px 30px -18px rgba(90, 40, 120, 0.5), 0 0 0 4px #c8e6ff;
+  user-select: none;
+}
+.oLiXong:not(#\#):not(#\#) { box-shadow: 0 0 0 5px #1fb487; }
+.netXong:not(#\#):not(#\#) { animation: boVao 0.4s ease; }
+.netChi:not(#\#):not(#\#) { stroke-dasharray: 18 100; opacity: 0.75; animation: chayNet 1.6s linear infinite; pointer-events: none; }
+@keyframes chayNet { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -100; } }
+.mucMo:not(#\#):not(#\#) { opacity: 0.2; transition: opacity 0.4s; }
+.chamXanh:not(#\#):not(#\#) { animation: nhay 1.2s infinite; }
+.toBen:not(#\#):not(#\#) { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px; }
+.toBen small:not(#\#):not(#\#) { font-weight: 800; color: #475569; font-size: 15px; }
+.chuMau:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 22px;
+  background: #fff;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 76px;
+  font-weight: 800;
+  color: #9157d6;
+  box-shadow: 0 4px 0 rgba(60, 20, 80, 0.12);
+}
+.chuMauXong:not(#\#):not(#\#) { color: #1fb487; }
+.thanhPhu:not(#\#):not(#\#) { width: 100%; height: 12px; border-radius: 6px; background: #e6dcf2; overflow: hidden; }
+.thanhPhu span:not(#\#):not(#\#) { display: block; height: 100%; background: linear-gradient(90deg, #ff95ba, #ff4f88); transition: width 0.2s; }
+
+@media (max-width: 560px) {
+  .dienKhung:not(#\#):not(#\#) { flex-direction: column; gap: 12px; padding: 12px; }
+  .tranhTu:not(#\#):not(#\#) { width: 160px; height: 160px; }
+  .tuDien:not(#\#):not(#\#) { font-size: 46px; padding: 10px 16px; }
+  .oTrong:not(#\#):not(#\#) { min-width: 62px; height: 66px; }
+  .oTrongChu:not(#\#):not(#\#) { min-width: 76px; height: 46px; font-size: 24px; }
+  .nutChon:not(#\#):not(#\#) { min-width: 80px; font-size: 24px; padding: 6px 16px; }
+  .nutChonTo:not(#\#):not(#\#) { min-width: 76px; min-height: 66px; font-size: 32px; }
+  .theChu:not(#\#):not(#\#) { min-width: 64px; min-height: 52px; font-size: 23px; padding: 4px 12px; }
+  .oCau:not(#\#):not(#\#), .theTrongHang:not(#\#):not(#\#) { min-width: 64px; height: 52px; }
+  .hangCau:not(#\#):not(#\#) { gap: 6px; padding: 12px 8px; }
+  .dauCham:not(#\#):not(#\#) { font-size: 44px; }
+  .cauDien:not(#\#):not(#\#) { font-size: 23px; padding: 10px 14px; }
+  .theTu:not(#\#):not(#\#) { font-size: 21px; min-height: 52px; padding: 4px 12px 4px 6px; }
+  .anhNho:not(#\#):not(#\#) { width: 34px; height: 34px; }
+  .haiGio:not(#\#):not(#\#) { gap: 8px; }
+  .tenGio:not(#\#):not(#\#) { font-size: 16px; margin-top: -34px; }
+  .chipGio:not(#\#):not(#\#) { font-size: 15px; padding: 3px 8px; }
+  .khayTranh:not(#\#):not(#\#), .hangTranh:not(#\#):not(#\#) { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .loiTranh:not(#\#):not(#\#) { font-size: 13px; }
+  .toKhung:not(#\#):not(#\#) { flex-direction: column-reverse; gap: 10px; }
+  .toBen:not(#\#):not(#\#) { flex-direction: row; width: 100%; justify-content: center; }
+  .chuMau:not(#\#):not(#\#) { width: 64px; height: 64px; font-size: 44px; border-radius: 16px; }
+  .thanhPhu:not(#\#):not(#\#) { width: 120px; }
+}

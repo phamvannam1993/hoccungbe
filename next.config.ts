@@ -13,6 +13,7 @@ const GAME_MAP: Record<string, string> = {
   'number-sequence': 'day-so',
   'column-lift-drag': 'keo-cot-so',
   'knowledge-race': 'dua-xe-kien-thuc',
+  'number-100': 'so-den-100',
 
   // Ngôn ngữ
   'fishing-letters': 'cau-ca-chu-cai',

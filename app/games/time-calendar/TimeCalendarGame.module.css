@@ -391,3 +391,30 @@
   .luoiDongHo4:not(#\#):not(#\#) { grid-template-columns: repeat(2, 1fr); }
   .cauViec:not(#\#):not(#\#) { font-size: 18px; }
 }
+
+/* ─── hàng tuần bị che (bậc Dễ, Vừa của màn lịch) ─── */
+.phuDe:not(#\#):not(#\#) { padding: 6px 0 0; text-align: center; font-size: 16px; font-weight: 800; color: #0f8a66; }
+.oAn:not(#\#):not(#\#) {
+  display: grid;
+  place-items: center;
+  background: #f1edf7;
+  box-shadow: inset 0 0 0 2px #cfc6de;
+  color: #9157d6;
+  cursor: default;
+}
+.oAnHoi:not(#\#):not(#\#) { background: #fff3d1; box-shadow: inset 0 0 0 3px #ffc531; color: #d97706; font-size: 26px; }
+
+/* ─── đồng hồ số, sắp xếp việc, tranh trời (nâng độ khó phần đồng hồ) ─── */
+.dongHoSo:not(#\#):not(#\#) { display: flex; justify-content: center; }
+.hangSo:not(#\#):not(#\#) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; }
+.theXep:not(#\#):not(#\#) { position: relative; padding-top: 10px; }
+.theXep svg:not(#\#):not(#\#) { width: min(104px, 24vw); height: auto; }
+.soThuTu:not(#\#):not(#\#) {
+  position: absolute; top: 6px; left: 6px;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ff8a3d; color: #fff;
+  font-size: 18px; font-style: normal; font-weight: 900;
+}
+.oBuoi:not(#\#):not(#\#) { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.oBuoi svg:first-child:not(#\#):not(#\#) { width: min(96px, 24vw); height: auto; }

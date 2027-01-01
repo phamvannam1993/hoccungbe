@@ -20,7 +20,8 @@ export const MAN: ThongTinMan[] = [
 /** Gợi ý 3 mức: 1–2 là lời nhắc cách làm, mức 3 thì màn tự chỉ ra đáp án. */
 type Chung = CauChung;
 
-export type CauBoQue = Chung & { loai: 'bo-que'; so: number; boSan: number };
+/** itGoiY: bậc Khó, ẩn dòng đếm "mấy bó · mấy que rời" tới khi bé sai. */
+export type CauBoQue = Chung & { loai: 'bo-que'; so: number; boSan: number; itGoiY?: boolean };
 export type CauTheDoc = Chung & {
   loai: 'the-doc';
   kieu: 'so-ra-chu' | 'chu-ra-so';
@@ -29,10 +30,11 @@ export type CauTheDoc = Chung & {
   dung: string;
 };
 export type Dau = '>' | '<' | '=';
-export type CauCaSau = Chung & { loai: 'ca-sau'; a: number; b: number; dung: Dau };
+/** tachA: bậc Khó, số a viết thành phép tính chục + đơn vị (60 + 3) để bé tính rồi so. */
+export type CauCaSau = Chung & { loai: 'ca-sau'; a: number; b: number; dung: Dau; tachA?: [number, number] };
 export type CauToaTau = Chung & {
   loai: 'toa-tau';
-  kieu: 'xep' | 'lon-nhat' | 'be-nhat';
+  kieu: 'xep' | 'xep-giam' | 'lon-nhat' | 'be-nhat';
   so: number[]; // thứ tự hiện trên sân ga
 };
 export type CauBangSo = Chung & { loai: 'bang-so'; hangDau: number; soHang: number; la: number[]; hoi: number };
@@ -43,6 +45,8 @@ export type CauEch = Chung & {
   ech: number; // lá ếch đang đứng
   hoi: number; // lá trống cần điền
   chon: number[];
+  /** Bậc Khó: các lá khác không ghi số, chỉ lá ếch đứng (và hai lá hai bên ở câu "ở giữa"). */
+  anSo?: boolean;
 };
 
 export type Cau = CauBoQue | CauTheDoc | CauCaSau | CauToaTau | CauBangSo | CauEch;
@@ -83,19 +87,19 @@ function namCau<C extends CauChung>(sinh: (i: number) => C, n = SO_CAU): C[] {
 const dao = (n: number) => dv(n) * 10 + chuc(n);
 
 /* ─────────── 1. Bó que tính ───────────
-   Bậc 1: 11–20 và số tròn chục đến 50. Bậc 2: 21–69 (không tròn chục). Bậc 3: 70–99, có cả số tròn chục (đơn vị 0). */
+   Bậc 1: 21–69 (không tròn chục). Bậc 2: 41–99 (không tròn chục), bó sẵn ít hơn.
+   Bậc 3: 60–99 có cả số tròn chục, bé bó 3 bó cuối, không có dòng đếm "mấy bó · mấy que" tới khi sai. */
 
 function raBoQue(bac: Bac): CauBoQue[] {
   return namCau(() => {
-    const n = bac === 1 ? (Math.random() < 0.6 ? rand(11, 20) : rand(2, 5) * 10)
-      : bac === 2 ? (() => { let x; do x = rand(21, 69); while (x % 10 === 0); return x; })()
-        : rand(70, 99);
+    const khongTron = (lo: number, hi: number) => { let x; do x = rand(lo, hi); while (x % 10 === 0); return x; };
+    const n = bac === 1 ? khongTron(21, 69) : bac === 2 ? khongTron(41, 99) : rand(60, 99);
     const c = chuc(n);
     const d = dv(n);
-    // Số lớn thì bó sẵn bớt, bé chỉ bó 1–2 bó cuối (đỡ phải đếm cả trăm que).
-    const boSan = Math.max(0, c - 2);
+    // Số lớn thì bó sẵn bớt, bé chỉ bó 2 bó cuối (bậc Khó 3 bó) — đỡ phải đếm cả trăm que.
+    const boSan = Math.max(0, c - (bac === 3 ? 3 : 2));
     return {
-      loai: 'bo-que', so: n, boSan,
+      loai: 'bo-que', so: n, boSan, itGoiY: bac === 3,
       maCau: `bo-que:${n}`,
       de: 'Bó mỗi 10 que thành 1 bó. Rồi điền số chục, số đơn vị và viết số.',
       goiY: [
@@ -108,8 +112,9 @@ function raBoQue(bac: Bac): CauBoQue[] {
 }
 
 /* ─────────── 2. Thẻ đọc số ───────────
-   Bậc 1: 11–20 và số tròn chục, 3 thẻ. Bậc 2: số đến 99 có "mốt", "lăm", "tư", 3 thẻ.
-   Bậc 3: 4 thẻ, nhiễu sát: đảo chữ số (45/54), "mươi năm"/"lăm", "mươi một"/"mốt". */
+   Bậc 1: số đến 99 có "mốt", "lăm", "tư", 3 thẻ.
+   Bậc 2: 4 thẻ, nhiễu sát: đảo chữ số (45/54), "mươi năm"/"lăm", "mươi một"/"mốt".
+   Bậc 3: 5 thẻ chữ / 4 thẻ số, toàn số dễ nhầm (tận cùng 1, 4, 5, đảo chữ số, 15). */
 
 /** Các cách đọc SAI mà bé hay mắc, theo từng số. */
 function docSai(n: number): string[] {
@@ -135,18 +140,21 @@ function docSai(n: number): string[] {
 }
 
 function soTheDoc(bac: Bac, i: number): number {
-  if (bac === 1) return i % 2 === 0 ? rand(11, 20) : rand(2, 9) * 10;
-  if (bac === 2) {
+  if (bac === 1) {
     const f = [() => rand(2, 9) * 10 + 1, () => rand(2, 9) * 10 + 5, () => rand(2, 9) * 10 + 4, () => rand(2, 9) * 10 + tron([2, 3, 6, 7, 8, 9])[0], () => rand(11, 19)];
     return f[i % f.length]();
   }
-  // Bậc 3: số có cặp đảo chữ số dễ nhầm, số tận cùng 1, 5.
+  // Bậc 2: số có cặp đảo chữ số dễ nhầm, số tận cùng 1, 5.
   const f = [() => rand(2, 9) * 10 + 5, () => rand(2, 9) * 10 + 1, () => { const c = rand(1, 8); return c * 10 + rand(c + 1, 9); }, () => { const c = rand(2, 9); return c * 10 + rand(1, c - 1); }, () => rand(11, 19)];
-  return f[i % f.length]();
+  if (bac === 2) return f[i % f.length]();
+  // Bậc 3: tận cùng 1/5 mà đảo lại cũng đọc được (51/15, 41/14), tận cùng 4, số 15.
+  const g = [() => 50 + rand(1, 4), () => rand(2, 4) * 10 + 5, () => rand(2, 9) * 10 + 4, () => rand(2, 9) * 10 + 1, () => rand(1, 9) * 10 + 5];
+  return g[i % g.length]();
 }
 
 function raTheDoc(bac: Bac): CauTheDoc[] {
-  const soThe = bac === 3 ? 4 : 3;
+  const soTheChu = bac === 1 ? 3 : bac === 2 ? 4 : 5;
+  const soTheSo = bac === 1 ? 3 : 4;
   const thu = tron([0, 1, 2, 3, 4]);
   return namCau((i) => {
     const n = soTheDoc(bac, thu[i]);
@@ -169,7 +177,8 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
       const dung = docSo(n);
       const sai = docSai(n);
       for (const x of [n + 1, n - 1, n + 10, n - 10]) if (x >= 10 && x <= 99 && !sai.includes(docSo(x)) && x !== n) sai.push(docSo(x));
-      const chon = tron([dung, ...sai.slice(0, soThe - 1)]);
+      for (const x of [n + 2, n - 2, n + 20, n - 20]) if (x >= 10 && x <= 99 && !sai.includes(docSo(x)) && x !== n) sai.push(docSo(x));
+      const chon = tron([dung, ...sai.slice(0, soTheChu - 1)]);
       return {
         loai: 'the-doc', kieu, so: n, chon, dung,
         maCau: `${kieu}:${n}`,
@@ -178,9 +187,10 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
         khen: `Đúng rồi! ${n} đọc là ${dung}.`,
       };
     }
+    // Nhiễu: đảo chữ số, lệch 1 đơn vị, lệch 1 chục.
     const nhieu = [d !== 0 && d !== c ? dao(n) : n + 10 > 99 ? n - 10 : n + 10, c * 10 + ((d + 1) % 10), n + 10 <= 99 ? n + 10 : n - 10, n - 1];
-    const bo = [n, ...[...new Set(nhieu)].filter((x) => x !== n && x >= 10 && x <= 99)].slice(0, soThe);
-    while (bo.length < soThe) {
+    const bo = [n, ...[...new Set(nhieu)].filter((x) => x !== n && x >= 10 && x <= 99)].slice(0, soTheSo);
+    while (bo.length < soTheSo) {
       const x = rand(10, 99);
       if (!bo.includes(x)) bo.push(x);
     }
@@ -196,16 +206,12 @@ function raTheDoc(bac: Bac): CauTheDoc[] {
 }
 
 /* ─────────── 3. Cá sấu háu ăn ───────────
-   Bậc 1: hai số khác chục, đến 50. Bậc 2: đến 99, có cùng chục và bằng nhau.
-   Bậc 3: nhiễu gần: đảo chữ số (36/63), chục bé mà đơn vị lớn (29/41), liền nhau qua chục (59/60). */
+   Bậc 1: đến 99, có cùng chục và bằng nhau.
+   Bậc 2: nhiễu gần: đảo chữ số (36/63), chục bé mà đơn vị lớn (29/41), liền nhau qua chục (59/60).
+   Bậc 3: như bậc 2, thêm 2 câu một bên là phép tính chục + đơn vị (60 + 3 … 36): tính ra số rồi mới so. */
 
 function capCaSau(bac: Bac, i: number): [number, number] {
   if (bac === 1) {
-    // Chục 1–4 (số 10–49), thỉnh thoảng số lớn là 50 — trước đây kẹp Math.min(50, …) làm nửa số câu ra 50.
-    const a = rand(1, 3); const b = rand(a + 1, 4);
-    return [a * 10 + rand(0, 9), Math.random() < 0.1 ? 50 : b * 10 + rand(0, 9)];
-  }
-  if (bac === 2) {
     switch (i % 5) {
       case 0: case 3: { const a = rand(2, 8); const b = a + rand(1, 9 - a); return [a * 10 + rand(0, 9), b * 10 + rand(0, 9)]; }
       case 1: case 4: { const c = rand(1, 9); const [x, y] = khacNhau(2, () => rand(0, 9)); return [c * 10 + x, c * 10 + y]; }
@@ -221,16 +227,43 @@ function capCaSau(bac: Bac, i: number): [number, number] {
   }
 }
 
+/** Bậc 3, câu có phép tính: [a, b] với a sẽ viết thành chục + đơn vị. */
+function capTach(i: number): [number, number] {
+  switch (i) {
+    case 0: { const [x, y] = khacNhau(2, () => rand(1, 9)); return [x * 10 + y, y * 10 + x]; } // 60 + 3 … 36
+    case 1: { const n = rand(2, 9) * 10 + rand(1, 9); return [n, n]; } // 40 + 7 … 47
+    default: { const c = rand(2, 8); return Math.random() < 0.5 ? [c * 10 + 9, (c + 1) * 10 + rand(0, 2)] : [(c + 1) * 10 + rand(1, 2), c * 10 + 9]; } // 50 + 9 … 61
+  }
+}
+
 function raCaSau(bac: Bac): CauCaSau[] {
   const thu = tron([0, 1, 2, 3, 4]);
+  const coTach = bac === 3 ? tron([true, true, false, false, false]) : [false, false, false, false, false];
+  const kieuTach = tron([0, 1, 2]);
+  let soTach = 0;
   return namCau((i) => {
-    const [x, y] = capCaSau(bac, thu[i]);
-    const [a, b] = Math.random() < 0.5 ? [x, y] : [y, x];
+    const tach = coTach[i];
+    const [x, y] = tach ? capTach(kieuTach[soTach++ % 3]) : capCaSau(bac, thu[i]);
+    const [a, b] = tach || Math.random() < 0.5 ? [x, y] : [y, x];
     const dung: Dau = a > b ? '>' : a < b ? '<' : '=';
     const ten = { '>': 'lớn hơn', '<': 'bé hơn', '=': 'bằng' }[dung];
     const cungChuc = chuc(a) === chuc(b);
+    if (tach) {
+      const c0 = chuc(a) * 10;
+      return {
+        loai: 'ca-sau', a, b, dung, tachA: [c0, dv(a)],
+        maCau: `tach:${a}:${b}`,
+        de: `So sánh ${c0} cộng ${dv(a)} với ${b}. Miệng cá sấu há về bên lớn hơn.`,
+        goiY: [
+          `Tính ${c0} cộng ${dv(a)} trước: ${chuc(a)} chục và ${dv(a)} đơn vị.`,
+          `Có số rồi thì so hàng chục trước, rồi mới so hàng đơn vị.`,
+        ],
+        khen: `Đúng! ${c0} + ${dv(a)} = ${a}, mà ${a} ${ten} ${b}. Con tính rồi mới so, giỏi quá!`,
+      };
+    }
     return {
       loai: 'ca-sau', a, b, dung,
+      maCau: `${a}:${b}`,
       de: `So sánh ${a} và ${b}. Miệng cá sấu há về số lớn hơn.`,
       goiY: [
         `So hàng chục trước: ${a} có ${chuc(a)} chục, ${b} có ${chuc(b)} chục.`,
@@ -246,12 +279,11 @@ function raCaSau(bac: Bac): CauCaSau[] {
 }
 
 /* ─────────── 4. Xếp toa tàu ───────────
-   Bậc 1: 3 toa, số đến 50 khác chục. Bậc 2: 3–4 toa, số đến 99.
-   Bậc 3: 4 toa nhiễu sát: cùng chục, đảo chữ số (45, 54, 44, 55). */
+   Bậc 1: 3–4 toa, số đến 99. Bậc 2: 4 toa nhiễu sát: cùng chục, đảo chữ số (45, 54, 44, 55).
+   Bậc 3: 4 toa nhiễu sát, có câu xếp ngược từ lớn đến bé. */
 
 function boSoTau(bac: Bac, k: number): number[] {
-  if (bac === 1) return khacNhau(4, () => rand(1, 4)).slice(0, k).map((c) => c * 10 + rand(0, 9));
-  if (bac === 2) return khacNhau(k, () => rand(10, 99));
+  if (bac === 1) return khacNhau(k, () => rand(10, 99));
   if (Math.random() < 0.5) {
     const c = rand(1, 8); const d = rand(c + 1, 9);
     return tron([...new Set([c * 10 + d, d * 10 + c, c * 11, d * 11])]).slice(0, k);
@@ -261,14 +293,28 @@ function boSoTau(bac: Bac, k: number): number[] {
 }
 
 function raToaTau(bac: Bac): CauToaTau[] {
-  const kieu: CauToaTau['kieu'][] = ['xep', 'lon-nhat', 'xep', 'be-nhat', 'xep'];
+  const kieu: CauToaTau['kieu'][] = bac === 3
+    ? ['xep', tron<CauToaTau['kieu']>(['lon-nhat', 'be-nhat'])[0], 'xep-giam', 'xep', 'xep-giam']
+    : ['xep', 'lon-nhat', 'xep', 'be-nhat', 'xep'];
   return namCau((i) => {
     const k = kieu[i];
-    const soToa = bac === 1 ? 3 : bac === 2 ? (i === 4 ? 4 : 3) : 4;
+    const soToa = bac === 1 ? (i >= 3 ? 4 : 3) : 4;
     let so = boSoTau(bac, soToa);
     if (so.length < soToa) so = khacNhau(soToa, () => rand(10, 99));
     const tang = [...so].sort((a, b) => a - b);
     const maCau = `${k}:${tang.join(',')}`;
+    if (k === 'xep-giam') {
+      const giam = [...tang].reverse();
+      return {
+        loai: 'toa-tau', kieu: k, so: tron(so), maCau,
+        de: 'Lần này xếp ngược lại: nối các toa theo thứ tự từ lớn đến bé.',
+        goiY: [
+          'Tìm số lớn nhất trước: so hàng chục, số nào nhiều chục nhất?',
+          'Nếu hai số cùng chục, số nào nhiều đơn vị hơn thì lớn hơn.',
+        ],
+        khen: `Tàu chạy rồi! ${giam.join(', ')}. Con xếp từ lớn đến bé rất giỏi.`,
+      };
+    }
     if (k === 'xep') {
       return {
         loai: 'toa-tau', kieu: k, so: tron(so), maCau,
@@ -294,28 +340,33 @@ function raToaTau(bac: Bac): CauToaTau[] {
 }
 
 /* ─────────── 5. Bảng số bị lá che ───────────
-   Bậc 1: bảng từ 1 đến 70, 3 lá. Bậc 2: bảng tới 100, 4 lá.
-   Bậc 3: 7 lá, che cả các ô ngay cạnh lá sáng: phải nhìn hàng (số chục) và cột (số đơn vị). */
+   Bậc 1: bảng tới 100, 4 lá.
+   Bậc 2: 6 lá, che cả các ô ngay cạnh lá sáng: phải nhìn hàng (số chục) và cột (số đơn vị).
+   Bậc 3: 9 lá, che cả 8 ô quanh lá sáng (trên, dưới, hai bên, bốn góc). */
 
 function raBangSo(bac: Bac): CauBangSo[] {
   return namCau(() => {
     const soHang = 3;
-    const hangDau = rand(bac === 3 ? 1 : 0, bac === 1 ? 4 : 7) * 10 + 1; // 1, 11, …, 71 → 3 hàng tới tối đa 100
+    const hangDau = rand(bac === 1 ? 0 : 1, 7) * 10 + 1; // 1, 11, …, 71 → 3 hàng tới tối đa 100
     const cuoi = hangDau + soHang * 10 - 1;
     const hoi = rand(hangDau, cuoi);
     const hang = chuc(hoi - 1) * 10; // số đầu hàng − 1: hàng 31–40 → 30
     const cot = dv(hoi) === 0 ? 10 : dv(hoi);
     let la: number[];
-    if (bac === 3) {
-      // Che trái, phải, trên, dưới (nếu có) rồi thêm lá ngẫu nhiên cho đủ 7.
-      const ke = [cot > 1 ? hoi - 1 : 0, cot < 10 ? hoi + 1 : 0, hoi - 10, hoi + 10].filter((x) => x >= hangDau && x <= cuoi);
+    if (bac >= 2) {
+      // Che trái, phải, trên, dưới (bậc 3 thêm bốn góc) rồi thêm lá ngẫu nhiên cho đủ 6 / 9.
+      const trai = cot > 1; const phai = cot < 10;
+      const ke = [trai ? hoi - 1 : 0, phai ? hoi + 1 : 0, hoi - 10, hoi + 10,
+        ...(bac === 3 ? [trai ? hoi - 11 : 0, phai ? hoi - 9 : 0, trai ? hoi + 9 : 0, phai ? hoi + 11 : 0] : [])]
+        .filter((x) => x >= hangDau && x <= cuoi);
       const s = new Set<number>([hoi, ...ke]);
-      while (s.size < 7) s.add(rand(hangDau, cuoi));
+      const du = bac === 3 ? 9 : 6;
+      while (s.size < du) s.add(rand(hangDau, cuoi));
       la = [...s];
     } else {
-      la = [hoi, ...khacNhau(bac === 1 ? 6 : 8, () => rand(hangDau, cuoi)).filter((x) => x !== hoi)].slice(0, bac === 1 ? 3 : 4);
+      la = [hoi, ...khacNhau(8, () => rand(hangDau, cuoi)).filter((x) => x !== hoi)].slice(0, 4);
     }
-    const goiY: [string, string] = bac === 3
+    const goiY: [string, string] = bac >= 2
       ? [
         cot === 10 ? 'Lá sáng ở cột cuối: các số ở cột này đều là số tròn chục.' : `Các số ở cột này đều có ${cot} đơn vị.`,
         cot === 10 ? `Số tròn chục ở cuối hàng bắt đầu từ ${hang + 1}.` : `Các số ở hàng này (trừ ô cuối là số tròn chục) đều có ${chuc(hoi)} chục.`,
@@ -345,7 +396,7 @@ function raBangSo(bac: Bac): CauBangSo[] {
       maCau: `bang-so:${hangDau}:${hoi}:${la.join(',')}`,
       de: 'Chiếc lá đang sáng che số mấy? Nhìn hàng và cột để tìm.',
       goiY,
-      khen: bac === 3 && cot !== 10
+      khen: bac >= 2 && cot !== 10
         ? `Đúng! Lá che số ${hoi}: ${chuc(hoi)} chục, ${dv(hoi)} đơn vị. Con nhìn hàng và cột rất giỏi.`
         : `Đúng! Lá che số ${hoi}. Con nhìn hàng và cột rất giỏi.`,
     };
@@ -353,19 +404,20 @@ function raBangSo(bac: Bac): CauBangSo[] {
 }
 
 /* ─────────── 6. Ếch nhảy tia số ───────────
-   Bậc 1: số đến 50, liền sau/liền trước, 3 lựa chọn. Bậc 2: đến 100, có "ở giữa".
-   Bậc 3: qua số tròn chục (39 → 40, 60 → 59), 4 lựa chọn nhiễu sát (±10, đảo chữ số, ±2). */
+   Bậc 1: đến 100, liền sau/liền trước/ở giữa, 3 lựa chọn.
+   Bậc 2: 3 câu qua số tròn chục (39 → 40, 60 → 59), 4 lựa chọn nhiễu sát (±10, đảo chữ số, ±2).
+   Bậc 3: mọi câu qua số tròn chục, các lá khác không ghi số (chỉ lá ếch đứng), 4 lựa chọn nhiễu sát. */
 
 function raEch(bac: Bac): CauEch[] {
-  const kieu: CauEch['kieu'][] = bac === 1
-    ? ['lien-sau', 'lien-truoc', 'lien-sau', 'lien-truoc', 'lien-sau']
-    : ['lien-sau', 'lien-truoc', 'o-giua', 'lien-sau', 'lien-truoc'];
+  const kieu: CauEch['kieu'][] = ['lien-sau', 'lien-truoc', 'o-giua', 'lien-sau', 'lien-truoc'];
+  const quaChuc = bac === 3 ? [true, true, true, true, true] : bac === 2 ? tron([true, true, true, false, false]) : [false, false, false, false, false];
+  const nhieuSat = bac >= 2;
   return namCau((i) => {
     const k = kieu[i];
     let ech: number;
     let hoi: number;
     let dau: number;
-    if (bac === 3) {
+    if (quaChuc[i]) {
       // Số cần tìm nằm sát số tròn chục: liền sau 39 là 40, liền trước 60 là 59, giữa 49 và 51 là 50.
       const c = rand(2, k === 'lien-sau' ? 10 : 9) * 10;
       if (k === 'lien-sau') { hoi = c; ech = c - 1; }
@@ -374,18 +426,19 @@ function raEch(bac: Bac): CauEch[] {
       dau = Math.min(94, Math.max(10, hoi - rand(1, 5)));
       if (ech < dau) dau = ech;
     } else {
-      dau = rand(10, bac === 1 ? 44 : 93);
+      dau = rand(10, 93);
       // tia số 7 lá: dau … dau+6
       if (k === 'lien-sau') { ech = dau + rand(0, 5); hoi = ech + 1; }
       else if (k === 'lien-truoc') { ech = dau + rand(1, 6); hoi = ech - 1; }
       else { hoi = dau + rand(1, 5); ech = hoi - 1; }
     }
-    const nhieu = bac === 3
+    const nhieu = nhieuSat
       ? [hoi + 10 <= 100 ? hoi + 10 : hoi - 10, dv(hoi) !== 0 && dao(hoi) !== hoi ? dao(hoi) : hoi - 10, k === 'lien-truoc' ? hoi + 2 : hoi - 2, k === 'lien-truoc' ? ech + 1 : ech - 1]
       : [hoi + (Math.random() < 0.5 ? 10 : -10), k === 'lien-truoc' ? hoi + 2 : hoi - 2];
-    const chon = [hoi, ...[...new Set(nhieu)].filter((x) => x !== hoi && x >= 0 && x <= 100 && x !== ech)].slice(0, bac === 3 ? 4 : 3);
+    const soChon = nhieuSat ? 4 : 3;
+    const chon = [hoi, ...[...new Set(nhieu)].filter((x) => x !== hoi && x >= 0 && x <= 100 && x !== ech)].slice(0, soChon);
     for (const x of [hoi - 3, hoi + 3, hoi - 4, hoi + 4, hoi - 5, hoi + 5]) {
-      if (chon.length >= (bac === 3 ? 4 : 3)) break;
+      if (chon.length >= soChon) break;
       if (x >= 0 && x <= 100 && !chon.includes(x) && x !== ech) chon.push(x);
     }
     const de =
@@ -393,7 +446,7 @@ function raEch(bac: Bac): CauEch[] {
         : k === 'lien-truoc' ? `Ếch đứng ở ${ech}. Lá liền trước là số mấy?`
           : `Số nào ở giữa ${hoi - 1} và ${hoi + 1}?`;
     return {
-      loai: 'ech-nhay', kieu: k, dau, ech, hoi, chon: tron(chon),
+      loai: 'ech-nhay', kieu: k, dau, ech, hoi, chon: tron(chon), anSo: bac === 3,
       maCau: `${k}:${ech}:${hoi}`,
       de,
       goiY: [

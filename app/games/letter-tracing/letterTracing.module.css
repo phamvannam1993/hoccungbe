@@ -1,4 +1,6 @@
-.module {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.module:not(#\#):not(#\#) {
   width: min(980px, 100%);
   margin: 0 auto;
   padding: 24px;
@@ -9,7 +11,7 @@
   font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.header {
+.header:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,7 +19,7 @@
   margin-bottom: 16px;
 }
 
-.eyebrow {
+.eyebrow:not(#\#):not(#\#) {
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 800;
@@ -26,14 +28,13 @@
   color: #f97316;
 }
 
-.header h2 {
+.header h2:not(#\#):not(#\#) {
   margin: 0;
   font-size: clamp(28px, 4vw, 46px);
   line-height: 1.05;
 }
 
-.scoreBox,
-.strokeBox {
+.scoreBox:not(#\#):not(#\#), .strokeBox:not(#\#):not(#\#) {
   min-width: 96px;
   padding: 12px 14px;
   border-radius: 22px;
@@ -43,32 +44,31 @@
   font-weight: 900;
 }
 
-.strokeBox {
+.strokeBox:not(#\#):not(#\#) {
   color: #0369a1;
   white-space: nowrap;
 }
 
-.scoreBox span {
+.scoreBox span:not(#\#):not(#\#) {
   display: block;
   font-size: 34px;
   font-weight: 900;
   color: #16a34a;
 }
 
-.scoreBox small {
+.scoreBox small:not(#\#):not(#\#) {
   font-weight: 800;
   color: #64748b;
 }
 
-.letterList {
+.letterList:not(#\#):not(#\#) {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
 
-.letterList button,
-.actions button {
+.letterList button:not(#\#):not(#\#), .actions button:not(#\#):not(#\#) {
   border: 0;
   cursor: pointer;
   border-radius: 999px;
@@ -79,30 +79,29 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
 
-.letterList button {
+.letterList button:not(#\#):not(#\#) {
   width: 52px;
   height: 52px;
   font-size: 28px;
 }
 
-.letterList button:hover,
-.actions button:hover:not(:disabled) {
+.letterList button:hover:not(#\#):not(#\#), .actions button:hover:not(:disabled):not(#\#):not(#\#) {
   transform: translateY(-1px);
   box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
 }
 
-.letterList .activeLetter {
+.letterList .activeLetter:not(#\#):not(#\#) {
   background: #fb923c;
   color: #ffffff;
 }
 
-.boardWrap {
+.boardWrap:not(#\#):not(#\#) {
   padding: 12px;
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.72);
 }
 
-.board {
+.board:not(#\#):not(#\#) {
   position: relative;
   overscroll-behavior: contain;
   -webkit-user-select: none;
@@ -117,7 +116,7 @@
   box-shadow: inset 0 0 0 2px rgba(248, 177, 83, 0.35);
 }
 
-.traceSvg {
+.traceSvg:not(#\#):not(#\#) {
   display: block;
   -webkit-user-select: none;
   user-select: none;
@@ -129,21 +128,21 @@
   touch-action: none;
 }
 
-.boardBg {
+.boardBg:not(#\#):not(#\#) {
   fill: #fffdf8;
 }
 
-.gridLines line {
+.gridLines line:not(#\#):not(#\#) {
   stroke: rgba(59, 130, 246, 0.28);
   stroke-width: 1.5;
 }
 
-.gridLines .middleLine {
+.gridLines .middleLine:not(#\#):not(#\#) {
   stroke: rgba(239, 68, 68, 0.36);
   stroke-width: 2;
 }
 
-.tracePath {
+.tracePath:not(#\#):not(#\#) {
   fill: none;
   stroke: #111111;
   stroke-linecap: round;
@@ -151,16 +150,16 @@
   opacity: 0.18;
 }
 
-.activeTracePath {
+.activeTracePath:not(#\#):not(#\#) {
   opacity: 0.42;
   stroke-dasharray: 12 10;
 }
 
-.doneTracePath {
+.doneTracePath:not(#\#):not(#\#) {
   opacity: 0.5;
 }
 
-.drawnPath {
+.drawnPath:not(#\#):not(#\#) {
   fill: none;
   stroke: #111111;
   stroke-linecap: round;
@@ -168,11 +167,11 @@
   pointer-events: none;
 }
 
-.arrowLayer {
+.arrowLayer:not(#\#):not(#\#) {
   pointer-events: none;
 }
 
-.arrow {
+.arrow:not(#\#):not(#\#) {
   fill: none;
   stroke: #111111;
   stroke-width: 2.8;
@@ -182,21 +181,21 @@
   transition: opacity 0.15s ease;
 }
 
-.arrowHead {
+.arrowHead:not(#\#):not(#\#) {
   fill: #111111;
 }
 
-.strokeNumber {
+.strokeNumber:not(#\#):not(#\#) {
   pointer-events: none;
 }
 
-.strokeNumber circle {
+.strokeNumber circle:not(#\#):not(#\#) {
   fill: #ffffff;
   stroke: #111111;
   stroke-width: 2;
 }
 
-.strokeNumber text {
+.strokeNumber text:not(#\#):not(#\#) {
   font-size: 22px;
   font-weight: 900;
   fill: #111111;
@@ -204,157 +203,156 @@
   text-anchor: middle;
 }
 
-.activeStrokeNumber circle {
+.activeStrokeNumber circle:not(#\#):not(#\#) {
   fill: #fff7ed;
   stroke: #f97316;
   stroke-width: 3;
 }
 
-.activeStrokeNumber text {
+.activeStrokeNumber text:not(#\#):not(#\#) {
   fill: #f97316;
 }
 
-.pencilSvg {
+.pencilSvg:not(#\#):not(#\#) {
   pointer-events: none;
   filter: drop-shadow(0 12px 12px rgba(15, 23, 42, 0.22));
 }
 
-.pencilWood {
+.pencilWood:not(#\#):not(#\#) {
   fill: #6b3f1d;
 }
 
-.pencilTipBody {
+.pencilTipBody:not(#\#):not(#\#) {
   fill: #f6d2a2;
 }
 
-.pencilBodySvg {
+.pencilBodySvg:not(#\#):not(#\#) {
   fill: #d88b35;
 }
 
-.pencilEraserSvg {
+.pencilEraserSvg:not(#\#):not(#\#) {
   fill: #7c8be8;
 }
 
-.pencilLineDark {
+.pencilLineDark:not(#\#):not(#\#) {
   stroke: #b96c22;
   stroke-width: 2;
   opacity: 0.7;
 }
 
-.pencilLineLight {
+.pencilLineLight:not(#\#):not(#\#) {
   stroke: #f4b15c;
   stroke-width: 2;
   opacity: 0.7;
 }
 
-.status {
+.status:not(#\#):not(#\#) {
   margin: 18px 0 0;
 }
 
-.status p {
+.status p:not(#\#):not(#\#) {
   margin: 8px 0 0;
   color: #475569;
   font-weight: 800;
 }
 
-.progressTrack {
+.progressTrack:not(#\#):not(#\#) {
   height: 14px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.28);
 }
 
-.progressBar {
+.progressBar:not(#\#):not(#\#) {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #22c55e, #84cc16);
   transition: width 0.18s ease;
 }
 
-.actions {
+.actions:not(#\#):not(#\#) {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 18px;
 }
 
-.actions button {
+.actions button:not(#\#):not(#\#) {
   padding: 13px 18px;
   font-size: 15px;
 }
 
-.actions button:disabled {
+.actions button:disabled:not(#\#):not(#\#) {
   cursor: not-allowed;
   opacity: 0.65;
 }
 
-.actions button:first-child {
+.actions button:first-child:not(#\#):not(#\#) {
   background: #2563eb;
   color: #ffffff;
 }
 
 @media (max-width: 680px) {
-  .module {
+  .module:not(#\#):not(#\#) {
     padding: 8px;
     border-radius: 16px;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
     margin-bottom: 8px;
   }
 
-  .header h2 {
+  .header h2:not(#\#):not(#\#) {
     font-size: clamp(22px, 3vw, 32px);
   }
 
-  .scoreBox,
-  .strokeBox {
+  .scoreBox:not(#\#):not(#\#), .strokeBox:not(#\#):not(#\#) {
     min-width: 0;
     padding: 8px 10px;
     font-size: 14px;
   }
 
-  .scoreBox span {
+  .scoreBox span:not(#\#):not(#\#) {
     font-size: 28px;
   }
 
-  .letterList {
+  .letterList:not(#\#):not(#\#) {
     gap: 6px;
     margin-bottom: 8px;
   }
 
-  .letterList button {
+  .letterList button:not(#\#):not(#\#) {
     width: 40px;
     height: 40px;
     font-size: 20px;
   }
 
-  .boardWrap {
+  .boardWrap:not(#\#):not(#\#) {
     padding: 4px;
   }
 
-  .board {
+  .board:not(#\#):not(#\#) {
     aspect-ratio: 600 / 520;
     min-height: 280px;
   }
 
-  .traceSvg {
+  .traceSvg:not(#\#):not(#\#) {
     min-height: auto;
   }
 
-  .status {
+  .status:not(#\#):not(#\#) {
     margin: 8px 0 0;
   }
 
-  .status p {
+  .status p:not(#\#):not(#\#) {
     font-size: 13px;
     margin: 4px 0 0;
   }
 
-  .actions button {
+  .actions button:not(#\#):not(#\#) {
     flex: 1 1 calc(50% - 6px);
     padding: 10px 12px;
     font-size: 13px;

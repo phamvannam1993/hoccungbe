@@ -75,7 +75,7 @@ export function ManBoQue({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauB
         <button type="button" className={cx(s.nutTo, xongBo && s.nutMo)} disabled={khoa} onClick={boThem}>
           Bó 10 que
         </button>
-        <span className={s.demBo}>{bo} bó · {roi} que rời</span>
+        {(!cau.itGoiY || goiY >= 1 || xongBo) && <span className={s.demBo}>{bo} bó · {roi} que rời</span>}
       </div>
       <div className={cx(s.phepDien, !xongBo && s.mo)}>
         <span className={cx(s.oSo, oDangDien === 0 && xongBo && s.oDang)}>{o[0] || (goiY >= 3 ? <i>{c}</i> : '')}</span> chục
@@ -163,7 +163,11 @@ export function ManCaSau({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauCa
         <img src={caSau} alt="Cá sấu" className={s.anhCaSau} draggable={false} />
       )}
       <div className={s.soSanh}>
-        <SoTach n={cau.a} sangChuc={goiY >= 1} />
+        {cau.tachA ? (
+          <span className={cx(s.soCaSau, s.phepCaSau)}>{cau.tachA[0]} + {cau.tachA[1]}</span>
+        ) : (
+          <SoTach n={cau.a} sangChuc={goiY >= 1} />
+        )}
         <span className={cx(s.oDau, !!daChon && s.oDauXong)}>
           {daChon ? <MiengCaSau dau={daChon} size={84} /> : '?'}
         </span>
@@ -205,8 +209,10 @@ export function ManToaTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauToaTau
   const [noi, setNoi] = useState<number[]>([]);
   const [rung, setRung] = useState<number | null>(null);
   const tang = [...cau.so].sort((a, b) => a - b);
+  const xep = cau.kieu === 'xep' || cau.kieu === 'xep-giam';
+  const thuTu = cau.kieu === 'xep-giam' ? [...tang].reverse() : tang;
   const can =
-    cau.kieu === 'xep' ? tang[noi.length] : cau.kieu === 'lon-nhat' ? tang[tang.length - 1] : tang[0];
+    xep ? thuTu[noi.length] : cau.kieu === 'lon-nhat' ? tang[tang.length - 1] : tang[0];
 
   const cham = (n: number) => {
     if (khoa || noi.includes(n)) return;
@@ -218,15 +224,15 @@ export function ManToaTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauToaTau
     }
     const moi = [...noi, n];
     setNoi(moi);
-    if (cau.kieu !== 'xep' || moi.length === cau.so.length) onDung();
+    if (!xep || moi.length === cau.so.length) onDung();
     else speakText(String(n));
   };
 
   return (
     <div className={s.manCot}>
-      <div className={cx(s.duongRay, khoa && cau.kieu === 'xep' && s.tauChay)}>
+      <div className={cx(s.duongRay, khoa && xep && s.tauChay)}>
         <span className={s.dauTau}><DauTau /></span>
-        {cau.kieu === 'xep'
+        {xep
           ? cau.so.map((_, i) =>
               noi[i] !== undefined ? (
                 <Toa key={i} n={noi[i]} i={cau.so.indexOf(noi[i])} />
@@ -238,7 +244,7 @@ export function ManToaTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauToaTau
       </div>
       <div className={s.sanGa}>
         {cau.so.map((n, i) =>
-          noi.includes(n) && cau.kieu === 'xep' ? (
+          noi.includes(n) && xep ? (
             <span key={n} className={s.toaTrong} />
           ) : (
             <button
@@ -253,7 +259,7 @@ export function ManToaTau({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauToaTau
           ),
         )}
       </div>
-      {cau.kieu === 'xep' && <p className={s.chuThich}>bé → lớn</p>}
+      {xep && <p className={s.chuThich}>{cau.kieu === 'xep-giam' ? 'lớn → bé' : 'bé → lớn'}</p>}
     </div>
   );
 }
@@ -337,12 +343,16 @@ export function ManEch({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauEch>
           {Array.from({ length: 7 }, (_, i) => {
             const n = cau.dau + i;
             const trong = n === cau.hoi && !khoa;
+            // Bậc Khó: chỉ ghi số ở lá ếch đứng (và hai lá hai bên ở câu "ở giữa"); sai 2 lần thì hiện hết.
+            const hienSo = !cau.anSo || goiY >= 2 || khoa || n === cau.ech || (cau.kieu === 'o-giua' && Math.abs(n - cau.hoi) === 1);
             return (
               <span key={n} className={s.oSen}>
                 <span className={s.laSen}><LaSen /></span>
-                <b className={cx(s.soSen, trong && s.senTrong, goiY >= 2 && (n === cau.ech) && s.senSang)}>
-                  {trong ? (goiY >= 3 ? <i>{n}</i> : '?') : n}
-                </b>
+                {(trong || hienSo) && (
+                  <b className={cx(s.soSen, trong && s.senTrong, goiY >= 2 && (n === cau.ech) && s.senSang)}>
+                    {trong ? (goiY >= 3 ? <i>{n}</i> : '?') : n}
+                  </b>
+                )}
               </span>
             );
           })}

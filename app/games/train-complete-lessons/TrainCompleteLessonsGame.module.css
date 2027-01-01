@@ -1,4 +1,6 @@
-.app {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.app:not(#\#):not(#\#) {
   width: 100%;
   max-width: 1152px;
   margin: 16px auto;
@@ -8,7 +10,7 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
-.game {
+.game:not(#\#):not(#\#) {
   width: 100%;
   border: 8px solid #122a50;
   border-radius: 24px;
@@ -21,7 +23,7 @@
 }
 
 /* ─── Overlays ────────────────────────────────────────────── */
-.startOverlay {
+.startOverlay:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 200;
@@ -32,7 +34,7 @@
   backdrop-filter: blur(4px);
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   padding: 18px 38px;
   font-size: 22px;
   font-weight: 900;
@@ -46,9 +48,9 @@
   transition: transform 0.15s ease;
 }
 
-.startButton:hover { transform: scale(1.05); }
+.startButton:hover:not(#\#):not(#\#) { transform: scale(1.05); }
 
-.gameOverBox {
+.gameOverBox:not(#\#):not(#\#) {
   background: #fff;
   padding: 26px 32px;
   border-radius: 24px;
@@ -61,25 +63,25 @@
   max-width: calc(100% - 40px);
 }
 
-.gameOverTitle {
+.gameOverTitle:not(#\#):not(#\#) {
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 900;
   color: #c0392b;
 }
 
-.gameOverScore {
+.gameOverScore:not(#\#):not(#\#) {
   font-size: clamp(14px, 1.8vw, 18px);
   color: #1a3a6b;
   font-weight: 700;
 }
 
-.gameOverScore strong {
+.gameOverScore strong:not(#\#):not(#\#) {
   color: #1a8a35;
   font-size: 1.4em;
 }
 
 /* ─── Scene ───────────────────────────────────────────────── */
-.scene {
+.scene:not(#\#):not(#\#) {
   position: relative;
   flex: 1;
   overflow: hidden;
@@ -89,13 +91,13 @@
     linear-gradient(180deg, #8ed8f2 0%, #beeef8 55%, #c9e69d 100%);
 }
 
-.stage {
+.stage:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   top: 0;
 }
 
-.sun {
+.sun:not(#\#):not(#\#) {
   position: absolute;
   right: 120px;
   top: 56px;
@@ -106,28 +108,28 @@
   box-shadow: 0 0 60px rgba(255, 235, 130, 0.75);
 }
 
-.cloud {
+.cloud:not(#\#):not(#\#) {
   position: absolute;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.74);
 }
 
-.cloud:before, .cloud:after {
+.cloud:not(#\#):not(#\#):before, .cloud:not(#\#):not(#\#):after {
   content: "";
   position: absolute;
   border-radius: 50%;
   background: inherit;
 }
 
-.cloudOne { left: 115px; top: 82px; width: 160px; height: 45px; }
-.cloudOne:before { left: 32px; top: -32px; width: 70px; height: 70px; }
-.cloudOne:after  { left: 82px; top: -42px; width: 86px; height: 86px; }
+.cloudOne:not(#\#):not(#\#) { left: 115px; top: 82px; width: 160px; height: 45px; }
+.cloudOne:not(#\#):not(#\#):before { left: 32px; top: -32px; width: 70px; height: 70px; }
+.cloudOne:not(#\#):not(#\#):after { left: 82px; top: -42px; width: 86px; height: 86px; }
 
-.cloudTwo { right: 290px; top: 128px; width: 130px; height: 36px; opacity: 0.62; }
-.cloudTwo:before { left: 22px; top: -28px; width: 56px; height: 56px; }
-.cloudTwo:after  { left: 66px; top: -31px; width: 62px; height: 62px; }
+.cloudTwo:not(#\#):not(#\#) { right: 290px; top: 128px; width: 130px; height: 36px; opacity: 0.62; }
+.cloudTwo:not(#\#):not(#\#):before { left: 22px; top: -28px; width: 56px; height: 56px; }
+.cloudTwo:not(#\#):not(#\#):after { left: 66px; top: -31px; width: 62px; height: 62px; }
 
-.farHills {
+.farHills:not(#\#):not(#\#) {
   position: absolute;
   left: -40px; right: -40px; bottom: 150px;
   height: 250px;
@@ -138,7 +140,7 @@
   opacity: 0.78;
 }
 
-.city {
+.city:not(#\#):not(#\#) {
   position: absolute;
   left: 40px; right: 40px; bottom: 195px;
   height: 150px;
@@ -146,7 +148,7 @@
   opacity: 0.45;
 }
 
-.city span {
+.city span:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   width: 70px;
@@ -155,13 +157,13 @@
   box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.18);
 }
 
-.city span:nth-child(1) { left: 80px;   height: 86px; }
-.city span:nth-child(2) { left: 180px;  height: 128px; }
-.city span:nth-child(3) { right: 280px; height: 110px; }
-.city span:nth-child(4) { right: 170px; height: 88px; }
-.city span:nth-child(5) { right: 70px;  height: 140px; }
+.city span:nth-child(1):not(#\#):not(#\#) { left: 80px;   height: 86px; }
+.city span:nth-child(2):not(#\#):not(#\#) { left: 180px;  height: 128px; }
+.city span:nth-child(3):not(#\#):not(#\#) { right: 280px; height: 110px; }
+.city span:nth-child(4):not(#\#):not(#\#) { right: 170px; height: 88px; }
+.city span:nth-child(5):not(#\#):not(#\#) { right: 70px;  height: 140px; }
 
-.ground {
+.ground:not(#\#):not(#\#) {
   position: absolute;
   left: -60px; right: -60px; bottom: -46px;
   height: 255px;
@@ -172,14 +174,14 @@
   border-radius: 50% 50% 0 0 / 38% 38% 0 0;
 }
 
-.track {
+.track:not(#\#):not(#\#) {
   position: absolute;
   left: 58px; right: 58px; bottom: 110px;
   height: 80px;
   z-index: 22;
 }
 
-.track:before, .track:after {
+.track:not(#\#):not(#\#):before, .track:not(#\#):not(#\#):after {
   content: "";
   position: absolute;
   left: 0; right: 0;
@@ -188,10 +190,10 @@
   background: #5b4434;
 }
 
-.track:before { top: 18px; }
-.track:after  { bottom: 18px; }
+.track:not(#\#):not(#\#):before { top: 18px; }
+.track:not(#\#):not(#\#):after { bottom: 18px; }
 
-.track span {
+.track span:not(#\#):not(#\#) {
   position: absolute;
   top: 2px;
   width: 20px;
@@ -201,7 +203,7 @@
   transform: rotate(22deg);
 }
 
-.track span:nth-child(1) {
+.track span:nth-child(1):not(#\#):not(#\#) {
   left: 0;
   box-shadow:
     90px 0 0 #9c7455,  180px 0 0 #9c7455, 270px 0 0 #9c7455,
@@ -210,10 +212,10 @@
     900px 0 0 #9c7455, 990px 0 0 #9c7455;
 }
 
-.track span:nth-child(2) { display: none; }
+.track span:nth-child(2):not(#\#):not(#\#) { display: none; }
 
 /* ─── Train ───────────────────────────────────────────────── */
-.train {
+.train:not(#\#):not(#\#) {
   position: absolute;
   left: 88px;
   bottom: 155px;
@@ -224,7 +226,7 @@
   animation: trainMove 3.4s ease-in-out infinite alternate;
 }
 
-.engine {
+.engine:not(#\#):not(#\#) {
   position: relative;
   width: 148px;
   height: 105px;
@@ -234,7 +236,7 @@
   box-shadow: 0 12px 18px rgba(0, 0, 0, 0.12);
 }
 
-.engine:before {
+.engine:not(#\#):not(#\#):before {
   content: "";
   position: absolute;
   left: 18px; top: -34px;
@@ -244,7 +246,7 @@
   border: 5px solid #18364d;
 }
 
-.chimney {
+.chimney:not(#\#):not(#\#) {
   position: absolute;
   left: 95px; top: -38px;
   width: 30px; height: 42px;
@@ -253,7 +255,7 @@
   border: 5px solid #172b3c;
 }
 
-.window {
+.window:not(#\#):not(#\#) {
   position: absolute;
   left: 28px; top: 22px;
   width: 42px; height: 32px;
@@ -262,7 +264,7 @@
   border: 4px solid #174258;
 }
 
-.cowcatcher {
+.cowcatcher:not(#\#):not(#\#) {
   position: absolute;
   right: -30px; bottom: 15px;
   width: 40px; height: 38px;
@@ -270,8 +272,7 @@
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.wheelOne, .wheelTwo,
-.carWheelOne, .carWheelTwo {
+.wheelOne:not(#\#):not(#\#), .wheelTwo:not(#\#):not(#\#), .carWheelOne:not(#\#):not(#\#), .carWheelTwo:not(#\#):not(#\#) {
   position: absolute;
   bottom: -20px;
   width: 38px; height: 38px;
@@ -281,10 +282,10 @@
   box-shadow: inset 0 0 0 5px #263746;
 }
 
-.wheelOne  { left: 25px; }
-.wheelTwo  { right: 25px; }
+.wheelOne:not(#\#):not(#\#) { left: 25px; }
+.wheelTwo:not(#\#):not(#\#) { right: 25px; }
 
-.car {
+.car:not(#\#):not(#\#) {
   position: relative;
   width: 102px;
   height: 86px;
@@ -297,12 +298,12 @@
   animation: carBounce 1s ease-in-out infinite alternate;
 }
 
-.car:nth-child(odd) {
+.car:nth-child(odd):not(#\#):not(#\#) {
   background: linear-gradient(135deg, #ffd45a, #f59a18);
   border-color: #bd7211;
 }
 
-.carNumber {
+.carNumber:not(#\#):not(#\#) {
   position: absolute;
   left: 12px; top: 10px;
   width: 36px; height: 36px;
@@ -316,7 +317,7 @@
   border: 3px solid rgba(0, 0, 0, 0.14);
 }
 
-.carWindow {
+.carWindow:not(#\#):not(#\#) {
   position: absolute;
   right: 13px; top: 16px;
   width: 31px; height: 28px;
@@ -325,11 +326,11 @@
   border: 3px solid #174258;
 }
 
-.carWheelOne { left: 13px; }
-.carWheelTwo { right: 13px; }
+.carWheelOne:not(#\#):not(#\#) { left: 13px; }
+.carWheelTwo:not(#\#):not(#\#) { right: 13px; }
 
-.newCar { animation: newCarIn 1.1s ease-out both; }
-.newCar:after {
+.newCar:not(#\#):not(#\#) { animation: newCarIn 1.1s ease-out both; }
+.newCar:not(#\#):not(#\#):after {
   content: "+1";
   position: absolute;
   left: 28px; top: -38px;
@@ -341,13 +342,13 @@
   font-weight: 900;
 }
 
-.removedCar  { animation: carLeave 3.1s ease-in forwards; }
-.pickedCar   { animation: pickCar .55s ease-in forwards; }
-.pairCar     { box-shadow: 0 0 0 6px rgba(255, 241, 65, 0.85), 0 12px 18px rgba(0, 0, 0, 0.12); }
-.ordinalCar  { box-shadow: 0 0 0 8px rgba(255, 80, 130, 0.85), 0 12px 18px rgba(0, 0, 0, 0.12); }
+.removedCar:not(#\#):not(#\#) { animation: carLeave 3.1s ease-in forwards; }
+.pickedCar:not(#\#):not(#\#) { animation: pickCar .55s ease-in forwards; }
+.pairCar:not(#\#):not(#\#) { box-shadow: 0 0 0 6px rgba(255, 241, 65, 0.85), 0 12px 18px rgba(0, 0, 0, 0.12); }
+.ordinalCar:not(#\#):not(#\#) { box-shadow: 0 0 0 8px rgba(255, 80, 130, 0.85), 0 12px 18px rgba(0, 0, 0, 0.12); }
 
 /* ─── Passengers ──────────────────────────────────────────── */
-.passengers {
+.passengers:not(#\#):not(#\#) {
   position: absolute;
   left: 265px; bottom: 275px;
   z-index: 65;
@@ -360,17 +361,17 @@
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
 }
 
-.newPassenger  { animation: newPassenger .8s ease-out both; }
-.offPassenger  { animation: passengerOff 2.8s ease-in forwards; }
+.newPassenger:not(#\#):not(#\#) { animation: newPassenger .8s ease-out both; }
+.offPassenger:not(#\#):not(#\#) { animation: passengerOff 2.8s ease-in forwards; }
 
 /* ─── Compare trains ──────────────────────────────────────── */
-.compareWrapSimple {
+.compareWrapSimple:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 46;
 }
 
-.compareTrainTop, .compareTrainBottom {
+.compareTrainTop:not(#\#):not(#\#), .compareTrainBottom:not(#\#):not(#\#) {
   position: absolute;
   left: 220px;
   z-index: 46;
@@ -378,10 +379,10 @@
   gap: 8px;
 }
 
-.compareTrainTop    { bottom: 270px; }
-.compareTrainBottom { bottom: 165px; }
+.compareTrainTop:not(#\#):not(#\#) { bottom: 270px; }
+.compareTrainBottom:not(#\#):not(#\#) { bottom: 165px; }
 
-.smallCar {
+.smallCar:not(#\#):not(#\#) {
   width: 82px; height: 64px;
   border-radius: 18px;
   background: #3db8ff;
@@ -394,10 +395,10 @@
   box-shadow: 0 8px 14px rgba(0, 0, 0, 0.14);
 }
 
-.redCar  { background: #ff6b5a; border-color: #b73b2e; }
-.blueCar { background: #3db8ff; border-color: #116da8; }
+.redCar:not(#\#):not(#\#) { background: #ff6b5a; border-color: #b73b2e; }
+.blueCar:not(#\#):not(#\#) { background: #3db8ff; border-color: #116da8; }
 
-.fullCompareWrap {
+.fullCompareWrap:not(#\#):not(#\#) {
   position: absolute;
   left: 92px; right: 72px; bottom: 150px;
   z-index: 48;
@@ -406,7 +407,7 @@
   gap: 30px;
 }
 
-.fullCompareTrain {
+.fullCompareTrain:not(#\#):not(#\#) {
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -418,7 +419,7 @@
   min-height: 105px;
 }
 
-.compareLabel {
+.compareLabel:not(#\#):not(#\#) {
   position: absolute;
   left: 18px; top: 12px;
   padding: 8px 12px;
@@ -430,7 +431,7 @@
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
-.compareEngine {
+.compareEngine:not(#\#):not(#\#) {
   position: absolute;
   left: 18px; bottom: 18px;
   width: 118px; height: 72px;
@@ -440,7 +441,7 @@
   box-shadow: 0 10px 14px rgba(0, 0, 0, 0.13);
 }
 
-.compareEngine:before {
+.compareEngine:not(#\#):not(#\#):before {
   content: "";
   position: absolute;
   right: -20px; bottom: 12px;
@@ -449,7 +450,7 @@
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.compareChimney {
+.compareChimney:not(#\#):not(#\#) {
   position: absolute;
   left: 70px; top: -29px;
   width: 24px; height: 32px;
@@ -458,7 +459,7 @@
   border: 4px solid #172b3c;
 }
 
-.compareWindow {
+.compareWindow:not(#\#):not(#\#) {
   position: absolute;
   left: 20px; top: 18px;
   width: 32px; height: 25px;
@@ -467,7 +468,7 @@
   border: 3px solid #174258;
 }
 
-.compareWheelOne, .compareWheelTwo {
+.compareWheelOne:not(#\#):not(#\#), .compareWheelTwo:not(#\#):not(#\#) {
   position: absolute;
   bottom: -17px;
   width: 30px; height: 30px;
@@ -476,10 +477,10 @@
   border: 6px solid #99adbb;
 }
 
-.compareWheelOne { left: 18px; }
-.compareWheelTwo { right: 18px; }
+.compareWheelOne:not(#\#):not(#\#) { left: 18px; }
+.compareWheelTwo:not(#\#):not(#\#) { right: 18px; }
 
-.compareCar {
+.compareCar:not(#\#):not(#\#) {
   position: relative;
   width: 78px; height: 64px;
   border-radius: 18px;
@@ -488,7 +489,7 @@
   box-shadow: 0 8px 14px rgba(0, 0, 0, 0.14);
 }
 
-.compareCar strong {
+.compareCar strong:not(#\#):not(#\#) {
   position: absolute;
   left: 9px; top: 8px;
   width: 28px; height: 28px;
@@ -500,7 +501,7 @@
   font-size: 18px;
 }
 
-.compareCar span {
+.compareCar span:not(#\#):not(#\#) {
   position: absolute;
   right: 10px; top: 13px;
   width: 24px; height: 20px;
@@ -509,7 +510,7 @@
   border: 3px solid #174258;
 }
 
-.compareCar i, .compareCar b {
+.compareCar i:not(#\#):not(#\#), .compareCar b:not(#\#):not(#\#) {
   position: absolute;
   bottom: -15px;
   width: 26px; height: 26px;
@@ -518,14 +519,14 @@
   border: 5px solid #99adbb;
 }
 
-.compareCar i { left: 8px; }
-.compareCar b { right: 8px; }
+.compareCar i:not(#\#):not(#\#) { left: 8px; }
+.compareCar b:not(#\#):not(#\#) { right: 8px; }
 
-.fullBlueTrain { --cmp-main: #45c3ff; --cmp-dark: #1479c6; --cmp-border: #0c609e; }
-.fullRedTrain  { --cmp-main: #ff7a68; --cmp-dark: #d84434; --cmp-border: #a53228; }
+.fullBlueTrain:not(#\#):not(#\#) { --cmp-main: #45c3ff; --cmp-dark: #1479c6; --cmp-border: #0c609e; }
+.fullRedTrain:not(#\#):not(#\#) { --cmp-main: #ff7a68; --cmp-dark: #d84434; --cmp-border: #a53228; }
 
 /* ─── HUD ─────────────────────────────────────────────────── */
-.topHud {
+.topHud:not(#\#):not(#\#) {
   position: absolute;
   left: 24px; top: 20px;
   z-index: 80;
@@ -533,7 +534,7 @@
   gap: 12px;
 }
 
-.badge, .score {
+.badge:not(#\#):not(#\#), .score:not(#\#):not(#\#) {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   color: #174258;
@@ -543,7 +544,7 @@
   box-shadow: 0 8px 20px rgba(19, 61, 77, 0.12);
 }
 
-.lessonTag {
+.lessonTag:not(#\#):not(#\#) {
   position: absolute;
   left: 24px; top: 78px;
   z-index: 80;
@@ -556,7 +557,7 @@
   box-shadow: 0 8px 20px rgba(19, 61, 77, 0.12);
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   position: absolute;
   right: 28px; top: 20px;
   z-index: 80;
@@ -570,10 +571,10 @@
   box-shadow: 0 8px 20px rgba(19, 61, 77, 0.12);
 }
 
-.message.correct { background: #d9ffd7; color: #145c22; }
-.message.wrong   { background: #ffe0e0; color: #9b1c1c; }
+.message.correct:not(#\#):not(#\#) { background: #d9ffd7; color: #145c22; }
+.message.wrong:not(#\#):not(#\#) { background: #ffe0e0; color: #9b1c1c; }
 
-.equationBox {
+.equationBox:not(#\#):not(#\#) {
   position: absolute;
   left: 50%; bottom: 28px;
   z-index: 78;
@@ -589,7 +590,7 @@
   color: #174258;
 }
 
-.sceneActions {
+.sceneActions:not(#\#):not(#\#) {
   position: absolute;
   right: 28px; bottom: 30px;
   z-index: 80;
@@ -597,7 +598,7 @@
   gap: 12px;
 }
 
-.sceneActions button {
+.sceneActions button:not(#\#):not(#\#) {
   height: 62px;
   padding: 0 22px;
   border: none;
@@ -611,7 +612,7 @@
 }
 
 /* ─── Question panel ──────────────────────────────────────── */
-.questionPanel {
+.questionPanel:not(#\#):not(#\#) {
   min-height: 168px;
   display: flex;
   align-items: center;
@@ -622,14 +623,14 @@
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.questionLeft {
+.questionLeft:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   gap: 16px;
   min-width: 0;
 }
 
-.audioButton {
+.audioButton:not(#\#):not(#\#) {
   width: 58px; height: 58px;
   border-radius: 50%;
   border: 4px solid #4ccbe2;
@@ -642,17 +643,17 @@
   cursor: pointer;
 }
 
-.questionLeft h1 { margin: 0 0 8px; color: #173d63; font-size: 32px; line-height: 1.1; }
-.questionLeft p  { margin: 0; color: #2b4c69; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.questionLeft h1:not(#\#):not(#\#) { margin: 0 0 8px; color: #173d63; font-size: 32px; line-height: 1.1; }
+.questionLeft p:not(#\#):not(#\#) { margin: 0; color: #2b4c69; font-size: 24px; font-weight: 800; line-height: 1.25; }
 
-.options {
+.options:not(#\#):not(#\#) {
   display: flex;
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.optionButton {
+.optionButton:not(#\#):not(#\#) {
   min-width: 72px;
   height: 72px;
   padding: 0 18px;
@@ -668,12 +669,12 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.optionButton:hover { transform: translateY(-3px); }
-.selectedOption { outline: 5px solid rgba(79, 203, 226, 0.45); }
-.correctOption  { background: #1a8a35; }
-.wrongOption    { background: #c0392b; }
+.optionButton:hover:not(#\#):not(#\#) { transform: translateY(-3px); }
+.selectedOption:not(#\#):not(#\#) { outline: 5px solid rgba(79, 203, 226, 0.45); }
+.correctOption:not(#\#):not(#\#) { background: #1a8a35; }
+.wrongOption:not(#\#):not(#\#) { background: #c0392b; }
 
-.pickHint {
+.pickHint:not(#\#):not(#\#) {
   padding: 18px 24px;
   border-radius: 999px;
   background: #1a3a6b;
@@ -722,24 +723,24 @@
 
 /* ─── Mobile responsive ───────────────────────────────────── */
 @media (max-width: 720px) {
-  .app {
+  .app:not(#\#):not(#\#) {
     padding: 8px;
     margin: 8px auto;
     border-radius: 18px;
   }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     border-width: 4px;
     border-radius: 18px;
   }
 
-  .scene {
+  .scene:not(#\#):not(#\#) {
     aspect-ratio: 1000 / 500;
     flex: 0 0 auto;
     border-radius: 14px 14px 0 0;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     min-height: 0;
     padding: 12px 14px 14px;
     gap: 10px;
@@ -748,12 +749,12 @@
     border-radius: 0 0 14px 14px;
   }
 
-  .questionLeft { gap: 10px; justify-content: flex-start; }
-  .questionLeft h1 { font-size: 16px; }
-  .questionLeft p  { font-size: 13px; }
+  .questionLeft:not(#\#):not(#\#) { gap: 10px; justify-content: flex-start; }
+  .questionLeft h1:not(#\#):not(#\#) { font-size: 16px; }
+  .questionLeft p:not(#\#):not(#\#) { font-size: 13px; }
 
-  .options { gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .optionButton { min-width: 48px; height: 48px; font-size: 15px; padding: 0 12px; border-radius: 24px; }
-  .pickHint { font-size: 14px; padding: 8px 12px; text-align: center; }
-  .audioButton { width: 40px; height: 40px; font-size: 18px; border-width: 3px; }
+  .options:not(#\#):not(#\#) { gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .optionButton:not(#\#):not(#\#) { min-width: 48px; height: 48px; font-size: 15px; padding: 0 12px; border-radius: 24px; }
+  .pickHint:not(#\#):not(#\#) { font-size: 14px; padding: 8px 12px; text-align: center; }
+  .audioButton:not(#\#):not(#\#) { width: 40px; height: 40px; font-size: 18px; border-width: 3px; }
 }

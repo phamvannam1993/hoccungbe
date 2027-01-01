@@ -47,12 +47,25 @@ type PropsDongHo = {
   dangKeo?: boolean;
   lopKimSang?: string;
   lopSoSang?: string;
-  /** Chỉ ghi số 12, 3, 6, 9 (bậc Khó); các giờ khác là vạch đậm. */
+  /** Chỉ ghi số 12, 3, 6, 9; các giờ khác là vạch đậm. */
   itSo?: boolean;
+  /** Không ghi số nào, chỉ có 12 vạch giờ (vạch 12 dày gấp đôi để biết hướng trên). */
+  khongSo?: boolean;
+  /** Hai kim cùng màu mực: chỉ phân biệt bằng độ dài (bậc Khó). */
+  donSac?: boolean;
+  /** Kim đổi chỗ (đồng hồ nhiễu): kim dài chỉ số giờ, kim ngắn chỉ số 12. */
+  doiKim?: boolean;
 };
 
-export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dangKeo, lopKimSang, lopSoSang, itSo }: PropsDongHo) {
-  const goc = (gio % 12) * 30;
+/** Góc (độ, tính từ số 12 theo chiều kim đồng hồ) của kim ngắn và kim dài — dùng chung cho hình và cho script kiểm. */
+export function gocKim(gio: number, doiKim = false): { ngan: number; dai: number } {
+  const g = (gio % 12) * 30;
+  return doiKim ? { ngan: 0, dai: g } : { ngan: g, dai: 0 };
+}
+
+export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dangKeo, lopKimSang, lopSoSang, itSo, khongSo, donSac, doiKim }: PropsDongHo) {
+  const { ngan: goc, dai: gocDai } = gocKim(gio, doiKim);
+  const vach = itSo || khongSo;
   const theoNgon = (e: PE<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width) * 200 - 100;
@@ -81,13 +94,13 @@ export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dang
       <circle cx="100" cy="100" r="96" fill="url(#tcPur)" />
       <path d="M22 78 A80 80 0 0 1 178 78 A88 70 0 0 0 22 78Z" fill="url(#tcGloss)" opacity=".7" />
       <circle cx="100" cy="100" r="81" fill="url(#tcMat)" />
-      {itSo &&
+      {vach &&
         Array.from({ length: 12 }, (_, i) => {
-          if (i % 3 === 0) return null;
+          if (itSo && i % 3 === 0) return null;
           const a = (i * Math.PI) / 6;
           return (
             <line key={`v${i}`} x1={r2(100 + 56 * Math.sin(a))} y1={r2(100 - 56 * Math.cos(a))} x2={r2(100 + 70 * Math.sin(a))} y2={r2(100 - 70 * Math.cos(a))}
-              stroke="#9d94ad" strokeWidth={5} strokeLinecap="round" />
+              stroke={i === 0 ? INK : '#9d94ad'} strokeWidth={i === 0 ? 10 : 5} strokeLinecap="round" />
           );
         })}
       {!nho &&
@@ -117,21 +130,65 @@ export function DongHo({ gio, size = 260, sang, kimSang, nho, onKeo, onTha, dang
         return (
           <g key={n}>
             {sang === n && <circle cx={x} cy={y} r="15" fill="#fff3d1" stroke="#ff8a3d" strokeWidth="3" strokeDasharray="5 4" className={lopSoSang} style={{ transformOrigin: `${x}px ${y}px` }} />}
-            {(!itSo || n % 3 === 0) && <text x={x} y={y + 1} fontFamily="'Baloo 2', Nunito, sans-serif" fontSize={nho ? 24 : 21} fontWeight="800" fill={INK} textAnchor="middle" dominantBaseline="central">
+            {!khongSo && (!itSo || n % 3 === 0) && <text x={x} y={y + 1} fontFamily="'Baloo 2', Nunito, sans-serif" fontSize={nho ? 24 : 21} fontWeight="800" fill={INK} textAnchor="middle" dominantBaseline="central">
               {n}
             </text>}
           </g>
         );
       })}
-      {/* kim dài: luôn chỉ số 12 (giờ đúng) */}
-      <line x1="100" y1="100" x2="100" y2={nho ? 53 : 51} stroke={INK} strokeWidth={nho ? 7 : 6} strokeLinecap="round" />
-      {/* kim ngắn màu hồng */}
+      {/* kim dài: giờ đúng thì chỉ số 12 (đồng hồ nhiễu "đổi kim" thì chỉ số giờ) */}
+      <line x1="100" y1="100" x2="100" y2={nho ? 53 : 51} stroke={INK} strokeWidth={nho ? 7 : 6} strokeLinecap="round"
+        transform={gocDai ? `rotate(${gocDai} 100 100)` : undefined} />
+      {/* kim ngắn màu hồng (bậc Khó: cùng màu mực, chỉ ngắn và to hơn) */}
       <g style={{ transform: `rotate(${goc}deg)`, transformOrigin: '100px 100px', transition: dangKeo ? 'none' : 'transform .35s ease' }}>
-        {keo && <circle cx="100" cy={nho ? 70 : 68} r="16" fill="rgba(255,92,146,.16)" />}
-        <line x1="100" y1="100" x2="100" y2={nho ? 70 : 68} stroke="#ff5c92" strokeWidth={nho ? 12 : 11} strokeLinecap="round" className={kimSang ? lopKimSang : undefined} />
+        {keo && <circle cx="100" cy={nho ? 70 : 68} r="16" fill={donSac ? 'rgba(43,33,64,.1)' : 'rgba(255,92,146,.16)'} />}
+        <line x1="100" y1="100" x2="100" y2={nho ? 70 : 68} stroke={donSac ? INK : '#ff5c92'} strokeWidth={nho ? 12 : 11} strokeLinecap="round" className={kimSang ? lopKimSang : undefined} />
       </g>
       <circle cx="100" cy="100" r="8" fill={INK} />
       <circle cx="100" cy="100" r="3" fill="#fff" />
+    </svg>
+  );
+}
+
+/** Đồng hồ số (điện tử) chỉ giờ đúng: "7:00". */
+export function DongHoSo({ gio, size = 150 }: { gio: number; size?: number }) {
+  return (
+    <svg viewBox="0 0 160 76" width={size} height={size * 0.475} role="img" aria-label={`Đồng hồ số chỉ ${gio} giờ`} style={{ display: 'block', maxWidth: '100%' }}>
+      <ellipse cx="80" cy="72" rx="56" ry="4" fill="rgba(70,30,90,.16)" />
+      <rect x="4" y="4" width="152" height="64" rx="16" fill="url(#tcPurSo)" />
+      <defs>
+        <linearGradient id="tcPurSo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c39af5" />
+          <stop offset="1" stopColor="#8a4fd2" />
+        </linearGradient>
+      </defs>
+      <rect x="14" y="13" width="132" height="46" rx="9" fill="#1d2b22" />
+      <text x="80" y="37" fontFamily="'Courier New', monospace" fontSize="38" fontWeight="900" fill="#7dffb4" textAnchor="middle" dominantBaseline="central">
+        {gio}:00
+      </text>
+    </svg>
+  );
+}
+
+/** Tranh trời: ban ngày (mặt trời, trời xanh) hoặc buổi tối (trăng, sao, trời tím sẫm). */
+export function Troi({ dem, size = 64 }: { dem: boolean; size?: number }) {
+  return (
+    <svg viewBox="0 0 64 44" width={size} height={size * 0.69} aria-label={dem ? 'Trời tối' : 'Trời sáng'} role="img">
+      <rect x="0" y="0" width="64" height="44" rx="10" fill={dem ? '#2b2160' : '#9fdcff'} />
+      {dem ? (
+        <>
+          <circle cx="44" cy="16" r="9" fill="#ffe27a" />
+          <circle cx="48" cy="13" r="8" fill="#2b2160" />
+          {[[12, 10], [22, 20], [30, 8], [16, 30]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="#fff" />)}
+        </>
+      ) : (
+        <>
+          <circle cx="46" cy="15" r="8" fill="#ffd84d" />
+          <circle cx="46" cy="15" r="12" fill="rgba(255,216,77,.35)" />
+          <ellipse cx="18" cy="20" rx="10" ry="5" fill="#fff" />
+        </>
+      )}
+      <path d="M0 34 Q16 28 32 34 T64 33 V44 H0Z" fill={dem ? '#1d4a3a' : '#5fcf8f'} />
     </svg>
   );
 }

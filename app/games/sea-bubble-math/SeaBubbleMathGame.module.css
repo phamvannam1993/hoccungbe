@@ -1,4 +1,6 @@
-.app {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.app:not(#\#):not(#\#) {
   width: 100%;
   display: flex;
   align-items: center;
@@ -6,7 +8,7 @@
   font-family: 'Arial', sans-serif;
 }
 
-.modal {
+.modal:not(#\#):not(#\#) {
   width: 100%;
   margin: 0 auto 32px;
   border-radius: 24px;
@@ -17,7 +19,7 @@
   flex-direction: column;
 }
 
-.header {
+.header:not(#\#):not(#\#) {
   padding: 16px 20px;
   background: linear-gradient(135deg, #ff6b5b 0%, #ff8a5b 100%);
   color: white;
@@ -27,25 +29,25 @@
   gap: 12px;
 }
 
-.header > div {
+.header > div:not(#\#):not(#\#) {
   flex: 1;
 }
 
-.header h1 {
+.header h1:not(#\#):not(#\#) {
   margin: 0;
   font-size: clamp(20px, 5vw, 30px);
   font-weight: 900;
   line-height: 1.15;
 }
 
-.header p {
+.header p:not(#\#):not(#\#) {
   margin: 4px 0 0;
   font-size: clamp(12px, 3.2vw, 15px);
   font-weight: 700;
   opacity: 0.95;
 }
 
-.closeButton {
+.closeButton:not(#\#):not(#\#) {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
@@ -61,11 +63,11 @@
   transition: background 0.2s;
 }
 
-.closeButton:hover {
+.closeButton:hover:not(#\#):not(#\#) {
   background: #ff3d2c;
 }
 
-.board {
+.board:not(#\#):not(#\#) {
   flex: 1;
   position: relative;
   overflow: hidden;
@@ -77,7 +79,7 @@
   min-height: 440px;
 }
 
-.waterGlow {
+.waterGlow:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   background:
@@ -86,7 +88,7 @@
   pointer-events: none;
 }
 
-.topBar {
+.topBar:not(#\#):not(#\#) {
   position: absolute;
   top: 16px;
   left: 16px;
@@ -97,7 +99,7 @@
   gap: 12px;
 }
 
-.levelBadge {
+.levelBadge:not(#\#):not(#\#) {
   padding: 10px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.85);
@@ -112,12 +114,12 @@
   gap: 4px;
 }
 
-.streak {
+.streak:not(#\#):not(#\#) {
   font-size: 14px;
   color: #ff6b35;
 }
 
-.progressWrap {
+.progressWrap:not(#\#):not(#\#) {
   flex: 1;
   height: 16px;
   border-radius: 999px;
@@ -126,13 +128,13 @@
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.progressBar {
+.progressBar:not(#\#):not(#\#) {
   height: 100%;
   background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
   transition: width 0.35s ease;
 }
 
-.audioButton {
+.audioButton:not(#\#):not(#\#) {
   width: 52px;
   height: 52px;
   border: 4px solid rgba(255, 255, 255, 0.8);
@@ -145,13 +147,13 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.audioButton:hover {
+.audioButton:hover:not(#\#):not(#\#) {
   transform: scale(1.1);
   box-shadow: 0 8px 18px rgba(23, 184, 210, 0.4);
 }
 
 /* Start Screen */
-.startScreen {
+.startScreen:not(#\#):not(#\#) {
   background: rgba(255, 255, 255, 0.92);
   border-radius: 24px;
   padding: 50px 40px;
@@ -162,21 +164,21 @@
   z-index: 15;
 }
 
-.startEmoji {
+.startEmoji:not(#\#):not(#\#) {
   display: block;
   font-size: 100px;
   margin-bottom: 24px;
   animation: float 3s ease-in-out infinite;
 }
 
-.startScreen h2 {
+.startScreen h2:not(#\#):not(#\#) {
   margin: 0 0 16px;
   color: #0d4a6d;
   font-size: 40px;
   font-weight: 900;
 }
 
-.startScreen p {
+.startScreen p:not(#\#):not(#\#) {
   margin: 0 0 12px;
   color: #446277;
   font-size: 18px;
@@ -184,13 +186,13 @@
   line-height: 1.5;
 }
 
-.rules {
+.rules:not(#\#):not(#\#) {
   font-size: 16px !important;
   color: #627686 !important;
   margin-bottom: 32px !important;
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   width: 100%;
   max-width: 300px;
   height: 66px;
@@ -205,13 +207,13 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.startButton:hover {
+.startButton:hover:not(#\#):not(#\#) {
   transform: translateY(-3px);
   box-shadow: 0 14px 32px rgba(255, 107, 91, 0.4);
 }
 
 /* Game Content */
-.gameContent {
+.gameContent:not(#\#):not(#\#) {
   position: relative;
   z-index: 10;
   width: 100%;
@@ -222,7 +224,7 @@
   gap: 20px;
 }
 
-.questionArea {
+.questionArea:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,7 +243,7 @@
   }
 }
 
-.bubble {
+.bubble:not(#\#):not(#\#) {
   width: 130px;
   height: 130px;
   border-radius: 50%;
@@ -259,18 +261,18 @@
     0 12px 28px rgba(13, 74, 109, 0.18);
 }
 
-.answerBubble {
+.answerBubble:not(#\#):not(#\#) {
   color: #1b4e76;
 }
 
-.operator {
+.operator:not(#\#):not(#\#) {
   font-size: 62px;
   font-weight: 900;
   color: #1c4d73;
   text-shadow: 0 3px 0 rgba(255, 255, 255, 0.4);
 }
 
-.feedbackLine {
+.feedbackLine:not(#\#):not(#\#) {
   min-height: 32px;
   text-align: center;
   font-size: 20px;
@@ -278,15 +280,15 @@
   color: #0d5a7a;
 }
 
-.correctText {
+.correctText:not(#\#):not(#\#) {
   color: #2d7a3e;
 }
 
-.wrongText {
+.wrongText:not(#\#):not(#\#) {
   color: #c94a4a;
 }
 
-.choices {
+.choices:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: repeat(2, minmax(110px, 1fr));
   gap: 16px;
@@ -294,7 +296,7 @@
   max-width: 400px;
 }
 
-.choiceButton {
+.choiceButton:not(#\#):not(#\#) {
   height: 80px;
   border: none;
   border-radius: 26px;
@@ -307,17 +309,17 @@
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.choiceButton:hover:not(:disabled) {
+.choiceButton:hover:not(:disabled):not(#\#):not(#\#) {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(13, 74, 109, 0.22);
 }
 
-.choiceButton:disabled {
+.choiceButton:disabled:not(#\#):not(#\#) {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.stopButton {
+.stopButton:not(#\#):not(#\#) {
   margin-top: 20px;
   padding: 12px 32px;
   border: none;
@@ -330,26 +332,26 @@
   transition: background 0.2s;
 }
 
-.stopButton:hover {
+.stopButton:hover:not(#\#):not(#\#) {
   background: rgba(255, 107, 91, 0.3);
 }
 
-.selectedChoice {
+.selectedChoice:not(#\#):not(#\#) {
   outline: 5px solid rgba(23, 184, 210, 0.35);
 }
 
-.correctChoice {
+.correctChoice:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
   color: #1b5e20;
 }
 
-.wrongChoice {
+.wrongChoice:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #ffebee 0%, #ffcdd2 100%);
   color: #b71c1c;
 }
 
 /* Result Box */
-.resultBox {
+.resultBox:not(#\#):not(#\#) {
   background: rgba(255, 255, 255, 0.94);
   border-radius: 24px;
   padding: 50px 40px;
@@ -360,41 +362,41 @@
   z-index: 15;
 }
 
-.resultEmoji {
+.resultEmoji:not(#\#):not(#\#) {
   font-size: 80px;
   margin-bottom: 20px;
 }
 
-.resultBox h2 {
+.resultBox h2:not(#\#):not(#\#) {
   margin: 0 0 16px;
   color: #0d4a6d;
   font-size: 40px;
   font-weight: 900;
 }
 
-.resultBox p {
+.resultBox p:not(#\#):not(#\#) {
   margin: 0 0 12px;
   color: #446277;
   font-size: 18px;
   font-weight: 700;
 }
 
-.scoreHighlight {
+.scoreHighlight:not(#\#):not(#\#) {
   color: #ff6b35;
   font-size: 24px;
 }
 
-.accuracy {
+.accuracy:not(#\#):not(#\#) {
   font-size: 16px !important;
   color: #666 !important;
 }
 
-.difficulty {
+.difficulty:not(#\#):not(#\#) {
   font-size: 16px !important;
   color: #666 !important;
 }
 
-.resultButtons {
+.resultButtons:not(#\#):not(#\#) {
   display: flex;
   gap: 12px;
   justify-content: center;
@@ -402,7 +404,7 @@
   flex-wrap: wrap;
 }
 
-.playAgainButton {
+.playAgainButton:not(#\#):not(#\#) {
   flex: 1;
   min-width: 140px;
   height: 60px;
@@ -417,11 +419,11 @@
   transition: transform 0.2s;
 }
 
-.playAgainButton:hover {
+.playAgainButton:hover:not(#\#):not(#\#) {
   transform: translateY(-2px);
 }
 
-.homeButton {
+.homeButton:not(#\#):not(#\#) {
   flex: 1;
   min-width: 140px;
   height: 60px;
@@ -436,12 +438,12 @@
   transition: transform 0.2s;
 }
 
-.homeButton:hover {
+.homeButton:hover:not(#\#):not(#\#) {
   transform: translateY(-2px);
 }
 
 /* Sea Floor */
-.seaFloor {
+.seaFloor:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   right: 0;
@@ -458,7 +460,7 @@
   z-index: 5;
 }
 
-.seaFloor::before {
+.seaFloor:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   left: 0;
@@ -474,15 +476,13 @@
   pointer-events: none;
 }
 
-.coralLeft,
-.coralMid,
-.coralRight {
+.coralLeft:not(#\#):not(#\#), .coralMid:not(#\#):not(#\#), .coralRight:not(#\#):not(#\#) {
   font-size: 52px;
   z-index: 6;
 }
 
 /* Fish */
-.fish {
+.fish:not(#\#):not(#\#) {
   position: absolute;
   z-index: 8;
   font-size: 36px;
@@ -491,26 +491,26 @@
   user-select: none;
 }
 
-.fishOne {
+.fishOne:not(#\#):not(#\#) {
   top: 100px;
   animation-duration: 13s;
 }
 
-.fishTwo {
+.fishTwo:not(#\#):not(#\#) {
   top: 200px;
   animation-duration: 16s;
   animation-delay: -6s;
   font-size: 28px;
 }
 
-.fishThree {
+.fishThree:not(#\#):not(#\#) {
   top: 160px;
   animation-duration: 18s;
   animation-delay: -10s;
   font-size: 30px;
 }
 
-.fishFour {
+.fishFour:not(#\#):not(#\#) {
   top: 300px;
   animation-duration: 20s;
   animation-delay: -4s;
@@ -546,7 +546,7 @@
 }
 
 /* Notification */
-.notification {
+.notification:not(#\#):not(#\#) {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -559,29 +559,29 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-.notification.correct {
+.notification.correct:not(#\#):not(#\#) {
   background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
   color: white;
 }
 
-.notification.wrong {
+.notification.wrong:not(#\#):not(#\#) {
   background: linear-gradient(135deg, #ff9800 0%, #ff7043 100%);
   color: white;
 }
 
-.notificationEmoji {
+.notificationEmoji:not(#\#):not(#\#) {
   font-size: 72px;
   margin-bottom: 12px;
   animation: bounce 0.6s ease-in-out;
 }
 
-.notificationText {
+.notificationText:not(#\#):not(#\#) {
   font-size: 32px;
   font-weight: 900;
   margin: 0 0 8px;
 }
 
-.notificationSubtext {
+.notificationSubtext:not(#\#):not(#\#) {
   font-size: 16px;
   font-weight: 700;
   opacity: 0.95;
@@ -619,313 +619,298 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-  .gameContent {
+  .gameContent:not(#\#):not(#\#) {
     padding: 85px 18px 18px;
     gap: 20px;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     padding: 16px 20px;
   }
 
-  .header h1 {
+  .header h1:not(#\#):not(#\#) {
     font-size: 28px;
   }
 
-  .header p {
+  .header p:not(#\#):not(#\#) {
     font-size: 14px;
   }
 
-  .closeButton {
+  .closeButton:not(#\#):not(#\#) {
     width: 50px;
     height: 50px;
   }
 
-  .topBar {
+  .topBar:not(#\#):not(#\#) {
     top: 14px;
     left: 14px;
     right: 14px;
   }
 
-  .levelBadge {
+  .levelBadge:not(#\#):not(#\#) {
     padding: 9px 16px;
     font-size: 15px;
   }
 
-  .audioButton {
+  .audioButton:not(#\#):not(#\#) {
     width: 48px;
     height: 48px;
     font-size: 22px;
   }
 
-  .questionArea {
+  .questionArea:not(#\#):not(#\#) {
     gap: 12px;
     padding: 16px;
   }
 
-  .bubble {
+  .bubble:not(#\#):not(#\#) {
     width: 110px;
     height: 110px;
     font-size: 44px;
   }
 
-  .operator {
+  .operator:not(#\#):not(#\#) {
     font-size: 48px;
   }
 
-  .answerBubble {
+  .answerBubble:not(#\#):not(#\#) {
     width: 100px;
     height: 100px;
   }
 
-  .feedbackLine {
+  .feedbackLine:not(#\#):not(#\#) {
     font-size: 15px;
   }
 
-  .choices {
+  .choices:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
     max-width: 100%;
   }
 
-  .choiceButton {
+  .choiceButton:not(#\#):not(#\#) {
     height: 70px;
     font-size: 28px;
     border-radius: 14px;
   }
 
-  .startScreen,
-  .resultBox {
+  .startScreen:not(#\#):not(#\#), .resultBox:not(#\#):not(#\#) {
     padding: 40px 30px;
   }
 
-  .startEmoji {
+  .startEmoji:not(#\#):not(#\#) {
     font-size: 80px;
   }
 
-  .startScreen h2,
-  .resultBox h2 {
+  .startScreen h2:not(#\#):not(#\#), .resultBox h2:not(#\#):not(#\#) {
     font-size: 32px;
   }
 
-  .startScreen p {
+  .startScreen p:not(#\#):not(#\#) {
     font-size: 15px;
   }
 
-  .startButton,
-  .stopButton {
+  .startButton:not(#\#):not(#\#), .stopButton:not(#\#):not(#\#) {
     height: 56px;
     font-size: 18px;
   }
 
-  .playAgainButton,
-  .homeButton {
+  .playAgainButton:not(#\#):not(#\#), .homeButton:not(#\#):not(#\#) {
     height: 56px;
     font-size: 18px;
   }
 
-  .seaFloor {
+  .seaFloor:not(#\#):not(#\#) {
     bottom: 10px;
   }
 
-  .coralLeft,
-  .coralMid,
-  .coralRight {
+  .coralLeft:not(#\#):not(#\#), .coralMid:not(#\#):not(#\#), .coralRight:not(#\#):not(#\#) {
     font-size: 32px;
   }
 }
 
 @media (max-width: 480px) {
-  .gameContent {
+  .gameContent:not(#\#):not(#\#) {
     padding: 75px 12px 12px;
     gap: 16px;
   }
 
-  .modal {
+  .modal:not(#\#):not(#\#) {
     border-radius: 16px;
     height: 100vh;
     max-height: 100vh;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     padding: 12px 16px;
   }
 
-  .header h1 {
+  .header h1:not(#\#):not(#\#) {
     font-size: 20px;
   }
 
-  .header p {
+  .header p:not(#\#):not(#\#) {
     font-size: 12px;
   }
 
-  .header > div {
+  .header > div:not(#\#):not(#\#) {
     flex: 1;
   }
 
-  .closeButton {
+  .closeButton:not(#\#):not(#\#) {
     width: 44px;
     height: 44px;
     font-size: 32px;
   }
 
-  .topBar {
+  .topBar:not(#\#):not(#\#) {
     top: 12px;
     left: 12px;
     right: 12px;
     gap: 8px;
   }
 
-  .levelBadge {
+  .levelBadge:not(#\#):not(#\#) {
     padding: 8px 12px;
     font-size: 14px;
     gap: 2px;
   }
 
-  .streak {
+  .streak:not(#\#):not(#\#) {
     font-size: 12px;
   }
 
-  .audioButton {
+  .audioButton:not(#\#):not(#\#) {
     width: 44px;
     height: 44px;
     font-size: 20px;
     border-width: 3px;
   }
 
-  .progressWrap {
+  .progressWrap:not(#\#):not(#\#) {
     height: 14px;
   }
 
-  .questionArea {
+  .questionArea:not(#\#):not(#\#) {
     gap: 8px;
     padding: 12px;
     margin-bottom: 8px;
   }
 
-  .bubble {
+  .bubble:not(#\#):not(#\#) {
     width: 80px;
     height: 80px;
     font-size: 32px;
   }
 
-  .operator {
+  .operator:not(#\#):not(#\#) {
     font-size: 36px;
   }
 
-  .answerBubble {
+  .answerBubble:not(#\#):not(#\#) {
     width: 70px;
     height: 70px;
     font-size: 28px;
   }
 
-  .feedbackLine {
+  .feedbackLine:not(#\#):not(#\#) {
     font-size: 14px;
     margin-bottom: 8px;
   }
 
-  .choices {
+  .choices:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     max-width: 100%;
     width: 100%;
   }
 
-  .choiceButton {
+  .choiceButton:not(#\#):not(#\#) {
     height: 64px;
     font-size: 24px;
     border-radius: 12px;
     padding: 0;
   }
 
-  .startScreen,
-  .resultBox {
+  .startScreen:not(#\#):not(#\#), .resultBox:not(#\#):not(#\#) {
     padding: 30px 20px;
   }
 
-  .startEmoji {
+  .startEmoji:not(#\#):not(#\#) {
     font-size: 72px;
   }
 
-  .startScreen h2,
-  .resultBox h2 {
+  .startScreen h2:not(#\#):not(#\#), .resultBox h2:not(#\#):not(#\#) {
     font-size: 28px;
   }
 
-  .startScreen p {
+  .startScreen p:not(#\#):not(#\#) {
     font-size: 14px;
   }
 
-  .startButton,
-  .stopButton {
+  .startButton:not(#\#):not(#\#), .stopButton:not(#\#):not(#\#) {
     height: 50px;
     font-size: 16px;
   }
 
-  .resultButtons {
+  .resultButtons:not(#\#):not(#\#) {
     gap: 10px;
     margin-top: 20px;
   }
 
-  .playAgainButton,
-  .homeButton {
+  .playAgainButton:not(#\#):not(#\#), .homeButton:not(#\#):not(#\#) {
     height: 50px;
     font-size: 16px;
   }
 
-  .seaFloor {
+  .seaFloor:not(#\#):not(#\#) {
     bottom: 8px;
   }
 
-  .coralLeft,
-  .coralMid,
-  .coralRight {
+  .coralLeft:not(#\#):not(#\#), .coralMid:not(#\#):not(#\#), .coralRight:not(#\#):not(#\#) {
     font-size: 28px;
   }
 
-  .choices {
+  .choices:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
-  .choiceButton {
+  .choiceButton:not(#\#):not(#\#) {
     height: 60px;
     font-size: 24px;
   }
 
-  .feedbackLine {
+  .feedbackLine:not(#\#):not(#\#) {
     font-size: 16px;
   }
 
-  .startScreen,
-  .resultBox {
+  .startScreen:not(#\#):not(#\#), .resultBox:not(#\#):not(#\#) {
     padding: 30px 20px;
   }
 
-  .startEmoji {
+  .startEmoji:not(#\#):not(#\#) {
     font-size: 70px;
     margin-bottom: 16px;
   }
 
-  .startScreen h2,
-  .resultBox h2 {
+  .startScreen h2:not(#\#):not(#\#), .resultBox h2:not(#\#):not(#\#) {
     font-size: 26px;
   }
 
-  .startScreen p {
+  .startScreen p:not(#\#):not(#\#) {
     font-size: 15px;
   }
 
-  .rules {
+  .rules:not(#\#):not(#\#) {
     font-size: 13px !important;
   }
 
-  .resultButtons {
+  .resultButtons:not(#\#):not(#\#) {
     gap: 8px;
   }
 
-  .playAgainButton,
-  .homeButton {
+  .playAgainButton:not(#\#):not(#\#), .homeButton:not(#\#):not(#\#) {
     font-size: 14px;
     height: 50px;
   }

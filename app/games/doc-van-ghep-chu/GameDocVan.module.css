@@ -1,4 +1,6 @@
-.tablet {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.tablet:not(#\#):not(#\#) {
   width: min(1160px, 96vw);
   aspect-ratio: 4 / 3;
   padding: 24px;
@@ -11,7 +13,7 @@
   margin-bottom: 20px;
 }
 
-.camera {
+.camera:not(#\#):not(#\#) {
   position: absolute;
   top: 10px;
   left: 50%;
@@ -23,7 +25,7 @@
   opacity: 0.75;
 }
 
-.screen {
+.screen:not(#\#):not(#\#) {
   width: 100%;
   height: 100%;
   padding: 22px;
@@ -36,15 +38,15 @@
     linear-gradient(180deg, #8bdcff 0%, #dff6ff 46%, #f6fff2 100%);
 }
 
-.screen::before {
+.screen:not(#\#):not(#\#)::before {
   display: none;
 }
 
-.screen::after {
+.screen:not(#\#):not(#\#)::after {
   display: none;
 }
 
-.app {
+.app:not(#\#):not(#\#) {
   position: relative;
   z-index: 3;
   height: 100%;
@@ -53,14 +55,14 @@
   gap: 14px;
 }
 
-.header {
+.header:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: 62px 92px 1fr 128px;
   align-items: center;
   gap: 14px;
 }
 
-.homeButton {
+.homeButton:not(#\#):not(#\#) {
   width: 60px;
   height: 60px;
   border: 0;
@@ -72,7 +74,7 @@
   box-shadow: 0 7px 0 #1067ad, 0 12px 20px rgba(35, 118, 184, 0.25);
 }
 
-.homeButton span {
+.homeButton span:not(#\#):not(#\#) {
   color: white;
   font-size: 33px;
   font-weight: 900;
@@ -80,7 +82,7 @@
   transform: translateY(-2px);
 }
 
-.mascot {
+.mascot:not(#\#):not(#\#) {
   width: 88px;
   height: 88px;
   display: grid;
@@ -88,7 +90,7 @@
   position: relative;
 }
 
-.dog {
+.dog:not(#\#):not(#\#) {
   width: 76px;
   height: 70px;
   position: relative;
@@ -98,7 +100,7 @@
   box-shadow: 0 9px 18px rgba(59, 106, 150, 0.18);
 }
 
-.dog::before {
+.dog:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   left: 13px;
@@ -109,8 +111,7 @@
   background: #fff5e7;
 }
 
-.earLeft,
-.earRight {
+.earLeft:not(#\#):not(#\#), .earRight:not(#\#):not(#\#) {
   position: absolute;
   top: -12px;
   width: 24px;
@@ -120,18 +121,17 @@
   border: 3px solid #fff2d7;
 }
 
-.earLeft {
+.earLeft:not(#\#):not(#\#) {
   left: 7px;
   transform: rotate(-24deg);
 }
 
-.earRight {
+.earRight:not(#\#):not(#\#) {
   right: 7px;
   transform: rotate(24deg);
 }
 
-.eyeLeft,
-.eyeRight {
+.eyeLeft:not(#\#):not(#\#), .eyeRight:not(#\#):not(#\#) {
   position: absolute;
   top: 24px;
   width: 8px;
@@ -141,15 +141,15 @@
   background: #24303a;
 }
 
-.eyeLeft {
+.eyeLeft:not(#\#):not(#\#) {
   left: 23px;
 }
 
-.eyeRight {
+.eyeRight:not(#\#):not(#\#) {
   right: 23px;
 }
 
-.nose {
+.nose:not(#\#):not(#\#) {
   position: absolute;
   left: 50%;
   top: 39px;
@@ -161,7 +161,7 @@
   background: #26323d;
 }
 
-.smile {
+.smile:not(#\#):not(#\#) {
   position: absolute;
   left: 50%;
   top: 45px;
@@ -173,7 +173,7 @@
   border-radius: 0 0 18px 18px;
 }
 
-.titleCard {
+.titleCard:not(#\#):not(#\#) {
   padding: 13px 24px;
   border-radius: 30px;
   background: #fff8e8;
@@ -181,7 +181,7 @@
   box-shadow: 0 8px 18px rgba(49, 104, 144, 0.08);
 }
 
-.titleCard h1 {
+.titleCard h1:not(#\#):not(#\#) {
   margin: 0;
   color: #174d91;
   font-size: clamp(23px, 3vw, 34px);
@@ -190,7 +190,7 @@
   letter-spacing: -0.4px;
 }
 
-.titleCard p {
+.titleCard p:not(#\#):not(#\#) {
   margin: 6px 0 0;
   color: #46596d;
   font-size: clamp(14px, 1.65vw, 18px);
@@ -198,7 +198,7 @@
   font-weight: 800;
 }
 
-.score {
+.score:not(#\#):not(#\#) {
   justify-self: end;
   display: flex;
   align-items: center;
@@ -213,7 +213,7 @@
   box-shadow: 0 8px 16px rgba(49, 104, 144, 0.1);
 }
 
-.progress {
+.progress:not(#\#):not(#\#) {
   height: 12px;
   overflow: hidden;
   border-radius: 999px;
@@ -221,22 +221,21 @@
   border: 1px solid rgba(81, 141, 186, 0.18);
 }
 
-.progress div {
+.progress div:not(#\#):not(#\#) {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #ffcf47, #ff8f49);
   transition: width 0.25s ease;
 }
 
-.content {
+.content:not(#\#):not(#\#) {
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 270px;
   gap: 18px;
 }
 
-.board,
-.readPanel {
+.board:not(#\#):not(#\#), .readPanel:not(#\#):not(#\#) {
   overflow: hidden;
   border-radius: 32px;
   background: rgba(255, 255, 255, 0.95);
@@ -244,20 +243,20 @@
   box-shadow: 0 12px 26px rgba(44, 107, 151, 0.16);
 }
 
-.board {
+.board:not(#\#):not(#\#) {
   padding: 20px 22px;
   display: grid;
   grid-template-rows: 1fr auto;
   gap: 14px;
 }
 
-.rows {
+.rows:not(#\#):not(#\#) {
   display: grid;
   align-content: center;
   gap: 13px;
 }
 
-.row {
+.row:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: auto auto auto auto auto auto;
   align-items: center;
@@ -266,8 +265,7 @@
   transition: transform 0.15s ease;
 }
 
-.letterBox,
-.dropBox {
+.letterBox:not(#\#):not(#\#), .dropBox:not(#\#):not(#\#) {
   min-width: 76px;
   height: 70px;
   border-radius: 20px;
@@ -280,11 +278,11 @@
   flex-shrink: 0;
 }
 
-.letterBox {
+.letterBox:not(#\#):not(#\#) {
   box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.04);
 }
 
-.dropBox {
+.dropBox:not(#\#):not(#\#) {
   border-style: dashed;
   background: #ffffff;
   color: #1f77c5;
@@ -293,19 +291,18 @@
   transition: 0.16s ease;
 }
 
-.dropBox.filled {
+.dropBox.filled:not(#\#):not(#\#) {
   border-style: solid;
   background: #f1f9ff;
   box-shadow: inset 0 -5px 0 rgba(47, 119, 197, 0.08);
 }
 
-.dropBox.ready {
+.dropBox.ready:not(#\#):not(#\#) {
   outline: 5px solid rgba(255, 213, 81, 0.82);
   transform: translateY(-2px);
 }
 
-.plus,
-.arrow {
+.plus:not(#\#):not(#\#), .arrow:not(#\#):not(#\#) {
   color: #2376b8;
   font-size: 36px;
   font-weight: 900;
@@ -313,11 +310,11 @@
   line-height: 1;
 }
 
-.arrow {
+.arrow:not(#\#):not(#\#) {
   font-size: 40px;
 }
 
-.result {
+.result:not(#\#):not(#\#) {
   min-width: 110px;
   height: 70px;
   border: 2px solid;
@@ -329,37 +326,37 @@
   flex-shrink: 0;
 }
 
-.blue {
+.blue:not(#\#):not(#\#) {
   background: #e8f6ff;
   border-color: #a9d9fb;
   color: #1d7bc5;
 }
 
-.green {
+.green:not(#\#):not(#\#) {
   background: #edf9dd;
   border-color: #b6dc8c;
   color: #5ca32b;
 }
 
-.orange {
+.orange:not(#\#):not(#\#) {
   background: #fff2d9;
   border-color: #eec06c;
   color: #df8500;
 }
 
-.pink {
+.pink:not(#\#):not(#\#) {
   background: #fff0f5;
   border-color: #f4bdcd;
   color: #df3d66;
 }
 
-.purple {
+.purple:not(#\#):not(#\#) {
   background: #f5f0ff;
   border-color: #d6c6fa;
   color: #7d55c7;
 }
 
-.done {
+.done:not(#\#):not(#\#) {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -375,12 +372,12 @@
   box-shadow: 0 4px 12px rgba(15, 138, 69, 0.25);
 }
 
-.done.show {
+.done.show:not(#\#):not(#\#) {
   opacity: 1;
   transform: scale(1);
 }
 
-.tileBank {
+.tileBank:not(#\#):not(#\#) {
   padding-top: 14px;
   border-top: 2px dashed #d1e1ef;
   display: flex;
@@ -390,14 +387,14 @@
   flex-wrap: wrap;
 }
 
-.tileLabel {
+.tileLabel:not(#\#):not(#\#) {
   margin-right: 2px;
   color: #52687c;
   font-size: 15px;
   font-weight: 900;
 }
 
-.tile {
+.tile:not(#\#):not(#\#) {
   min-width: 76px;
   height: 70px;
   border: 2px solid;
@@ -410,33 +407,33 @@
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
-.tile.selected {
+.tile.selected:not(#\#):not(#\#) {
   transform: translateY(-7px);
   outline: 5px solid #ffd451;
 }
 
-.readPanel {
+.readPanel:not(#\#):not(#\#) {
   padding: 21px;
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 15px;
 }
 
-.readHeader {
+.readHeader:not(#\#):not(#\#) {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
 
-.readHeader h2 {
+.readHeader h2:not(#\#):not(#\#) {
   margin: 0;
   color: #174d91;
   font-size: 27px;
   font-weight: 900;
 }
 
-.speaker {
+.speaker:not(#\#):not(#\#) {
   width: 60px;
   height: 60px;
   border: 0;
@@ -447,13 +444,13 @@
   font-size: 28px;
 }
 
-.readList {
+.readList:not(#\#):not(#\#) {
   display: grid;
   gap: 13px;
   align-content: start;
 }
 
-.readWord {
+.readWord:not(#\#):not(#\#) {
   min-height: 74px;
   padding: 0 16px;
   border: 2px solid;
@@ -467,14 +464,14 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
 }
 
-.footer {
+.footer:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: 1fr 126px 126px;
   gap: 12px;
   align-items: center;
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   min-height: 53px;
   padding: 0 18px;
   display: flex;
@@ -488,24 +485,24 @@
   box-shadow: 0 8px 18px rgba(44, 107, 151, 0.1);
 }
 
-.message.ok {
+.message.ok:not(#\#):not(#\#) {
   background: #e9fff0;
   border-color: #8adea6;
   color: #19884a;
 }
 
-.message.bad {
+.message.bad:not(#\#):not(#\#) {
   background: #fff0f0;
   border-color: #ffb5b5;
   color: #c43131;
 }
 
-.message.normal {
+.message.normal:not(#\#):not(#\#) {
   background: rgba(255, 255, 255, 0.86);
   color: #33536b;
 }
 
-.action {
+.action:not(#\#):not(#\#) {
   height: 53px;
   border: 0;
   border-radius: 18px;
@@ -516,29 +513,23 @@
   box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
 }
 
-.reset {
+.reset:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #ff9159, #ff7438);
 }
 
-.next {
+.next:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #5ecb7d, #2fac63);
 }
 
-.homeButton:active,
-.speaker:active,
-.action:active,
-.result:active,
-.readWord:active,
-.tile:active,
-.dropBox:active {
+.homeButton:active:not(#\#):not(#\#), .speaker:active:not(#\#):not(#\#), .action:active:not(#\#):not(#\#), .result:active:not(#\#):not(#\#), .readWord:active:not(#\#):not(#\#), .tile:active:not(#\#):not(#\#), .dropBox:active:not(#\#):not(#\#) {
   transform: translateY(4px);
 }
 
-.shake {
+.shake:not(#\#):not(#\#) {
   animation: shake 0.32s ease;
 }
 
-.confetti {
+.confetti:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -546,7 +537,7 @@
   z-index: 10;
 }
 
-.confetti span {
+.confetti span:not(#\#):not(#\#) {
   position: absolute;
   top: -20px;
   width: 10px;
@@ -584,193 +575,191 @@
 }
 
 @media (max-width: 960px) {
-  .page {
+  .page:not(#\#):not(#\#) {
     padding: 10px;
     align-items: start;
   }
 
-  .tablet {
+  .tablet:not(#\#):not(#\#) {
+    /* 96vw cộng đệm của .page tràn ngang màn hẹp; lấy đúng bề rộng khung chứa. */
+    width: 100%;
     aspect-ratio: auto;
     min-height: 940px;
     padding: 13px;
     border-radius: 30px;
   }
 
-  .camera {
+  .camera:not(#\#):not(#\#) {
     display: none;
   }
 
-  .screen {
+  .screen:not(#\#):not(#\#) {
     border-radius: 22px;
     padding: 14px;
   }
 
-  .app {
+  .app:not(#\#):not(#\#) {
     gap: 12px;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     grid-template-columns: 48px 58px 1fr;
     gap: 10px;
   }
 
-  .homeButton {
+  .homeButton:not(#\#):not(#\#) {
     width: 46px;
     height: 46px;
   }
 
-  .homeButton span {
+  .homeButton span:not(#\#):not(#\#) {
     font-size: 25px;
   }
 
-  .mascot {
+  .mascot:not(#\#):not(#\#) {
     width: 58px;
     height: 58px;
   }
 
-  .dog {
+  .dog:not(#\#):not(#\#) {
     width: 54px;
     height: 50px;
     border-radius: 23px 23px 20px 20px;
   }
 
-  .dog::before {
+  .dog:not(#\#):not(#\#)::before {
     left: 9px;
     right: 9px;
     bottom: 3px;
     height: 25px;
   }
 
-  .earLeft,
-  .earRight {
+  .earLeft:not(#\#):not(#\#), .earRight:not(#\#):not(#\#) {
     top: -8px;
     width: 18px;
     height: 21px;
   }
 
-  .eyeLeft,
-  .eyeRight {
+  .eyeLeft:not(#\#):not(#\#), .eyeRight:not(#\#):not(#\#) {
     top: 17px;
     width: 6px;
     height: 8px;
   }
 
-  .eyeLeft {
+  .eyeLeft:not(#\#):not(#\#) {
     left: 16px;
   }
 
-  .eyeRight {
+  .eyeRight:not(#\#):not(#\#) {
     right: 16px;
   }
 
-  .nose {
+  .nose:not(#\#):not(#\#) {
     top: 29px;
     width: 8px;
     height: 6px;
   }
 
-  .smile {
+  .smile:not(#\#):not(#\#) {
     top: 33px;
     width: 18px;
     height: 10px;
     border-bottom-width: 2px;
   }
 
-  .titleCard {
+  .titleCard:not(#\#):not(#\#) {
     padding: 11px 14px;
     border-radius: 22px;
   }
 
-  .score {
+  .score:not(#\#):not(#\#) {
     grid-column: 1 / -1;
     justify-self: start;
     padding: 8px 14px;
     font-size: 18px;
   }
 
-  .content {
+  .content:not(#\#):not(#\#) {
     grid-template-columns: 1fr;
   }
 
-  .board,
-  .readPanel {
+  .board:not(#\#):not(#\#), .readPanel:not(#\#):not(#\#) {
     border-radius: 24px;
     padding: 15px;
   }
 
-  .row {
+  .row:not(#\#):not(#\#) {
     grid-template-columns: auto auto auto auto auto auto;
     gap: 8px;
   }
 
-  .letterBox,
-  .dropBox {
+  .letterBox:not(#\#):not(#\#), .dropBox:not(#\#):not(#\#) {
     min-width: 62px;
     height: 60px;
     border-radius: 16px;
     font-size: 35px;
   }
 
-  .plus {
+  .plus:not(#\#):not(#\#) {
     font-size: 24px;
   }
 
-  .arrow {
+  .arrow:not(#\#):not(#\#) {
     font-size: 28px;
   }
 
-  .result {
+  .result:not(#\#):not(#\#) {
     min-width: 90px;
     height: 60px;
     border-radius: 17px;
     font-size: 34px;
   }
 
-  .done {
+  .done:not(#\#):not(#\#) {
     width: 30px;
     height: 30px;
     font-size: 18px;
   }
 
-  .tile {
+  .tile:not(#\#):not(#\#) {
     min-width: 64px;
     height: 60px;
     border-radius: 17px;
     font-size: 36px;
   }
 
-  .readList {
+  .readList:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .footer {
+  .footer:not(#\#):not(#\#) {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .tablet {
+  .tablet:not(#\#):not(#\#) {
     min-height: 980px;
   }
 
-  .row {
+  /* Ô nhỏ hơn một chút để cả hàng b + □ → ba + dấu tích lọt trong bảng ở màn 390px (có đệm). */
+  .row:not(#\#):not(#\#) {
     grid-template-columns: auto auto auto auto auto auto;
-    gap: 6px;
+    gap: 4px;
   }
 
-  .letterBox,
-  .dropBox {
-    min-width: 54px;
-    height: 54px;
-    font-size: 32px;
+  .letterBox:not(#\#):not(#\#), .dropBox:not(#\#):not(#\#) {
+    min-width: 48px;
+    height: 48px;
+    font-size: 30px;
   }
 
-  .result {
-    min-width: 80px;
-    font-size: 31px;
+  .result:not(#\#):not(#\#) {
+    min-width: 70px;
+    font-size: 29px;
   }
 
-  .tileBank {
+  .tileBank:not(#\#):not(#\#) {
     justify-content: flex-start;
   }
 }

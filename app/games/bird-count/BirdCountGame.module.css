@@ -1,4 +1,6 @@
-.app {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.app:not(#\#):not(#\#) {
   width: 100%;
   max-width: 1152px;          /* khớp với max-w-6xl của menu */
   margin: 16px auto;
@@ -8,7 +10,7 @@
   box-shadow: 0 10px 40px rgba(0,0,0,0.15);
 }
 
-.game {
+.game:not(#\#):not(#\#) {
   width: 100%;
   aspect-ratio: 16 / 10;       /* tỉ lệ cố định để giữ tỉ lệ scene */
   max-height: calc(100vh - 120px);
@@ -22,7 +24,7 @@
   position: relative;
 }
 
-.startOverlay {
+.startOverlay:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 80;
@@ -33,7 +35,7 @@
   backdrop-filter: blur(4px);
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   padding: 18px 38px;
   font-size: 22px;
   font-weight: 900;
@@ -47,11 +49,11 @@
   transition: transform 0.15s ease;
 }
 
-.startButton:hover {
+.startButton:hover:not(#\#):not(#\#) {
   transform: scale(1.05);
 }
 
-.gameOverBox {
+.gameOverBox:not(#\#):not(#\#) {
   background: #fff;
   padding: 26px 32px;
   border-radius: 24px;
@@ -64,24 +66,24 @@
   max-width: calc(100% - 40px);
 }
 
-.gameOverTitle {
+.gameOverTitle:not(#\#):not(#\#) {
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 900;
   color: #c0392b;
 }
 
-.gameOverScore {
+.gameOverScore:not(#\#):not(#\#) {
   font-size: clamp(14px, 1.8vw, 18px);
   color: #18425f;
   font-weight: 700;
 }
 
-.gameOverScore strong {
+.gameOverScore strong:not(#\#):not(#\#) {
   color: #2bb24c;
   font-size: 1.4em;
 }
 
-.scene {
+.scene:not(#\#):not(#\#) {
   position: relative;
   flex: 1;
   overflow: hidden;
@@ -90,7 +92,7 @@
     linear-gradient(180deg, #9fd8ea 0%, #b9e8f4 44%, #b0e5d3 100%);
 }
 
-.leftHill {
+.leftHill:not(#\#):not(#\#) {
   position: absolute;
   left: -80px;
   top: 52px;
@@ -102,7 +104,7 @@
   background: linear-gradient(135deg, #8fbe4e, #c7da65 42%, #a9c653 70%);
 }
 
-.leftHill::before {
+.leftHill:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   right: 40px;
@@ -114,7 +116,7 @@
   opacity: 0.8;
 }
 
-.leftHill::after {
+.leftHill:not(#\#):not(#\#)::after {
   content: "";
   position: absolute;
   left: 28px;
@@ -129,7 +131,7 @@
   transform: rotate(8deg);
 }
 
-.treeTopLeft {
+.treeTopLeft:not(#\#):not(#\#) {
   position: absolute;
   left: 4px;
   top: -14px;
@@ -142,7 +144,7 @@
   box-shadow: 50px 14px 0 0 #788628, 92px 18px 0 0 #83933a;
 }
 
-.mountains {
+.mountains:not(#\#):not(#\#) {
   position: absolute;
   right: 70px;
   bottom: 170px;
@@ -151,7 +153,7 @@
   pointer-events: none;
 }
 
-.mountain {
+.mountain:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -159,7 +161,7 @@
   filter: drop-shadow(0 8px 10px rgba(43, 71, 94, 0.18));
 }
 
-.mountain::before {
+.mountain:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -170,13 +172,13 @@
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.m1 { left: 0; width: 120px; height: 145px; }
-.m2 { left: 80px; width: 160px; height: 180px; }
-.m3 { left: 185px; width: 140px; height: 160px; }
-.m4 { left: 280px; width: 180px; height: 192px; }
-.m5 { left: 410px; width: 150px; height: 168px; }
+.m1:not(#\#):not(#\#) { left: 0; width: 120px; height: 145px; }
+.m2:not(#\#):not(#\#) { left: 80px; width: 160px; height: 180px; }
+.m3:not(#\#):not(#\#) { left: 185px; width: 140px; height: 160px; }
+.m4:not(#\#):not(#\#) { left: 280px; width: 180px; height: 192px; }
+.m5:not(#\#):not(#\#) { left: 410px; width: 150px; height: 168px; }
 
-.house {
+.house:not(#\#):not(#\#) {
   position: absolute;
   left: 520px;
   bottom: 132px;
@@ -186,7 +188,7 @@
   filter: drop-shadow(0 12px 18px rgba(71, 52, 36, 0.18));
 }
 
-.roofMain {
+.roofMain:not(#\#):not(#\#) {
   position: absolute;
   left: 40px;
   top: 8px;
@@ -197,7 +199,7 @@
   border: 4px solid #546355;
 }
 
-.roofSide {
+.roofSide:not(#\#):not(#\#) {
   position: absolute;
   left: 146px;
   top: 55px;
@@ -208,7 +210,7 @@
   border: 4px solid #546355;
 }
 
-.chimney {
+.chimney:not(#\#):not(#\#) {
   position: absolute;
   left: 74px;
   top: 12px;
@@ -218,7 +220,7 @@
   border: 3px solid #77828b;
 }
 
-.frontWall {
+.frontWall:not(#\#):not(#\#) {
   position: absolute;
   left: 74px;
   top: 106px;
@@ -230,7 +232,7 @@
   border: 4px solid #9e6e3f;
 }
 
-.sideWall {
+.sideWall:not(#\#):not(#\#) {
   position: absolute;
   left: 196px;
   top: 112px;
@@ -243,7 +245,7 @@
   transform: skewY(-3deg);
 }
 
-.window {
+.window:not(#\#):not(#\#) {
   position: absolute;
   width: 24px;
   height: 54px;
@@ -252,14 +254,13 @@
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.25);
 }
 
-.window::before,
-.window::after {
+.window:not(#\#):not(#\#)::before, .window:not(#\#):not(#\#)::after {
   content: "";
   position: absolute;
   background: rgba(87, 105, 117, 0.8);
 }
 
-.window::before {
+.window:not(#\#):not(#\#)::before {
   left: 50%;
   top: 0;
   width: 2px;
@@ -267,7 +268,7 @@
   margin-left: -1px;
 }
 
-.window::after {
+.window:not(#\#):not(#\#)::after {
   top: 50%;
   left: 0;
   width: 100%;
@@ -275,12 +276,12 @@
   margin-top: -1px;
 }
 
-.w1 { left: 118px; top: 138px; }
-.w2 { left: 118px; top: 202px; }
-.w3 { left: 210px; top: 156px; }
-.w4 { left: 248px; top: 156px; }
+.w1:not(#\#):not(#\#) { left: 118px; top: 138px; }
+.w2:not(#\#):not(#\#) { left: 118px; top: 202px; }
+.w3:not(#\#):not(#\#) { left: 210px; top: 156px; }
+.w4:not(#\#):not(#\#) { left: 248px; top: 156px; }
 
-.door {
+.door:not(#\#):not(#\#) {
   position: absolute;
   left: 122px;
   bottom: 24px;
@@ -291,7 +292,7 @@
   border: 4px solid #91643b;
 }
 
-.pier {
+.pier:not(#\#):not(#\#) {
   position: absolute;
   left: 708px;
   bottom: 104px;
@@ -304,8 +305,7 @@
   box-shadow: 0 8px 14px rgba(78, 55, 37, 0.18);
 }
 
-.pier::before,
-.pier::after {
+.pier:not(#\#):not(#\#)::before, .pier:not(#\#):not(#\#)::after {
   content: "";
   position: absolute;
   bottom: -28px;
@@ -315,10 +315,10 @@
   transform: skewX(-28deg);
 }
 
-.pier::before { left: 28px; }
-.pier::after { left: 104px; }
+.pier:not(#\#):not(#\#)::before { left: 28px; }
+.pier:not(#\#):not(#\#)::after { left: 104px; }
 
-.pond {
+.pond:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   right: 0;
@@ -330,7 +330,7 @@
   border-top: 6px solid rgba(95, 143, 145, 0.35);
 }
 
-.grassBand {
+.grassBand:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   right: 0;
@@ -342,7 +342,7 @@
   opacity: 0.72;
 }
 
-.flowersBottom {
+.flowersBottom:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   right: 0;
@@ -357,7 +357,7 @@
   opacity: 0.88;
 }
 
-.rightTree {
+.rightTree:not(#\#):not(#\#) {
   position: absolute;
   right: 34px;
   top: 140px;
@@ -365,7 +365,7 @@
   height: 270px;
 }
 
-.trunk {
+.trunk:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   left: 48px;
@@ -375,7 +375,7 @@
   border-radius: 10px;
 }
 
-.crown {
+.crown:not(#\#):not(#\#) {
   position: absolute;
   top: 0;
   left: 0;
@@ -390,14 +390,14 @@
   box-shadow: 18px 10px 0 0 #6a831d, -10px 15px 0 0 #799120;
 }
 
-.birdsLayer {
+.birdsLayer:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 35;
   pointer-events: none;
 }
 
-.bird {
+.bird:not(#\#):not(#\#) {
   position: absolute;
   left: -120px;
   width: 92px;
@@ -408,7 +408,7 @@
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.16));
 }
 
-.birdBody {
+.birdBody:not(#\#):not(#\#) {
   position: absolute;
   left: 14px;
   top: 18px;
@@ -418,7 +418,7 @@
   background: #23282f;
 }
 
-.birdHead {
+.birdHead:not(#\#):not(#\#) {
   position: absolute;
   left: 48px;
   top: 12px;
@@ -428,7 +428,7 @@
   background: #23282f;
 }
 
-.beak {
+.beak:not(#\#):not(#\#) {
   position: absolute;
   left: 60px;
   top: 15px;
@@ -438,8 +438,7 @@
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.wingLeft,
-.wingRight {
+.wingLeft:not(#\#):not(#\#), .wingRight:not(#\#):not(#\#) {
   position: absolute;
   width: 30px;
   height: 22px;
@@ -449,18 +448,18 @@
   animation: flap 0.35s ease-in-out infinite alternate;
 }
 
-.wingLeft {
+.wingLeft:not(#\#):not(#\#) {
   left: 1px;
   top: 3px;
 }
 
-.wingRight {
+.wingRight:not(#\#):not(#\#) {
   left: 21px;
   top: 2px;
   animation-name: flap2;
 }
 
-.tail {
+.tail:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   top: 21px;
@@ -470,7 +469,7 @@
   clip-path: polygon(0 50%, 100% 0, 100% 100%);
 }
 
-.hudTop {
+.hudTop:not(#\#):not(#\#) {
   position: absolute;
   left: 22px;
   top: 18px;
@@ -486,7 +485,7 @@
   font-weight: 700;
 }
 
-.roundBadge {
+.roundBadge:not(#\#):not(#\#) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -499,7 +498,7 @@
   font-weight: 800;
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   position: absolute;
   left: 50%;
   top: 22px;
@@ -516,7 +515,7 @@
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
-.replayButton {
+.replayButton:not(#\#):not(#\#) {
   position: absolute;
   right: 28px;
   bottom: 24px;
@@ -538,11 +537,11 @@
   transition: transform 0.15s ease;
 }
 
-.replayButton:hover {
+.replayButton:hover:not(#\#):not(#\#) {
   transform: translateY(-2px);
 }
 
-.replayIcon {
+.replayIcon:not(#\#):not(#\#) {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -552,7 +551,7 @@
   font-weight: 900;
 }
 
-.questionPanel {
+.questionPanel:not(#\#):not(#\#) {
   min-height: 172px;
   padding: 18px 28px 20px;
   display: flex;
@@ -564,7 +563,7 @@
   flex-wrap: wrap;
 }
 
-.questionRow {
+.questionRow:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -572,7 +571,7 @@
   min-width: 0;
 }
 
-.audioButton {
+.audioButton:not(#\#):not(#\#) {
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -588,18 +587,18 @@
   transition: transform 0.15s ease;
 }
 
-.audioButton:hover {
+.audioButton:hover:not(#\#):not(#\#) {
   transform: scale(1.05);
 }
 
-.questionText {
+.questionText:not(#\#):not(#\#) {
   font-size: clamp(20px, 2.6vw, 30px);
   line-height: 1.25;
   color: #173d63;
   font-weight: 800;
 }
 
-.options {
+.options:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -608,7 +607,7 @@
   flex: 0 1 auto;
 }
 
-.optionButton {
+.optionButton:not(#\#):not(#\#) {
   width: 78px;
   height: 78px;
   border: none;
@@ -624,21 +623,21 @@
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.optionButton:hover {
+.optionButton:hover:not(#\#):not(#\#) {
   transform: translateY(-2px);
 }
 
-.disabledOption {
+.disabledOption:not(#\#):not(#\#) {
   opacity: 0.55;
   cursor: default;
 }
 
-.correctOption {
+.correctOption:not(#\#):not(#\#) {
   background: #2bb24c;
   opacity: 1;
 }
 
-.wrongOption {
+.wrongOption:not(#\#):not(#\#) {
   background: #d44d4d;
   opacity: 1;
 }
@@ -675,35 +674,35 @@
 }
 
 @media (max-width: 1100px) {
-  .questionText { font-size: 24px; }
+  .questionText:not(#\#):not(#\#) { font-size: 24px; }
 
-  .optionButton {
+  .optionButton:not(#\#):not(#\#) {
     width: 62px;
     height: 62px;
     font-size: 24px;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     min-height: 150px;
   }
 
-  .replayButton {
+  .replayButton:not(#\#):not(#\#) {
     height: 62px;
     padding: 0 24px;
     font-size: 18px;
   }
 
-  .house {
+  .house:not(#\#):not(#\#) {
     left: 380px;
     transform: scale(0.85);
     transform-origin: left bottom;
   }
 
-  .pier {
+  .pier:not(#\#):not(#\#) {
     left: 560px;
   }
 
-  .mountains {
+  .mountains:not(#\#):not(#\#) {
     right: 20px;
     transform: scale(0.85);
     transform-origin: right bottom;
@@ -711,13 +710,13 @@
 }
 
 @media (max-width: 720px) {
-  .app {
+  .app:not(#\#):not(#\#) {
     margin: 8px auto;
     padding: 8px;
     border-radius: 18px;
   }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     aspect-ratio: auto;
     max-height: none;
     border-width: 4px;
@@ -725,19 +724,19 @@
     overflow: visible;
   }
 
-  .scene {
+  .scene:not(#\#):not(#\#) {
     aspect-ratio: 16 / 15;
     flex: 0 0 auto;
     border-radius: 14px 14px 0 0;
     min-height: 340px;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     border-radius: 0 0 14px 14px;
   }
 
 
-  .hudTop {
+  .hudTop:not(#\#):not(#\#) {
     left: 10px;
     top: 10px;
     padding: 6px 10px;
@@ -746,14 +745,14 @@
     border-radius: 12px;
   }
 
-  .roundBadge {
+  .roundBadge:not(#\#):not(#\#) {
     min-width: 26px;
     height: 26px;
     font-size: 13px;
     border-width: 1px;
   }
 
-  .message {
+  .message:not(#\#):not(#\#) {
     top: 10px;
     left: 50%;
     max-width: calc(100% - 130px);
@@ -762,7 +761,7 @@
     font-weight: 700;
   }
 
-  .replayButton {
+  .replayButton:not(#\#):not(#\#) {
     right: 10px;
     bottom: 10px;
     height: 38px;
@@ -772,13 +771,13 @@
     border-radius: 20px;
   }
 
-  .replayIcon {
+  .replayIcon:not(#\#):not(#\#) {
     width: 22px;
     height: 22px;
     font-size: 18px;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     min-height: 0;
     padding: 12px 14px 16px;
     gap: 12px;
@@ -788,31 +787,31 @@
     border-radius: 0 0 14px 14px;
   }
 
-  .questionRow {
+  .questionRow:not(#\#):not(#\#) {
     flex: 0 0 auto;
     gap: 10px;
     justify-content: center;
   }
 
-  .audioButton {
+  .audioButton:not(#\#):not(#\#) {
     width: 40px;
     height: 40px;
     border-width: 3px;
     font-size: 18px;
   }
 
-  .questionText {
+  .questionText:not(#\#):not(#\#) {
     font-size: 16px;
     line-height: 1.2;
   }
 
-  .options {
+  .options:not(#\#):not(#\#) {
     gap: 8px;
     width: 100%;
     justify-content: center;
   }
 
-  .optionButton {
+  .optionButton:not(#\#):not(#\#) {
     width: 42px;
     height: 42px;
     font-size: 16px;
@@ -820,17 +819,17 @@
 }
 
 @media (max-width: 420px) {
-  .optionButton {
+  .optionButton:not(#\#):not(#\#) {
     width: 36px;
     height: 36px;
     font-size: 14px;
   }
 
-  .questionText {
+  .questionText:not(#\#):not(#\#) {
     font-size: 14px;
   }
 
-  .message {
+  .message:not(#\#):not(#\#) {
     font-size: 11px;
     padding: 5px 10px;
     max-width: calc(100% - 120px);

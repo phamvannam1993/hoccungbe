@@ -159,7 +159,7 @@ export function ManKe({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauKe>)
             );
           })}
         </svg>
-        <TheSo chon={cau.chon} dung={cau.dung} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac === 3 ? 2 : 1} />
+        <TheSo chon={cau.chon} dung={cau.dung} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac} />
       </div>
     </div>
   );
@@ -681,7 +681,7 @@ export function ManNha({ cau, goiY, khoa, onDung, onSai, anh, nhac }: PropsMan<C
         <HangDe loi={<>Chạm từng <b>{TEN16[cau.vat].vi}</b> để đếm, rồi chọn số.</>} en={cau.en} />
         <div className={s.vungChoi}>
           <BanHoc cau={cau} goiY={goiY} khoa={khoa} anh={anh} nhac={nhac} />
-          <TheSo chon={cau.chon} dung={cau.so} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac === 3 ? 2 : 1} />
+          <TheSo chon={cau.chon} dung={cau.so} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac} />
         </div>
       </div>
     );
@@ -728,7 +728,7 @@ function NhaCuaSo({ cau, goiY, khoa, onDung, onSai }: { cau: CauNha; goiY: numbe
             })}
           </NhaNen>
         </svg>
-        <TheSo chon={cau.chon} dung={cau.so} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac === 3 ? 2 : 1} />
+        <TheSo chon={cau.chon} dung={cau.so} goiY={goiY} khoa={khoa} onDung={onDung} onSai={onSai} hienSo={cau.bac} />
       </div>
     </div>
   );

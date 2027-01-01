@@ -1,7 +1,8 @@
 // Chủ đề 6 – Độ dài và đo độ dài (Toán 1 Kết nối tri thức, Bài 25–28).
 // Mỗi màn 5 câu, sinh ngẫu nhiên lúc bé bấm vào màn (chỉ chạy ở trình duyệt), theo 3 bậc:
-//   1 Dễ  – ít vật, khác nhau rõ, số nhỏ; 2 Vừa – nhiều vật hơn, số lớn hơn;
-//   3 Khó – vật gần bằng nhau, đo vật đặt lệch vạch 0, so sánh "dài hơn mấy", phép tính hai chữ số.
+//   1 Dễ  (bậc lùi về) – 3–4 vật, số vừa, đo từ vạch 0, cộng trừ hai chữ số;
+//   2 Vừa (bậc bé gặp đầu) – 4–5 vật chênh ít, có vật đặt lệch vạch 0, "dài hơn mấy", Hổ không đếm hộ;
+//   3 Khó – vật gần như bằng nhau, mọi vật đặt lệch vạch 0, "ngắn hơn mấy", tìm đoạn đã cắt (câu hỏi ngược).
 // Lời Hổ đọc viết "xăng-ti-mét" (máy đọc không đọc được "cm"); trên hình vẫn ghi "cm" như sách.
 // Mỗi câu có `maCau` ghi đủ nội dung (để khung không hỏi lại câu vừa gặp).
 
@@ -45,7 +46,8 @@ export type CauKepGiay = CauChung & {
   /** kieu so-sanh: bút dưới dài n2 kẹp, màu mau2; hỏi gì. */
   n2?: number;
   mau2?: Mau;
-  hoi?: 'dai-hon' | 'ngan-hon' | 'hon-may';
+  /** hon-may: bút dài hơn bút kia mấy kẹp; kem-may: bút ngắn hơn bút kia mấy kẹp (hỏi ngược). */
+  hoi?: 'dai-hon' | 'ngan-hon' | 'hon-may' | 'kem-may';
 };
 
 /** Đo bằng thước: vật đặt từ vạch `tu` (0 ở bậc 1–2), dài n cm. */
@@ -55,8 +57,9 @@ export type CauThuoc = CauChung & { loai: 'thuoc-sau'; vat: VatThuoc; tu: number
 export type DoVat = 'ban' | 'ghe' | 'bang' | 'ke' | 'tham' | 'giuong';
 export type CauDoan = CauChung & { loai: 'doan-do'; vat: DoVat; n: number; bac: Bac };
 
-/** noi: nối hai dải (cộng); cat: cắt bớt (trừ); hon: dải này dài hơn dải kia bao nhiêu (trừ). */
-export type CauRuyBang = CauChung & { loai: 'ruy-bang'; kieu: 'noi' | 'cat' | 'hon'; a: number; b: number; kq: number };
+/** noi: nối hai dải (cộng); cat: cắt bớt (trừ); hon: dải này dài hơn dải kia bao nhiêu (trừ);
+ *  thieu: dải dài a, cắt một đoạn còn lại b — đã cắt bao nhiêu (trừ, câu hỏi ngược). */
+export type CauRuyBang = CauChung & { loai: 'ruy-bang'; kieu: 'noi' | 'cat' | 'hon' | 'thieu'; a: number; b: number; kq: number };
 
 export type Cau = CauButChi | CauKepGiay | CauThuoc | CauDoan | CauRuyBang;
 
@@ -100,10 +103,17 @@ function khongTrung<C extends CauChung, T>(cach: T[], sinh: (t: T, i: number) =>
 const TEN_VAT = { but: 'bút chì', cay: 'cây', ban: 'bạn' } as const;
 type HoiButChi = CauButChi['hoi'];
 
-/** `cach` = độ chênh nhỏ nhất giữa hai vật (bậc cao thì gần bằng nhau hơn). */
-function cauSoSanh(vat: CauButChi['vat'], hoi: HoiButChi, k: number, cach: number): CauButChi {
-  const doDai = vat === 'but' ? xaNhau(k, 110, 300, cach) : vat === 'cay' ? xaNhau(k, 70, 160, cach) : xaNhau(k, 88, 152, cach);
+/** `cach` = độ chênh nhỏ nhất giữa hai vật (bậc cao thì gần bằng nhau hơn).
+ *  `sat` = vật đúng hơn vật đứng sau nó không quá bấy nhiêu (bậc Vừa, Khó: có một vật "suýt" bằng). */
+function cauSoSanh(vat: CauButChi['vat'], hoi: HoiButChi, k: number, cach: number, sat = 999): CauButChi {
   const lon = hoi === 'dai-nhat' || hoi === 'cao-nhat' || hoi === 'cao-hon';
+  const sinh = () => (vat === 'but' ? xaNhau(k, 110, 300, cach) : vat === 'cay' ? xaNhau(k, 70, 160, cach) : xaNhau(k, 88, 152, cach));
+  let doDai = sinh();
+  for (let lan = 0; lan < 300; lan++) {
+    const sx = [...doDai].sort((a, b) => (lon ? b - a : a - b));
+    if (Math.abs(sx[0] - sx[1]) <= sat) break;
+    doDai = sinh();
+  }
   const x = lon ? Math.max(...doDai) : Math.min(...doDai);
   const dung = doDai.indexOf(x);
   const ten = TEN_VAT[vat];
@@ -131,22 +141,22 @@ function raButChi(bac: Bac): CauButChi[] {
   const dn = (): HoiButChi => motTrong(['dai-nhat', 'ngan-nhat'] as const);
   const cn = (): HoiButChi => motTrong(['cao-nhat', 'thap-nhat'] as const);
   const ch = (): HoiButChi => motTrong(['cao-hon', 'thap-hon'] as const);
-  // Dễ: 2–3 vật chênh nhau rõ. Vừa: 3–4 vật. Khó: 4–5 vật gần bằng nhau, ba bạn cao gần như nhau.
+  // Dễ: 3–4 vật chênh nhau rõ. Vừa: 4–5 vật chênh ít, ba bạn. Khó: 5 bút gần bằng nhau, 3–4 bạn cao gần như nhau.
   if (bac === 1) {
-    return [
-      cauSoSanh('but', dn(), 2, 70), cauSoSanh('but', 'dai-nhat', 3, 50), cauSoSanh('cay', cn(), 2, 40),
-      cauSoSanh('ban', ch(), 2, 30), cauSoSanh('but', 'ngan-nhat', 3, 50),
-    ];
-  }
-  if (bac === 2) {
     return [
       cauSoSanh('but', 'dai-nhat', 3, 34), cauSoSanh('but', 'ngan-nhat', 4, 34), cauSoSanh('cay', cn(), 3, 24),
       cauSoSanh('ban', ch(), 2, 14), cauSoSanh('but', dn(), 4, 30),
     ];
   }
+  if (bac === 2) {
+    return [
+      cauSoSanh('but', 'dai-nhat', 4, 22, 32), cauSoSanh('but', 'ngan-nhat', 5, 22, 32), cauSoSanh('cay', cn(), 4, 17, 24),
+      cauSoSanh('ban', cn(), 3, 12, 18), cauSoSanh('but', dn(), 5, 18, 28),
+    ];
+  }
   return [
-    cauSoSanh('but', 'dai-nhat', 5, 20), cauSoSanh('but', 'ngan-nhat', 5, 20), cauSoSanh('cay', cn(), 4, 16),
-    cauSoSanh('ban', cn(), 3, 11), cauSoSanh('but', dn(), 4, 14),
+    cauSoSanh('but', 'dai-nhat', 5, 12, 16), cauSoSanh('but', 'ngan-nhat', 5, 12, 16), cauSoSanh('cay', cn(), 4, 11, 14),
+    cauSoSanh('ban', cn(), motTrong([3, 4]), 8, 11), cauSoSanh('but', dn(), 5, 11, 15),
   ];
 }
 
@@ -183,7 +193,7 @@ function cauCachDo(n: number, sai: KieuSai[]): CauKepGiay {
   };
 }
 
-function cauSoSanhKep(n: number, n2: number, hoi: 'dai-hon' | 'ngan-hon' | 'hon-may'): CauKepGiay {
+function cauSoSanhKep(n: number, n2: number, hoi: NonNullable<CauKepGiay['hoi']>): CauKepGiay {
   const [mau, mau2] = tron(MAU.filter((m) => m !== 'sun' && m !== 'mint'));
   const tenTren = `bút ${TEN_MAU[mau]}`;
   const tenDuoi = `bút ${TEN_MAU[mau2]}`;
@@ -192,15 +202,21 @@ function cauSoSanhKep(n: number, n2: number, hoi: 'dai-hon' | 'ngan-hon' | 'hon-
   const lon = Math.max(n, n2);
   const be = Math.min(n, n2);
   const hieu = lon - be;
-  const chon = hoi === 'hon-may' ? tron([...new Set([hieu - 1, hieu, hieu + 1, hieu + 2].filter((x) => x >= 1))].slice(0, 4)) : [];
+  const soKep = hoi === 'hon-may' || hoi === 'kem-may';
+  // Nhiễu: lệch 1–2 kẹp, và số kẹp của bút dài (con quên trừ).
+  const ung = hieu === 1 ? [hieu, hieu + 1, lon, hieu + 2, hieu + 3] : [hieu, hieu - 1, hieu + 1, lon, hieu + 2];
+  const chon = soKep ? tron([...new Set(ung.filter((x) => x >= 1))].slice(0, 4)) : [];
   const de = hoi === 'dai-hon' ? 'Hai bút chì được đo bằng kẹp giấy. Chạm vào bút chì dài hơn.'
     : hoi === 'ngan-hon' ? 'Hai bút chì được đo bằng kẹp giấy. Chạm vào bút chì ngắn hơn.'
-      : `Bút ${TEN_MAU[n > n2 ? mau : mau2]} dài hơn bút ${TEN_MAU[n > n2 ? mau2 : mau]} mấy kẹp giấy?`;
-  const goiY: [string, string] = hoi === 'hon-may'
+      : hoi === 'hon-may' ? `Bút ${TEN_MAU[n > n2 ? mau : mau2]} dài hơn bút ${TEN_MAU[n > n2 ? mau2 : mau]} mấy kẹp giấy?`
+        : `Bút ${TEN_MAU[n > n2 ? mau2 : mau]} ngắn hơn bút ${TEN_MAU[n > n2 ? mau : mau2]} mấy kẹp giấy?`;
+  const goiY: [string, string] = soKep
     ? ['Đếm số kẹp dưới mỗi bút chì trước.', `Bút dài ${lon} kẹp, bút ngắn ${be} kẹp. Lấy ${lon} trừ ${be}.`]
     : ['Đếm số kẹp dưới mỗi bút chì.', hoi === 'dai-hon' ? 'Bút nào nhiều kẹp hơn thì dài hơn.' : 'Bút nào ít kẹp hơn thì ngắn hơn.'];
   const khen = hoi === 'hon-may'
     ? `Đúng rồi! ${lon} kẹp trừ ${be} kẹp còn ${hieu} kẹp. ${dai[0].toUpperCase()}${dai.slice(1)} dài hơn ${ngan} ${hieu} kẹp giấy.`
+    : hoi === 'kem-may'
+      ? `Đúng rồi! ${lon} kẹp trừ ${be} kẹp còn ${hieu} kẹp. ${ngan[0].toUpperCase()}${ngan.slice(1)} ngắn hơn ${dai} ${hieu} kẹp giấy.`
     : `Đúng rồi! ${dai[0].toUpperCase()}${dai.slice(1)} dài ${lon} kẹp, ${ngan} dài ${be} kẹp. ${hoi === 'dai-hon' ? `${dai[0].toUpperCase()}${dai.slice(1)} dài hơn` : `${ngan[0].toUpperCase()}${ngan.slice(1)} ngắn hơn`}.`;
   return {
     loai: 'kep-giay', kieu: 'so-sanh', n, n2, mau, mau2, hoi, chon, cach: [], de, goiY, khen,
@@ -218,25 +234,25 @@ function haiSo(lo: number, hi: number, cach: number): [number, number] {
 }
 
 function raKepGiay(bac: Bac): CauKepGiay[] {
-  // Dễ: đếm 2–5 kẹp (3 thẻ số), cách đo hở/chồng rõ ràng, bút nào dài hơn (chênh nhiều).
-  // Vừa: đếm 4–7 kẹp (4 thẻ), ba kiểu sai, so sánh hai bút chênh 1–2 kẹp.
-  // Khó: đếm 6–8 kẹp, chọn 1 trong 3 cách đo, "dài hơn mấy kẹp" (phép trừ nhỏ).
+  // Dễ: đếm 4–7 kẹp (4 thẻ), một cách sai trong ba kiểu sai, so sánh hai bút chênh 1–2 kẹp.
+  // Vừa: đếm 5–8 kẹp, chọn 1 trong 3 cách đo, có "dài hơn mấy kẹp" (phép trừ nhỏ).
+  // Khó: đếm 7–9 kẹp, 3 cách đo trên bút dài, "dài hơn / ngắn hơn mấy kẹp" (có hỏi ngược).
   type Loai = 'dem' | 'cach' | 'ss';
-  const thuTu: Loai[] = bac === 3 ? ['dem', 'ss', 'cach', 'ss', 'dem'] : ['dem', 'ss', 'cach', 'dem', 'ss'];
+  const thuTu: Loai[] = bac === 1 ? ['dem', 'ss', 'cach', 'dem', 'ss'] : ['dem', 'ss', 'cach', 'ss', 'dem'];
   return khongTrung(thuTu, (l, i) => {
     if (bac === 1) {
-      if (l === 'dem') return cauDem(rand(2, 5), 3);
-      if (l === 'cach') return cauCachDo(rand(3, 6), [motTrong<KieuSai>(['ho', 'chong'])]);
-      return cauSoSanhKep(...haiSo(2, 6, 2), motTrong(['dai-hon', 'ngan-hon'] as const));
-    }
-    if (bac === 2) {
       if (l === 'dem') return cauDem(rand(4, 7), 4);
       if (l === 'cach') return cauCachDo(rand(4, 7), [motTrong<KieuSai>(['ho', 'chong', 'lech'])]);
       return cauSoSanhKep(...haiSo(3, 7, 1), i === 1 ? 'ngan-hon' : 'dai-hon');
     }
-    if (l === 'dem') return cauDem(rand(6, 8), 4);
-    if (l === 'cach') return cauCachDo(rand(4, 6), tron<KieuSai>(['ho', 'chong', 'lech']).slice(0, 2));
-    return cauSoSanhKep(...haiSo(2, 7, 1), 'hon-may');
+    if (bac === 2) {
+      if (l === 'dem') return cauDem(rand(5, 8), 4);
+      if (l === 'cach') return cauCachDo(rand(4, 7), tron<KieuSai>(['ho', 'chong', 'lech']).slice(0, 2));
+      return i === 1 ? cauSoSanhKep(...haiSo(2, 7, 1), 'hon-may') : cauSoSanhKep(...haiSo(4, 8, 1), motTrong(['dai-hon', 'ngan-hon'] as const));
+    }
+    if (l === 'dem') return cauDem(rand(7, 9), 4);
+    if (l === 'cach') return cauCachDo(rand(5, 7), tron<KieuSai>(['ho', 'chong', 'lech']).slice(0, 2));
+    return cauSoSanhKep(...haiSo(3, 9, 1), i === 1 ? 'hon-may' : 'kem-may');
   });
 }
 
@@ -270,15 +286,15 @@ function cauThuoc(vat: VatThuoc, tu: number, n: number): CauThuoc {
 
 function raThuoc(bac: Bac): CauThuoc[] {
   const vatNgau = (): VatThuoc => motTrong(['sau', 'but', 'ruy'] as const);
-  // Dễ: đặt từ vạch 0, dài 2–8 cm. Vừa: từ vạch 0, dài 6–12 cm. Khó: vật đặt lệch (từ vạch 1–5), phải đếm khoảng.
-  if (bac === 1) return khongTrung([[2, 4], [3, 6], [4, 7], [5, 8], [2, 8]], ([lo, hi], i) => cauThuoc(i === 0 ? 'sau' : vatNgau(), 0, rand(lo, hi)));
-  if (bac === 2) return khongTrung([[6, 8], [7, 10], [8, 11], [9, 12], [6, 12]], ([lo, hi]) => cauThuoc(vatNgau(), 0, rand(lo, hi)));
-  return khongTrung([0, 1, 2, 3, 4], (i) => {
-    if (i === 0) return cauThuoc(vatNgau(), 0, rand(7, 12)); // một câu khởi động từ vạch 0
-    const tu = rand(1, 5);
-    const n = rand(3, Math.min(9, VACH_MAX - tu));
-    return cauThuoc(vatNgau(), tu, n);
-  });
+  // Dễ: từ vạch 0, dài 6–12 cm. Vừa: 3 câu từ vạch 0, 2 câu vật đặt lệch (từ vạch 1–3).
+  // Khó: cả 5 câu vật đặt lệch (từ vạch 1–6), phải đếm khoảng, không đọc luôn số ở đầu kia.
+  const lech = (lo: number, hi: number) => {
+    const tu = rand(lo, hi);
+    return cauThuoc(vatNgau(), tu, rand(3, Math.min(9, VACH_MAX - tu)));
+  };
+  if (bac === 1) return khongTrung([[6, 8], [7, 10], [8, 11], [9, 12], [6, 12]], ([lo, hi]) => cauThuoc(vatNgau(), 0, rand(lo, hi)));
+  if (bac === 2) return khongTrung([0, 1, 2, 3, 4], (i) => (i === 2 || i === 4 ? lech(1, 3) : cauThuoc(vatNgau(), 0, rand(7, 12))));
+  return khongTrung([0, 1, 2, 3, 4], () => lech(1, 6));
 }
 
 /* ─────────── 4. Đoán rồi đo (Bài 27) ─────────── */
@@ -301,8 +317,8 @@ function cauDoan(v: DoVat, n: number, bac: Bac): CauDoan {
 }
 
 function raDoan(bac: Bac): CauDoan[] {
-  // Dễ: 2–5 gang tay. Vừa: 4–7. Khó: 6–8, và Hổ không đếm hộ khi đặt tay — bé tự đếm.
-  const [lo, hi] = bac === 1 ? [2, 5] : bac === 2 ? [4, 7] : [6, 8];
+  // Dễ: 4–7 gang tay, Hổ đếm to khi đặt tay. Vừa: 5–8, Hổ không đếm hộ — bé tự đếm. Khó: 7–9, bé tự đếm.
+  const [lo, hi] = bac === 1 ? [4, 7] : bac === 2 ? [5, 8] : [7, 9];
   return khongTrung(tron(DS_DO_VAT).slice(0, 5), (v) => cauDoan(v, rand(lo, hi), bac));
 }
 
@@ -334,7 +350,9 @@ function cauRuyBang(kieu: CauRuyBang['kieu'], a: number, b: number): CauRuyBang 
     ? `Dải hồng dài ${a} xăng-ti-mét, dải tím dài ${b} xăng-ti-mét. Nối hai dải lại thì dài bao nhiêu xăng-ti-mét?`
     : kieu === 'cat'
       ? `Dải ruy băng dài ${a} xăng-ti-mét. Cắt đi ${b} xăng-ti-mét. Còn lại bao nhiêu xăng-ti-mét?`
-      : `Dải hồng dài ${a} xăng-ti-mét, dải tím dài ${b} xăng-ti-mét. Dải hồng dài hơn dải tím bao nhiêu xăng-ti-mét?`;
+      : kieu === 'thieu'
+        ? `Dải ruy băng dài ${a} xăng-ti-mét. Cắt đi một đoạn, còn lại ${b} xăng-ti-mét. Đã cắt đi bao nhiêu xăng-ti-mét?`
+        : `Dải hồng dài ${a} xăng-ti-mét, dải tím dài ${b} xăng-ti-mét. Dải hồng dài hơn dải tím bao nhiêu xăng-ti-mét?`;
   const buoc = b < 10
     ? `${kieu === 'noi' ? 'Cộng' : 'Trừ'} hàng đơn vị: ${dv(a)} ${kieu === 'noi' ? 'cộng' : 'trừ'} ${b}, giữ nguyên ${chuc(a)} chục.`
     : `${kieu === 'noi' ? 'Cộng' : 'Trừ'} hàng đơn vị trước, rồi ${kieu === 'noi' ? 'cộng' : 'trừ'} hàng chục.`;
@@ -342,9 +360,12 @@ function cauRuyBang(kieu: CauRuyBang['kieu'], a: number, b: number): CauRuyBang 
     ? ['Nối hai dải lại thì dài thêm ra, nên con làm phép cộng.', buoc]
     : kieu === 'cat'
       ? ['Cắt bớt đi thì ngắn lại, nên con làm phép trừ.', buoc]
-      : ['Đặt hai dải thẳng đầu. Phần dải hồng thừa ra chính là phần dài hơn, nên con làm phép trừ.', buoc];
+      : kieu === 'thieu'
+        ? [`Cả dải dài ${a}, phần còn lại dài ${b}. Đoạn đã cắt là phần thiếu, nên con làm phép trừ.`, buoc]
+        : ['Đặt hai dải thẳng đầu. Phần dải hồng thừa ra chính là phần dài hơn, nên con làm phép trừ.', buoc];
   const cuoi = kieu === 'noi' ? `Ruy băng nối lại dài ${kq} xăng-ti-mét.`
-    : kieu === 'cat' ? `Ruy băng còn lại ${kq} xăng-ti-mét.` : `Dải hồng dài hơn dải tím ${kq} xăng-ti-mét.`;
+    : kieu === 'cat' ? `Ruy băng còn lại ${kq} xăng-ti-mét.`
+      : kieu === 'thieu' ? `Đoạn đã cắt đi dài ${kq} xăng-ti-mét.` : `Dải hồng dài hơn dải tím ${kq} xăng-ti-mét.`;
   return {
     loai: 'ruy-bang', kieu, a, b, kq, de, goiY,
     khen: `Đúng rồi! ${a} ${dau} ${b} = ${kq}. ${cuoi}`,
@@ -353,27 +374,30 @@ function cauRuyBang(kieu: CauRuyBang['kieu'], a: number, b: number): CauRuyBang 
 }
 
 function raRuyBang(bac: Bac): CauRuyBang[] {
-  // Dễ: số đến 19 cộng/trừ số một chữ số. Vừa: hai chữ số cộng/trừ (không nhớ), có "dài hơn bao nhiêu".
-  // Khó: số lớn đến 99, trộn ba kiểu, tự chọn dấu.
+  // Dễ: hai chữ số cộng/trừ (không nhớ), có "dài hơn bao nhiêu".
+  // Vừa: số đến 99, trộn bốn kiểu, có một câu hỏi ngược "đã cắt đi bao nhiêu".
+  // Khó: số lớn, hai câu hỏi ngược, trừ hai số hai chữ số; tự chọn dấu.
   type K = [CauRuyBang['kieu'], () => [number, number]];
   const ds: K[] = bac === 1
     ? [
-      ['noi', () => capCong(10, 15, 1, 4)], ['cat', () => capTru(11, 19, 1, 8)], ['noi', () => capCong(10, 19, 1, 8)],
-      ['cat', () => capTru(13, 19, 2, 7)], ['noi', () => capCong(11, 18, 1, 8)],
+      ['noi', () => capCong(12, 45, 11, 34)], ['cat', () => capTru(25, 79, 3, 24)], ['hon', () => capTru(15, 39, 11, 25)],
+      ['noi', () => capCong(20, 60, 2, 9)], ['cat', () => capTru(30, 69, 11, 28)],
     ]
     : bac === 2
       ? [
-        ['noi', () => capCong(12, 45, 11, 34)], ['cat', () => capTru(25, 79, 3, 24)], ['hon', () => capTru(15, 39, 11, 25)],
-        ['noi', () => capCong(20, 60, 2, 9)], ['cat', () => capTru(30, 69, 11, 28)],
+        ['noi', () => capCong(25, 65, 12, 33)], ['hon', () => capTru(30, 79, 11, 35)], ['cat', () => capTru(40, 89, 12, 38)],
+        ['noi', () => capCong(30, 70, 11, 28)], ['thieu', () => capTru(35, 79, 12, 40)],
       ]
       : [
-        ['noi', () => capCong(30, 70, 11, 28)], ['hon', () => capTru(40, 99, 12, 38)], ['cat', () => capTru(50, 99, 12, 40)],
-        ['hon', () => capTru(25, 69, 11, 24)], ['noi', () => capCong(41, 76, 12, 23)],
+        ['thieu', () => capTru(50, 99, 13, 45)], ['hon', () => capTru(50, 99, 21, 48)], ['cat', () => capTru(60, 99, 22, 55)],
+        ['noi', () => capCong(31, 76, 21, 43)], ['thieu', () => capTru(45, 98, 21, 56)],
       ];
   return khongTrung(tron(ds), ([kieu, cap]) => {
     let [x, y] = cap();
-    // "dài hơn bao nhiêu": phần thừa ra ít nhất 3 cm để nhìn thấy trên hình.
-    for (let lan = 0; kieu === 'hon' && x - y < 3 && lan < 50; lan++) [x, y] = cap();
+    // "dài hơn" / "đã cắt": phần thừa ra hoặc phần cắt ít nhất 3 cm để nhìn thấy trên hình.
+    // Đoạn đã cắt (câu hỏi ngược) dài ít nhất 12 cm để nhãn "cắt ? cm" không đè nhãn bên cạnh.
+    const toiThieu = kieu === 'thieu' ? 12 : 3;
+    for (let lan = 0; (kieu === 'hon' || kieu === 'thieu') && x - y < toiThieu && lan < 200; lan++) [x, y] = cap();
     return cauRuyBang(kieu, x, y);
   });
 }

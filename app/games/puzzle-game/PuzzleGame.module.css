@@ -1,5 +1,7 @@
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
 /* ─── Forest Theme Colors - Kid Friendly ──────────────────────────────────────── */
-.app {
+.app:not(#\#):not(#\#) {
   --forest-dark-green: #1b4d0e;
   --forest-green: #2e8b57;
   --forest-light-green: #3cb371;
@@ -19,7 +21,7 @@
 }
 
 /* ─── Main App Container ────────────────────────────────────────────────────────── */
-.app {
+.app:not(#\#):not(#\#) {
   min-height: 100vh;
   background: linear-gradient(
     180deg,
@@ -37,7 +39,7 @@
   overflow: auto;
 }
 
-.app::before {
+.app:not(#\#):not(#\#)::before {
   content: '';
   position: fixed;
   top: 0;
@@ -52,7 +54,7 @@
 }
 
 /* ─── Game Section ──────────────────────────────────────────────────────────────── */
-.game {
+.game:not(#\#):not(#\#) {
   background: linear-gradient(
     135deg,
     rgba(254, 247, 224, 0.95) 0%,
@@ -70,7 +72,7 @@
 }
 
 /* ─── Header ────────────────────────────────────────────────────────────────────── */
-.header {
+.header:not(#\#):not(#\#) {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -79,7 +81,7 @@
   border-bottom: 3px dashed var(--forest-green);
 }
 
-.title {
+.title:not(#\#):not(#\#) {
   font-size: 36px;
   font-weight: 900;
   color: var(--forest-dark-green);
@@ -88,13 +90,13 @@
   letter-spacing: 1px;
 }
 
-.subtitle {
+.subtitle:not(#\#):not(#\#) {
   font-size: 16px;
   color: var(--forest-light-brown);
   font-weight: 600;
 }
 
-.audioBtn {
+.audioBtn:not(#\#):not(#\#) {
   background: linear-gradient(135deg, var(--forest-lighter-green), var(--forest-light-green));
   border: 2px solid var(--forest-dark-green);
   width: 50px;
@@ -106,13 +108,13 @@
   box-shadow: 0 4px 12px rgba(93, 157, 62, 0.3);
 }
 
-.audioBtn:hover {
+.audioBtn:hover:not(#\#):not(#\#) {
   transform: scale(1.1);
   box-shadow: 0 6px 16px rgba(93, 157, 62, 0.4);
 }
 
 /* ─── Progress Bar ──────────────────────────────────────────────────────────────── */
-.progressBar {
+.progressBar:not(#\#):not(#\#) {
   width: 100%;
   height: 18px;
   background: linear-gradient(90deg, rgba(200, 200, 200, 0.3), rgba(180, 180, 180, 0.3));
@@ -123,7 +125,7 @@
   box-shadow: inset 0 2px 6px rgba(45, 80, 22, 0.2);
 }
 
-.progressFill {
+.progressFill:not(#\#):not(#\#) {
   height: 100%;
   background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
   transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -131,7 +133,7 @@
 }
 
 /* ─── Board ────────────────────────────────────────────────────────────────────── */
-.board {
+.board:not(#\#):not(#\#) {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.7) 0%,
@@ -143,7 +145,7 @@
   box-shadow: inset 0 2px 8px rgba(139, 111, 71, 0.1);
 }
 
-.instruction {
+.instruction:not(#\#):not(#\#) {
   text-align: center;
   font-size: 18px;
   font-weight: 600;
@@ -156,7 +158,7 @@
 }
 
 /* ─── Puzzle Layout ────────────────────────────────────────────────────────────── */
-.puzzleContainer {
+.puzzleContainer:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
@@ -164,13 +166,13 @@
 }
 
 /* ─── Pieces Area (Left) ────────────────────────────────────────────────────────── */
-.piecesArea {
+.piecesArea:not(#\#):not(#\#) {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.piecesTitle {
+.piecesTitle:not(#\#):not(#\#) {
   font-size: 16px;
   font-weight: 800;
   color: var(--forest-dark-green);
@@ -183,7 +185,7 @@
   border-bottom: 3px solid var(--forest-light-green);
 }
 
-.piecesGrid {
+.piecesGrid:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
@@ -194,7 +196,7 @@
   min-height: auto;
 }
 
-.piece {
+.piece:not(#\#):not(#\#) {
   background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
   border: 3px solid var(--forest-green);
   border-radius: 12px;
@@ -214,42 +216,42 @@
   touch-action: none;
 }
 
-.piece:nth-child(1) { background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%); }
-.piece:nth-child(2) { background: linear-gradient(135deg, #ffd93d 0%, #ffca28 100%); }
-.piece:nth-child(3) { background: linear-gradient(135deg, #6bcf7f 0%, #4caf50 100%); }
-.piece:nth-child(4) { background: linear-gradient(135deg, #4d96ff 0%, #2196f3 100%); }
-.piece:nth-child(5) { background: linear-gradient(135deg, #ff9ff3 0%, #ec407a 100%); }
-.piece:nth-child(6) { background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%); }
-.piece:nth-child(7) { background: linear-gradient(135deg, #ff6f00 0%, #e65100 100%); }
-.piece:nth-child(8) { background: linear-gradient(135deg, #0097a7 0%, #00838f 100%); }
-.piece:nth-child(9) { background: linear-gradient(135deg, #7e57c2 0%, #5e35b1 100%); }
+.piece:nth-child(1):not(#\#):not(#\#) { background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%); }
+.piece:nth-child(2):not(#\#):not(#\#) { background: linear-gradient(135deg, #ffd93d 0%, #ffca28 100%); }
+.piece:nth-child(3):not(#\#):not(#\#) { background: linear-gradient(135deg, #6bcf7f 0%, #4caf50 100%); }
+.piece:nth-child(4):not(#\#):not(#\#) { background: linear-gradient(135deg, #4d96ff 0%, #2196f3 100%); }
+.piece:nth-child(5):not(#\#):not(#\#) { background: linear-gradient(135deg, #ff9ff3 0%, #ec407a 100%); }
+.piece:nth-child(6):not(#\#):not(#\#) { background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%); }
+.piece:nth-child(7):not(#\#):not(#\#) { background: linear-gradient(135deg, #ff6f00 0%, #e65100 100%); }
+.piece:nth-child(8):not(#\#):not(#\#) { background: linear-gradient(135deg, #0097a7 0%, #00838f 100%); }
+.piece:nth-child(9):not(#\#):not(#\#) { background: linear-gradient(135deg, #7e57c2 0%, #5e35b1 100%); }
 
-.piece:hover:not(.placed) {
+.piece:hover:not(.placed):not(#\#):not(#\#) {
   transform: translateY(-6px) scale(1.05);
   box-shadow: 0 12px 24px rgba(45, 80, 22, 0.4);
   border-color: white;
 }
 
-.piece:active:not(.placed) {
+.piece:active:not(.placed):not(#\#):not(#\#) {
   cursor: grabbing;
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 6px 12px rgba(45, 80, 22, 0.25);
 }
 
-.piece.placed {
+.piece.placed:not(#\#):not(#\#) {
   opacity: 0.3;
   cursor: not-allowed;
   background: rgba(200, 200, 200, 0.3);
 }
 
 /* ─── Puzzle Grid (Right) ───────────────────────────────────────────────────────── */
-.puzzleArea {
+.puzzleArea:not(#\#):not(#\#) {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.puzzleTitle {
+.puzzleTitle:not(#\#):not(#\#) {
   font-size: 16px;
   font-weight: 800;
   color: var(--forest-dark-green);
@@ -262,7 +264,7 @@
   border-bottom: 3px solid var(--forest-light-green);
 }
 
-.puzzleGrid {
+.puzzleGrid:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
   gap: 0;
@@ -273,7 +275,7 @@
   min-height: 320px;
 }
 
-.slot {
+.slot:not(#\#):not(#\#) {
   aspect-ratio: 1;
   border: 1px solid rgba(45, 80, 22, 0.3);
   border-radius: 0;
@@ -289,20 +291,20 @@
   box-shadow: none;
 }
 
-.slot:hover:not(.filled) {
+.slot:hover:not(.filled):not(#\#):not(#\#) {
   background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(220, 245, 200, 0.9) 100%);
   border-color: var(--accent-selected);
   box-shadow: 0 6px 18px rgba(255, 179, 0, 0.4);
   transform: scale(1.02);
 }
 
-.slot.filled {
+.slot.filled:not(#\#):not(#\#) {
   border: none;
   background: transparent;
   box-shadow: none;
 }
 
-.slotContent {
+.slotContent:not(#\#):not(#\#) {
   width: 100%;
   height: 100%;
   font-size: 56px;
@@ -316,7 +318,7 @@
   justify-content: center;
 }
 
-.slotLabel {
+.slotLabel:not(#\#):not(#\#) {
   font-size: 68px;
   font-weight: 900;
   color: var(--forest-dark-green);
@@ -340,7 +342,7 @@
 }
 
 /* ─── Overlays ──────────────────────────────────────────────────────────────────── */
-.overlay {
+.overlay:not(#\#):not(#\#) {
   position: fixed;
   inset: 0;
   background: rgba(45, 80, 22, 0.7);
@@ -356,7 +358,7 @@
   to { opacity: 1; }
 }
 
-.overlayBox {
+.overlayBox:not(#\#):not(#\#) {
   background: linear-gradient(135deg, var(--forest-cream) 0%, #fffacd 100%);
   border: 4px solid var(--forest-dark-green);
   border-radius: 20px;
@@ -378,7 +380,7 @@
   }
 }
 
-.overlayTitle {
+.overlayTitle:not(#\#):not(#\#) {
   font-size: 28px;
   font-weight: 700;
   color: var(--forest-dark-green);
@@ -386,7 +388,7 @@
   text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
 }
 
-.overlayScore {
+.overlayScore:not(#\#):not(#\#) {
   font-size: 18px;
   color: var(--forest-dark-green);
   margin-bottom: 25px;
@@ -396,12 +398,12 @@
   border-left: 4px solid var(--forest-light-green);
 }
 
-.overlayScore strong {
+.overlayScore strong:not(#\#):not(#\#) {
   color: var(--accent-correct);
   font-size: 24px;
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
   border: 4px solid var(--forest-dark-green);
   color: white;
@@ -416,22 +418,22 @@
   letter-spacing: 1px;
 }
 
-.startButton:hover {
+.startButton:hover:not(#\#):not(#\#) {
   transform: translateY(-6px) scale(1.02);
   box-shadow: 0 12px 32px rgba(45, 80, 22, 0.5);
 }
 
-.startButton:active {
+.startButton:active:not(#\#):not(#\#) {
   transform: translateY(-2px) scale(0.98);
 }
 
-.instructions {
+.instructions:not(#\#):not(#\#) {
   color: var(--forest-dark-green);
   font-size: 16px;
   font-weight: 500;
 }
 
-.instructions li {
+.instructions li:not(#\#):not(#\#) {
   color: var(--forest-dark-green);
   font-size: 16px;
   font-weight: 500;
@@ -439,7 +441,7 @@
 }
 
 /* ─── Memory Game Grid ────────────────────────────────────────────────────────── */
-.memoryGrid {
+.memoryGrid:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
@@ -451,7 +453,7 @@
   perspective: 1000px;
 }
 
-.memoryCard {
+.memoryCard:not(#\#):not(#\#) {
   aspect-ratio: 1;
   cursor: pointer;
   position: relative;
@@ -460,19 +462,19 @@
   transform-style: preserve-3d;
 }
 
-.memoryCard:not(.flipped) {
+.memoryCard:not(.flipped):not(#\#):not(#\#) {
   transform: rotateY(0deg);
 }
 
-.memoryCard.flipped {
+.memoryCard.flipped:not(#\#):not(#\#) {
   transform: rotateY(180deg);
 }
 
-.memoryCard.matched {
+.memoryCard.matched:not(#\#):not(#\#) {
   animation: matchPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.cardInner {
+.cardInner:not(#\#):not(#\#) {
   position: relative;
   width: 100%;
   height: 100%;
@@ -480,12 +482,11 @@
   transform-style: preserve-3d;
 }
 
-.memoryCard.flipped .cardInner {
+.memoryCard.flipped .cardInner:not(#\#):not(#\#) {
   transform: rotateY(180deg);
 }
 
-.cardFront,
-.cardBack {
+.cardFront:not(#\#):not(#\#), .cardBack:not(#\#):not(#\#) {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -499,25 +500,25 @@
   box-shadow: 0 10px 25px rgba(45, 80, 22, 0.4);
 }
 
-.cardFront {
+.cardFront:not(#\#):not(#\#) {
   background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
   color: white;
   font-size: 56px;
   z-index: 2;
 }
 
-.cardFront:hover {
+.cardFront:hover:not(#\#):not(#\#) {
   box-shadow: 0 14px 32px rgba(45, 80, 22, 0.5);
 }
 
-.cardBack {
+.cardBack:not(#\#):not(#\#) {
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
-.circle {
+.circle:not(#\#):not(#\#) {
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -539,48 +540,48 @@
 
 /* ─── Responsive Design ────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .app {
+  .app:not(#\#):not(#\#) {
     padding: 10px;
   }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     padding: 15px;
   }
 
-  .title {
+  .title:not(#\#):not(#\#) {
     font-size: 22px;
   }
 
-  .puzzleContainer {
-    grid-template-columns: 1fr;
+  .puzzleContainer:not(#\#):not(#\#) {
+    /* minmax(0, …): cột 1fr không được nở theo mảnh ghép rồi bị overflow cắt mất mép phải. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
 
-  .piecesGrid {
+  .piecesGrid:not(#\#):not(#\#) {
     gap: 12px;
     padding: 15px;
   }
 
-  .puzzleGrid {
+  .puzzleGrid:not(#\#):not(#\#) {
     padding: 15px;
   }
 
-  .piece,
-  .slot {
+  .piece:not(#\#):not(#\#), .slot:not(#\#):not(#\#) {
     font-size: 20px;
   }
 
-  .slotContent {
+  .slotContent:not(#\#):not(#\#) {
     font-size: 24px;
   }
 
-  .slotLabel {
+  .slotLabel:not(#\#):not(#\#) {
     font-size: 40px;
   }
 }
 
 @media (max-width: 480px) {
-  .app {
+  .app:not(#\#):not(#\#) {
     padding: 0;
     overflow: hidden;
     display: flex;
@@ -588,7 +589,7 @@
     justify-content: center;
   }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     padding: 8px;
     border-radius: 12px;
     width: calc(100% - 16px);
@@ -597,58 +598,57 @@
     margin: 0 auto;
   }
 
-  .board {
+  .board:not(#\#):not(#\#) {
     padding: 8px;
     gap: 8px;
     overflow: hidden;
     width: 100%;
   }
 
-  .puzzleContainer {
+  .puzzleContainer:not(#\#):not(#\#) {
     width: 100%;
     overflow: hidden;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     margin-bottom: 12px;
     padding-bottom: 10px;
     flex-direction: column;
     gap: 8px;
   }
 
-  .title {
+  .title:not(#\#):not(#\#) {
     font-size: 18px;
     margin-bottom: 4px;
   }
 
-  .subtitle {
+  .subtitle:not(#\#):not(#\#) {
     font-size: 12px;
   }
 
-  .audioBtn {
+  .audioBtn:not(#\#):not(#\#) {
     width: 40px;
     height: 40px;
     font-size: 20px;
   }
 
-  .instruction {
+  .instruction:not(#\#):not(#\#) {
     font-size: 13px;
     margin-bottom: 12px;
     padding: 8px;
   }
 
-  .piecesTitle,
-  .puzzleTitle {
+  .piecesTitle:not(#\#):not(#\#), .puzzleTitle:not(#\#):not(#\#) {
     font-size: 13px;
     padding: 8px;
     margin-bottom: 8px;
   }
 
-  .piecesArea {
+  .piecesArea:not(#\#):not(#\#) {
     gap: 10px;
   }
 
-  .piecesGrid {
+  .piecesGrid:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 4px;
     padding: 6px;
@@ -659,7 +659,7 @@
     overflow: hidden;
   }
 
-  .piece {
+  .piece:not(#\#):not(#\#) {
     font-size: 16px;
     padding: 2px;
     border: 2px solid var(--forest-green);
@@ -668,15 +668,15 @@
     touch-action: manipulation;
   }
 
-  .piece:hover:not(.placed) {
+  .piece:hover:not(.placed):not(#\#):not(#\#) {
     transform: translateY(-3px) scale(1.03);
   }
 
-  .puzzleArea {
+  .puzzleArea:not(#\#):not(#\#) {
     gap: 10px;
   }
 
-  .puzzleGrid {
+  .puzzleGrid:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 0 !important;
     padding: 6px;
@@ -688,53 +688,53 @@
     overflow: hidden;
   }
 
-  .slot {
+  .slot:not(#\#):not(#\#) {
     border-radius: 0;
     border: 1px solid rgba(45, 80, 22, 0.2);
     font-size: 16px;
     min-height: 80px;
   }
 
-  .slot:hover:not(.filled) {
+  .slot:hover:not(.filled):not(#\#):not(#\#) {
     box-shadow: 0 2px 8px rgba(255, 179, 0, 0.3);
   }
 
-  .slotContent {
+  .slotContent:not(#\#):not(#\#) {
     font-size: 16px;
   }
 
-  .slotLabel {
+  .slotLabel:not(#\#):not(#\#) {
     font-size: 18px;
   }
 
-  .overlayBox {
+  .overlayBox:not(#\#):not(#\#) {
     max-width: 90vw;
     max-height: 90vh;
     padding: 20px 15px;
   }
 
-  .overlayTitle {
+  .overlayTitle:not(#\#):not(#\#) {
     font-size: 18px;
     margin-bottom: 12px;
   }
 
-  .startButton {
+  .startButton:not(#\#):not(#\#) {
     font-size: 16px;
     padding: 12px 24px;
   }
 
-  .memoryGrid {
+  .memoryGrid:not(#\#):not(#\#) {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
     padding: 10px;
     min-height: auto;
   }
 
-  .memoryCard {
+  .memoryCard:not(#\#):not(#\#) {
     height: 70px;
   }
 
-  .circle {
+  .circle:not(#\#):not(#\#) {
     width: 30px;
     height: 30px;
   }

@@ -311,6 +311,7 @@
   color: #14532d;
   line-height: 1;
 }
+.phepCaSau:not(#\#):not(#\#) { font-size: 46px; padding: 18px 16px; white-space: nowrap; }
 .gachChuc:not(#\#):not(#\#) { color: #dc2626; text-decoration: underline 6px #fca5a5; text-underline-offset: 8px; }
 .oDau:not(#\#):not(#\#) {
   width: 100px; height: 100px;
@@ -477,6 +478,7 @@
   .khung:not(#\#):not(#\#) { padding: 10px 8px 16px; border-width: 4px; }
   .ho img:not(#\#):not(#\#) { width: 64px; height: 64px; }
   .soCaSau:not(#\#):not(#\#) { font-size: 48px; padding: 8px 12px; }
+  .phepCaSau:not(#\#):not(#\#) { font-size: 30px; padding: 16px 10px; }
   .oDau:not(#\#):not(#\#) { width: 72px; height: 72px; }
   .nutDau:not(#\#):not(#\#) { width: 88px; }
   .dauTau:not(#\#):not(#\#) { width: 92px; height: 70px; }

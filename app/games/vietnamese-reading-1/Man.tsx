@@ -67,7 +67,7 @@ export function ManGhep({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauGhe
         </div>
       </div>
       <p className={s.chuThich}>{chonVan ? 'Chọn vần:' : 'Chọn âm đầu:'}</p>
-      <div className={s.hangNgang}>
+      <div className={cx(s.hangNgang, cau.chon.length === 4 && s.hangBon)}>
         {cau.chon.map((x) => (
           <button
             key={x}
@@ -80,7 +80,8 @@ export function ManGhep({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauGhe
           </button>
         ))}
       </div>
-      {cau.doiAm.length > 0 && (
+      {/* Khi bé chọn vần, dòng “cùng vần …” sẽ lộ đáp án: chỉ hiện sau khi làm xong. */}
+      {cau.doiAm.length > 0 && (!chonVan || xong) && (
         <div className={s.doiAm}>
           <span>Đổi âm đầu, cùng vần {cau.van}:</span>
           {cau.doiAm.map((d) => (
@@ -209,7 +210,7 @@ export function ManNgheVan({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<Cau
         </button>
         <div className={s.bongVan}>vần “{cau.van}”</div>
       </div>
-      <div className={cx(s.luoiTranh, cau.tranh.length > 3 && s.luoiBon)}>
+      <div className={cx(s.luoiTranh, cau.tranh.length === 4 && s.luoiBon)}>
         {cau.tranh.map((t) => {
           const daCham = da.includes(t.ma);
           const dung = t.ma === cau.dung;
@@ -502,7 +503,7 @@ function TachAm({ tieng, sang }: { tieng: string; sang: boolean }) {
 export function ManNgheViet({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauNgheViet>) {
   const [bo, setBo] = useState<string[]>([]);
   const [xong, setXong] = useState(false);
-  const mau = [s.oXanhLa, s.oVang, s.oHong];
+  const mau = [s.oXanhLa, s.oVang, s.oHong, s.oXanh];
 
   const chon = (t: string) => {
     if (khoa || xong || bo.includes(t)) return;
@@ -533,12 +534,12 @@ export function ManNgheViet({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauNghe
           </span>
         </div>
       </div>
-      <div className={s.hangNgang}>
+      <div className={cx(s.hangNgang, cau.chon.length === 4 && s.hangBon)}>
         {cau.chon.map((t, k) => (
           <button
             key={t}
             type="button"
-            className={cx(s.nutO, s.nutTu, mau[k % 3], bo.includes(t) && s.mo, xong && t === cau.dung && s.dung, goiY >= 3 && !xong && t === cau.dung && s.chiRa)}
+            className={cx(s.nutO, s.nutTu, mau[k % mau.length], bo.includes(t) && s.mo, xong && t === cau.dung && s.dung, goiY >= 3 && !xong && t === cau.dung && s.chiRa)}
             disabled={khoa}
             onClick={() => chon(t)}
           >
@@ -594,9 +595,11 @@ export function ManCong({ cau, goiY, khoa, onDung, onSai, anh }: PropsMan<CauCon
           >
             <Cong chu={c.chu} mau={c.hep ? 'pink' : 'blue'} size={190} />
             <span className={s.choQua}>
-              {c.cho.map((v) => (
-                <i key={v} className={cx(goiY >= 1 && !xong && v === nguyenAm && s.amSangO)}>{v}</i>
-              ))}
+              {cau.anCho && goiY < 1 && !xong
+                ? <i className={s.choAn}>?</i>
+                : c.cho.map((v) => (
+                  <i key={v} className={cx(goiY >= 1 && !xong && v === nguyenAm && s.amSangO)}>{v}</i>
+                ))}
             </span>
             <span className={s.daQua}>
               {qua[k].map((w) => <b key={w} className={s.hienRa}>{w}</b>)}

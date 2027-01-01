@@ -37,13 +37,16 @@ export function ManThemQue({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
   const [gop, setGop] = useState(false);
   const [o, setO] = useState('');
   const [rung, setRung] = useState(false);
-  const daGop = gop || goiY >= 1 || khoa;
+  const daGop = !cau.tim && (gop || goiY >= 1 || khoa);
+  // Bậc Khó (tim): a + ? = kq, đáp án là số que thêm b (một chữ số).
+  const dapAn = cau.tim ? cau.b : kq;
+  const dai = String(dapAn).length;
 
   const dien = (ch: string) => {
-    const moi = (o + ch).slice(0, 2);
+    const moi = (o + ch).slice(0, dai);
     setO(moi);
-    if (moi.length < 2) return;
-    if (Number(moi) === kq) onDung();
+    if (moi.length < dai) return;
+    if (Number(moi) === dapAn) onDung();
     else {
       onSai();
       setO('');
@@ -66,26 +69,34 @@ export function ManThemQue({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
           {!daGop && (
             <>
               <span className={s.dauLon}>+</span>
-              <div className={cx(s.queRoi, s.queThem)}>
-                {Array.from({ length: cau.b }, (_, i) => <Que key={i} h={84} hong />)}
-              </div>
+              {cau.tim && !khoa ? (
+                <span className={s.boHoi}>?</span>
+              ) : (
+                <div className={cx(s.queRoi, s.queThem)}>
+                  {Array.from({ length: cau.b }, (_, i) => <Que key={i} h={84} hong />)}
+                </div>
+              )}
             </>
           )}
         </div>
         {(!cau.itGoiY || goiY >= 1 || khoa) && (
           <div className={s.nhanDuoi}>
             <span className={s.nhanTim}>{c} bó = {c} chục</span>
-            <span className={s.nhanHong}>{daGop ? `${d} + ${cau.b} = ${d + cau.b} que rời` : `${d} que rời + ${cau.b} que`}</span>
+            <span className={s.nhanHong}>
+              {cau.tim ? `${d} que rời, cần có ${dv(kq)} que rời` : daGop ? `${d} + ${cau.b} = ${d + cau.b} que rời` : `${d} que rời + ${cau.b} que`}
+            </span>
           </div>
         )}
       </div>
-      {!daGop && (
+      {!daGop && !cau.tim && (
         <button type="button" className={cx(k.nutTo, s.nutHong)} disabled={khoa} onClick={() => { setGop(true); nhac(d === 0 ? `Các bó giữ nguyên. Thêm ${cau.b} que rời.` : `Các bó giữ nguyên. Gộp que rời: ${d} que và ${cau.b} que.`); }}>
           Gộp que rời
         </button>
       )}
       <div className={cx(s.phepTinh, rung && k.rung)}>
-        {cau.a} + {cau.b} = <O gt={o} dang goi={goiY >= 3 && kq} rong />
+        {cau.tim
+          ? <>{cau.a} + <O gt={o} dang goi={goiY >= 3 && cau.b} /> = {kq}</>
+          : <>{cau.a} + {cau.b} = <O gt={o} dang goi={goiY >= 3 && kq} rong /></>}
       </div>
       <BanPhim onSo={dien} onXoa={() => setO(o.slice(0, -1))} khoa={khoa} />
     </div>
@@ -94,19 +105,34 @@ export function ManThemQue({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
 
 /* ─────────── 2. Cộng, trừ số tròn chục ─────────── */
 
+/** Số vẽ bằng bó chục và que rời. bot: số bó cuối tô mờ (đã bớt đi). */
+function SoQue({ n, bot = 0, them }: { n: number; bot?: number; them?: boolean }) {
+  const c = chuc(n);
+  return (
+    <div className={cx(s.nhomBo, them && s.nhomThem)}>
+      {Array.from({ length: c }, (_, i) => (
+        <span key={i} className={cx(i >= c - bot && s.boBot)}><Bo h={84} /></span>
+      ))}
+      {Array.from({ length: dv(n) }, (_, i) => <Que key={`q${i}`} h={84} />)}
+    </div>
+  );
+}
+
 export function ManTronChuc({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauTronChuc>) {
-  const x = cau.a / 10;
-  const y = cau.b / 10;
   const kq = tinh(cau.phep, cau.a, cau.b);
-  // Bậc Khó (tim): tìm số còn thiếu — đáp án là b (y chục) thay cho kết quả.
-  const can1 = cau.tim ? y : kq / 10;
-  const can2 = cau.tim ? cau.b : kq;
-  const z = kq / 10;
+  const an: 'a' | 'b' | 'kq' = cau.timA ? 'a' : cau.tim ? 'b' : 'kq';
+  // Bước 1: số chục ở ô trống; bước 2: cả số ở ô trống.
+  const giaTri = { a: cau.a, b: cau.b, kq };
+  const can1 = chuc(giaTri[an]);
+  const can2 = giaTri[an];
+  const dai2 = String(can2).length;
   const [o1, setO1] = useState('');
   const [o2, setO2] = useState('');
   const [rung, setRung] = useState(false);
   const buoc = o1 === '' ? 1 : 2;
   const lac = () => { setRung(true); window.setTimeout(() => setRung(false), 500); };
+  const d = dauViet(cau.phep);
+  const cong = cau.phep === '+';
 
   const dien = (ch: string) => {
     if (buoc === 1) {
@@ -114,83 +140,61 @@ export function ManTronChuc({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauTron
       else { onSai(); lac(); }
       return;
     }
-    const moi = (o2 + ch).slice(0, 2);
+    const moi = (o2 + ch).slice(0, dai2);
     setO2(moi);
-    if (moi.length < 2) return;
+    if (moi.length < dai2) return;
     if (Number(moi) === can2) onDung();
     else { onSai(); setO2(''); lac(); }
   };
 
-  if (cau.tim) {
-    const d = dauViet(cau.phep);
-    return (
-      <div className={k.manCot}>
-        <div className={s.bang}>
-          <div className={s.hangQue}>
-            <div className={s.nhomBo}>
-              {Array.from({ length: x }, (_, i) => (
-                <span key={i} className={cx(khoa && cau.phep === '-' && i >= z && s.boBot)}><Bo h={84} /></span>
-              ))}
-            </div>
-            {cau.phep === '+' && (
-              <>
-                <span className={s.dauLon}>+</span>
-                {khoa
-                  ? <div className={cx(s.nhomBo, s.nhomThem)}>{Array.from({ length: y }, (_, i) => <Bo key={i} h={84} />)}</div>
-                  : <span className={s.boHoi}>?</span>}
-              </>
-            )}
-          </div>
-          <div className={s.nhanDuoi}>
-            {cau.phep === '+' ? (
-              <><span className={s.nhanTim}>có {x} bó</span><span className={s.nhanHong}>cần có {z} bó</span></>
-            ) : (
-              <><span className={s.nhanTim}>có {x} bó</span><span className={s.nhanHong}>bớt ? bó, còn {z} bó</span></>
-            )}
-          </div>
-        </div>
-        <div className={cx(s.phepTinh, s.phepNho, buoc === 1 && rung && k.rung)}>
-          {x} chục {d} <O gt={o1} dang={buoc === 1} goi={goiY >= 3 && buoc === 1 && can1} /> chục = {z} chục
-        </div>
-        <div className={cx(s.phepTinh, buoc === 1 && k.mo, buoc === 2 && rung && k.rung)}>
-          {cau.a} {d} <O gt={o2} dang={buoc === 2} goi={goiY >= 3 && buoc === 2 && can2} rong /> = {kq}
-        </div>
-        <BanPhim onSo={dien} onXoa={() => (buoc === 2 && o2 ? setO2(o2.slice(0, -1)) : undefined)} khoa={khoa} />
-      </div>
-    );
-  }
+  const hoi = <span className={s.boHoi}>?</span>;
+  const hien = (x: 'a' | 'b') => an !== x || khoa;
+  // Dòng chục và dòng số: ô trống nằm đúng chỗ số cần tìm.
+  const dong = (vai: 'a' | 'b' | 'kq', b1: boolean) => {
+    if (vai !== an) return b1 ? <>{chuc(giaTri[vai])} chục</> : <>{giaTri[vai]}</>;
+    return b1
+      ? <><O gt={o1} dang={buoc === 1} goi={goiY >= 3 && buoc === 1 && can1} /> chục</>
+      : <O gt={o2} dang={buoc === 2} goi={goiY >= 3 && buoc === 2 && can2} rong />;
+  };
 
   return (
     <div className={k.manCot}>
       <div className={s.bang}>
         <div className={s.hangQue}>
-          {cau.phep === '+' ? (
+          {cong ? (
             <>
-              <div className={s.nhomBo}>{Array.from({ length: x }, (_, i) => <Bo key={i} h={84} />)}</div>
+              {hien('a') ? <SoQue n={cau.a} /> : hoi}
               <span className={s.dauLon}>+</span>
-              <div className={cx(s.nhomBo, s.nhomThem)}>{Array.from({ length: y }, (_, i) => <Bo key={i} h={84} />)}</div>
+              {hien('b') ? <SoQue n={cau.b} them /> : hoi}
+            </>
+          ) : an === 'a' && !khoa ? (
+            <>
+              {hoi}
+              <span className={s.dauLon}>−</span>
+              <SoQue n={cau.b} them />
             </>
           ) : (
-            <div className={s.nhomBo}>
-              {Array.from({ length: x }, (_, i) => (
-                <span key={i} className={cx(i >= x - y && s.boBot)}><Bo h={84} /></span>
-              ))}
-            </div>
+            <SoQue n={cau.a} bot={hien('b') ? chuc(cau.b) : 0} />
           )}
         </div>
         <div className={s.nhanDuoi}>
-          {cau.phep === '+' ? (
-            <><span className={s.nhanTim}>{x} bó</span><span className={s.nhanHong}>thêm {y} bó</span></>
+          {an === 'kq' ? (
+            <><span className={s.nhanTim}>{chuc(cau.a)} bó{dv(cau.a) ? ` ${dv(cau.a)} que` : ''}</span>
+              <span className={s.nhanHong}>{cong ? `thêm ${chuc(cau.b)} bó${dv(cau.b) ? ` ${dv(cau.b)} que` : ''}` : `bớt ${chuc(cau.b)} bó`}</span></>
+          ) : an === 'b' ? (
+            <><span className={s.nhanTim}>có {chuc(cau.a)} bó{dv(cau.a) ? ` ${dv(cau.a)} que` : ''}</span>
+              <span className={s.nhanHong}>{cong ? `thêm ? bó, có ${chuc(kq)} bó` : `bớt ? bó, còn ${chuc(kq)} bó`}{dv(kq) ? ` ${dv(kq)} que` : ''}</span></>
           ) : (
-            <><span className={s.nhanTim}>{x} bó</span><span className={s.nhanHong}>bớt {y} bó</span></>
+            <><span className={s.nhanTim}>lúc đầu ? bó</span>
+              <span className={s.nhanHong}>{cong ? 'thêm' : 'bớt'} {chuc(cau.b)} bó, {cong ? 'có' : 'còn'} {chuc(kq)} bó{dv(kq) ? ` ${dv(kq)} que` : ''}</span></>
           )}
         </div>
       </div>
       <div className={cx(s.phepTinh, s.phepNho, buoc === 1 && rung && k.rung)}>
-        {x} chục {dauViet(cau.phep)} {y} chục = <O gt={o1} dang={buoc === 1} goi={goiY >= 3 && buoc === 1 && kq / 10} /> chục
+        {dong('a', true)} {d} {dong('b', true)} = {dong('kq', true)}
       </div>
       <div className={cx(s.phepTinh, buoc === 1 && k.mo, buoc === 2 && rung && k.rung)}>
-        {cau.a} {dauViet(cau.phep)} {cau.b} = <O gt={o2} dang={buoc === 2} goi={goiY >= 3 && buoc === 2 && kq} rong />
+        {dong('a', false)} {d} {dong('b', false)} = {dong('kq', false)}
       </div>
       <BanPhim onSo={dien} onXoa={() => (buoc === 2 && o2 ? setO2(o2.slice(0, -1)) : undefined)} khoa={khoa} />
     </div>
@@ -277,23 +281,28 @@ export function ManHuKeo({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauH
   const [lay, setLay] = useState<number[]>([]);
   const [o, setO] = useState('');
   const [rung, setRung] = useState(false);
-  const xongLay = lay.length >= cau.b;
+  // Bậc Khó (tim): biết còn lại, hỏi Hổ lấy mấy cái; chạm kẹo chỉ để đếm, không bắt buộc.
+  const xongLay = cau.tim || lay.length >= cau.b;
+  const dapAn = cau.tim ? cau.b : kq;
+  const dai = String(dapAn).length;
 
   const layKeo = (i: number) => {
-    if (khoa || lay.includes(i)) return;
+    if (khoa) return;
+    if (cau.tim) { setLay(lay.includes(i) ? lay.filter((x) => x !== i) : [...lay, i]); return; }
+    if (lay.includes(i)) return;
     if (xongLay) { nhac(`Hổ chỉ lấy ${cau.b} cái thôi. Giờ con viết số kẹo còn lại nhé.`); return; }
     setLay([...lay, i]);
   };
   const dien = (ch: string) => {
     if (!xongLay) { nhac(`Con chạm ${cau.b} cái kẹo rời cho Hổ lấy trước nhé.`); return; }
-    const moi = (o + ch).slice(0, 2);
+    const moi = (o + ch).slice(0, dai);
     setO(moi);
-    if (moi.length < 2) return;
-    if (Number(moi) === kq) onDung();
+    if (moi.length < dai) return;
+    if (Number(moi) === dapAn) onDung();
     else { onSai(); setO(''); setRung(true); window.setTimeout(() => setRung(false), 500); }
   };
   // Mức 3: chỉ các kẹo rời cuối cùng cho bé chạm.
-  const canChi = (i: number) => goiY >= 3 && !xongLay && !lay.includes(i) && i >= d - (cau.b - lay.length);
+  const canChi = (i: number) => goiY >= 3 && !cau.tim && !xongLay && !lay.includes(i) && i >= d - (cau.b - lay.length);
 
   return (
     <div className={k.manCot}>
@@ -324,12 +333,14 @@ export function ManHuKeo({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauH
         {(!cau.itGoiY || goiY >= 1 || khoa) && (
           <div className={s.nhanDuoi}>
             <span className={s.nhanTim}>{c} túi = {c} chục</span>
-            <span className={s.nhanHong}>{d} kẹo rời{lay.length ? `, Hổ lấy ${lay.length}` : ''}</span>
+            <span className={s.nhanHong}>{cau.tim ? `${d} kẹo rời, còn lại ${dv(kq)} kẹo rời` : `${d} kẹo rời${lay.length ? `, Hổ lấy ${lay.length}` : ''}`}</span>
           </div>
         )}
       </div>
       <div className={cx(s.phepTinh, !xongLay && k.mo, rung && k.rung)}>
-        {cau.a} − {cau.b} = <O gt={o} dang={xongLay} goi={goiY >= 3 && xongLay && kq} rong />
+        {cau.tim
+          ? <>{cau.a} − <O gt={o} dang goi={goiY >= 3 && cau.b} /> = {kq}</>
+          : <>{cau.a} − {cau.b} = <O gt={o} dang={xongLay} goi={goiY >= 3 && xongLay && kq} rong /></>}
       </div>
       <BanPhim onSo={dien} onXoa={() => setO(o.slice(0, -1))} khoa={khoa} />
     </div>
@@ -344,18 +355,21 @@ export function ManBongBay({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
   const [xong, setXong] = useState(false);
   const kq = cau.a - cau.b;
   const hoiBay = cau.hoi === 'bay';
-  // Hỏi số bay mất: tính a − (số còn lại); hỏi số còn lại: tính a − b.
+  const hoiDau = cau.hoi === 'dau';
+  // Hỏi số bay mất: tính a − (số còn lại); hỏi số còn lại: tính a − b; hỏi lúc đầu: tính (còn lại) + b.
   const tru = hoiBay ? kq : cau.b;
-  const dung = `${cau.a} − ${tru}`;
+  const dung = hoiDau ? `${kq} + ${cau.b}` : `${cau.a} − ${tru}`;
   const hen = useHen();
 
   const chon = (x: string) => {
     if (khoa || chonDung || bo.includes(x)) return;
     if (x === dung) {
       setChonDung(true);
-      nhac(hoiBay
-        ? `Đúng rồi, số bay mất là lúc đầu bớt đi số còn lại. Giờ con đặt tính ${cau.a} trừ ${tru}, đơn vị trước nhé.`
-        : `Đúng rồi, bay mất là bớt đi. Giờ con đặt tính ${cau.a} trừ ${tru}, đơn vị trước nhé.`);
+      nhac(hoiDau
+        ? `Đúng rồi, lúc đầu là số còn lại gộp với số bay mất. Giờ con đặt tính ${kq} cộng ${cau.b}, đơn vị trước nhé.`
+        : hoiBay
+          ? `Đúng rồi, số bay mất là lúc đầu bớt đi số còn lại. Giờ con đặt tính ${cau.a} trừ ${tru}, đơn vị trước nhé.`
+          : `Đúng rồi, bay mất là bớt đi. Giờ con đặt tính ${cau.a} trừ ${tru}, đơn vị trước nhé.`);
     }
     else { setBo([...bo, x]); onSai(); }
   };
@@ -363,7 +377,7 @@ export function ManBongBay({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
   return (
     <div className={k.manCot}>
       <div className={cx(s.bang, s.bangTroi)}>
-        <CanhBongBay cam={xong ? kq : cau.a} bayDi={hoiBay && !xong ? '?' : cau.b} lopBay={s.bayDi} />
+        <CanhBongBay cam={hoiDau ? (xong ? cau.a : '?') : xong ? kq : cau.a} bayDi={hoiBay && !xong ? '?' : cau.b} lopBay={s.bayDi} />
       </div>
 
       {!chonDung ? (
@@ -379,12 +393,12 @@ export function ManBongBay({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
           </div>
         </>
       ) : (
-        <CotTinh phep="-" a={cau.a} b={tru} goiY={goiY} khoa={khoa || xong} nhac={nhac} onSai={onSai}
+        <CotTinh phep={hoiDau ? '+' : '-'} a={hoiDau ? kq : cau.a} b={tru} goiY={goiY} khoa={khoa || xong} nhac={nhac} onSai={onSai}
           onXong={() => { setXong(true); hen(onDung, 350); }} />
       )}
       {xong && (
         <p className={cx(s.phepTinh, s.phepNho, k.hienRa)}>
-          {hoiBay ? <>Có <b className={s.soKq}>{cau.b}</b> quả bóng bay mất.</> : <>Hổ còn lại <b className={s.soKq}>{kq}</b> quả bóng.</>}
+          {hoiDau ? <>Lúc đầu Hổ có <b className={s.soKq}>{cau.a}</b> quả bóng.</> : hoiBay ? <>Có <b className={s.soKq}>{cau.b}</b> quả bóng bay mất.</> : <>Hổ còn lại <b className={s.soKq}>{kq}</b> quả bóng.</>}
         </p>
       )}
     </div>
@@ -395,7 +409,6 @@ export function ManBongBay({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
 
 const HANG_THAP: OThap[][] = [['dinh'], ['g0', 'g1'], ['d0', 'd1', 'd2']];
 const MAU_HANG = ['sun', 'pur', 'pink'];
-const TRON_CHUC = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 export function ManThapCong({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauThapCong>) {
   const v = giaTriThap(cau.day);
@@ -412,7 +425,7 @@ export function ManThapCong({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<C
       setGiai(moi);
       setChonO(null);
       if (moi.length === cau.an.length) onDung();
-      else nhac(`Đúng! Còn một viên nữa.`);
+      else nhac(cau.an.length - moi.length === 1 ? 'Đúng! Còn một viên nữa.' : `Đúng! Còn ${cau.an.length - moi.length} viên nữa.`);
     } else {
       onSai();
       setRung(true);
@@ -448,8 +461,8 @@ export function ManThapCong({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<C
         </div>
       </div>
       <p className={k.chuThich}>Chạm viên trống, rồi chọn số:</p>
-      <div className={s.luoiSo}>
-        {TRON_CHUC.map((n) => (
+      <div className={s.luoiSo} style={{ gridTemplateColumns: `repeat(${cau.chon.length > 6 ? 4 : 3}, 1fr)` }}>
+        {cau.chon.map((n) => (
           <button key={n} type="button" disabled={khoa} className={cx(s.theSoChon, goiY >= 3 && dang && n === v[dang] && k.chiRa)} onClick={() => chonSo(n)}>
             {n}
           </button>

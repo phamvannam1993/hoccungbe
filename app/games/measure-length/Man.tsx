@@ -201,7 +201,7 @@ function KepSoSanh({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauKepGiay>) {
   const [daChon, setDaChon] = useState<number | null>(null);
   const n2 = cau.n2 ?? 1;
   const hang = [{ n: cau.n, mau: cau.mau }, { n: n2, mau: cau.mau2 ?? 'blue' }];
-  const chonBut = cau.hoi !== 'hon-may';
+  const chonBut = cau.hoi === 'dai-hon' || cau.hoi === 'ngan-hon';
   const dungHang = (cau.n > n2) === (cau.hoi === 'dai-hon') ? 0 : 1;
   const hieu = Math.abs(cau.n - n2);
   const w = Math.max(250, X0 + Math.max(cau.n, n2) * U_KEP + 36);
@@ -263,7 +263,7 @@ function KepSoSanh({ cau, goiY, khoa, onDung, onSai }: PropsMan<CauKepGiay>) {
         <p className={k.chuThich}>Chạm vào bút chì {cau.hoi === 'dai-hon' ? 'dài hơn' : 'ngắn hơn'}. Chạm kẹp để đếm.</p>
       ) : (
         <>
-          <p className={s.cauHoi}>Bút dài hơn bút kia mấy kẹp giấy?</p>
+          <p className={s.cauHoi}>{cau.hoi === 'kem-may' ? 'Bút ngắn hơn bút kia mấy kẹp giấy?' : 'Bút dài hơn bút kia mấy kẹp giấy?'}</p>
           <TheSo so={cau.chon} dung={hieu} goiY={goiY} khoa={khoa} daChon={daChon} onChon={chonSo} bo={bo} />
         </>
       )}
@@ -361,8 +361,10 @@ export function ManThuoc({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauT
 
 /* ─────────── 4. Đoán rồi đo ─────────── */
 
-const U_TAY = 44;
-const SO_DOAN = [2, 3, 4, 5, 6, 7, 8];
+/** Bề rộng một gang tay trong khung 360; đồ vật dài 9 gang thì thu nhỏ tay lại cho vừa. */
+const uTay = (n: number) => (n > 8 ? 38 : 44);
+/** Các số để đoán / chọn: bậc Khó (7–9 gang) dịch lên một số. */
+const soDoan = (bac: number) => (bac === 3 ? [3, 4, 5, 6, 7, 8, 9] : [2, 3, 4, 5, 6, 7, 8]);
 
 export function ManDoan({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauDoan>) {
   const [doan, setDoan] = useState<number | null>(null);
@@ -371,6 +373,8 @@ export function ManDoan({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauDo
   const [bo, setBo] = useState<number[]>([]);
   const [daChon, setDaChon] = useState<number | null>(null);
   const hen = useRef<number | undefined>(undefined);
+  const U_TAY = uTay(cau.n);
+  const SO_DOAN = soDoan(cau.bac);
   const x0 = Math.round((360 - cau.n * U_TAY) / 2);
   const ten = tenDoVat(cau.vat);
   const daDoXong = hien >= cau.n;
@@ -390,7 +394,7 @@ export function ManDoan({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<CauDo
     hen.current = window.setInterval(() => {
       dem += 1;
       setHien(dem);
-      if (cau.bac < 3) speakText(String(dem)); // bậc Khó: bé tự đếm
+      if (cau.bac === 1) speakText(String(dem)); // bậc Vừa, Khó: bé tự đếm
       if (dem >= cau.n) {
         window.clearInterval(hen.current);
         const lech = Math.abs(doan - cau.n);
@@ -509,6 +513,21 @@ export function ManRuyBang({ cau, goiY, khoa, onDung, onSai, nhac }: PropsMan<Ca
         <Chu x={Math.min(xb + 8, 300)} y={69} size={15} fill="#6d2fc4" anchor="start">{cau.b} cm</Chu>
         <line x1={xb} y1={8} x2={xb} y2={110} stroke="#ff8a3d" strokeWidth="1.6" strokeDasharray="4 4" />
         <Ngoac x1={xb} x2={X0 + wa} y={102} chu={khoa ? `${cau.kq} cm` : '? cm'} mau="#0f8a66" />
+      </>
+    );
+  } else if (cau.kieu === 'thieu') {
+    // Cả dải dài a; phần còn lại (b) tô đậm, đoạn đã cắt mờ đi và hỏi "? cm".
+    const wCon = Math.max(24, cau.b * ti);
+    const xCat = X0 + wCon;
+    const wCat = Math.max(24, wa - wCon);
+    tranh = (
+      <>
+        <Ngoac x1={X0} x2={xCat + wCat} y={34} chu={`${cau.a} cm`} duoi={false} mau="#d61f63" />
+        <RuyBang x={X0} y={56} dai={wCon} mau="pink" />
+        <RuyBang x={xCat} y={56} dai={wCat} mau="pink" mo />
+        <Keo x={xCat} y={72} />
+        <Ngoac x1={X0} x2={xCat} y={102} chu={`còn ${cau.b} cm`} mau="#6c6282" />
+        <Ngoac x1={xCat} x2={xCat + wCat} y={102} chu={khoa ? `cắt ${cau.kq} cm` : 'cắt ? cm'} mau="#0f8a66" />
       </>
     );
   } else {

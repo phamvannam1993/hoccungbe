@@ -1,9 +1,11 @@
-.page {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.page:not(#\#):not(#\#) {
   font-family: Arial, Helvetica, sans-serif;
   margin-bottom: 20px;
 }
 
-.gameShell {
+.gameShell:not(#\#):not(#\#) {
   min-height: 720px;
   position: relative;
   overflow: hidden;
@@ -17,7 +19,7 @@
     inset 0 0 0 2px rgba(65, 149, 211, 0.1);
 }
 
-.gameShell::before {
+.gameShell:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
@@ -34,23 +36,19 @@
     radial-gradient(ellipse at 86% 88%, #63b940 0 92px, transparent 93px);
 }
 
-.header,
-.promptCard,
-.playArea,
-.footer,
-.progress {
+.header:not(#\#):not(#\#), .promptCard:not(#\#):not(#\#), .playArea:not(#\#):not(#\#), .footer:not(#\#):not(#\#), .progress:not(#\#):not(#\#) {
   position: relative;
   z-index: 3;
 }
 
-.header {
+.header:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: 62px 82px 1fr 128px;
   gap: 14px;
   align-items: center;
 }
 
-.homeButton {
+.homeButton:not(#\#):not(#\#) {
   width: 60px;
   height: 60px;
   border: 0;
@@ -64,12 +62,12 @@
   transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.homeButton:hover {
+.homeButton:hover:not(#\#):not(#\#) {
   transform: translateY(-3px);
   box-shadow: 0 10px 0 #1067ad, 0 16px 28px rgba(35, 118, 184, 0.35);
 }
 
-.mascot {
+.mascot:not(#\#):not(#\#) {
   width: 78px;
   height: 78px;
   display: grid;
@@ -81,7 +79,7 @@
   box-shadow: 0 9px 18px rgba(59, 106, 150, 0.16);
 }
 
-.titleCard {
+.titleCard:not(#\#):not(#\#) {
   padding: 14px 24px;
   border-radius: 30px;
   background: #fff8e8;
@@ -89,7 +87,7 @@
   box-shadow: 0 8px 18px rgba(49, 104, 144, 0.08);
 }
 
-.titleCard h1 {
+.titleCard h1:not(#\#):not(#\#) {
   margin: 0;
   color: #174d91;
   font-size: clamp(25px, 3vw, 36px);
@@ -99,7 +97,7 @@
   text-shadow: 0 2px 4px rgba(23, 77, 145, 0.08);
 }
 
-.titleCard p {
+.titleCard p:not(#\#):not(#\#) {
   margin: 7px 0 0;
   color: #46596d;
   font-size: clamp(14px, 1.5vw, 18px);
@@ -108,7 +106,7 @@
   text-shadow: 0 1px 2px rgba(70, 89, 109, 0.06);
 }
 
-.scoreCard {
+.scoreCard:not(#\#):not(#\#) {
   justify-self: end;
   display: flex;
   align-items: center;
@@ -123,7 +121,7 @@
   box-shadow: 0 8px 16px rgba(49, 104, 144, 0.1);
 }
 
-.progress {
+.progress:not(#\#):not(#\#) {
   height: 12px;
   margin-top: 14px;
   overflow: hidden;
@@ -132,14 +130,14 @@
   border: 1px solid rgba(81, 141, 186, 0.18);
 }
 
-.progress div {
+.progress div:not(#\#):not(#\#) {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #ffcf47, #ff8f49);
   transition: width 0.25s ease;
 }
 
-.promptCard {
+.promptCard:not(#\#):not(#\#) {
   margin-top: 18px;
   min-height: 96px;
   display: flex;
@@ -153,7 +151,7 @@
   box-shadow: 0 12px 26px rgba(44, 107, 151, 0.12);
 }
 
-.promptLabel {
+.promptLabel:not(#\#):not(#\#) {
   display: block;
   color: #52687c;
   font-size: 17px;
@@ -161,7 +159,7 @@
   margin-bottom: 4px;
 }
 
-.promptCard strong {
+.promptCard strong:not(#\#):not(#\#) {
   display: block;
   color: #174d91;
   font-size: clamp(40px, 5vw, 64px);
@@ -170,7 +168,7 @@
   text-shadow: 0 3px 6px rgba(23, 77, 145, 0.12);
 }
 
-.speakerButton {
+.speakerButton:not(#\#):not(#\#) {
   min-width: 170px;
   height: 62px;
   border: 0;
@@ -184,12 +182,12 @@
   transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.speakerButton:hover {
+.speakerButton:hover:not(#\#):not(#\#) {
   transform: translateY(-3px);
   box-shadow: 0 10px 0 #dc9715, 0 16px 32px rgba(220, 151, 21, 0.26);
 }
 
-.playArea {
+.playArea:not(#\#):not(#\#) {
   height: 392px;
   margin-top: 18px;
   border-radius: 34px;
@@ -204,7 +202,7 @@
   box-shadow: inset 0 0 0 2px rgba(116, 189, 230, 0.08);
 }
 
-.sun {
+.sun:not(#\#):not(#\#) {
   position: absolute;
   right: 34px;
   top: 24px;
@@ -215,28 +213,27 @@
   box-shadow: 0 0 0 12px rgba(255, 229, 106, .28);
 }
 
-.cloudOne,
-.cloudTwo {
+.cloudOne:not(#\#):not(#\#), .cloudTwo:not(#\#):not(#\#) {
   position: absolute;
   border-radius: 999px;
   background: rgba(255,255,255,.72);
 }
 
-.cloudOne {
+.cloudOne:not(#\#):not(#\#) {
   width: 150px;
   height: 44px;
   left: 38px;
   top: 40px;
 }
 
-.cloudTwo {
+.cloudTwo:not(#\#):not(#\#) {
   width: 118px;
   height: 38px;
   right: 145px;
   top: 78px;
 }
 
-.bubble {
+.bubble:not(#\#):not(#\#) {
   position: absolute;
   width: clamp(122px, 13vw, 158px);
   height: clamp(122px, 13vw, 158px);
@@ -258,7 +255,7 @@
   transition: transform .15s cubic-bezier(0.34, 1.56, 0.64, 1), filter .15s ease, box-shadow .2s ease;
 }
 
-.bubble:hover {
+.bubble:hover:not(#\#):not(#\#) {
   filter: brightness(1.08) saturate(1.1);
   box-shadow:
     inset 0 8px 18px rgba(255,255,255,.82),
@@ -266,7 +263,7 @@
     0 24px 40px rgba(44, 107, 151, .25);
 }
 
-.bubble::before {
+.bubble:not(#\#):not(#\#)::before {
   content: "";
   position: absolute;
   top: 18px;
@@ -278,12 +275,12 @@
   transform: rotate(-28deg);
 }
 
-.bubbleEmoji {
+.bubbleEmoji:not(#\#):not(#\#) {
   font-size: clamp(42px, 5vw, 62px);
   line-height: 1;
 }
 
-.bubbleWord {
+.bubbleWord:not(#\#):not(#\#) {
   min-width: 72px;
   padding: 7px 12px;
   border-radius: 999px;
@@ -294,47 +291,47 @@
   line-height: 1;
 }
 
-.pink {
+.pink:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #ffc1d5 42%, #ff78a1 100%);
 }
 
-.orange {
+.orange:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #ffdf93 42%, #ffad36 100%);
 }
 
-.purple {
+.purple:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #d7c6ff 42%, #9d78ff 100%);
 }
 
-.blue {
+.blue:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #bdeaff 42%, #45b7ff 100%);
 }
 
-.green {
+.green:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #c9f6c2 42%, #63cf6e 100%);
 }
 
-.red {
+.red:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #ffb3ba 42%, #ff5757 100%);
 }
 
-.yellow {
+.yellow:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #fff4a3 42%, #ffd700 100%);
 }
 
-.teal {
+.teal:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #a8f0f0 42%, #20b2aa 100%);
 }
 
-.magenta {
+.magenta:not(#\#):not(#\#) {
   background: radial-gradient(circle at 35% 25%, #fff, #ffb3e6 42%, #e91e63 100%);
 }
 
-.wrong {
+.wrong:not(#\#):not(#\#) {
   animation: wrongShake .35s ease, floatBubble 5.8s ease-in-out infinite;
 }
 
-.footer {
+.footer:not(#\#):not(#\#) {
   margin-top: 18px;
   display: grid;
   grid-template-columns: 1fr 130px 126px 126px;
@@ -342,7 +339,7 @@
   align-items: center;
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   min-height: 54px;
   padding: 0 18px;
   display: flex;
@@ -356,19 +353,19 @@
   box-shadow: 0 8px 18px rgba(44, 107, 151, 0.1);
 }
 
-.message.ok {
+.message.ok:not(#\#):not(#\#) {
   background: #e9fff0;
   border-color: #8adea6;
   color: #19884a;
 }
 
-.message.bad {
+.message.bad:not(#\#):not(#\#) {
   background: #fff0f0;
   border-color: #ffb5b5;
   color: #c43131;
 }
 
-.roundInfo {
+.roundInfo:not(#\#):not(#\#) {
   min-height: 54px;
   place-items: center;
   border-radius: 18px;
@@ -380,7 +377,7 @@
   padding-left: 20px;
 }
 
-.actionButton {
+.actionButton:not(#\#):not(#\#) {
   height: 54px;
   border: 0;
   border-radius: 18px;
@@ -392,27 +389,24 @@
   transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.actionButton:hover {
+.actionButton:hover:not(#\#):not(#\#) {
   transform: translateY(-3px);
   box-shadow: 0 9px 0 rgba(0, 0, 0, 0.18), 0 14px 26px rgba(0, 0, 0, 0.15);
 }
 
-.reset {
+.reset:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #ff9159, #ff7438);
 }
 
-.next {
+.next:not(#\#):not(#\#) {
   background: linear-gradient(180deg, #5ecb7d, #2fac63);
 }
 
-.homeButton:active,
-.speakerButton:active,
-.actionButton:active,
-.bubble:active {
+.homeButton:active:not(#\#):not(#\#), .speakerButton:active:not(#\#):not(#\#), .actionButton:active:not(#\#):not(#\#), .bubble:active:not(#\#):not(#\#) {
   transform: translateY(4px);
 }
 
-.confetti {
+.confetti:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -420,7 +414,7 @@
   z-index: 12;
 }
 
-.confetti span {
+.confetti span:not(#\#):not(#\#) {
   position: absolute;
   top: -20px;
   width: 10px;
@@ -448,92 +442,92 @@
 }
 
 @media (max-width: 900px) {
-  .page {
+  .page:not(#\#):not(#\#) {
     padding: 10px;
     align-items: start;
   }
 
-  .gameShell {
+  .gameShell:not(#\#):not(#\#) {
     min-height: 900px;
     padding: 15px;
     border-radius: 30px;
     border-width: 5px;
   }
 
-  .header {
+  .header:not(#\#):not(#\#) {
     grid-template-columns: 48px 58px 1fr;
     gap: 10px;
   }
 
-  .homeButton {
+  .homeButton:not(#\#):not(#\#) {
     width: 46px;
     height: 46px;
     font-size: 25px;
   }
 
-  .mascot {
+  .mascot:not(#\#):not(#\#) {
     width: 58px;
     height: 58px;
     border-radius: 18px;
     font-size: 34px;
   }
 
-  .titleCard {
+  .titleCard:not(#\#):not(#\#) {
     padding: 11px 14px;
     border-radius: 22px;
   }
 
-  .scoreCard {
+  .scoreCard:not(#\#):not(#\#) {
     grid-column: 1 / -1;
     justify-self: start;
     padding: 8px 14px;
     font-size: 18px;
   }
 
-  .promptCard {
+  .promptCard:not(#\#):not(#\#) {
     align-items: stretch;
     flex-direction: column;
     border-radius: 24px;
   }
 
-  .speakerButton {
+  .speakerButton:not(#\#):not(#\#) {
     width: 100%;
   }
 
-  .playArea {
+  .playArea:not(#\#):not(#\#) {
     height: 520px;
   }
 
-  .bubble {
+  .bubble:not(#\#):not(#\#) {
     width: 116px;
     height: 116px;
   }
 
-  .bubbleWord {
+  .bubbleWord:not(#\#):not(#\#) {
     font-size: 17px;
   }
 
-  .footer {
+  .footer:not(#\#):not(#\#) {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 520px) {
-  .playArea {
+  .playArea:not(#\#):not(#\#) {
     height: 560px;
   }
 
-  .bubble {
+  .bubble:not(#\#):not(#\#) {
     width: 102px;
     height: 102px;
     padding: 14px 8px 14px;
   }
 
-  .bubbleEmoji {
+  .bubbleEmoji:not(#\#):not(#\#) {
     font-size: 38px;
   }
 
-  .bubbleWord {
+  .bubbleWord:not(#\#):not(#\#) {
     font-size: 15px;
     padding: 6px 9px;
   }

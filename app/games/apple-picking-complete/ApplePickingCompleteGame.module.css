@@ -1,4 +1,6 @@
-.app {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.app:not(#\#):not(#\#) {
   width: 100%;
   max-width: 1152px;
   margin: 16px auto;
@@ -8,7 +10,7 @@
   box-shadow: 0 10px 40px rgba(0,0,0,0.15);
 }
 
-.game {
+.game:not(#\#):not(#\#) {
   width: 100%;
   border: 8px solid #1e4012;
   border-radius: 24px;
@@ -20,7 +22,7 @@
 }
 
 /* ─── Overlays ────────────────────────────────────────────── */
-.startOverlay {
+.startOverlay:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 80;
@@ -31,7 +33,7 @@
   backdrop-filter: blur(4px);
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   padding: 18px 38px;
   font-size: 22px;
   font-weight: 900;
@@ -45,11 +47,11 @@
   transition: transform 0.15s ease;
 }
 
-.startButton:hover {
+.startButton:hover:not(#\#):not(#\#) {
   transform: scale(1.05);
 }
 
-.gameOverBox {
+.gameOverBox:not(#\#):not(#\#) {
   background: #fff;
   padding: 26px 32px;
   border-radius: 24px;
@@ -62,25 +64,25 @@
   max-width: calc(100% - 40px);
 }
 
-.gameOverTitle {
+.gameOverTitle:not(#\#):not(#\#) {
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 900;
   color: #c0392b;
 }
 
-.gameOverScore {
+.gameOverScore:not(#\#):not(#\#) {
   font-size: clamp(14px, 1.8vw, 18px);
   color: #18425f;
   font-weight: 700;
 }
 
-.gameOverScore strong {
+.gameOverScore strong:not(#\#):not(#\#) {
   color: #2bb24c;
   font-size: 1.4em;
 }
 
 /* ─── Scene ───────────────────────────────────────────────── */
-.scene {
+.scene:not(#\#):not(#\#) {
   position: relative;
   flex: 1;
   overflow: hidden;
@@ -90,13 +92,13 @@
     linear-gradient(180deg, #8fd7f0 0%, #bcecf6 50%, #b6df8e 100%);
 }
 
-.stage {
+.stage:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   top: 0;
 }
 
-.sun {
+.sun:not(#\#):not(#\#) {
   position: absolute;
   right: 120px;
   top: 56px;
@@ -107,28 +109,28 @@
   box-shadow: 0 0 60px rgba(255,235,130,.75);
 }
 
-.cloud {
+.cloud:not(#\#):not(#\#) {
   position: absolute;
   border-radius: 999px;
   background: rgba(255,255,255,.72);
 }
 
-.cloud:before, .cloud:after {
+.cloud:not(#\#):not(#\#):before, .cloud:not(#\#):not(#\#):after {
   content: '';
   position: absolute;
   border-radius: 50%;
   background: inherit;
 }
 
-.cloudOne { left: 115px; top: 82px; width: 160px; height: 45px; }
-.cloudOne:before { left: 32px; top: -32px; width: 70px; height: 70px; }
-.cloudOne:after  { left: 82px; top: -42px; width: 86px; height: 86px; }
+.cloudOne:not(#\#):not(#\#) { left: 115px; top: 82px; width: 160px; height: 45px; }
+.cloudOne:not(#\#):not(#\#):before { left: 32px; top: -32px; width: 70px; height: 70px; }
+.cloudOne:not(#\#):not(#\#):after { left: 82px; top: -42px; width: 86px; height: 86px; }
 
-.cloudTwo { right: 290px; top: 128px; width: 130px; height: 36px; opacity: .62; }
-.cloudTwo:before { left: 22px; top: -28px; width: 56px; height: 56px; }
-.cloudTwo:after  { left: 66px; top: -31px; width: 62px; height: 62px; }
+.cloudTwo:not(#\#):not(#\#) { right: 290px; top: 128px; width: 130px; height: 36px; opacity: .62; }
+.cloudTwo:not(#\#):not(#\#):before { left: 22px; top: -28px; width: 56px; height: 56px; }
+.cloudTwo:not(#\#):not(#\#):after { left: 66px; top: -31px; width: 62px; height: 62px; }
 
-.farHills {
+.farHills:not(#\#):not(#\#) {
   position: absolute;
   left: -40px; right: -40px; bottom: 160px;
   height: 255px;
@@ -139,7 +141,7 @@
   opacity: .78;
 }
 
-.nearGround {
+.nearGround:not(#\#):not(#\#) {
   position: absolute;
   left: -60px; right: -60px; bottom: -50px;
   height: 290px;
@@ -152,14 +154,14 @@
 }
 
 /* ─── Tree ────────────────────────────────────────────────── */
-.tree {
+.tree:not(#\#):not(#\#) {
   position: absolute;
   left: 270px; bottom: 62px;
   width: 670px; height: 490px;
   z-index: 20;
 }
 
-.trunk {
+.trunk:not(#\#):not(#\#) {
   position: absolute;
   left: 300px; bottom: 0;
   width: 92px; height: 260px;
@@ -168,7 +170,7 @@
   box-shadow: inset 14px 0 0 rgba(255,255,255,.08);
 }
 
-.branchOne, .branchTwo {
+.branchOne:not(#\#):not(#\#), .branchTwo:not(#\#):not(#\#) {
   position: absolute;
   height: 34px;
   border-radius: 999px;
@@ -176,10 +178,10 @@
   transform-origin: left center;
 }
 
-.branchOne { left: 330px; bottom: 205px; width: 220px; transform: rotate(-28deg); }
-.branchTwo { left: 190px; bottom: 210px; width: 240px; transform: rotate(24deg); }
+.branchOne:not(#\#):not(#\#) { left: 330px; bottom: 205px; width: 220px; transform: rotate(-28deg); }
+.branchTwo:not(#\#):not(#\#) { left: 190px; bottom: 210px; width: 240px; transform: rotate(24deg); }
 
-.crown span {
+.crown span:not(#\#):not(#\#) {
   position: absolute;
   border-radius: 50%;
   background:
@@ -188,20 +190,20 @@
   border: 4px solid rgba(42,110,37,.32);
 }
 
-.crown span:nth-child(1) { left: 120px; top:  80px; width: 300px; height: 260px; }
-.crown span:nth-child(2) { left: 250px; top:  20px; width: 310px; height: 270px; }
-.crown span:nth-child(3) { left:  20px; top: 140px; width: 270px; height: 240px; }
-.crown span:nth-child(4) { left: 380px; top: 135px; width: 280px; height: 240px; }
-.crown span:nth-child(5) { left: 190px; top: 190px; width: 300px; height: 245px; }
+.crown span:nth-child(1):not(#\#):not(#\#) { left: 120px; top:  80px; width: 300px; height: 260px; }
+.crown span:nth-child(2):not(#\#):not(#\#) { left: 250px; top:  20px; width: 310px; height: 270px; }
+.crown span:nth-child(3):not(#\#):not(#\#) { left:  20px; top: 140px; width: 270px; height: 240px; }
+.crown span:nth-child(4):not(#\#):not(#\#) { left: 380px; top: 135px; width: 280px; height: 240px; }
+.crown span:nth-child(5):not(#\#):not(#\#) { left: 190px; top: 190px; width: 300px; height: 245px; }
 
 /* ─── Apples ──────────────────────────────────────────────── */
-.applesLayer {
+.applesLayer:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 35;
 }
 
-.apple {
+.apple:not(#\#):not(#\#) {
   position: absolute;
   width: 54px; height: 58px;
   border: none;
@@ -212,7 +214,7 @@
   animation: appleIdle 1.6s ease-in-out infinite alternate;
 }
 
-.apple:before {
+.apple:not(#\#):not(#\#):before {
   content: '';
   position: absolute;
   left: 22px; top: -9px;
@@ -221,7 +223,7 @@
   background: #6b3f1b;
 }
 
-.leaf {
+.leaf:not(#\#):not(#\#) {
   position: absolute;
   left: 29px; top: -12px;
   width: 20px; height: 13px;
@@ -230,15 +232,15 @@
   transform: rotate(-25deg);
 }
 
-.leftApple  { box-shadow: 0 0 0 6px rgba(255,229,59,.85),  inset -8px -8px 0 rgba(80,0,0,.16); }
-.rightApple { box-shadow: 0 0 0 6px rgba(78,203,255,.85),  inset -8px -8px 0 rgba(80,0,0,.16); }
+.leftApple:not(#\#):not(#\#) { box-shadow: 0 0 0 6px rgba(255,229,59,.85),  inset -8px -8px 0 rgba(80,0,0,.16); }
+.rightApple:not(#\#):not(#\#) { box-shadow: 0 0 0 6px rgba(78,203,255,.85),  inset -8px -8px 0 rgba(80,0,0,.16); }
 
-.newApple {
+.newApple:not(#\#):not(#\#) {
   background: radial-gradient(circle at 30% 22%, #e8fff0 0 10%, #3abf5a 11% 60%, #1e8c3a 100%);
   box-shadow: inset -8px -8px 0 rgba(0,60,0,.16), 0 8px 10px rgba(28,80,30,.18);
   animation: newApplePop .9s ease-out both, appleIdle 1.6s ease-in-out infinite alternate;
 }
-.newApple:after {
+.newApple:not(#\#):not(#\#):after {
   content: '+1';
   position: absolute;
   left: 10px; top: -32px;
@@ -250,11 +252,11 @@
   font-weight: 900;
 }
 
-.autoPickedApple { animation: appleFall 2.9s ease-in forwards; }
-.pickedApple     { animation: applePick .55s ease-in forwards; }
+.autoPickedApple:not(#\#):not(#\#) { animation: appleFall 2.9s ease-in forwards; }
+.pickedApple:not(#\#):not(#\#) { animation: applePick .55s ease-in forwards; }
 
 /* ─── Basket ──────────────────────────────────────────────── */
-.basket {
+.basket:not(#\#):not(#\#) {
   position: absolute;
   left: 72px; bottom: 28px;
   z-index: 70;
@@ -269,7 +271,7 @@
   box-shadow: 0 12px 20px rgba(64,50,30,.16);
 }
 
-.basket:before {
+.basket:not(#\#):not(#\#):before {
   content: '';
   position: absolute;
   left: 26px; right: 26px; top: -28px;
@@ -279,12 +281,12 @@
   border-radius: 60px 60px 0 0;
 }
 
-.basket span   { font-size: 16px; font-weight: 900; }
-.basket strong { font-size: 42px; line-height: .8; }
-.basket small  { font-size: 15px; font-weight: 900; }
+.basket span:not(#\#):not(#\#) { font-size: 16px; font-weight: 900; }
+.basket strong:not(#\#):not(#\#) { font-size: 42px; line-height: .8; }
+.basket small:not(#\#):not(#\#) { font-size: 15px; font-weight: 900; }
 
 /* ─── HUD ─────────────────────────────────────────────────── */
-.topHud {
+.topHud:not(#\#):not(#\#) {
   position: absolute;
   left: 24px; top: 20px;
   z-index: 80;
@@ -292,7 +294,7 @@
   gap: 12px;
 }
 
-.badge, .score {
+.badge:not(#\#):not(#\#), .score:not(#\#):not(#\#) {
   border-radius: 999px;
   background: rgba(255,255,255,.92);
   color: #174258;
@@ -302,7 +304,7 @@
   box-shadow: 0 8px 20px rgba(19,61,77,.12);
 }
 
-.lessonTag {
+.lessonTag:not(#\#):not(#\#) {
   position: absolute;
   left: 24px; top: 78px;
   z-index: 80;
@@ -314,7 +316,7 @@
   box-shadow: 0 8px 20px rgba(19,61,77,.12);
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   position: absolute;
   right: 28px; top: 20px;
   z-index: 80;
@@ -327,10 +329,10 @@
   box-shadow: 0 8px 20px rgba(19,61,77,.12);
 }
 
-.message.correct { background: #d9ffd7; color: #145c22; }
-.message.wrong   { background: #ffe0e0; color: #9b1c1c; }
+.message.correct:not(#\#):not(#\#) { background: #d9ffd7; color: #145c22; }
+.message.wrong:not(#\#):not(#\#) { background: #ffe0e0; color: #9b1c1c; }
 
-.equationBox {
+.equationBox:not(#\#):not(#\#) {
   position: absolute;
   left: 50%; bottom: 34px;
   z-index: 78;
@@ -345,7 +347,7 @@
   color: #174258;
 }
 
-.sceneActions {
+.sceneActions:not(#\#):not(#\#) {
   position: absolute;
   right: 28px; bottom: 30px;
   z-index: 80;
@@ -353,7 +355,7 @@
   gap: 12px;
 }
 
-.sceneActions button {
+.sceneActions button:not(#\#):not(#\#) {
   height: 62px;
   padding: 0 22px;
   border: none;
@@ -366,7 +368,7 @@
 }
 
 /* ─── Ten-frame ───────────────────────────────────────────── */
-.tenFrame {
+.tenFrame:not(#\#):not(#\#) {
   position: absolute;
   right: 100px; top: 125px;
   z-index: 74;
@@ -380,20 +382,20 @@
   box-shadow: 0 12px 24px rgba(0,0,0,.12);
 }
 
-.tenFrame span {
+.tenFrame span:not(#\#):not(#\#) {
   height: 48px;
   border-radius: 14px;
   background: #e6eef1;
   border: 3px solid #b7c7ce;
 }
 
-.tenFrame .filledCell {
+.tenFrame .filledCell:not(#\#):not(#\#) {
   background: radial-gradient(circle at 30% 22%, #fff0ed 0 10%, #ef3030 11% 60%, #b81018 100%);
   border-color: #a91818;
 }
 
 /* ─── Question panel ──────────────────────────────────────── */
-.questionPanel {
+.questionPanel:not(#\#):not(#\#) {
   min-height: 168px;
   display: flex;
   align-items: center;
@@ -404,14 +406,14 @@
   border-top: 1px solid rgba(0,0,0,.06);
 }
 
-.questionLeft {
+.questionLeft:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   gap: 16px;
   min-width: 0;
 }
 
-.audioButton {
+.audioButton:not(#\#):not(#\#) {
   width: 58px; height: 58px;
   border-radius: 50%;
   border: 4px solid #4ccbe2;
@@ -424,17 +426,17 @@
   cursor: pointer;
 }
 
-.questionLeft h1 { margin: 0 0 8px; color: #173d63; font-size: 32px; line-height: 1.1; }
-.questionLeft p  { margin: 0; color: #2b4c69; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.questionLeft h1:not(#\#):not(#\#) { margin: 0 0 8px; color: #173d63; font-size: 32px; line-height: 1.1; }
+.questionLeft p:not(#\#):not(#\#) { margin: 0; color: #2b4c69; font-size: 24px; font-weight: 800; line-height: 1.25; }
 
-.options {
+.options:not(#\#):not(#\#) {
   display: flex;
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.optionButton {
+.optionButton:not(#\#):not(#\#) {
   min-width: 72px; height: 72px;
   padding: 0 18px;
   border: none;
@@ -449,12 +451,12 @@
   transition: transform .15s ease, background .15s ease;
 }
 
-.optionButton:hover { transform: translateY(-3px); }
-.selectedOption { outline: 5px solid rgba(79,203,226,.45); }
-.correctOption  { background: #1a8a35; }
-.wrongOption    { background: #c0392b; }
+.optionButton:hover:not(#\#):not(#\#) { transform: translateY(-3px); }
+.selectedOption:not(#\#):not(#\#) { outline: 5px solid rgba(79,203,226,.45); }
+.correctOption:not(#\#):not(#\#) { background: #1a8a35; }
+.wrongOption:not(#\#):not(#\#) { background: #c0392b; }
 
-.pickHint {
+.pickHint:not(#\#):not(#\#) {
   padding: 18px 24px;
   border-radius: 999px;
   background: #2d7d1a;
@@ -487,20 +489,20 @@
 
 /* ─── Mobile responsive ───────────────────────────────────── */
 @media (max-width: 720px) {
-  .app { padding: 8px; margin: 8px auto; border-radius: 18px; }
+  .app:not(#\#):not(#\#) { padding: 8px; margin: 8px auto; border-radius: 18px; }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     border-width: 4px;
     border-radius: 18px;
   }
 
-  .scene {
+  .scene:not(#\#):not(#\#) {
     aspect-ratio: 1000 / 500;
     flex: 0 0 auto;
     border-radius: 14px 14px 0 0;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     min-height: 0;
     padding: 12px 14px 14px;
     gap: 10px;
@@ -509,12 +511,12 @@
     border-radius: 0 0 14px 14px;
   }
 
-  .questionLeft { gap: 10px; justify-content: flex-start; }
-  .questionLeft h1 { font-size: 16px; }
-  .questionLeft p  { font-size: 13px; }
+  .questionLeft:not(#\#):not(#\#) { gap: 10px; justify-content: flex-start; }
+  .questionLeft h1:not(#\#):not(#\#) { font-size: 16px; }
+  .questionLeft p:not(#\#):not(#\#) { font-size: 13px; }
 
-  .options { gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .optionButton { min-width: 48px; height: 48px; font-size: 15px; padding: 0 12px; border-radius: 24px; }
-  .pickHint { font-size: 14px; padding: 8px 12px; text-align: center; }
-  .audioButton { width: 40px; height: 40px; font-size: 18px; border-width: 3px; }
+  .options:not(#\#):not(#\#) { gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .optionButton:not(#\#):not(#\#) { min-width: 48px; height: 48px; font-size: 15px; padding: 0 12px; border-radius: 24px; }
+  .pickHint:not(#\#):not(#\#) { font-size: 14px; padding: 8px 12px; text-align: center; }
+  .audioButton:not(#\#):not(#\#) { width: 40px; height: 40px; font-size: 18px; border-width: 3px; }
 }

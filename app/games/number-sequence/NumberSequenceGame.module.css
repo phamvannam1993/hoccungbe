@@ -1,5 +1,7 @@
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
 /* ── Layout ─────────────────────────────────────────────── */
-.app {
+.app:not(#\#):not(#\#) {
   max-width: 1152px;
   margin: 16px auto;
   padding: 14px;
@@ -9,7 +11,7 @@
   box-sizing: border-box;
 }
 
-.modal {
+.modal:not(#\#):not(#\#) {
   position: relative;
   width: 100%;
   border-radius: 20px;
@@ -21,7 +23,7 @@
 }
 
 /* ── Overlays ───────────────────────────────────────────── */
-.startOverlay {
+.startOverlay:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 80;
@@ -32,7 +34,7 @@
   backdrop-filter: blur(4px);
 }
 
-.gameOverBox {
+.gameOverBox:not(#\#):not(#\#) {
   background: white;
   border-radius: 20px;
   padding: 32px 40px;
@@ -46,24 +48,24 @@
   width: 90%;
 }
 
-.gameOverTitle {
+.gameOverTitle:not(#\#):not(#\#) {
   font-size: 28px;
   font-weight: 900;
   color: #1f3440;
 }
 
-.gameOverScore {
+.gameOverScore:not(#\#):not(#\#) {
   font-size: 18px;
   color: #536c78;
   font-weight: 700;
 }
 
-.gameOverScore strong {
+.gameOverScore strong:not(#\#):not(#\#) {
   color: #1f3440;
   font-size: 22px;
 }
 
-.instructions {
+.instructions:not(#\#):not(#\#) {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -76,13 +78,13 @@
   gap: 8px;
 }
 
-.instructions li::before {
+.instructions li:not(#\#):not(#\#)::before {
   content: "✓ ";
   color: #31b558;
   font-weight: 900;
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   white-space: nowrap;
   border-radius: 999px;
   background: #f7c948;
@@ -96,13 +98,13 @@
   transition: transform .1s, box-shadow .1s;
 }
 
-.startButton:active {
+.startButton:active:not(#\#):not(#\#) {
   transform: translateY(3px);
   box-shadow: 0 3px 0 rgba(0,0,0,.1);
 }
 
 /* ── Header ─────────────────────────────────────────────── */
-.header {
+.header:not(#\#):not(#\#) {
   height: 64px;
   flex: 0 0 auto;
   padding: 0 14px;
@@ -113,14 +115,14 @@
   z-index: 10;
 }
 
-.header h1 {
+.header h1:not(#\#):not(#\#) {
   margin: 0;
   color: #1f3440;
   font-size: 26px;
   line-height: 1;
 }
 
-.header span {
+.header span:not(#\#):not(#\#) {
   display: block;
   margin-top: 4px;
   color: #647782;
@@ -128,7 +130,7 @@
   font-weight: 700;
 }
 
-.close {
+.close:not(#\#):not(#\#) {
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -145,13 +147,13 @@
 }
 
 /* ── Game wrap (scene + bottom bar) ─────────────────────── */
-.gameWrap {
+.gameWrap:not(#\#):not(#\#) {
   display: flex;
   flex-direction: column;
 }
 
 /* ── Game scene ─────────────────────────────────────────── */
-.game {
+.game:not(#\#):not(#\#) {
   position: relative;
   overflow: hidden;
   border: 8px solid #044653;
@@ -161,7 +163,7 @@
 }
 
 /* Snow */
-.snow {
+.snow:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -169,7 +171,7 @@
   z-index: 2;
 }
 
-.snow i {
+.snow i:not(#\#):not(#\#) {
   position: absolute;
   top: -20px;
   width: 8px;
@@ -180,7 +182,7 @@
 }
 
 /* Mountains */
-.mountains {
+.mountains:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   right: 280px;
@@ -189,21 +191,21 @@
   z-index: 1;
 }
 
-.mountains span {
+.mountains span:not(#\#):not(#\#) {
   position: absolute;
   bottom: -8px;
   display: block;
   clip-path: polygon(0 100%, 45% 0, 100% 100%);
 }
 
-.mountains span:nth-child(1) {
+.mountains span:nth-child(1):not(#\#):not(#\#) {
   left: -70px;
   width: 520px;
   height: 280px;
   background: linear-gradient(135deg, #fff 0 36%, #d8e9f3 37% 60%, #fff 61%);
 }
 
-.mountains span:nth-child(2) {
+.mountains span:nth-child(2):not(#\#):not(#\#) {
   left: 245px;
   width: 460px;
   height: 220px;
@@ -211,7 +213,7 @@
   opacity: .78;
 }
 
-.mountains span:nth-child(3) {
+.mountains span:nth-child(3):not(#\#):not(#\#) {
   left: 620px;
   width: 380px;
   height: 160px;
@@ -220,14 +222,14 @@
 }
 
 /* Trees */
-.trees {
+.trees:not(#\#):not(#\#) {
   position: absolute;
   left: 420px;
   bottom: 98px;
   z-index: 3;
 }
 
-.trees span {
+.trees span:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   width: 22px;
@@ -236,19 +238,19 @@
   clip-path: polygon(50% 0, 100% 70%, 70% 70%, 100% 100%, 0 100%, 30% 70%, 0 70%);
 }
 
-.trees span:nth-child(1)  { left: 0;    transform: scale(.7);  }
-.trees span:nth-child(2)  { left: 32px; transform: scale(.95); }
-.trees span:nth-child(3)  { left: 70px; transform: scale(.8);  }
-.trees span:nth-child(4)  { left: 112px;transform: scale(1.1); }
-.trees span:nth-child(5)  { left: 154px;transform: scale(.82); }
-.trees span:nth-child(6)  { left: 196px;transform: scale(1);   }
-.trees span:nth-child(7)  { left: 238px;transform: scale(.8);  }
-.trees span:nth-child(8)  { left: 280px;transform: scale(.9);  }
-.trees span:nth-child(9)  { left: 322px;transform: scale(.7);  }
-.trees span:nth-child(10) { left: 364px;transform: scale(.95); }
+.trees span:nth-child(1):not(#\#):not(#\#) { left: 0;    transform: scale(.7);  }
+.trees span:nth-child(2):not(#\#):not(#\#) { left: 32px; transform: scale(.95); }
+.trees span:nth-child(3):not(#\#):not(#\#) { left: 70px; transform: scale(.8);  }
+.trees span:nth-child(4):not(#\#):not(#\#) { left: 112px;transform: scale(1.1); }
+.trees span:nth-child(5):not(#\#):not(#\#) { left: 154px;transform: scale(.82); }
+.trees span:nth-child(6):not(#\#):not(#\#) { left: 196px;transform: scale(1);   }
+.trees span:nth-child(7):not(#\#):not(#\#) { left: 238px;transform: scale(.8);  }
+.trees span:nth-child(8):not(#\#):not(#\#) { left: 280px;transform: scale(.9);  }
+.trees span:nth-child(9):not(#\#):not(#\#) { left: 322px;transform: scale(.7);  }
+.trees span:nth-child(10):not(#\#):not(#\#) { left: 364px;transform: scale(.95); }
 
 /* ── Left panel ─────────────────────────────────────────── */
-.left {
+.left:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   top: 0;
@@ -260,19 +262,19 @@
   align-items: center;
 }
 
-.instruction {
+.instruction:not(#\#):not(#\#) {
   margin-top: 36px;
   text-align: center;
   color: #0a4d5b;
 }
 
-.instruction h2 {
+.instruction h2:not(#\#):not(#\#) {
   margin: 0;
   font-size: 36px;
   letter-spacing: 1px;
 }
 
-.instruction p {
+.instruction p:not(#\#):not(#\#) {
   margin: 10px 0 0;
   font-size: 18px;
   color: rgba(10,77,91,.78);
@@ -280,7 +282,7 @@
 }
 
 /* ── Sequence ───────────────────────────────────────────── */
-.sequence {
+.sequence:not(#\#):not(#\#) {
   margin-top: 180px;
   display: flex;
   align-items: center;
@@ -291,24 +293,23 @@
   padding: 0 12px;
 }
 
-.item {
+.item:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
-.item strong,
-.item b {
+.item strong:not(#\#):not(#\#), .item b:not(#\#):not(#\#) {
   font-size: 48px;
   line-height: 1;
   font-weight: 900;
 }
 
-.item b {
+.item b:not(#\#):not(#\#) {
   font-weight: 800;
 }
 
-.blank {
+.blank:not(#\#):not(#\#) {
   position: relative;
   width: 112px;
   height: 66px;
@@ -322,7 +323,7 @@
   box-shadow: 0 0 0 1px rgba(255,255,255,.7) inset;
 }
 
-.blank em {
+.blank em:not(#\#):not(#\#) {
   width: 3px;
   height: 38px;
   display: block;
@@ -330,11 +331,11 @@
   animation: blink .9s infinite;
 }
 
-.ok  { background: #ccffbf; border-color: #31b558; }
-.bad { background: #ffd1d1; border-color: #e24848; }
+.ok:not(#\#):not(#\#) { background: #ccffbf; border-color: #31b558; }
+.bad:not(#\#):not(#\#) { background: #ffd1d1; border-color: #e24848; }
 
 /* ── Bottom bar ─────────────────────────────────────────── */
-.bottom {
+.bottom:not(#\#):not(#\#) {
   position: absolute;
   left: 54px;
   right: 294px;
@@ -350,14 +351,13 @@
   box-shadow: 0 6px 18px rgba(40,80,100,.16);
 }
 
-.sound,
-.check {
+.sound:not(#\#):not(#\#), .check:not(#\#):not(#\#) {
   border: none;
   cursor: pointer;
   flex: 0 0 auto;
 }
 
-.sound {
+.sound:not(#\#):not(#\#) {
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -366,16 +366,16 @@
   border: 4px solid #18bdd0;
 }
 
-.progress { flex: 1; }
+.progress:not(#\#):not(#\#) { flex: 1; }
 
-.progress div {
+.progress div:not(#\#):not(#\#) {
   height: 30px;
   border-radius: 999px;
   background: #b7c8d8;
   overflow: hidden;
 }
 
-.progress span {
+.progress span:not(#\#):not(#\#) {
   display: block;
   height: 100%;
   border-radius: inherit;
@@ -383,14 +383,14 @@
   transition: width .3s ease;
 }
 
-.progress small {
+.progress small:not(#\#):not(#\#) {
   display: block;
   margin-top: 6px;
   color: #536c78;
   font-weight: 800;
 }
 
-.check {
+.check:not(#\#):not(#\#) {
   width: 76px;
   height: 60px;
   border-radius: 50%;
@@ -400,13 +400,13 @@
   color: rgba(45,116,64,.3);
 }
 
-.active {
+.active:not(#\#):not(#\#) {
   background: #eafbb3;
   color: #4eb062;
 }
 
 /* ── Right panel (keypad) ───────────────────────────────── */
-.panel {
+.panel:not(#\#):not(#\#) {
   position: absolute;
   top: 0;
   right: 0;
@@ -424,7 +424,7 @@
   overflow: hidden;
 }
 
-.next {
+.next:not(#\#):not(#\#) {
   color: #064855;
   font-size: 38px;
   font-weight: 800;
@@ -432,7 +432,7 @@
 }
 
 /* Trash / clear button — styled square × */
-.trash {
+.trash:not(#\#):not(#\#) {
   width: 48px;
   height: 48px;
   border: none;
@@ -450,15 +450,14 @@
   align-self: center;
 }
 
-.keypad {
+.keypad:not(#\#):not(#\#) {
   display: grid;
   grid-template-columns: repeat(3, 64px);
   justify-content: center;
   gap: 14px 12px;
 }
 
-.keypad button,
-.back {
+.keypad button:not(#\#):not(#\#), .back:not(#\#):not(#\#) {
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -471,9 +470,9 @@
   box-shadow: 0 5px 0 rgba(0,0,0,.12);
 }
 
-.keypad button:last-child { grid-column: 2; }
+.keypad button:last-child:not(#\#):not(#\#) { grid-column: 2; }
 
-.back {
+.back:not(#\#):not(#\#) {
   width: 64px;
   height: 64px;
   font-size: 22px;
@@ -481,8 +480,7 @@
 }
 
 /* ── Feedback boxes ─────────────────────────────────────── */
-.correctBox,
-.wrongBox {
+.correctBox:not(#\#):not(#\#), .wrongBox:not(#\#):not(#\#) {
   position: absolute;
   left: 50%;
   top: 156px;
@@ -495,17 +493,15 @@
   box-shadow: 0 14px 30px rgba(0,0,0,.18);
 }
 
-.correctBox { background: #e1ffd9; color: #246a2b; }
-.wrongBox   { background: #ffe0e0; color: #942d2d; }
+.correctBox:not(#\#):not(#\#) { background: #e1ffd9; color: #246a2b; }
+.wrongBox:not(#\#):not(#\#) { background: #ffe0e0; color: #942d2d; }
 
-.correctBox strong,
-.wrongBox strong {
+.correctBox strong:not(#\#):not(#\#), .wrongBox strong:not(#\#):not(#\#) {
   display: block;
   font-size: 28px;
 }
 
-.correctBox span,
-.wrongBox span {
+.correctBox span:not(#\#):not(#\#), .wrongBox span:not(#\#):not(#\#) {
   display: block;
   margin-top: 6px;
   font-size: 18px;
@@ -513,7 +509,7 @@
 }
 
 /* ── Animations ─────────────────────────────────────────── */
-.shake { animation: shake .28s ease-in-out 2; }
+.shake:not(#\#):not(#\#) { animation: shake .28s ease-in-out 2; }
 
 @keyframes snowFall {
   from { transform: translateY(-20px); opacity: 0; }
@@ -534,29 +530,27 @@
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .panel   { width: 260px; }
-  .left    { right: 260px; }
-  .mountains { right: 260px; }
-  .item strong,
-  .item b  { font-size: 38px; }
-  .blank   { width: 92px; height: 58px; }
-  .keypad  { grid-template-columns: repeat(3, 58px); gap: 18px 12px; }
-  .keypad button,
-  .back    { width: 58px; height: 58px; font-size: 30px; }
-  .instruction h2 { font-size: 30px; }
+  .panel:not(#\#):not(#\#) { width: 260px; }
+  .left:not(#\#):not(#\#) { right: 260px; }
+  .mountains:not(#\#):not(#\#) { right: 260px; }
+  .item strong:not(#\#):not(#\#), .item b:not(#\#):not(#\#) { font-size: 38px; }
+  .blank:not(#\#):not(#\#) { width: 92px; height: 58px; }
+  .keypad:not(#\#):not(#\#) { grid-template-columns: repeat(3, 58px); gap: 18px 12px; }
+  .keypad button:not(#\#):not(#\#), .back:not(#\#):not(#\#) { width: 58px; height: 58px; font-size: 30px; }
+  .instruction h2:not(#\#):not(#\#) { font-size: 30px; }
 }
 
 @media (max-width: 720px) {
-  .app { margin: 8px; padding: 8px; border-radius: 18px; }
-  .modal { border-radius: 14px; }
+  .app:not(#\#):not(#\#) { margin: 8px; padding: 8px; border-radius: 18px; }
+  .modal:not(#\#):not(#\#) { border-radius: 14px; }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     aspect-ratio: 4 / 3;
     border-width: 4px;
     border-radius: 0;
   }
 
-  .bottom {
+  .bottom:not(#\#):not(#\#) {
     left: 8px;
     right: 8px;
     bottom: 8px;
@@ -565,23 +559,23 @@
     gap: 10px;
     z-index: 20;
   }
-  .sound { width: 38px; height: 38px; font-size: 18px; border-width: 3px; }
-  .progress div { height: 18px; }
-  .check { width: 48px; height: 40px; font-size: 28px; }
+  .sound:not(#\#):not(#\#) { width: 38px; height: 38px; font-size: 18px; border-width: 3px; }
+  .progress div:not(#\#):not(#\#) { height: 18px; }
+  .check:not(#\#):not(#\#) { width: 48px; height: 40px; font-size: 28px; }
 
-  .left { right: 0; width: 100%; }
-  .mountains { right: 0; }
+  .left:not(#\#):not(#\#) { right: 0; width: 100%; }
+  .mountains:not(#\#):not(#\#) { right: 0; }
 
-  .instruction { margin-top: 20px; }
-  .instruction h2 { font-size: 18px; }
-  .instruction p  { font-size: 12px; margin-top: 4px; }
+  .instruction:not(#\#):not(#\#) { margin-top: 20px; }
+  .instruction h2:not(#\#):not(#\#) { font-size: 18px; }
+  .instruction p:not(#\#):not(#\#) { font-size: 12px; margin-top: 4px; }
 
-  .sequence { margin-top: 50px; gap: 6px; padding: 0 8px; }
-  .item { gap: 6px; }
-  .item strong, .item b { font-size: 24px; }
-  .blank { width: 56px; height: 40px; font-size: 26px; }
+  .sequence:not(#\#):not(#\#) { margin-top: 50px; gap: 6px; padding: 0 8px; }
+  .item:not(#\#):not(#\#) { gap: 6px; }
+  .item strong:not(#\#):not(#\#), .item b:not(#\#):not(#\#) { font-size: 24px; }
+  .blank:not(#\#):not(#\#) { width: 56px; height: 40px; font-size: 26px; }
 
-  .panel {
+  .panel:not(#\#):not(#\#) {
     position: static;
     width: 100%;
     border-left: none;
@@ -594,12 +588,12 @@
     justify-content: flex-start;
   }
 
-  .keypad {
+  .keypad:not(#\#):not(#\#) {
     grid-template-columns: repeat(3, 58px);
     gap: 10px;
   }
-  .keypad button, .back { width: 58px; height: 58px; font-size: 24px; }
-  .back {
+  .keypad button:not(#\#):not(#\#), .back:not(#\#):not(#\#) { width: 58px; height: 58px; font-size: 24px; }
+  .back:not(#\#):not(#\#) {
     position: static;
     margin: 0;
     align-self: center;

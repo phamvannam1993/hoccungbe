@@ -72,7 +72,8 @@ export const TRANH: Record<string, Tranh> = {
   hoa: { ma: 'hoa', ten: 'bông hoa', van: ['oa'], anh: 'thien-nhien:flower', svg: 'hoa' },
   loa: { ma: 'loa', ten: 'cái loa', van: ['oa'], svg: 'loa' },
   toa: { ma: 'toa', ten: 'toa tàu', van: ['oa'], anh: 'phuong-tien:train', svg: 'tau' },
-  hoaSi: { ma: 'hoaSi', ten: 'hoạ sĩ', van: ['oa'], anh: 'nghe-nghiep:artist', svg: 'hoaSi' },
+  // Ảnh kho 'artist' trông như nhà khoa học: chỉ dùng ở màn Ghép (có chữ tên tranh), không dùng khi tên bị ẩn.
+  hoaSi: { ma: 'hoaSi', ten: 'hoạ sĩ', van: ['oa'], anh: 'nghe-nghiep:artist', svg: 'hoaSi', chiGhep: true },
   khoa: { ma: 'khoa', ten: 'chìa khoá', van: ['oa'], anh: 'do-trong-nha:key' },
   tauHoa: { ma: 'tauHoa', ten: 'tàu hoả', van: ['oa'], anh: 'phuong-tien:train', svg: 'tau', chiGhep: true },
   choe: { ma: 'choe', ten: 'chim chích choè', van: ['oe'], svg: 'chim' },
@@ -208,7 +209,7 @@ const GHEP_2: Ghep[] = [
   ['kh', 'uya', '', 'khuya', 'khuya'],
   ['h', 'oat', 'nặng', 'hoạt', 'hoatHinh'],
 ];
-// Bậc Khó: bé chọn VẦN giữa các vần gần giống (uyên/uyêt/uân, oai/oay/oa…), thêm vần hiếm uyu, oăn, oăt.
+// Kho đủ: mọi tiếng + vần hiếm uyu, oăn, oăt (bậc Khó lấy phần khó trong kho này).
 const GHEP_3: Ghep[] = [
   ...GHEP_1.filter((g) => g[4] !== 'thuyThu' && g[4] !== 'tauHoa'),
   ...GHEP_2,
@@ -223,26 +224,24 @@ const AM_GAN: Record<string, string[]> = {
   l: ['n'], n: ['l'], đ: ['d'], ng: ['nh'],
 };
 
-function nhieuAm(am: string, bac: Bac): string[] {
-  if (bac === 1) {
-    // Âm khác hẳn chữ cái đầu, không phải âm dễ lẫn.
-    return tron(AM_CHON.filter((a) => a[0] !== am[0] && !(AM_GAN[am] ?? []).includes(a))).slice(0, 2);
-  }
+/** 3 âm nhiễu, trong đó có một âm dễ lẫn (ch/tr, s/x, kh/h…) nếu có. */
+function nhieuAm(am: string): string[] {
   const gan = tron(AM_GAN[am] ?? []).slice(0, 1);
   const con = tron(AM_CHON.filter((a) => a !== am && !gan.includes(a))).slice(0, 3 - gan.length);
   return [...gan, ...con];
 }
 
-function nhieuVan(van: string): string[] {
-  const gan = tron(GAN[van] ?? []).slice(0, 2);
+function nhieuVan(van: string, so: number): string[] {
+  const gan = tron(GAN[van] ?? []);
   const them = tron(Object.keys(GAN).filter((v) => v !== van && !gan.includes(v) && v[0] === van[0]));
-  return [...gan, ...them].slice(0, 2);
+  return [...gan, ...them].slice(0, so);
 }
 
 function taoGhep([am, van, thanh, tieng, ma]: Ghep, bac: Bac): CauGhep {
   const tr = TRANH[ma];
   const dv = danhVan(am, van, thanh, tieng);
-  const chonVan = bac === 3;
+  // Bậc 1: chọn âm đầu (4 ô, có một âm dễ lẫn). Bậc 2: chọn vần giữa 3 vần gần giống. Bậc 3: chọn vần giữa 4 vần gần giống.
+  const chonVan = bac >= 2;
   const doiAm = (TU_VAN[van] ?? [])
     .filter((t) => t !== tieng && amDauCua(t) && amDauCua(t) !== am)
     .slice(0, 3)
@@ -257,13 +256,20 @@ function taoGhep([am, van, thanh, tieng, ma]: Ghep, bac: Bac): CauGhep {
     khen: `${dv[0].toUpperCase()}${dv.slice(1)}! Con ghép âm ${am} với vần ${van}${thanh ? `, thêm dấu ${thanh}` : ''}.`,
     am, van, thanh, tieng, tranh: tr,
     an: chonVan ? 'van' : undefined,
-    chon: tron(chonVan ? [van, ...nhieuVan(van)] : [am, ...nhieuAm(am, bac)]),
+    chon: tron(chonVan ? [van, ...nhieuVan(van, bac === 3 ? 3 : 2)] : [am, ...nhieuAm(am)]),
     doiAm,
   };
 }
 
+// Bậc 1: vần khó vừa (GHEP_2), chọn âm đầu. Bậc 2: mọi vần, chọn vần. Bậc 3: vần khó nhất + vần hiếm, chọn vần giữa 4 vần gần giống.
+const KHO_GHEP: Record<Bac, Ghep[]> = {
+  1: GHEP_2,
+  2: [...GHEP_1.filter((g) => g[4] !== 'thuyThu' && g[4] !== 'tauHoa'), ...GHEP_2],
+  3: GHEP_3.filter((g) => !GHEP_1.includes(g)),
+};
+
 function raGhep(bac: Bac): CauGhep[] {
-  const kho = bac === 1 ? GHEP_1 : bac === 2 ? GHEP_2 : GHEP_3;
+  const kho = KHO_GHEP[bac];
   // Ưu tiên mỗi câu một vần khác nhau; thiếu thì lấy thêm tiếng khác.
   const daVan = new Set<string>();
   const daTieng = new Set<string>();
@@ -287,45 +293,47 @@ function raGhep(bac: Bac): CauGhep[] {
 export type Ca = { tieng: string; van: string; dung: boolean };
 export type CauCauCa = CauChung & { loai: 'cau-ca'; van: string; ca: Ca[] };
 
-// Tiếng có vần đơn giản, khác hẳn vần khó (nhiễu bậc Dễ).
-const TU_XA: [string, string][] = [
-  ['cam', 'am'], ['bàn', 'an'], ['lá', 'a'], ['gà', 'a'], ['bóng', 'ong'], ['mèo', 'eo'], ['cây', 'ây'], ['sóc', 'oc'],
-  ['bút', 'ut'], ['nón', 'on'], ['mía', 'ia'], ['nhà', 'a'], ['bé', 'e'], ['cờ', 'ơ'],
-];
 const VAN_CA: Record<Bac, string[]> = {
-  1: ['oa', 'oe', 'uy', 'oai', 'oan'],
-  2: ['oay', 'oac', 'oang', 'uân', 'uât', 'uyên', 'uyêt', 'oăn', 'uê'],
-  3: ['oăt', 'oat', 'oăng', 'uyên', 'uyêt', 'uân', 'uât', 'oăn', 'oai', 'uy'],
+  1: ['oay', 'oac', 'oang', 'uân', 'uât', 'uyên', 'uyêt', 'oăn', 'uê', 'oan', 'oai'],
+  2: ['oăt', 'oat', 'oăng', 'uyên', 'uyêt', 'uân', 'uât', 'oăn', 'oai', 'uy', 'oang', 'oay'],
+  3: ['oăt', 'oat', 'oăng', 'oang', 'uyên', 'uyêt', 'uân', 'uât', 'oăn', 'oan', 'oai', 'oay', 'uy', 'uê'],
 };
 
+/** Tiếng nhiễu mang vần gần giống (theo GAN), thêm vần cùng chữ cái đầu khi cần nhiều. */
+function caGan(van: string, them: boolean): Ca[] {
+  const vanGan = [...GAN[van], ...(them ? Object.keys(TU_VAN).filter((v) => v !== van && !GAN[van].includes(v) && v[0] === van[0]) : [])];
+  return vanGan.flatMap((g) => (TU_VAN[g] ?? []).map((t) => ({ tieng: t, van: g, dung: false })));
+}
+
 function raCauCa(bac: Bac): CauCauCa[] {
+  // Bậc 1: 6 cá, 3 cá nhiễu mang vần gần giống (mỗi vần gần giống một con).
+  // Bậc 2: 6 cá, nhiễu gần giống VÀ cùng âm đầu với tiếng đúng (khuyên / khuyết…).
+  // Bậc 3: 9 cá, 6 cá nhiễu gần giống, ưu tiên cùng âm đầu.
+  const soSai = bac === 3 ? 6 : 3;
   return tron(VAN_CA[bac]).slice(0, 5).map((van) => {
     const dung = tron(TU_VAN[van]).slice(0, 3);
     let sai: Ca[];
-    if (bac === 1) {
-      sai = tron(TU_XA).slice(0, 3).map(([t, v]) => ({ tieng: t, van: v, dung: false }));
+    const moi = tron(caGan(van, bac === 3));
+    if (bac >= 2) {
+      const amDung = new Set(dung.map(amDauCua));
+      // Sắp ổn định: cùng âm đầu trước, rồi vần trong GAN trước vần thêm.
+      const diem = (x: Ca) => (amDung.has(amDauCua(x.tieng)) ? 0 : 2) + (GAN[van].includes(x.van) ? 0 : 1);
+      moi.sort((x, y) => diem(x) - diem(y));
+      sai = [];
+      for (const x of moi) if (sai.length < soSai && !sai.some((k) => k.tieng === x.tieng)) sai.push(x);
     } else {
-      const moi = tron(GAN[van].flatMap((g) => (TU_VAN[g] ?? []).map((t) => ({ tieng: t, van: g, dung: false }))));
-      if (bac === 3) {
-        // Bậc Khó: ưu tiên tiếng nhiễu cùng âm đầu với tiếng đúng (khuyên / khuyết…).
-        const amDung = new Set(dung.map(amDauCua));
-        moi.sort((a, b) => Number(amDung.has(amDauCua(b.tieng))) - Number(amDung.has(amDauCua(a.tieng))));
-        sai = moi.slice(0, 3);
-      } else {
-        // Bậc Vừa: mỗi vần gần giống lấy ít nhất một tiếng.
-        sai = [];
-        for (const g of GAN[van]) {
-          const t = moi.find((x) => x.van === g && !sai.includes(x));
-          if (t && sai.length < 3) sai.push(t);
-        }
-        for (const t of moi) if (sai.length < 3 && !sai.includes(t)) sai.push(t);
+      sai = [];
+      for (const g of GAN[van]) {
+        const t = moi.find((x) => x.van === g && !sai.includes(x));
+        if (t && sai.length < soSai) sai.push(t);
       }
+      for (const t of moi) if (sai.length < soSai && !sai.includes(t)) sai.push(t);
     }
     const ca = tron([...dung.map((t) => ({ tieng: t, van, dung: true })), ...sai]);
     const mau = sai[0];
     return {
       loai: 'cau-ca',
-      maCau: `cau-ca:${van}:${[...dung].sort().join(',')}`,
+      maCau: `cau-ca:${bac}:${van}:${[...dung].sort().join(',')}`,
       van,
       ca,
       de: `Câu những con cá có vần ${van} nhé.`,
@@ -352,17 +360,21 @@ function capNghe(bac: Bac): [string, Tranh][] {
   for (const t of TRANH_CHON) {
     for (const v of t.van) {
       if (v === 'oa' && t.ma === 'hue') continue; // "hoa huệ": để dành cho vần uê
-      if (bac === 1 && !VAN_NGHE_1.includes(v)) continue;
-      if (bac === 2 && !VAN_NGHE_2.includes(v)) continue;
-      if (bac === 3 && !TRANH_CHON.some((k) => k.ma !== t.ma && k.van.some((x) => GAN[v]?.includes(x)) && !k.van.includes(v))) continue;
+      if (bac === 1 && !VAN_NGHE_1.includes(v) && !VAN_NGHE_2.includes(v)) continue;
+      if (bac >= 2 && !TRANH_CHON.some((k) => k.ma !== t.ma && k.van.some((x) => GAN[v]?.includes(x)) && !k.van.includes(v))) continue;
       cap.push([v, t]);
     }
   }
   return cap;
 }
 
+/** Tranh trông na ná nhau (hai chú chim SVG, hai bông hoa, trăng khuyết / đêm khuya có trăng) tính là một hình. */
+const NHOM_HINH: Record<string, string> = { choe: 'chim', khuyen: 'chim', hoa: 'hoa', hue: 'hoa', khuyet: 'trang', khuya: 'trang' };
+/** Khoá hình để không đặt hai tranh trông giống nhau trong cùng một câu. */
+const hinhCua = (k: Tranh) => NHOM_HINH[k.ma] ?? k.anh ?? k.svg ?? k.ma;
+
 function coTheNhieu(k: Tranh, van: string, dung: Tranh): boolean {
-  return k.ma !== dung.ma && !k.van.includes(van) && !(k.ne ?? []).includes(van) && (k.anh ?? k.ma) !== (dung.anh ?? dung.ma);
+  return k.ma !== dung.ma && !k.van.includes(van) && !(k.ne ?? []).includes(van) && hinhCua(k) !== hinhCua(dung);
 }
 
 function raNgheVan(bac: Bac): CauNgheVan[] {
@@ -372,21 +384,20 @@ function raNgheVan(bac: Bac): CauNgheVan[] {
   for (const c of cap) if (chon.length < 5 && !daVan.has(c[0])) { daVan.add(c[0]); chon.push(c); }
   for (const c of cap) if (chon.length < 5 && !chon.some((x) => x[1].ma === c[1].ma)) chon.push(c);
   return chon.map(([van, dung]) => {
-    let khac: Tranh[];
-    if (bac === 1) {
-      // 3 tranh, tranh nhiễu mang vần khác hẳn (khác chữ cái đầu của vần).
-      khac = tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung) && k.van.every((x) => x[0] !== van[0]))).slice(0, 2);
-    } else if (bac === 2) {
-      khac = tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung))).slice(0, 3);
-    } else {
-      // 4 tranh, có tới 2 tranh mang vần gần giống.
-      const gan = tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung) && k.van.some((x) => GAN[van].includes(x)))).slice(0, 2);
-      const con = tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung) && !gan.includes(k))).slice(0, 3 - gan.length);
-      khac = [...gan, ...con];
-    }
-    // Không để hai tranh nhiễu trùng ảnh.
-    const daAnh = new Set<string>();
-    khac = khac.filter((k) => { const a = k.anh ?? k.ma; if (daAnh.has(a)) return false; daAnh.add(a); return true; });
+    // Bậc 1: 4 tranh, nhiễu bất kì. Bậc 2: 4 tranh, tới 2 tranh mang vần gần giống. Bậc 3: 6 tranh, tới 3 tranh vần gần giống.
+    const soKhac = bac === 3 ? 5 : 3;
+    const soGan = bac === 1 ? 0 : bac === 2 ? 2 : 3;
+    const gan = tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung) && k.van.some((x) => GAN[van].includes(x))));
+    const khac: Tranh[] = [];
+    const daAnh = new Set<string>([hinhCua(dung)]);
+    const them = (k: Tranh) => {
+      const a = hinhCua(k);
+      if (khac.length >= soKhac || daAnh.has(a) || khac.includes(k)) return;
+      daAnh.add(a); khac.push(k);
+    };
+    gan.slice(0, soGan).forEach(them);
+    tron(TRANH_CHON.filter((k) => coTheNhieu(k, van, dung) && !gan.includes(k))).forEach(them);
+    if (khac.length < soKhac) gan.forEach(them);
     return {
       loai: 'nghe-van',
       maCau: `nghe-van:${van}:${dung.ma}`,
@@ -425,43 +436,7 @@ export type CauDocDoan = CauChung & {
 
 type Doan = { doan: string[]; hoi: string; dung: string; sai: [string, string]; cauKhoa: number; tuKhoa: string; anh?: string };
 
-// Bậc Dễ: 2 câu, hỏi "gì / ai / đâu", đáp án nằm nguyên trong đoạn, lựa chọn nhiễu không có trong đoạn.
-const DOAN_1: Doan[] = [
-  { doan: ['Nhà bà có vườn cam.', 'Cam chín vàng cả cành.'], hoi: 'Nhà bà có vườn gì?', dung: 'vườn cam', sai: ['vườn ổi', 'vườn chuối'], cauKhoa: 0, tuKhoa: 'vườn cam', anh: 'am-van:cam' },
-  { doan: ['Bé Na có con mèo mướp.', 'Mèo hay nằm sưởi nắng bên hiên.'], hoi: 'Mèo hay nằm ở đâu?', dung: 'bên hiên', sai: ['trên cây', 'dưới gầm bàn'], cauKhoa: 1, tuKhoa: 'bên hiên', anh: 'am-van:mèo' },
-  { doan: ['Ông ngoại có chiếc thuyền nhỏ.', 'Sáng sớm, ông chèo thuyền ra sông.'], hoi: 'Ông chèo thuyền ra đâu?', dung: 'ra sông', sai: ['ra biển', 'ra hồ'], cauKhoa: 1, tuKhoa: 'ra sông', anh: 'phuong-tien:boat' },
-  { doan: ['Mẹ đi chợ mua khoai.', 'Tối đó, cả nhà ăn khoai nướng.'], hoi: 'Mẹ đi chợ mua gì?', dung: 'khoai', sai: ['xoài', 'cá'], cauKhoa: 0, tuKhoa: 'mua khoai', anh: 'rau-cu:taro' },
-  { doan: ['Gà mẹ dẫn đàn con đi kiếm mồi.', 'Đàn gà con kêu chiếp chiếp.'], hoi: 'Ai dẫn đàn gà con đi kiếm mồi?', dung: 'gà mẹ', sai: ['vịt mẹ', 'mèo mẹ'], cauKhoa: 0, tuKhoa: 'Gà mẹ', anh: 'am-van:gà' },
-  { doan: ['Trời mưa to.', 'Bé Lan mặc áo mưa đi học.'], hoi: 'Lan mặc gì đi học?', dung: 'áo mưa', sai: ['áo khoác', 'áo len'], cauKhoa: 1, tuKhoa: 'áo mưa', anh: 'quan-ao:raincoat' },
-  { doan: ['Thỏ con có đôi tai dài.', 'Thỏ thích ăn cà rốt.'], hoi: 'Thỏ thích ăn gì?', dung: 'cà rốt', sai: ['cỏ khô', 'quả chuối'], cauKhoa: 1, tuKhoa: 'cà rốt', anh: 'am-van:thỏ' },
-  { doan: ['Bố tặng Minh một quả bóng.', 'Chiều nào Minh cũng đá bóng với bạn.'], hoi: 'Bố tặng Minh cái gì?', dung: 'quả bóng', sai: ['con diều', 'quyển truyện'], cauKhoa: 0, tuKhoa: 'một quả bóng', anh: 'do-choi:ball' },
-  { doan: ['Bé Mai có chiếc váy mới.', 'Váy màu xanh, có nơ đỏ.'], hoi: 'Váy của Mai màu gì?', dung: 'màu xanh', sai: ['màu tím', 'màu vàng'], cauKhoa: 1, tuKhoa: 'màu xanh', anh: 'quan-ao:skirt' },
-  { doan: ['Nhà Nam nuôi một chú chó.', 'Chú chó tên là Vàng.'], hoi: 'Chú chó tên là gì?', dung: 'Vàng', sai: ['Mực', 'Bông'], cauKhoa: 1, tuKhoa: 'Vàng', anh: 'am-van:chó' },
-  { doan: ['Sáng nay, bà ngoại đến chơi.', 'Bà mang cho bé một giỏ na.'], hoi: 'Bà mang cho bé quả gì?', dung: 'quả na', sai: ['quả cam', 'quả ổi'], cauKhoa: 1, tuKhoa: 'giỏ na', anh: 'am-van:na' },
-  { doan: ['Bố mua cho Lan một con diều.', 'Lan thả diều trên bãi cỏ.'], hoi: 'Lan thả diều ở đâu?', dung: 'trên bãi cỏ', sai: ['trên mái nhà', 'bên bờ sông'], cauKhoa: 1, tuKhoa: 'trên bãi cỏ', anh: 'do-choi:kite' },
-  { doan: ['Hôm nay, lớp em học vẽ.', 'Em vẽ một ngôi nhà.'], hoi: 'Em vẽ gì?', dung: 'ngôi nhà', sai: ['con cá', 'cái cây'], cauKhoa: 1, tuKhoa: 'một ngôi nhà', anh: 'do-dung-hoc-tap:crayon' },
-  { doan: ['Ông trồng một cây bưởi.', 'Cây bưởi đã ra quả.'], hoi: 'Ông trồng cây gì?', dung: 'cây bưởi', sai: ['cây nhãn', 'cây dừa'], cauKhoa: 0, tuKhoa: 'một cây bưởi', anh: 'am-van:bưởi' },
-  { doan: ['Voi con có cái vòi dài.', 'Voi con dùng vòi để uống nước.'], hoi: 'Voi con dùng vòi để làm gì?', dung: 'uống nước', sai: ['ăn cỏ', 'gãi lưng'], cauKhoa: 1, tuKhoa: 'uống nước' },
-  { doan: ['Em có một cái cặp mới.', 'Cặp của em màu đỏ.'], hoi: 'Cặp của em màu gì?', dung: 'màu đỏ', sai: ['màu xanh', 'màu tím'], cauKhoa: 1, tuKhoa: 'màu đỏ', anh: 'do-dung-hoc-tap:bag' },
-  { doan: ['Nam và Việt là bạn thân.', 'Hai bạn ngồi cùng bàn.'], hoi: 'Bạn thân của Nam là ai?', dung: 'Việt', sai: ['Hà', 'Minh'], cauKhoa: 0, tuKhoa: 'Việt' },
-  { doan: ['Bà nội mua cho Hoa một con búp bê.', 'Hoa đặt tên búp bê là Bi.'], hoi: 'Búp bê tên là gì?', dung: 'Bi', sai: ['Na', 'Bông'], cauKhoa: 1, tuKhoa: 'là Bi', anh: 'am-van:búp-bê' },
-  { doan: ['Sáng nào bố cũng tưới cây.', 'Cây trong vườn xanh tốt.'], hoi: 'Sáng nào bố cũng làm gì?', dung: 'tưới cây', sai: ['quét nhà', 'nấu cơm'], cauKhoa: 0, tuKhoa: 'tưới cây' },
-  { doan: ['Lớp em có một bể cá.', 'Trong bể có ba chú cá vàng.'], hoi: 'Trong bể có mấy chú cá?', dung: 'ba chú', sai: ['hai chú', 'năm chú'], cauKhoa: 1, tuKhoa: 'ba chú cá vàng', anh: 'dong-vat:goldfish' },
-  { doan: ['Mẹ mua cho em đôi dép mới.', 'Đôi dép màu hồng.'], hoi: 'Đôi dép màu gì?', dung: 'màu hồng', sai: ['màu đen', 'màu xanh'], cauKhoa: 1, tuKhoa: 'màu hồng', anh: 'am-van:dép' },
-  { doan: ['Chiều nay, em đi bơi với anh.', 'Bể bơi rất mát.'], hoi: 'Em đi bơi với ai?', dung: 'với anh', sai: ['với bố', 'với bạn'], cauKhoa: 0, tuKhoa: 'với anh', anh: 'dia-diem:swimming pool' },
-  { doan: ['Bé Na có một con gấu bông.', 'Tối nào bé cũng ôm gấu đi ngủ.'], hoi: 'Bé Na có con gì?', dung: 'gấu bông', sai: ['thỏ bông', 'mèo bông'], cauKhoa: 0, tuKhoa: 'gấu bông', anh: 'do-choi:teddy bear' },
-  { doan: ['Ông đưa em đến thư viện.', 'Em mượn một quyển truyện.'], hoi: 'Em mượn gì ở thư viện?', dung: 'quyển truyện', sai: ['cây bút', 'quả bóng'], cauKhoa: 1, tuKhoa: 'một quyển truyện', anh: 'dia-diem:library' },
-  { doan: ['Chú công an đứng ở ngã tư.', 'Chú giúp mọi người qua đường.'], hoi: 'Chú công an đứng ở đâu?', dung: 'ở ngã tư', sai: ['ở cổng trường', 'ở bến xe'], cauKhoa: 0, tuKhoa: 'ở ngã tư', anh: 'nghe-nghiep:police officer' },
-  { doan: ['Nhà em có một vườn rau.', 'Mẹ trồng rau cải và rau muống.'], hoi: 'Nhà em có vườn gì?', dung: 'vườn rau', sai: ['vườn hoa', 'vườn cam'], cauKhoa: 0, tuKhoa: 'vườn rau' },
-  { doan: ['Bé Hà bị sốt.', 'Mẹ đưa Hà đi khám bác sĩ.'], hoi: 'Mẹ đưa Hà đi đâu?', dung: 'đi khám bác sĩ', sai: ['đi học', 'đi chợ'], cauKhoa: 1, tuKhoa: 'đi khám bác sĩ', anh: 'nghe-nghiep:doctor' },
-  { doan: ['Cô giáo tặng em một ngôi sao.', 'Em vui lắm.'], hoi: 'Cô giáo tặng em gì?', dung: 'ngôi sao', sai: ['quả táo', 'bông hoa'], cauKhoa: 0, tuKhoa: 'một ngôi sao' },
-  { doan: ['Ếch con ngồi trên lá sen.', 'Ếch kêu ộp ộp.'], hoi: 'Ếch con ngồi ở đâu?', dung: 'trên lá sen', sai: ['trên bờ ao', 'dưới gốc cây'], cauKhoa: 0, tuKhoa: 'trên lá sen', anh: 'am-van:ếch' },
-  { doan: ['Hôm nay trời nắng to.', 'Em đội mũ khi ra đường.'], hoi: 'Em đội gì khi ra đường?', dung: 'mũ', sai: ['khăn', 'nón lá'], cauKhoa: 1, tuKhoa: 'đội mũ', anh: 'quan-ao:hat' },
-  { doan: ['Chú bò vàng ăn cỏ ngoài đồng.', 'Bò gặm cỏ cả buổi chiều.'], hoi: 'Chú bò ăn cỏ ở đâu?', dung: 'ngoài đồng', sai: ['trong chuồng', 'bên sông'], cauKhoa: 0, tuKhoa: 'ngoài đồng', anh: 'dong-vat:cow' },
-  { doan: ['Em có một chú lợn đất.', 'Em bỏ tiền tiết kiệm vào lợn đất.'], hoi: 'Em bỏ tiền tiết kiệm vào đâu?', dung: 'lợn đất', sai: ['hộp bút', 'túi áo'], cauKhoa: 1, tuKhoa: 'vào lợn đất' },
-];
-
-// Bậc Vừa: 3 câu (theo các bài đọc kỳ 2), phải tìm đúng câu chứa ý; nhiễu cùng loại, gần nghĩa.
+// 3 câu (theo các bài đọc kỳ 2), phải tìm đúng câu chứa ý; nhiễu cùng loại, gần nghĩa. (Bậc 1)
 const DOAN_2: Doan[] = [
   { doan: ['Chủ nhật, bố cho Hà đi sở thú.', 'Hà thích nhất chú khỉ.', 'Chú khỉ leo trèo rất giỏi.'], hoi: 'Hà thích nhất con gì?', dung: 'chú khỉ', sai: ['chú voi', 'chú hươu'], cauKhoa: 1, tuKhoa: 'chú khỉ', anh: 'dong-vat:monkey' },
   { doan: ['Mùa xuân đã về.', 'Cây đào trước ngõ nở hoa.', 'Hoa đào màu hồng.'], hoi: 'Hoa đào màu gì?', dung: 'màu hồng', sai: ['màu vàng', 'màu trắng'], cauKhoa: 2, tuKhoa: 'màu hồng' },
@@ -497,7 +472,7 @@ const DOAN_2: Doan[] = [
   { doan: ['Chủ nhật, cả nhà em dọn nhà.', 'Bố lau cửa sổ.', 'Em quét sân cùng mẹ.'], hoi: 'Em quét sân cùng ai?', dung: 'cùng mẹ', sai: ['cùng bà', 'cùng anh'], cauKhoa: 2, tuKhoa: 'cùng mẹ' },
 ];
 
-// Bậc Khó: 3 câu, lựa chọn nhiễu lấy NGAY TRONG ĐOẠN, câu hỏi "vì sao / ai / làm gì trước" — phải đọc kĩ.
+// 3 câu, lựa chọn nhiễu lấy NGAY TRONG ĐOẠN (Bậc 2), câu hỏi "vì sao / ai / làm gì trước" — phải đọc kĩ.
 const DOAN_3: Doan[] = [
   { doan: ['Sinh nhật voi con, các bạn đến chúc mừng.', 'Khỉ tặng voi con một nải chuối.', 'Thỏ tặng voi con một bó hoa.'], hoi: 'Khỉ tặng voi con quà gì?', dung: 'nải chuối', sai: ['bó hoa', 'quả bóng'], cauKhoa: 1, tuKhoa: 'một nải chuối' },
   { doan: ['Đèn giao thông có ba màu.', 'Đèn đỏ thì dừng lại.', 'Đèn xanh thì được đi.'], hoi: 'Đèn màu gì thì được đi?', dung: 'đèn xanh', sai: ['đèn đỏ', 'đèn vàng'], cauKhoa: 2, tuKhoa: 'Đèn xanh' },
@@ -532,8 +507,32 @@ const DOAN_3: Doan[] = [
   { doan: ['Khỉ con mải chơi nên về muộn.', 'Khỉ mẹ lo lắng đi tìm.', 'Khỉ con hứa lần sau sẽ về sớm.'], hoi: 'Vì sao khỉ mẹ lo lắng?', dung: 'vì khỉ con về muộn', sai: ['vì khỉ con về sớm', 'vì khỉ con hứa'], cauKhoa: 0, tuKhoa: 'về muộn', anh: 'dong-vat:monkey' },
 ];
 
+// Bậc Khó mới: 4 câu, phải nối ý giữa các câu (vì sao, ai, so sánh, thêm bớt), lựa chọn nhiễu lấy trong đoạn.
+const DOAN_4: Doan[] = [
+  { doan: ['Sáng nay, trời mưa to.', 'Lan quên mang áo mưa.', 'Bạn Hà che ô cho Lan cùng về.', 'Về đến nhà, Lan cảm ơn Hà.'], hoi: 'Vì sao Lan cảm ơn Hà?', dung: 'vì Hà che ô cho Lan', sai: ['vì trời mưa to', 'vì Lan quên áo mưa'], cauKhoa: 2, tuKhoa: 'che ô cho Lan' },
+  { doan: ['Nhà Bin nuôi một con mèo và một con chó.', 'Con mèo tên là Mun.', 'Con chó tên là Vàng.', 'Tối nào Vàng cũng nằm canh cửa.'], hoi: 'Con vật nào nằm canh cửa?', dung: 'con chó', sai: ['con mèo', 'cả hai con'], cauKhoa: 3, tuKhoa: 'Vàng', anh: 'am-van:chó' },
+  { doan: ['Mai đi học lúc sáu giờ.', 'Em trai Mai đi học lúc bảy giờ.', 'Mẹ đi làm lúc tám giờ.', 'Cả nhà ăn sáng cùng nhau trước khi đi.'], hoi: 'Ai ra khỏi nhà sớm nhất?', dung: 'Mai', sai: ['em trai Mai', 'mẹ'], cauKhoa: 0, tuKhoa: 'sáu giờ' },
+  { doan: ['Bé trồng một cây hoa hướng dương.', 'Ngày nào bé cũng tưới nước cho cây.', 'Một tháng sau, cây nở hoa vàng rực.', 'Bé vui lắm.'], hoi: 'Nhờ đâu cây nở hoa?', dung: 'nhờ bé chăm tưới nước', sai: ['nhờ bé vui lắm', 'nhờ hoa màu vàng'], cauKhoa: 1, tuKhoa: 'tưới nước cho cây' },
+  { doan: ['Sóc con tìm được ba hạt dẻ.', 'Sóc cho thỏ một hạt.', 'Sóc cho nhím một hạt.', 'Sóc ăn hạt còn lại.'], hoi: 'Sóc con ăn mấy hạt dẻ?', dung: 'một hạt', sai: ['hai hạt', 'ba hạt'], cauKhoa: 3, tuKhoa: 'hạt còn lại' },
+  { doan: ['Ông nội đã già.', 'Mắt ông không còn nhìn rõ.', 'Tối nào Nam cũng đọc báo cho ông nghe.', 'Ông khen Nam là cháu ngoan.'], hoi: 'Vì sao Nam đọc báo cho ông?', dung: 'vì mắt ông không nhìn rõ', sai: ['vì ông khen Nam', 'vì Nam là cháu ngoan'], cauKhoa: 1, tuKhoa: 'không còn nhìn rõ' },
+  { doan: ['Chiều nay, lớp em đi thăm vườn thú.', 'Đầu tiên, chúng em xem voi.', 'Sau đó, chúng em xem hươu cao cổ.', 'Cuối cùng, chúng em xem khỉ.'], hoi: 'Con vật lớp em xem cuối cùng là con gì?', dung: 'khỉ', sai: ['voi', 'hươu cao cổ'], cauKhoa: 3, tuKhoa: 'xem khỉ', anh: 'dia-diem:zoo' },
+  { doan: ['Thỏ mẹ đi chợ.', 'Thỏ mẹ dặn: Ai gõ cửa, con đừng mở.', 'Sói đến gõ cửa, giả giọng thỏ mẹ.', 'Thỏ con nhớ lời mẹ, không mở cửa.'], hoi: 'Vì sao thỏ con không mở cửa?', dung: 'vì nhớ lời mẹ dặn', sai: ['vì sói gõ cửa', 'vì mẹ đi chợ'], cauKhoa: 3, tuKhoa: 'nhớ lời mẹ', anh: 'dong-vat:rabbit' },
+  { doan: ['Hôm qua, Hà bị ốm nên nghỉ học.', 'Sáng nay, Hà đã khỏi ốm.', 'Hà đến lớp sớm.', 'Các bạn vui vẻ chào đón Hà.'], hoi: 'Vì sao hôm qua Hà nghỉ học?', dung: 'vì Hà bị ốm', sai: ['vì Hà đến lớp sớm', 'vì Hà đã khỏi ốm'], cauKhoa: 0, tuKhoa: 'bị ốm' },
+  { doan: ['Trong vườn có cây cam, cây bưởi và cây xoài.', 'Cây cam thấp nhất.', 'Cây xoài cao hơn cây bưởi.', 'Chim thích làm tổ trên cây cao nhất.'], hoi: 'Chim làm tổ trên cây nào?', dung: 'cây xoài', sai: ['cây cam', 'cây bưởi'], cauKhoa: 2, tuKhoa: 'Cây xoài cao hơn cây bưởi' },
+  { doan: ['Bố đi làm về muộn.', 'Mẹ để phần cơm cho bố.', 'Bé rót cho bố một cốc nước.', 'Bố xoa đầu bé và cười.'], hoi: 'Ai để phần cơm cho bố?', dung: 'mẹ', sai: ['bé', 'bố'], cauKhoa: 1, tuKhoa: 'Mẹ để phần cơm' },
+  { doan: ['Mùa đông, trời rất lạnh.', 'Bà đan cho Minh một chiếc khăn len.', 'Minh quàng khăn đi học.', 'Cổ Minh ấm áp cả ngày.'], hoi: 'Vì sao cổ Minh ấm áp?', dung: 'vì Minh quàng khăn len', sai: ['vì trời rất lạnh', 'vì Minh đi học'], cauKhoa: 2, tuKhoa: 'quàng khăn' },
+  { doan: ['Ếch con sống dưới đáy giếng.', 'Ếch tưởng bầu trời chỉ to bằng cái vung.', 'Một hôm, ếch nhảy ra khỏi giếng.', 'Ếch thấy bầu trời rộng lớn quá.'], hoi: 'Lúc ở dưới giếng, ếch tưởng bầu trời thế nào?', dung: 'to bằng cái vung', sai: ['rộng lớn quá', 'ở dưới đáy giếng'], cauKhoa: 1, tuKhoa: 'to bằng cái vung', anh: 'am-van:ếch' },
+  { doan: ['Lan có năm cái kẹo.', 'Lan cho em hai cái.', 'Mẹ cho Lan thêm một cái.', 'Lan cất kẹo vào hộp.'], hoi: 'Lúc này Lan có mấy cái kẹo?', dung: 'bốn cái', sai: ['năm cái', 'hai cái'], cauKhoa: 2, tuKhoa: 'thêm một cái', anh: 'do-an:candy' },
+  { doan: ['Gà trống đậu trên cành cao.', 'Cáo đến dưới gốc cây và rủ gà xuống chơi.', 'Gà trống biết cáo muốn ăn thịt mình.', 'Gà trống vẫn đứng yên trên cành.'], hoi: 'Vì sao gà trống không xuống?', dung: 'vì biết cáo muốn ăn thịt gà', sai: ['vì cáo rủ gà xuống chơi', 'vì gà đậu trên cành cao'], cauKhoa: 2, tuKhoa: 'biết cáo muốn ăn thịt mình', anh: 'dong-vat:fox' },
+  { doan: ['Ba bạn Tí, Tèo và Bin thi chạy.', 'Tí về đích trước Tèo.', 'Bin về đích sau Tèo.', 'Cô giáo trao giải cho bạn về nhất.'], hoi: 'Bạn nào về nhất?', dung: 'Tí', sai: ['Tèo', 'Bin'], cauKhoa: 1, tuKhoa: 'Tí về đích trước Tèo' },
+  { doan: ['Chủ nhật, cả nhà em đi biển.', 'Bố dạy em bơi.', 'Mẹ và em gái nhặt vỏ sò.', 'Chiều tối, cả nhà mới về.'], hoi: 'Ai nhặt vỏ sò cùng mẹ?', dung: 'em gái', sai: ['bố', 'cả nhà'], cauKhoa: 2, tuKhoa: 'em gái', anh: 'thien-nhien:beach' },
+  { doan: ['Trên cây có năm quả cam.', 'Gió thổi mạnh làm rụng hai quả.', 'Bà hái thêm một quả.', 'Số cam còn lại, bà để cho chín.'], hoi: 'Trên cây còn lại mấy quả cam?', dung: 'hai quả', sai: ['năm quả', 'một quả'], cauKhoa: 2, tuKhoa: 'hái thêm một quả', anh: 'am-van:cam' },
+  { doan: ['Cún con nghịch ngợm làm đổ lọ hoa.', 'Mèo bị mẹ mắng oan.', 'Cún thấy thương mèo nên nhận lỗi với mẹ.', 'Từ đó, cún không nghịch nữa.'], hoi: 'Vì sao cún nhận lỗi?', dung: 'vì thương mèo bị mắng oan', sai: ['vì cún nghịch ngợm', 'vì lọ hoa bị đổ'], cauKhoa: 2, tuKhoa: 'thương mèo', anh: 'am-van:cún' },
+];
+
 function raDocDoan(bac: Bac): CauDocDoan[] {
-  const kho = bac === 1 ? DOAN_1 : bac === 2 ? DOAN_2 : DOAN_3;
+  // Bậc 1 = đoạn 3 câu tìm ý (bậc Vừa cũ); bậc 2 = nhiễu lấy trong đoạn (bậc Khó cũ); bậc 3 = đoạn 4 câu, phải nối ý.
+  const kho = bac === 1 ? DOAN_2 : bac === 2 ? DOAN_3 : DOAN_4;
   return tron(kho).slice(0, 5).map((d) => ({
     loai: 'doc-doan',
     maCau: `doc-doan:${d.hoi}`,
@@ -546,7 +545,7 @@ function raDocDoan(bac: Bac): CauDocDoan[] {
     anh: d.anh,
     de: `Con đọc đoạn văn rồi trả lời nhé: ${d.hoi}`,
     goiY: [
-      bac === 3 ? 'Các đáp án đều có trong đoạn. Con đọc kĩ từng câu xem câu nào trả lời đúng điều Hổ hỏi.' : 'Đọc lại từng câu trong đoạn. Câu nào nói về điều Hổ hỏi?',
+      bac >= 2 ? 'Các đáp án đều có trong đoạn. Con đọc kĩ từng câu xem câu nào trả lời đúng điều Hổ hỏi.' : 'Đọc lại từng câu trong đoạn. Câu nào nói về điều Hổ hỏi?',
       `Đọc kĩ câu: ${d.doan[d.cauKhoa]}`,
     ],
     khen: `Đúng rồi: ${d.dung}! Con tìm thấy trong câu “${d.doan[d.cauKhoa]}”`,
@@ -577,40 +576,7 @@ export function chamCongDon(cau: string, nghe: string, daDung: boolean[] = []) {
   return { dung, soChu, soDung, tuSai, qua: quaDoc(soChu, soDung) };
 }
 
-// Bậc Dễ: câu 4–5 tiếng, vần quen (oa, oe, uy, oai).
-const CAU_DOC_1 = [
-  'Bé ngồi trên thuyền.',
-  'Chú hoạ sĩ vẽ tranh.',
-  'Bà cho bé củ khoai.',
-  'Đêm nay trăng khuyết.',
-  'Cả nhà đi tàu hoả.',
-  'Bé cầm chìa khoá.',
-  'Bé có bông hoa đỏ.',
-  'Mẹ mua quả xoài.',
-  'Bé ngoan, bé khoẻ.',
-  'Bố gọi điện thoại.',
-  'Hoa nở đầy vườn.',
-  'Tàu thuỷ ra khơi.',
-  'Em học môn toán.',
-  'Chong chóng xoay tròn.',
-  'Mẹ cắm hoa vào lọ.',
-  'Em bé rất khoẻ.',
-  'Cả nhà vui khoẻ.',
-  'Xoài chín vàng cây.',
-  'Thuyền trôi trên sông.',
-  'Bé xem hoạ sĩ vẽ.',
-  'Tuyết rơi trắng xoá.',
-  'Trời đã khuya rồi.',
-  'Ông trồng cây xoài.',
-  'Bà mua hoa huệ.',
-  'Em thích mùa xuân.',
-  'Bé ngoan, lễ phép.',
-  'Lá khoai to quá.',
-  'Áo khoác màu đỏ.',
-  'Đoàn tàu đã đến.',
-  'Hoa nở, chim hót.',
-];
-// Bậc Vừa: câu 6–7 tiếng, có vần khó (uyên, uyêt, uân, oac, uya…).
+// Bậc 1: câu 6–7 tiếng, có vần khó (uyên, uyêt, uân, oac, uya…).
 const CAU_DOC_2 = [
   'Hoa huệ nở trắng cả vườn.',
   'Tàu thuỷ chạy êm trên biển xanh.',
@@ -643,7 +609,7 @@ const CAU_DOC_2 = [
   'Hai bạn nắm tay nhau đi học.',
   'Chú thuỷ thủ vẫy tay chào bé.',
 ];
-// Bậc Khó: câu dài 8–10 tiếng hoặc hai câu, nhiều vần khó trong một câu.
+// Bậc 2: câu dài 8–10 tiếng hoặc hai câu, nhiều vần khó trong một câu.
 const CAU_DOC_3 = [
   'Mùa xuân về, cây cối đâm chồi nảy lộc.',
   'Bé và bố ngồi thuyền, ngắm hoa sen nở.',
@@ -677,15 +643,46 @@ const CAU_DOC_3 = [
   'Gió thổi nhẹ, hàng cây ven đường đung đưa.',
 ];
 
+// Bậc Khó mới: câu dài 11–13 tiếng, hai vế, chỉ dùng từ thông dụng (máy nhận giọng nghe rõ), có vần khó.
+const CAU_DOC_4 = [
+  'Sáng nào bé cũng dậy sớm, đánh răng rồi mới ăn sáng.',
+  'Mùa xuân về, hoa đào nở, chim én bay về làm tổ.',
+  'Bé ngồi trên thuyền cùng bố, ngắm mặt trời lặn trên sông.',
+  'Tối nay, bà kể cho bé nghe một câu chuyện rất hay.',
+  'Chú thuỷ thủ lái tàu thuỷ ra biển lớn từ sáng sớm.',
+  'Mẹ mua cho bé một chiếc áo khoác mới để mặc mùa đông.',
+  'Trên cành cây, chim khuyên hót líu lo, nghe thật vui tai.',
+  'Cả nhà em cùng nhau ăn cơm, nói chuyện rất vui vẻ.',
+  'Đêm đã khuya, cả nhà đã ngủ, chỉ còn trăng sáng ngoài sân.',
+  'Bé chăm học, chăm làm nên được cô giáo khen ngoan.',
+  'Ông trồng cây xoài trước nhà, năm nay cây đã có quả.',
+  'Sau giờ học, các bạn chơi bóng chuyền ở sân trường.',
+  'Em thích đọc truyện tranh, nhất là truyện về các con vật.',
+  'Trời lạnh, mẹ dặn bé mặc áo ấm và đội mũ len.',
+  'Hoa huệ nở trắng trong vườn, mùi thơm bay khắp nhà.',
+  'Chủ nhật, bố chở cả nhà đi chơi công viên gần nhà.',
+  'Bé giúp mẹ quét nhà, lau bàn và tưới cây ngoài sân.',
+  'Đoàn tàu dài chạy qua cánh đồng lúa xanh rồi kéo còi vang.',
+  'Bông tuyết trắng rơi nhẹ, phủ kín mái nhà và con đường.',
+  'Trong giờ học toán, em đếm que tính thật nhanh và đúng.',
+  'Mèo con nằm ngủ bên bếp, cái đuôi cuộn tròn trông rất xinh.',
+  'Bé và em gái cùng xem phim hoạt hình vào tối thứ bảy.',
+  'Gió thổi nhẹ, những chiếc lá vàng rơi xuống sân trường.',
+  'Mỗi ngày, em đều đọc sách và luyện viết chữ thật đẹp.',
+  'Bà mua cho bé một quả xoài chín và hai củ khoai nướng.',
+  'Bạn Tuấn khoẻ mạnh vì ngày nào cũng tập thể dục buổi sáng.',
+];
+
 function raBeDoc(bac: Bac): CauBeDoc[] {
-  const kho = bac === 1 ? CAU_DOC_1 : bac === 2 ? CAU_DOC_2 : CAU_DOC_3;
+  // Bậc 1 = câu 6–7 tiếng (bậc Vừa cũ); bậc 2 = câu 8–10 tiếng (bậc Khó cũ); bậc 3 = câu 11–13 tiếng, hai vế.
+  const kho = bac === 1 ? CAU_DOC_2 : bac === 2 ? CAU_DOC_3 : CAU_DOC_4;
   return tron(kho).slice(0, 5).map((c) => ({
     loai: 'be-doc',
     maCau: `be-doc:${c}`,
     cau: c,
     de: 'Con bấm micro rồi đọc to câu này cho Hổ nghe nhé.',
     goiY: [
-      bac === 3 ? 'Câu hơi dài: con đọc từng cụm, nghỉ ở dấu phẩy nhé.' : 'Con đọc chậm, rõ từng tiếng nhé.',
+      bac >= 2 ? 'Câu hơi dài: con đọc từng cụm, nghỉ ở dấu phẩy nhé.' : 'Con đọc chậm, rõ từng tiếng nhé.',
       'Bấm loa nghe Hổ đọc mẫu, rồi con đọc theo.',
     ],
     khen: 'Con đọc to và rõ lắm! Hổ nghe được hết rồi.',
@@ -707,42 +704,7 @@ export type CauNgheViet = CauChung & {
 type Viet = [truoc: string, sau: string, dung: string, sai: string[], am: string, van: string, thanh: Thanh, nghia: string];
 
 // Mọi lựa chọn nhiễu đều là từ có nghĩa, quen với bé, nhưng đặt vào câu thì sai nghĩa.
-// Bậc Dễ: ch/tr, s/x — 2 lựa chọn chỉ khác âm đầu.
-const VIET_1: Viet[] = [
-  ['Bé ngồi dưới bụi', '.', 'tre', ['che'], 'tr', 'e', '', 'Cây tre viết bằng tr.'],
-  ['Đàn', 'ăn cỏ.', 'trâu', ['châu'], 'tr', 'âu', '', 'Con trâu kéo cày, viết bằng tr.'],
-  ['Nhà bà ở gần bờ', '.', 'sông', ['xông'], 's', 'ông', '', 'Dòng sông viết bằng s.'],
-  ['Bé ăn', 'gấc.', 'xôi', ['sôi'], 'x', 'ôi', '', 'Xôi gấc viết bằng x. Nước sôi mới viết bằng s.'],
-  ['Chim', 'hót trên cành.', 'sẻ', ['xẻ'], 's', 'e', 'hỏi', 'Chim sẻ viết bằng s.'],
-  ['Bố đi', 'đạp.', 'xe', ['se'], 'x', 'e', '', 'Xe đạp viết bằng x.'],
-  ['Con', 'ăn lá rau.', 'sâu', ['xâu'], 's', 'âu', '', 'Con sâu viết bằng s.'],
-  ['Chú bé thổi', 'trên lưng trâu.', 'sáo', ['xáo'], 's', 'ao', 'sắc', 'Thổi sáo viết bằng s.'],
-  ['Bé', 'bà rồi mới đi học.', 'chào', ['trào'], 'ch', 'ao', 'huyền', 'Lời chào viết bằng ch.'],
-  ['Mẹ pha nước', 'cho cả nhà.', 'chanh', ['tranh'], 'ch', 'anh', '', 'Quả chanh viết bằng ch.'],
-  ['Em vẽ một bức', 'thật đẹp.', 'tranh', ['chanh'], 'tr', 'anh', '', 'Bức tranh viết bằng tr.'],
-  ['Bé đắp', 'ấm khi ngủ.', 'chăn', ['trăn'], 'ch', 'ăn', '', 'Cái chăn viết bằng ch.'],
-  ['Đêm rằm,', 'tròn và sáng.', 'trăng', ['chăng'], 'tr', 'ăng', '', 'Ông trăng viết bằng tr.'],
-  ['Bạn nhỏ', 'lên cây hái quả.', 'trèo', ['chèo'], 'tr', 'eo', 'huyền', 'Leo trèo viết bằng tr.'],
-  ['Ông', 'thuyền ra sông.', 'chèo', ['trèo'], 'ch', 'eo', 'huyền', 'Chèo thuyền viết bằng ch.'],
-  ['Gà mái đẻ', '.', 'trứng', ['chứng'], 'tr', 'ưng', 'sắc', 'Quả trứng viết bằng tr.'],
-  ['Giờ ăn', 'đã đến.', 'trưa', ['chưa'], 'tr', 'ưa', '', 'Buổi trưa viết bằng tr.'],
-  ['Bà ngồi', 'tóc cho bé.', 'chải', ['trải'], 'ch', 'ai', 'hỏi', 'Chải tóc viết bằng ch.'],
-  ['Mẹ', 'chiếu ra sân.', 'trải', ['chải'], 'tr', 'ai', 'hỏi', 'Trải chiếu viết bằng tr.'],
-  ['Cô giáo yêu thương', 'nhỏ.', 'trẻ', ['chẻ'], 'tr', 'e', 'hỏi', 'Trẻ nhỏ viết bằng tr.'],
-  ['Ông', 'củi để nấu cơm.', 'chẻ', ['trẻ'], 'ch', 'e', 'hỏi', 'Chẻ củi viết bằng ch.'],
-  ['Mẹ', 'gạo thành bột.', 'xay', ['say'], 'x', 'ay', '', 'Xay gạo viết bằng x.'],
-  ['Em bé ngủ', 'trong nôi.', 'say', ['xay'], 's', 'ay', '', 'Ngủ say viết bằng s.'],
-  ['Con', 'leo trèo trên cây.', 'sóc', ['xóc'], 's', 'oc', 'sắc', 'Con sóc viết bằng s.'],
-  ['Ao nhà bà có hoa', '.', 'sen', ['xen'], 's', 'en', '', 'Hoa sen viết bằng s.'],
-  ['Mẹ', 'rau muống cho bữa tối.', 'xào', ['sào'], 'x', 'ao', 'huyền', 'Xào rau viết bằng x.'],
-  ['Nhà bạn Nam ở rất', '.', 'xa', ['sa'], 'x', 'a', '', 'Xa xôi viết bằng x.'],
-  ['Em', 'cơm ăn một mình.', 'xúc', ['súc'], 'x', 'uc', 'sắc', 'Xúc cơm viết bằng x.'],
-  ['Bé', 'miệng sau khi ăn.', 'súc', ['xúc'], 's', 'uc', 'sắc', 'Súc miệng viết bằng s.'],
-  ['Em làm', 'bài rồi mới đi chơi.', 'xong', ['song'], 'x', 'ong', '', 'Làm xong viết bằng x.'],
-  ['Chú', 'mưa dưới mái hiên.', 'trú', ['chú'], 'tr', 'u', 'sắc', 'Trú mưa viết bằng tr.'],
-  ['Cá bơi lội', 'hồ.', 'trong', ['chong'], 'tr', 'ong', '', 'Trong hồ viết bằng tr.'],
-];
-// Bậc Vừa: r/d/gi (nhiều khi 3 lựa chọn đều là từ thật), ch/tr, s/x ở tiếng có vần khó hơn.
+// Bậc 1: r/d/gi (nhiều khi 3 lựa chọn đều là từ thật), ch/tr, s/x ở tiếng có vần khó hơn.
 const VIET_2: Viet[] = [
   ['Mẹ', 'cá cho bữa trưa.', 'rán', ['dán', 'gián'], 'r', 'an', 'sắc', 'Rán cá viết bằng r.'],
   ['Em', 'tem lên phong bì.', 'dán', ['rán', 'gián'], 'd', 'an', 'sắc', 'Dán tem viết bằng d.'],
@@ -778,7 +740,7 @@ const VIET_2: Viet[] = [
   ['Cây đào nảy', 'non.', 'chồi', ['trồi'], 'ch', 'ôi', 'huyền', 'Chồi non viết bằng ch.'],
   ['Chiếc áo cũ đã', 'rồi.', 'chật', ['trật'], 'ch', 'ât', 'nặng', 'Áo chật viết bằng ch.'],
 ];
-// Bậc Khó: 3 lựa chọn đều là từ thật, khác nhau ở âm đầu VÀ dấu thanh (trông/trồng, chạy/chảy, sách/xách/sạch…).
+// Bậc 2: 3 lựa chọn đều là từ thật, khác nhau ở âm đầu VÀ dấu thanh (trông/trồng, chạy/chảy, sách/xách/sạch…).
 const VIET_3: Viet[] = [
   ['Chú bộ đội', 'gìn biển đảo.', 'giữ', ['dữ', 'dự'], 'gi', 'ư', 'ngã', 'Giữ gìn viết bằng gi, dấu ngã.'],
   ['Bố đào hố rồi', 'cây con xuống.', 'trồng', ['chồng', 'trông'], 'tr', 'ông', 'huyền', 'Trồng cây viết bằng tr, dấu huyền.'],
@@ -812,8 +774,57 @@ const VIET_3: Viet[] = [
   ['Bé gấp', 'thành chiếc thuyền.', 'giấy', ['dây', 'giây'], 'gi', 'ây', 'sắc', 'Tờ giấy viết bằng gi, dấu sắc.'],
 ];
 
+// Bậc Khó mới: 4 lựa chọn đều là từ thật, gần giống nhau ở âm đầu, dấu thanh và cả vần (trồng/trông/chồng/chông…).
+const VIET_4: Viet[] = [
+  ['Bố đào hố rồi', 'cây con xuống.', 'trồng', ['chồng', 'trông', 'chông'], 'tr', 'ông', 'huyền', 'Trồng cây viết bằng tr, dấu huyền.'],
+  ['Bé ở nhà', 'em giúp mẹ.', 'trông', ['chông', 'trồng', 'chồng'], 'tr', 'ông', '', 'Trông em viết bằng tr, không dấu.'],
+  ['Đoàn tàu', 'qua cầu.', 'chạy', ['chảy', 'chày', 'chấy'], 'ch', 'ay', 'nặng', 'Tàu chạy viết bằng ch, dấu nặng.'],
+  ['Nước suối', 'róc rách.', 'chảy', ['chạy', 'chày', 'chấy'], 'ch', 'ay', 'hỏi', 'Nước chảy viết bằng ch, dấu hỏi.'],
+  ['Mẹ mua cho em quyển', 'mới.', 'sách', ['xách', 'sạch', 'sánh'], 's', 'ach', 'sắc', 'Quyển sách viết bằng s, dấu sắc.'],
+  ['Bà', 'giỏ đi chợ.', 'xách', ['sách', 'sạch', 'xanh'], 'x', 'ach', 'sắc', 'Xách giỏ viết bằng x, dấu sắc.'],
+  ['Bé rửa tay cho', '.', 'sạch', ['sách', 'xách', 'sạn'], 's', 'ach', 'nặng', 'Sạch sẽ viết bằng s, dấu nặng.'],
+  ['Bà đựng rau trong cái', '.', 'rổ', ['dỗ', 'giỗ', 'rộ'], 'r', 'ô', 'hỏi', 'Cái rổ viết bằng r, dấu hỏi.'],
+  ['Chị', 'em bé nín khóc.', 'dỗ', ['rổ', 'giỗ', 'giỏ'], 'd', 'ô', 'ngã', 'Dỗ em viết bằng d, dấu ngã.'],
+  ['Đã đến', 'đi ngủ rồi.', 'giờ', ['giơ', 'giở', 'dơ'], 'gi', 'ơ', 'huyền', 'Giờ ngủ viết bằng gi, dấu huyền.'],
+  ['Bé', 'tay xin phát biểu.', 'giơ', ['giờ', 'giở', 'dơ'], 'gi', 'ơ', '', 'Giơ tay viết bằng gi, không dấu.'],
+  ['Em', 'vở ra viết bài.', 'giở', ['giờ', 'giơ', 'dở'], 'gi', 'ơ', 'hỏi', 'Giở vở viết bằng gi, dấu hỏi.'],
+  ['Bé nằm ngủ trên', '.', 'giường', ['giương', 'rương', 'gương'], 'gi', 'ương', 'huyền', 'Cái giường viết bằng gi, dấu huyền.'],
+  ['Giọt', 'long lanh trên lá.', 'sương', ['xương', 'sườn', 'xưởng'], 's', 'ương', '', 'Giọt sương viết bằng s, không dấu.'],
+  ['Con cá có nhiều', '.', 'xương', ['sương', 'xưởng', 'sướng'], 'x', 'ương', '', 'Xương cá viết bằng x, không dấu.'],
+  ['Em đọc', 'tranh.', 'truyện', ['chuyện', 'truyền', 'chuyền'], 'tr', 'uyên', 'nặng', 'Truyện tranh viết bằng tr, dấu nặng.'],
+  ['Bé', 'bóng cho bạn.', 'chuyền', ['chuyện', 'truyện', 'chuyến'], 'ch', 'uyên', 'huyền', 'Chuyền bóng viết bằng ch, dấu huyền.'],
+  ['Các bạn ngồi nói', 'vui vẻ.', 'chuyện', ['truyện', 'chuyền', 'truyền'], 'ch', 'uyên', 'nặng', 'Nói chuyện viết bằng ch, dấu nặng.'],
+  ['Đàn', 'ăn cỏ ngoài đồng.', 'trâu', ['châu', 'trầu', 'chấu'], 'tr', 'âu', '', 'Con trâu viết bằng tr, không dấu.'],
+  ['Bé ngồi dưới bụi', '.', 'tre', ['che', 'trẻ', 'chè'], 'tr', 'e', '', 'Cây tre viết bằng tr, không dấu.'],
+  ['Bà nấu nồi', 'đỗ đen.', 'chè', ['tre', 'trẻ', 'chẻ'], 'ch', 'e', 'huyền', 'Chè đỗ đen viết bằng ch, dấu huyền.'],
+  ['Đêm nay trời nhiều', '.', 'sao', ['xào', 'sào', 'xáo'], 's', 'ao', '', 'Ngôi sao viết bằng s, không dấu.'],
+  ['Mẹ', 'rau muống cho bữa tối.', 'xào', ['sao', 'sào', 'sáo'], 'x', 'ao', 'huyền', 'Xào rau viết bằng x, dấu huyền.'],
+  ['Chú bé thổi', 'trên lưng trâu.', 'sáo', ['xáo', 'sào', 'xào'], 's', 'ao', 'sắc', 'Thổi sáo viết bằng s, dấu sắc.'],
+  ['Mẹ', 'cá cho bữa trưa.', 'rán', ['dán', 'gián', 'giàn'], 'r', 'an', 'sắc', 'Rán cá viết bằng r, dấu sắc.'],
+  ['Em', 'tem lên phong bì.', 'dán', ['rán', 'gián', 'giàn'], 'd', 'an', 'sắc', 'Dán tem viết bằng d, dấu sắc.'],
+  ['Bé ngồi', 'bố và mẹ.', 'giữa', ['dứa', 'rửa', 'dừa'], 'gi', 'ưa', 'ngã', 'Ở giữa viết bằng gi, dấu ngã.'],
+  ['Bé', 'rau giúp mẹ.', 'rửa', ['dứa', 'giữa', 'dừa'], 'r', 'ưa', 'hỏi', 'Rửa rau viết bằng r, dấu hỏi.'],
+  ['Bố', 'bé đến trường bằng xe đạp.', 'chở', ['trở', 'chờ', 'chớ'], 'ch', 'ơ', 'hỏi', 'Chở bé viết bằng ch, dấu hỏi.'],
+  ['Bé đứng', 'mẹ ở cổng trường.', 'chờ', ['chở', 'trở', 'chớ'], 'ch', 'ơ', 'huyền', 'Chờ mẹ viết bằng ch, dấu huyền.'],
+  ['Mùa xuân, chim én', 'về.', 'trở', ['chở', 'chờ', 'trợ'], 'tr', 'ơ', 'hỏi', 'Trở về viết bằng tr, dấu hỏi.'],
+  ['Bé gấp', 'thành chiếc thuyền.', 'giấy', ['dây', 'giây', 'dậy'], 'gi', 'ây', 'sắc', 'Tờ giấy viết bằng gi, dấu sắc.'],
+  ['Bé nhảy', 'với các bạn.', 'dây', ['giây', 'giấy', 'dậy'], 'd', 'ây', '', 'Nhảy dây viết bằng d, không dấu.'],
+  ['Sáng nào bé cũng', 'sớm.', 'dậy', ['dạy', 'giấy', 'dây'], 'd', 'ây', 'nặng', 'Thức dậy viết bằng d, dấu nặng.'],
+  ['Cô giáo', 'em tập viết.', 'dạy', ['dậy', 'dày', 'dãy'], 'd', 'ay', 'nặng', 'Dạy học viết bằng d, dấu nặng.'],
+  ['Bé học đếm', 'từ một đến mười.', 'số', ['sổ', 'xổ', 'xô'], 's', 'ô', 'sắc', 'Con số viết bằng s, dấu sắc.'],
+  ['Mẹ ghi tiền chợ vào', '.', 'sổ', ['số', 'xổ', 'xô'], 's', 'ô', 'hỏi', 'Quyển sổ viết bằng s, dấu hỏi.'],
+  ['Bé xách', 'nước tưới cây.', 'xô', ['số', 'sổ', 'xổ'], 'x', 'ô', '', 'Cái xô viết bằng x, không dấu.'],
+  ['Ông có bộ', 'dài, trắng như cước.', 'râu', ['dâu', 'rầu', 'dầu'], 'r', 'âu', '', 'Bộ râu viết bằng r, không dấu.'],
+  ['Mẹ mua một chai', 'ăn.', 'dầu', ['rầu', 'dâu', 'râu'], 'd', 'âu', 'huyền', 'Dầu ăn viết bằng d, dấu huyền.'],
+  ['Lá vàng', 'xuống sân.', 'rơi', ['dơi', 'rời', 'dời'], 'r', 'ơi', '', 'Lá rơi viết bằng r, không dấu.'],
+  ['Đêm rằm,', 'tròn và sáng.', 'trăng', ['chăng', 'trắng', 'chăn'], 'tr', 'ăng', '', 'Ông trăng viết bằng tr, không dấu.'],
+  ['Bé đắp', 'ấm khi ngủ.', 'chăn', ['trăn', 'chăng', 'trăng'], 'ch', 'ăn', '', 'Cái chăn viết bằng ch, không dấu.'],
+  ['Em vẽ một bức', 'thật đẹp.', 'tranh', ['chanh', 'tránh', 'trang'], 'tr', 'anh', '', 'Bức tranh viết bằng tr, không dấu.'],
+];
+
 function raNgheViet(bac: Bac): CauNgheViet[] {
-  const kho = bac === 1 ? VIET_1 : bac === 2 ? VIET_2 : VIET_3;
+  // Bậc 1 = r/d/gi, 2–3 lựa chọn (bậc Vừa cũ); bậc 2 = 3 lựa chọn khác âm đầu và dấu (bậc Khó cũ); bậc 3 = 4 lựa chọn.
+  const kho = bac === 1 ? VIET_2 : bac === 2 ? VIET_3 : VIET_4;
   return tron(kho).slice(0, 5).map(([truoc, sau, dung, sai, am, van, thanh, nghia]) => {
     const cauDu = `${truoc ? `${truoc} ` : ''}${dung}${/^[.?!]$/.test(sau) ? '' : ' '}${sau}`;
     const dv = danhVan(am, van, thanh, dung.toLowerCase());
@@ -821,13 +832,13 @@ function raNgheViet(bac: Bac): CauNgheViet[] {
       loai: 'nghe-viet',
       maCau: `nghe-viet:${cauDu}`,
       truoc, sau, dung, am, cauDu,
-      chon: tron([dung, ...(bac === 1 ? sai.slice(0, 1) : sai.slice(0, 2))]),
+      chon: tron([dung, ...sai.slice(0, bac === 3 ? 3 : 2)]),
       de: `Nghe Hổ đọc: ${cauDu} Con chọn tiếng đúng để viết vào ô li.`,
       goiY: [
-        bac === 3 ? `Hổ đọc chậm nhé: ${dv}. Nghe kĩ cả âm đầu và dấu thanh.` : `Hổ đọc chậm nhé: ${dv}. Nhìn kĩ âm đầu.`,
+        bac >= 2 ? `Hổ đọc chậm nhé: ${dv}. Nghe kĩ cả âm đầu và dấu thanh.` : `Hổ đọc chậm nhé: ${dv}. Nhìn kĩ âm đầu.`,
         nghia,
       ],
-      khen: bac === 3 && thanh
+      khen: bac >= 2 && thanh
         ? `Đúng rồi! ${dung[0].toUpperCase()}${dung.slice(1)} viết bằng âm đầu ${am}, dấu ${thanh}.`
         : `Đúng rồi! ${dung[0].toUpperCase()}${dung.slice(1)} viết bằng âm đầu ${am}.`,
     };
@@ -838,7 +849,13 @@ function raNgheViet(bac: Bac): CauNgheViet[] {
 
 export type Cong = { chu: string; cho: string[]; hep: boolean };
 export type TiengCong = { tieng: string; dau: string; con: string; hep: boolean; anh?: string };
-export type CauCong = CauChung & { loai: 'cong-chinh-ta'; cong: [Cong, Cong]; tieng: TiengCong[] };
+export type CauCong = CauChung & {
+  loai: 'cong-chinh-ta';
+  cong: [Cong, Cong];
+  tieng: TiengCong[];
+  /** Bậc Khó: ẩn các chữ i, e, ê… ghi trên cổng cho tới khi bé sai lần đầu. */
+  anCho?: boolean;
+};
 
 const HEP = ['i', 'e', 'ê'];
 type MaCap = 'ck' | 'g' | 'ng';
@@ -872,19 +889,19 @@ function tachDau(tieng: string, cap: Cap): TiengCong {
 }
 
 function raCong(bac: Bac): CauCong[] {
-  // Dễ: chỉ c/k, 3 tiếng. Vừa: g/gh, ng/ngh (chữ ghép, dễ quên h), 3 tiếng. Khó: trộn cả ba, 4 tiếng, có iê/ê (kiến, nghiêng, ghềnh).
-  const thuTu: MaCap[] = bac === 1 ? ['ck', 'ck', 'ck', 'ck', 'ck']
-    : bac === 2 ? tron(['g', 'ng', 'g', 'ng', lay(['g', 'ng'] as const)])
-      : tron(['ck', 'g', 'ng', lay(['ck', 'g', 'ng'] as const), lay(['ck', 'g', 'ng'] as const)]);
-  const soTieng = bac === 3 ? 4 : 3;
+  // Bậc 1: trộn c/k, g/gh, ng/ngh, 3 tiếng. Bậc 2: trộn, 4 tiếng, ưu tiên iê/ê (kiến, nghiêng, ghềnh).
+  // Bậc 3: trộn, 5 tiếng, cổng không ghi sẵn i, e, ê (bé tự nhớ luật; sai một lần mới hiện).
+  const ba: MaCap[] = ['ck', 'g', 'ng'];
+  const thuTu: MaCap[] = tron([...ba, ...tron(ba).slice(0, 2)]);
+  const soTieng = bac === 1 ? 3 : bac === 2 ? 4 : 5;
   const daCo = new Set<string>();
   return thuTu.map((ma) => {
     const cap = CAP[ma];
     const moi = cap.tu.map(([t, a]) => ({ ...tachDau(t, cap), anh: a })).filter((x) => !daCo.has(x.tieng));
     const hep = tron(moi.filter((x) => x.hep));
     const rong = tron(moi.filter((x) => !x.hep));
-    if (bac === 3) hep.sort((a, b) => Number(boThanh(b.con).startsWith('iê') || boThanh(b.con).startsWith('ê')) - Number(boThanh(a.con).startsWith('iê') || boThanh(a.con).startsWith('ê')));
-    const nHep = soTieng === 4 ? 2 : lay([1, 2]);
+    if (bac >= 2) hep.sort((a, b) => Number(boThanh(b.con).startsWith('iê') || boThanh(b.con).startsWith('ê')) - Number(boThanh(a.con).startsWith('iê') || boThanh(a.con).startsWith('ê')));
+    const nHep = Math.min(hep.length, soTieng === 3 ? lay([1, 2]) : soTieng === 4 ? 2 : lay([2, 3]));
     const tieng = tron([...hep.slice(0, nHep), ...rong.slice(0, soTieng - nHep)]);
     tieng.forEach((x) => daCo.add(x.tieng));
     const cong: [Cong, Cong] = [
@@ -896,6 +913,7 @@ function raCong(bac: Bac): CauCong[] {
       maCau: `cong:${tieng.map((x) => x.tieng).sort().join(',')}`,
       cong,
       tieng,
+      anCho: bac === 3 || undefined,
       de: `Dẫn các tiếng qua đúng cổng nhé: ${tieng.map((x) => x.tieng).join(', ')}.`,
       goiY: [
         'Nhìn chữ cái đứng ngay sau âm đầu.',

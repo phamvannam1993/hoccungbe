@@ -1,4 +1,6 @@
-.app {
+/* Mỗi bộ chọn thêm :not(#\#):not(#\#): postcss-preset-env (cascade-layers) đẩy preflight của Tailwind lên
+   độ ưu tiên (2,0,0), đè mất padding/border/margin của CSS module. Phần đuôi này để CSS của trò thắng lại. */
+.app:not(#\#):not(#\#) {
   width: 100%;
   max-width: 1152px;
   margin: 16px auto;
@@ -8,7 +10,7 @@
   box-shadow: 0 10px 40px rgba(0,0,0,0.15);
 }
 
-.game {
+.game:not(#\#):not(#\#) {
   width: 100%;
   border: 8px solid #0b4d58;
   border-radius: 24px;
@@ -20,14 +22,14 @@
   position: relative;
 }
 
-.stage {
+.stage:not(#\#):not(#\#) {
   position: absolute;
   left: 0;
   top: 0;
 }
 
 /* ── pool (scene) ───────────────────────────────────── */
-.pool {
+.pool:not(#\#):not(#\#) {
   position: relative;
   flex: 1;
   overflow: hidden;
@@ -38,7 +40,7 @@
 }
 
 /* ── overlays ───────────────────────────────────────── */
-.startOverlay {
+.startOverlay:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 80;
@@ -49,7 +51,7 @@
   backdrop-filter: blur(4px);
 }
 
-.startButton {
+.startButton:not(#\#):not(#\#) {
   padding: 18px 38px;
   font-size: 22px;
   font-weight: 900;
@@ -63,11 +65,11 @@
   transition: transform 0.15s ease;
 }
 
-.startButton:hover {
+.startButton:hover:not(#\#):not(#\#) {
   transform: scale(1.05);
 }
 
-.gameOverBox {
+.gameOverBox:not(#\#):not(#\#) {
   background: #fff;
   padding: 26px 32px;
   border-radius: 24px;
@@ -80,24 +82,24 @@
   max-width: calc(100% - 40px);
 }
 
-.gameOverTitle {
+.gameOverTitle:not(#\#):not(#\#) {
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 900;
   color: #c0392b;
 }
 
-.gameOverScore {
+.gameOverScore:not(#\#):not(#\#) {
   font-size: clamp(14px, 1.8vw, 18px);
   color: #18425f;
   font-weight: 700;
 }
 
-.gameOverScore strong {
+.gameOverScore strong:not(#\#):not(#\#) {
   color: #2bb24c;
   font-size: 1.4em;
 }
 
-.instructions {
+.instructions:not(#\#):not(#\#) {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -111,7 +113,7 @@
 }
 
 /* ── pool decorations ───────────────────────────────── */
-.poolRim {
+.poolRim:not(#\#):not(#\#) {
   position: absolute;
   inset: 12px;
   border: 12px solid rgba(255,255,255,.38);
@@ -121,7 +123,7 @@
   z-index: 3;
 }
 
-.waterGlow {
+.waterGlow:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   background:
@@ -129,7 +131,7 @@
     radial-gradient(circle at 82% 48%, rgba(133,245,255,.22), transparent 32%);
 }
 
-.lightOne, .lightTwo {
+.lightOne:not(#\#):not(#\#), .lightTwo:not(#\#):not(#\#) {
   position: absolute;
   top: -90px;
   width: 190px;
@@ -139,17 +141,17 @@
   opacity: .55;
 }
 
-.lightOne { left: 280px; transform: rotate(18deg); }
-.lightTwo { right: 280px; transform: rotate(-15deg); }
+.lightOne:not(#\#):not(#\#) { left: 280px; transform: rotate(18deg); }
+.lightTwo:not(#\#):not(#\#) { right: 280px; transform: rotate(-15deg); }
 
-.bubbles {
+.bubbles:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 4;
   pointer-events: none;
 }
 
-.bubbles span {
+.bubbles span:not(#\#):not(#\#) {
   position: absolute;
   bottom: -40px;
   border: 2px solid rgba(255,255,255,.74);
@@ -158,7 +160,7 @@
   animation: bubbleUp linear infinite;
 }
 
-.tiles {
+.tiles:not(#\#):not(#\#) {
   position: absolute;
   left: 38px;
   right: 38px;
@@ -171,13 +173,13 @@
   opacity: .32;
 }
 
-.tiles span {
+.tiles span:not(#\#):not(#\#) {
   border-radius: 12px;
   background: rgba(255,255,255,.35);
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.18);
 }
 
-.plantsLeft, .plantsRight {
+.plantsLeft:not(#\#):not(#\#), .plantsRight:not(#\#):not(#\#) {
   position: absolute;
   bottom: 26px;
   z-index: 11;
@@ -185,10 +187,10 @@
   height: 170px;
 }
 
-.plantsLeft { left: 70px; }
-.plantsRight { right: 90px; }
+.plantsLeft:not(#\#):not(#\#) { left: 70px; }
+.plantsRight:not(#\#):not(#\#) { right: 90px; }
 
-.plantsLeft span, .plantsRight span {
+.plantsLeft span:not(#\#):not(#\#), .plantsRight span:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   width: 30px;
@@ -199,11 +201,11 @@
   animation: sway 2.8s ease-in-out infinite alternate;
 }
 
-.plantsLeft span:nth-child(1), .plantsRight span:nth-child(1) { left: 0; height: 120px; transform: rotate(-18deg); }
-.plantsLeft span:nth-child(2), .plantsRight span:nth-child(2) { left: 54px; height: 165px; animation-delay: -.8s; }
-.plantsLeft span:nth-child(3), .plantsRight span:nth-child(3) { left: 110px; height: 135px; transform: rotate(18deg); animation-delay: -.4s; }
+.plantsLeft span:nth-child(1):not(#\#):not(#\#), .plantsRight span:nth-child(1):not(#\#):not(#\#) { left: 0; height: 120px; transform: rotate(-18deg); }
+.plantsLeft span:nth-child(2):not(#\#):not(#\#), .plantsRight span:nth-child(2):not(#\#):not(#\#) { left: 54px; height: 165px; animation-delay: -.8s; }
+.plantsLeft span:nth-child(3):not(#\#):not(#\#), .plantsRight span:nth-child(3):not(#\#):not(#\#) { left: 110px; height: 135px; transform: rotate(18deg); animation-delay: -.4s; }
 
-.stones {
+.stones:not(#\#):not(#\#) {
   position: absolute;
   left: 260px;
   right: 260px;
@@ -212,7 +214,7 @@
   z-index: 10;
 }
 
-.stones span {
+.stones span:not(#\#):not(#\#) {
   position: absolute;
   bottom: 0;
   width: 90px;
@@ -222,19 +224,19 @@
   box-shadow: inset -10px -8px 0 rgba(0,0,0,.16);
 }
 
-.stones span:nth-child(1) { left: 0; }
-.stones span:nth-child(2) { left: 150px; width: 120px; height: 55px; }
-.stones span:nth-child(3) { right: 160px; }
-.stones span:nth-child(4) { right: 0; width: 110px; height: 52px; }
+.stones span:nth-child(1):not(#\#):not(#\#) { left: 0; }
+.stones span:nth-child(2):not(#\#):not(#\#) { left: 150px; width: 120px; height: 55px; }
+.stones span:nth-child(3):not(#\#):not(#\#) { right: 160px; }
+.stones span:nth-child(4):not(#\#):not(#\#) { right: 0; width: 110px; height: 52px; }
 
 /* ── fish ───────────────────────────────────────────── */
-.fishLayer {
+.fishLayer:not(#\#):not(#\#) {
   position: absolute;
   inset: 0;
   z-index: 30;
 }
 
-.fish {
+.fish:not(#\#):not(#\#) {
   position: absolute;
   width: 134px;
   height: 78px;
@@ -243,7 +245,7 @@
   transition: opacity .2s ease;
 }
 
-.body {
+.body:not(#\#):not(#\#) {
   position: absolute;
   left: 36px;
   top: 16px;
@@ -255,7 +257,7 @@
   box-shadow: inset 10px 8px 0 rgba(255,255,255,.18);
 }
 
-.tail {
+.tail:not(#\#):not(#\#) {
   position: absolute;
   left: 3px;
   top: 20px;
@@ -267,7 +269,7 @@
   animation: tailWiggle .42s ease-in-out infinite alternate;
 }
 
-.finTop {
+.finTop:not(#\#):not(#\#) {
   position: absolute;
   left: 68px;
   top: 0;
@@ -277,7 +279,7 @@
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.finBottom {
+.finBottom:not(#\#):not(#\#) {
   position: absolute;
   left: 68px;
   bottom: 0;
@@ -287,7 +289,7 @@
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
-.eye {
+.eye:not(#\#):not(#\#) {
   position: absolute;
   right: 22px;
   top: 28px;
@@ -298,7 +300,7 @@
   border: 2px solid #173d63;
 }
 
-.eye::after {
+.eye:not(#\#):not(#\#)::after {
   content: '';
   position: absolute;
   right: 1px;
@@ -310,26 +312,26 @@
 }
 
 /* fish color themes */
-.orange  { --fish-main: #ff9e42; --fish-dark: #e86e2c; }
-.pink    { --fish-main: #ff7ab8; --fish-dark: #d94d91; }
-.blue    { --fish-main: #52c8ff; --fish-dark: #197cbc; }
-.yellow  { --fish-main: #ffd84d; --fish-dark: #f4a91f; }
-.green   { --fish-main: #69df8d; --fish-dark: #23a95b; }
-.purple  { --fish-main: #b17dff; --fish-dark: #7948d9; }
-.red     { --fish-main: #ff6565; --fish-dark: #cc3434; }
-.mint    { --fish-main: #7fffd4; --fish-dark: #20bfa0; }
-.coral   { --fish-main: #ff8b7b; --fish-dark: #d95a4a; }
-.gold    { --fish-main: #ffd166; --fish-dark: #e69c16; }
+.orange:not(#\#):not(#\#) { --fish-main: #ff9e42; --fish-dark: #e86e2c; }
+.pink:not(#\#):not(#\#) { --fish-main: #ff7ab8; --fish-dark: #d94d91; }
+.blue:not(#\#):not(#\#) { --fish-main: #52c8ff; --fish-dark: #197cbc; }
+.yellow:not(#\#):not(#\#) { --fish-main: #ffd84d; --fish-dark: #f4a91f; }
+.green:not(#\#):not(#\#) { --fish-main: #69df8d; --fish-dark: #23a95b; }
+.purple:not(#\#):not(#\#) { --fish-main: #b17dff; --fish-dark: #7948d9; }
+.red:not(#\#):not(#\#) { --fish-main: #ff6565; --fish-dark: #cc3434; }
+.mint:not(#\#):not(#\#) { --fish-main: #7fffd4; --fish-dark: #20bfa0; }
+.coral:not(#\#):not(#\#) { --fish-main: #ff8b7b; --fish-dark: #d95a4a; }
+.gold:not(#\#):not(#\#) { --fish-main: #ffd166; --fish-dark: #e69c16; }
 
-.newFish { animation-name: newFishSwim; }
+.newFish:not(#\#):not(#\#) { animation-name: newFishSwim; }
 
-.leavingFish {
+.leavingFish:not(#\#):not(#\#) {
   animation-name: fishLeave;
   animation-duration: 3.3s !important;
   animation-fill-mode: forwards;
 }
 
-.newTag, .leaveTag {
+.newTag:not(#\#):not(#\#), .leaveTag:not(#\#):not(#\#) {
   position: absolute;
   left: 55px;
   top: -26px;
@@ -343,14 +345,14 @@
   border: 3px solid #ffb21c;
 }
 
-.leaveTag {
+.leaveTag:not(#\#):not(#\#) {
   background: #ffe2e2;
   border-color: #ff7575;
   color: #8d1d1d;
 }
 
 /* ── HUD ────────────────────────────────────────────── */
-.topHud {
+.topHud:not(#\#):not(#\#) {
   position: absolute;
   left: 24px;
   top: 20px;
@@ -359,7 +361,7 @@
   gap: 12px;
 }
 
-.badge, .score {
+.badge:not(#\#):not(#\#), .score:not(#\#):not(#\#) {
   border-radius: 999px;
   background: rgba(255,255,255,.92);
   color: #174258;
@@ -369,7 +371,7 @@
   box-shadow: 0 8px 20px rgba(19,61,77,.12);
 }
 
-.message {
+.message:not(#\#):not(#\#) {
   position: absolute;
   right: 28px;
   top: 20px;
@@ -384,10 +386,10 @@
   box-shadow: 0 8px 20px rgba(19,61,77,.12);
 }
 
-.message.correct { background: #d9ffd7; color: #145c22; }
-.message.wrong   { background: #ffe0e0; color: #9b1c1c; }
+.message.correct:not(#\#):not(#\#) { background: #d9ffd7; color: #145c22; }
+.message.wrong:not(#\#):not(#\#) { background: #ffe0e0; color: #9b1c1c; }
 
-.equationBox {
+.equationBox:not(#\#):not(#\#) {
   position: absolute;
   left: 50%;
   bottom: 34px;
@@ -404,7 +406,7 @@
   color: #174258;
 }
 
-.sceneActions {
+.sceneActions:not(#\#):not(#\#) {
   position: absolute;
   right: 28px;
   bottom: 30px;
@@ -413,7 +415,7 @@
   gap: 12px;
 }
 
-.sceneActions button {
+.sceneActions button:not(#\#):not(#\#) {
   height: 62px;
   padding: 0 22px;
   border: none;
@@ -427,7 +429,7 @@
 }
 
 /* ── question panel ─────────────────────────────────── */
-.questionPanel {
+.questionPanel:not(#\#):not(#\#) {
   min-height: 168px;
   display: flex;
   align-items: center;
@@ -438,14 +440,14 @@
   border-top: 1px solid rgba(0,0,0,.06);
 }
 
-.questionLeft {
+.questionLeft:not(#\#):not(#\#) {
   display: flex;
   align-items: center;
   gap: 16px;
   min-width: 0;
 }
 
-.audioButton {
+.audioButton:not(#\#):not(#\#) {
   width: 58px;
   height: 58px;
   border-radius: 50%;
@@ -459,14 +461,14 @@
   cursor: pointer;
 }
 
-.questionLeft h1 {
+.questionLeft h1:not(#\#):not(#\#) {
   margin: 0 0 8px;
   color: #173d63;
   font-size: 32px;
   line-height: 1.1;
 }
 
-.questionLeft p {
+.questionLeft p:not(#\#):not(#\#) {
   margin: 0;
   color: #2b4c69;
   font-size: 24px;
@@ -474,14 +476,14 @@
   line-height: 1.25;
 }
 
-.options {
+.options:not(#\#):not(#\#) {
   display: flex;
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.optionButton {
+.optionButton:not(#\#):not(#\#) {
   width: 72px;
   height: 72px;
   border: none;
@@ -497,11 +499,11 @@
   transition: transform .15s ease, background .15s ease;
 }
 
-.optionButton:hover { transform: translateY(-3px); }
+.optionButton:hover:not(#\#):not(#\#) { transform: translateY(-3px); }
 
-.selectedOption  { outline: 5px solid rgba(79,203,226,.45); }
-.correctOption   { background: #2bb24c; }
-.wrongOption     { background: #d44d4d; }
+.selectedOption:not(#\#):not(#\#) { outline: 5px solid rgba(79,203,226,.45); }
+.correctOption:not(#\#):not(#\#) { background: #2bb24c; }
+.wrongOption:not(#\#):not(#\#) { background: #d44d4d; }
 
 /* ── animations ─────────────────────────────────────── */
 @keyframes fishSwim {
@@ -541,34 +543,34 @@
 
 /* ── responsive ─────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .questionPanel { min-height: 156px; }
-  .questionLeft h1 { font-size: 26px; }
-  .questionLeft p  { font-size: 19px; }
-  .optionButton    { width: 62px; height: 62px; font-size: 25px; }
-  .message         { font-size: 17px; max-width: 390px; }
-  .sceneActions button { height: 54px; font-size: 16px; padding: 0 16px; }
-  .equationBox     { bottom: 22px; font-size: 30px; }
+  .questionPanel:not(#\#):not(#\#) { min-height: 156px; }
+  .questionLeft h1:not(#\#):not(#\#) { font-size: 26px; }
+  .questionLeft p:not(#\#):not(#\#) { font-size: 19px; }
+  .optionButton:not(#\#):not(#\#) { width: 62px; height: 62px; font-size: 25px; }
+  .message:not(#\#):not(#\#) { font-size: 17px; max-width: 390px; }
+  .sceneActions button:not(#\#):not(#\#) { height: 54px; font-size: 16px; padding: 0 16px; }
+  .equationBox:not(#\#):not(#\#) { bottom: 22px; font-size: 30px; }
 }
 
 @media (max-width: 720px) {
-  .app {
+  .app:not(#\#):not(#\#) {
     margin: 8px auto;
     padding: 8px;
     border-radius: 18px;
   }
 
-  .game {
+  .game:not(#\#):not(#\#) {
     border-width: 4px;
     border-radius: 18px;
   }
 
-  .pool {
+  .pool:not(#\#):not(#\#) {
     aspect-ratio: 1000 / 500;
     flex: 0 0 auto;
     border-radius: 14px 14px 0 0;
   }
 
-  .questionPanel {
+  .questionPanel:not(#\#):not(#\#) {
     border-radius: 0 0 14px 14px;
     min-height: 0;
     padding: 12px 14px 16px;
@@ -578,17 +580,17 @@
     align-items: stretch;
   }
 
-  .topHud {
+  .topHud:not(#\#):not(#\#) {
     left: 10px;
     top: 10px;
   }
 
-  .badge, .score {
+  .badge:not(#\#):not(#\#), .score:not(#\#):not(#\#) {
     font-size: 14px;
     padding: 8px 12px;
   }
 
-  .message {
+  .message:not(#\#):not(#\#) {
     right: 10px;
     top: 10px;
     font-size: 13px;
@@ -596,7 +598,7 @@
     padding: 6px 12px;
   }
 
-  .sceneActions button {
+  .sceneActions button:not(#\#):not(#\#) {
     right: 10px;
     bottom: 10px;
     height: 38px;
@@ -605,33 +607,33 @@
     border-radius: 20px;
   }
 
-  .equationBox {
+  .equationBox:not(#\#):not(#\#) {
     bottom: 14px;
     font-size: 24px;
     padding: 10px 18px;
   }
 
-  .questionLeft {
+  .questionLeft:not(#\#):not(#\#) {
     justify-content: center;
   }
 
-  .questionLeft h1 { font-size: 20px; }
-  .questionLeft p  { font-size: 16px; }
+  .questionLeft h1:not(#\#):not(#\#) { font-size: 20px; }
+  .questionLeft p:not(#\#):not(#\#) { font-size: 16px; }
 
-  .audioButton {
+  .audioButton:not(#\#):not(#\#) {
     width: 40px;
     height: 40px;
     border-width: 3px;
     font-size: 18px;
   }
 
-  .options {
+  .options:not(#\#):not(#\#) {
     gap: 8px;
     width: 100%;
     justify-content: center;
   }
 
-  .optionButton {
+  .optionButton:not(#\#):not(#\#) {
     width: 42px;
     height: 42px;
     font-size: 16px;
@@ -639,6 +641,6 @@
 }
 
 @media (max-width: 420px) {
-  .optionButton { width: 36px; height: 36px; font-size: 14px; }
-  .questionLeft p { font-size: 14px; }
+  .optionButton:not(#\#):not(#\#) { width: 36px; height: 36px; font-size: 14px; }
+  .questionLeft p:not(#\#):not(#\#) { font-size: 14px; }
 }

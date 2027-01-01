@@ -2,11 +2,12 @@
 // Mỗi màn một Unit, 5 câu. Đề là câu tiếng Anh (Hổ đọc bằng giọng Anh); lời nhắc, lời khen bằng tiếng Việt.
 // Câu sinh ngẫu nhiên lúc bé bấm vào màn (chỉ chạy ở trình duyệt).
 //
-// Ba bậc (khung tự lên bậc khi bé được 3 sao):
-//   1 Dễ  — 2–3 lựa chọn, từ quen của Unit, câu ngắn, Hổ đọc chậm; đếm số nhỏ.
-//   2 Vừa — 3–4 lựa chọn, đủ mẫu câu của Unit (He's / She's…), hai lệnh trong một câu (Unit 15).
-//   3 Khó — câu đầy đủ, dài hơn; lựa chọn nhiễu gần âm / gần nghĩa (mouse–mother, pen–pencil, tiger–turtle–truck…);
-//           ôn từ các Unit trước của kỳ 2; đếm số lớn hơn (six–ten), gợi ý chữ số hiện muộn hơn.
+// Ba bậc (màn mới mở ở bậc Vừa; bậc Dễ chỉ dùng khi bé làm kém 2 lượt liền):
+//   1 Dễ  — 3 lựa chọn, từ của Unit, đủ mẫu câu (He's / She's…), Hổ đọc chậm; hai chỗ trong một lệnh (Unit 15).
+//   2 Vừa — 4 lựa chọn, nhiễu gần âm / gần nghĩa (mouse–mother, pen–pencil, tiger–turtle–truck…), ôn từ các Unit trước;
+//           câu hai món / ba chỗ; chữ số gợi ý dưới thẻ hiện muộn hơn.
+//   3 Khó — bong bóng che từ khoá (bé phải nghe, không đọc chữ được), nhiễu gần nhất, câu dài hơn (bốn chỗ, hai món),
+//           kệ/bàn lẫn nhiều đồ hơn, đếm tới ten; thẻ số chỉ có chữ tiếng Anh.
 // Mỗi câu có `maCau` ghi đúng nội dung (không kể thứ tự lựa chọn) để khung không hỏi lại câu vừa gặp.
 
 import type { Bac, CauChung, ThongTinMan } from '../_khung/KhungTroChoi';
@@ -105,6 +106,8 @@ const mot = <T,>(xs: readonly T[]): T => xs[Math.floor(Math.random() * xs.length
 /** Lời đọc tiếng Anh; bậc Dễ đọc chậm hơn một chút. */
 const en = (text: string, bac: Bac = 2): Doan[] => [bac === 1 ? { text, lang: 'en', speed: 0.75 } : { text, lang: 'en' }];
 const sx = <T,>(xs: readonly T[]) => [...xs].map(String).sort().join(',');
+/** Che từ khoá trong câu (bậc Khó): bong bóng chỉ hiện "___", bé phải nghe Hổ đọc. */
+const an = (cau: string, tu: string) => cau.replace(tu, '___');
 
 /** Lấy 5 câu khác nội dung (theo maCau) từ hàm sinh ngẫu nhiên. */
 function namCau<C extends { maCau: string }>(tao: (i: number) => C, so = 5): C[] {
@@ -142,23 +145,28 @@ export const TEN9: Record<Vat9, { so: string; nhieu: string; vi: string }> = {
 };
 const VAT9: Vat9[] = ['clock', 'mop', 'pot', 'lock'];
 
-// Dễ: đếm 1–3, 2 thẻ số, ít đồ lẫn. Vừa: đếm 1–5, 3 thẻ. Khó: kệ 12 ô, đếm 5–9, 4 thẻ số liền nhau, đủ 4 loại đồ.
+// Dễ (bậc lùi về): kệ 10 ô, đếm 1–5, 3 thẻ số, 2–3 loại đồ khác lẫn vào.
+// Vừa: kệ 12 ô, đếm 3–8, 4 thẻ số liền nhau, đủ 4 loại đồ; chữ số nhỏ dưới thẻ chỉ hiện sau 2 lần sai.
+// Khó: kệ 12 ô gần kín, đếm 6–10, 4 thẻ liền nhau, đồ khác 2–3 cái mỗi loại; thẻ chỉ có chữ tiếng Anh
+//      (chữ số không hiện, chỉ khi Hổ tự chỉ ra đáp án).
 function raKe(bac: Bac): CauKe[] {
-  const [lo, hi] = bac === 1 ? [1, 3] : bac === 2 ? [1, 5] : [5, 9];
-  const soO = bac === 3 ? 12 : 10;
-  return namCau((i) => {
-    const vat = i === 0 ? 'clock' : mot(VAT9);
+  const [lo, hi] = bac === 1 ? [1, 5] : bac === 2 ? [3, 8] : [6, 10];
+  const soO = bac === 1 ? 10 : 12;
+  return namCau(() => {
+    const vat = mot(VAT9);
     const n = rand(lo, hi);
-    const khac = tron(VAT9.filter((v) => v !== vat)).slice(0, bac === 1 ? 1 : bac === 2 ? rand(2, 3) : 3);
+    const khac = tron(VAT9.filter((v) => v !== vat)).slice(0, bac === 1 ? rand(2, 3) : 3);
     const ds: Vat9[] = Array(n).fill(vat);
+    // Bậc Khó được xếp kín kệ; bậc khác chừa ít nhất một ô trống.
+    const toiDa = bac === 3 ? soO : soO - 1;
     for (const v of khac) {
-      const k = bac === 1 ? rand(1, 2) : rand(1, 2);
-      for (let j = 0; j < k && ds.length < soO - 1; j++) ds.push(v);
+      const k = bac === 3 ? rand(2, 3) : rand(1, 2);
+      for (let j = 0; j < k && ds.length < toiDa; j++) ds.push(v);
     }
     const ke = tron<Vat9 | null>([...ds, ...Array(soO - ds.length).fill(null)]);
-    const chon = bac === 1 ? [n, mot([1, 2, 3, 4].filter((x) => x !== n))].sort((a, b) => a - b) : soGan(n, bac === 2 ? 3 : 4, bac === 2 ? 1 : 3, bac === 2 ? 5 : 10);
+    const chon = bac === 1 ? soGan(n, 3, 1, 6) : soGan(n, 4, bac === 2 ? 1 : 4, 10);
     const t = TEN9[vat];
-    const de = bac === 3 ? `How many ${t.nhieu} can you see?` : `How many ${t.nhieu}?`;
+    const de = bac === 1 ? `How many ${t.nhieu}?` : `How many ${t.nhieu} can you see?`;
     return {
       loai: 'u9-clocks',
       bac,
@@ -170,7 +178,12 @@ function raKe(bac: Bac): CauKe[] {
       de,
       doc: en(de, bac),
       en: de,
-      goiY: [`Con chạm vào từng ${t.vi} trên kệ để đếm nhé.`, bac === 3 ? `Chỉ đếm ${t.vi}, bỏ qua đồ khác. Đếm xong con chọn thẻ đúng số.` : 'Đếm xong, con chọn thẻ có đúng số đó. Số nhỏ dưới thẻ giúp con đọc.'],
+      goiY: [
+        bac === 1 ? `Con chạm vào từng ${t.vi} trên kệ để đếm nhé.` : `Chỉ đếm ${t.vi}, bỏ qua đồ khác. Con chạm từng cái để đếm nhé.`,
+        bac === 3
+          ? 'Đếm bằng tiếng Anh: one, two, three… đến cái cuối cùng, rồi con chọn thẻ có đúng số đó.'
+          : 'Đếm xong, con chọn thẻ có đúng số đó. Số nhỏ dưới thẻ giúp con đọc.',
+      ],
       khen: `Giỏi quá! Con đếm từng ${t.vi}, được ${SO_VI[n]} cái: ${hoa(SO_EN[n])} ${n === 1 ? t.so : t.nhieu}.`,
     };
   });
@@ -192,35 +205,38 @@ export const TEN10: Record<Vat10, { cau: string[]; vi: string; nhom: 'm' | 'o' |
 const U10: Vat10[] = ['monkey', 'mouse', 'mango', 'mother', 'horse'];
 const ON9: Vat10[] = ['clock', 'lock', 'mop', 'pot'];
 
-// Dễ: 2 thẻ, Hổ đọc chậm. Vừa: 3 thẻ. Khó: 4 thẻ, câu "Look! …", có cả từ Unit 9, nhiễu cùng nhóm âm
-// (monkey–mouse–mango–mother cùng âm m; clock–lock, mop–pot gần vần).
+// Dễ (bậc lùi về): 3 thẻ từ Unit 10, Hổ đọc chậm.
+// Vừa: 4 thẻ, có cả từ Unit 9; luôn có 2 thẻ cùng nhóm âm với đáp án (monkey–mouse–mango–mother; clock–lock–mop–pot).
+// Khó: 4 thẻ, 3 thẻ nhiễu cùng nhóm âm nếu có; câu "Look! …" và bong bóng che cả cụm cuối ("Look! That’s ___.")
+//      nên bé phải NGHE ra từ, không đọc chữ được.
 function raSoThu(bac: Bac): CauSoThu[] {
-  return namCau((i) => {
-    const pool = bac === 3 ? [...U10, ...ON9] : U10;
-    const v = i === 0 && bac < 3 ? 'monkey' : mot(pool);
+  return namCau(() => {
+    const pool = bac === 1 ? U10 : [...U10, ...ON9];
+    const v = mot(pool);
     let khac: Vat10[];
-    if (bac === 1) khac = [mot(U10.filter((x) => x !== v))];
-    else if (bac === 2) khac = tron(U10.filter((x) => x !== v)).slice(0, 2);
+    if (bac === 1) khac = tron(U10.filter((x) => x !== v)).slice(0, 2);
     else {
       const cung = pool.filter((x) => x !== v && TEN10[x].nhom === TEN10[v].nhom);
       const khacNhom = pool.filter((x) => x !== v && TEN10[x].nhom !== TEN10[v].nhom);
-      const a = tron(cung).slice(0, 2);
+      const a = tron(cung).slice(0, bac === 2 ? 2 : 3);
       khac = [...a, ...tron(khacNhom).slice(0, 3 - a.length)];
     }
     const cauGoc = mot(TEN10[v].cau);
-    const de = bac === 3 ? `Look! ${cauGoc}` : cauGoc;
+    const cauDu = bac === 3 ? `Look! ${cauGoc}` : cauGoc;
+    // Che cả cụm "a monkey" / "my mother": để "my" lại thì lộ ngay đáp án mother.
+    const de = bac === 3 ? an(cauDu, v === 'mother' ? 'my mother' : `a ${v}`) : cauDu;
     return {
       loai: 'u10-monkey',
       bac,
-      maCau: `u10:${bac}:${de}:${sx(khac)}`,
+      maCau: `u10:${bac}:${cauDu}:${sx(khac)}`,
       dung: v,
       the: tron([v, ...khac]),
       de,
-      doc: en(de, bac),
-      en: de,
-      goiY: bac === 3
-        ? ['Con nghe kỹ từ cuối câu. Nhiều từ nghe gần giống nhau đó.', 'Bấm nút con rùa, nghe chậm âm đầu và âm cuối của từ.']
-        : ['Con nghe từ cuối câu, rồi tìm tranh có đúng thứ đó nhé.', 'Bấm nút con rùa để nghe chậm từng tiếng.'],
+      doc: en(cauDu, bac),
+      en: cauDu,
+      goiY: bac === 1
+        ? ['Con nghe từ cuối câu, rồi tìm tranh có đúng thứ đó nhé.', 'Bấm nút con rùa để nghe chậm từng tiếng.']
+        : ['Con nghe kỹ từ cuối câu. Nhiều từ nghe gần giống nhau đó.', 'Bấm nút con rùa, nghe chậm âm đầu và âm cuối của từ.'],
       khen: `Đúng rồi! Con nghe ra ${v}, là ${TEN10[v].vi}.`,
     };
   });
@@ -259,16 +275,20 @@ const XA = ['a', 'o', 'e', 'i', 'm', 't', 'n', 'd', 'k', 'c', 'p', 's'];
 const DOC_GIONG = [
   'moose', 'son', 'horce', 'mouce', 'muther', 'munkey', 'monkee', 'monkei', 'runnyng',
   'mothar', 'mothir', 'mothor', 'mothur',
+  // s → z đọc gần như nhau (mouze, horze, buz); monkay nghe như monkey; pus là từ không hay cho bé;
+  // look / clook lẫn với chữ Look ngay đầu câu "Look at the lock." — thành bẫy đánh đố.
+  'mouze', 'horze', 'buz', 'monkay', 'pus', 'look', 'clook',
 ];
 
-// Dễ: chỉ che chữ u (âm chung của bài), chữ đầu hoặc chữ cuối của 4 từ Unit 11, 2 lựa chọn khác hẳn.
-// Vừa: che bất kỳ chữ nào của 4 từ Unit 11, 3 lựa chọn.
-// Khó: thêm từ Unit 9–10 (clock, mop, monkey, mother…), 4 lựa chọn gần âm / gần hình (b–d–p, m–n, u–a–o).
+// Dễ (bậc lùi về): che bất kỳ chữ nào của 4 từ Unit 11, 3 lựa chọn khác hẳn nhau.
+// Vừa: thêm từ Unit 9–10 (clock, mop, monkey, mother…), 4 lựa chọn, một chữ nhiễu gần âm / gần hình.
+// Khó: như Vừa nhưng không che chữ đầu (chữ giữa, chữ cuối khó nghe hơn) và cả 3 chữ nhiễu đều gần âm / gần hình
+//      (b–d–p, m–n, u–a–o, t–d…) nếu có.
 function raChu(bac: Bac): CauChu[] {
   return namCau(() => {
-    const tu = bac === 3 ? mot([...U11, ...ON11, ...ON11]) : mot(U11);
+    const tu = bac === 1 ? mot(U11) : mot([...U11, ...ON11, ...ON11]);
     const viTri = tu.split('').map((_, j) => j);
-    const che = bac === 1 ? mot([0, tu.indexOf('u'), tu.length - 1]) : mot(viTri);
+    const che = bac === 3 ? mot(viTri.slice(1)) : mot(viTri);
     const dung = tu[che];
     let nhieu: string[];
     /** Chữ nhiễu không được tạo ra từ khác cũng hợp tranh / đọc giống hệt (mouse → moose, sun → son,
@@ -276,12 +296,16 @@ function raChu(bac: Bac): CauChu[] {
     const cam = (x: string) =>
       DOC_GIONG.includes(tu.slice(0, che) + x + tu.slice(che + 1)) || (dung === 'c' && x === 'k') || (dung === 'k' && x === 'c');
     const g = (GAN[dung] ?? []).filter((x) => x !== dung && !cam(x));
-    if (bac === 1) nhieu = [mot(XA.filter((x) => x !== dung && !cam(x) && !(GAN[dung] ?? []).slice(0, 1).includes(x)))];
-    else if (bac === 2) nhieu = tron(XA.filter((x) => x !== dung && !cam(x))).slice(0, 2);
-    else nhieu = [...g, ...tron(XA.filter((x) => x !== dung && !g.includes(x) && !cam(x)))].slice(0, 3);
+    const xa = (bo: string[]) => tron(XA.filter((x) => x !== dung && !bo.includes(x) && !cam(x)));
+    if (bac === 1) nhieu = xa(GAN[dung] ?? []).slice(0, 2);
+    else if (bac === 2) {
+      const a = tron(g).slice(0, 1);
+      nhieu = [...a, ...xa(g)].slice(0, 3);
+    } else nhieu = [...tron(g), ...xa(g)].slice(0, 3);
     // Bong bóng chỉ hiện từ đã che chữ (đọc được cả từ thì lộ đáp án); Hổ vẫn đọc đủ câu.
     const cauDu = TEN11[tu].cau;
     const de = cauDu.replace(tu, tu.slice(0, che) + '_' + tu.slice(che + 1));
+    const gan = nhieu.find((x) => g.includes(x));
     return {
       loai: 'u11-bus',
       bac,
@@ -294,7 +318,7 @@ function raChu(bac: Bac): CauChu[] {
       en: cauDu,
       goiY: [
         'Con bấm nút con rùa, nghe thật chậm từng âm của từ nhé.',
-        bac === 3 ? `${g.length ? `Chữ ${dung} với chữ ${g[0]} dễ nhầm lắm. ` : ''}Nhìn tranh ${TEN11[tu].vi}, thử từng chữ rồi đọc lên.` : `Nhìn tranh ${TEN11[tu].vi}, thử từng chữ vào ô trống rồi đọc lên.`,
+        bac > 1 && gan ? `Chữ ${dung} với chữ ${gan} dễ nhầm lắm. Nhìn tranh ${TEN11[tu].vi}, thử từng chữ rồi đọc lên.` : `Nhìn tranh ${TEN11[tu].vi}, thử từng chữ vào ô trống rồi đọc lên.`,
       ],
       khen: `Giỏi quá! Con điền chữ ${dung.toUpperCase()} là đủ từ ${tu} rồi.`,
     };
@@ -338,33 +362,40 @@ function cauTimL(bac: Bac, L: Vat12[], soNhieu: number): CauHo {
   };
 }
 
-// Dễ: 2–3 thứ chữ L, chỉ 2 thứ khác lẫn vào. Vừa: 3–4 thứ chữ L, 3 thứ khác.
-// Khó: nghe "Look at the leaf." và chỉ chạm đúng thứ đó — lake / leaf / lemons cùng âm đầu nên dễ nhầm; hoặc tìm chữ L giữa 5 thứ khác.
+// Dễ (bậc lùi về): 3–4 thứ chữ L, 3 thứ khác lẫn vào.
+// Vừa: 3 câu tìm chữ L giữa 4–5 thứ khác + 2 câu nghe "Look at the leaf." rồi chỉ chạm đúng thứ đó
+//      (lake / leaf / lemons cùng âm đầu nên dễ nhầm).
+// Khó: tìm chữ L (đủ 3–4 thứ) giữa 5–6 thứ khác; câu nghe có đủ hồ, lá, chanh trong cảnh (trừ khi hỏi lá: chỉ một lá)
+//      cùng 5 thứ khác, và bong bóng che từ cuối ("Look at the ___.") — bé phải nghe ra.
+function cauMotL(bac: Bac, soNhieu: number): CauHo {
+  const chiMot = mot(['lake', 'leaf', 'lemons'] as const);
+  // "Look at the leaf." (số ít) thì cảnh chỉ có MỘT chiếc lá — hai lá mà bắt chạm đủ cả hai là không khớp câu.
+  const L: Vat12[] = chiMot === 'leaf'
+    ? mot([['lemons', 'leaf1'], ['lemons', 'leaf2']])
+    : bac === 3 ? ['lemons', 'leaf1', 'leaf2'] : mot([['lemons', 'leaf1'], ['lemons', 'leaf1', 'leaf2'], ['lemons', 'leaf2']]);
+  const co: Vat12[] = ['lake', ...L, ...tron(NHIEU12).slice(0, soNhieu)];
+  const cauDu = `Look at the ${chiMot}.`;
+  const de = bac === 3 ? an(cauDu, chiMot) : cauDu;
+  const vi = chiMot === 'lake' ? 'hồ nước' : chiMot === 'leaf' ? 'chiếc lá' : 'quả chanh';
+  return {
+    loai: 'u12-lemons',
+    bac,
+    maCau: `u12:${bac}:mot:${chiMot}:${maCanh(co)}`,
+    co,
+    chiMot,
+    de,
+    doc: en(cauDu),
+    en: cauDu,
+    goiY: ['Con nghe từ cuối câu: lake, leaf hay lemons? Chỉ chạm thứ đó thôi.', 'Lake là hồ nước, leaf là chiếc lá, lemons là quả chanh.'],
+    khen: `Giỏi quá! Con nghe ra ${chiMot}, là ${vi}.`,
+  };
+}
+
 function raHo(bac: Bac): CauHo[] {
-  if (bac === 1) return namCau(() => cauTimL(1, mot(BO_L.slice(0, 5)), 2));
-  if (bac === 2) return namCau(() => cauTimL(2, mot(BO_L.slice(2)), 3));
+  if (bac === 1) return namCau(() => cauTimL(1, mot(BO_L.slice(2)), 3));
   return namCau((i) => {
-    if (i >= 3) return cauTimL(3, mot(BO_L), 5);
-    const chiMot = mot(['lake', 'leaf', 'lemons'] as const);
-    // "Look at the leaf." (số ít) thì cảnh chỉ có MỘT chiếc lá — hai lá mà bắt chạm đủ cả hai là không khớp câu.
-    const L: Vat12[] = chiMot === 'leaf'
-      ? mot([['lemons', 'leaf1'], ['lemons', 'leaf2']])
-      : mot([['lemons', 'leaf1'], ['lemons', 'leaf1', 'leaf2'], ['lemons', 'leaf2']]);
-    const co: Vat12[] = ['lake', ...L, ...tron(NHIEU12).slice(0, 3)];
-    const de = `Look at the ${chiMot}.`;
-    const vi = chiMot === 'lake' ? 'hồ nước' : chiMot === 'leaf' ? 'chiếc lá' : 'quả chanh';
-    return {
-      loai: 'u12-lemons',
-      bac,
-      maCau: `u12:3:mot:${chiMot}:${maCanh(co)}`,
-      co,
-      chiMot,
-      de,
-      doc: en(de),
-      en: de,
-      goiY: ['Con nghe từ cuối câu: lake, leaf hay lemons? Chỉ chạm thứ đó thôi.', 'Lake là hồ nước, leaf là chiếc lá, lemons là quả chanh.'],
-      khen: `Giỏi quá! Con nghe ra ${chiMot}, là ${vi}.`,
-    };
+    if (i === 1 || i === 3) return cauMotL(bac, bac === 2 ? 4 : 5);
+    return cauTimL(bac, mot(BO_L.slice(2)), bac === 2 ? rand(4, 5) : rand(5, 6));
   });
 }
 
@@ -386,27 +417,24 @@ const AI = [
 ];
 const tenMon = (m: Mon13, ai: string) => (ai === 'I like' ? TEN13[m].nhieu : TEN13[m].mot);
 
-// Dễ: khay 2–3 món, chỉ "I like …", Hổ đọc chậm. Vừa: khay 4 món, đủ "I like / He's having / She's having".
-// Khó: khay 5 món (thêm mango của Unit 10), câu có HAI món ("I like noodles and nuts.") — chạm cả hai;
-// noodles / nuts cùng âm đầu n nên phải nghe hết từ.
+// Dễ (bậc lùi về): khay 4 món, một món, đủ "I like / He's having / She's having", Hổ đọc chậm.
+// Vừa: khay 5 món (thêm mango của Unit 10); 2 câu có HAI món ("I like noodles and nuts.") — chạm cả hai.
+// Khó: khay 5 món, câu nào cũng hai món, bong bóng che tên món ("I like ___ and ___.") — bé phải nghe và nhớ cả hai;
+//      noodles / nuts cùng âm đầu n nên phải nghe hết từ.
 function raKhay(bac: Bac): CauKhay[] {
   return namCau((i) => {
+    const ai = mot(AI);
     let dung: Mon13[];
     let khay: Mon13[];
-    let ai = AI[0];
     if (bac === 1) {
-      dung = [i === 0 ? 'noodles' : mot(MON4)];
-      khay = [dung[0], ...tron(MON4.filter((m) => m !== dung[0])).slice(0, rand(1, 2))];
-    } else if (bac === 2) {
-      dung = [i === 0 ? 'noodles' : mot(MON4)];
-      ai = mot(AI);
+      dung = [mot(MON4)];
       khay = [dung[0], ...tron(MON5.filter((m) => m !== dung[0])).slice(0, 3)];
     } else {
-      ai = mot(AI);
-      dung = i === 4 ? [mot(MON5)] : tron(MON5).slice(0, 2);
+      dung = bac === 3 || i === 1 || i === 3 ? tron(MON5).slice(0, 2) : [mot(MON5)];
       khay = [...MON5];
     }
-    const de = `${ai.en} ${dung.map((m) => tenMon(m, ai.en)).join(' and ')}.`;
+    const cauDu = `${ai.en} ${dung.map((m) => tenMon(m, ai.en)).join(' and ')}.`;
+    const de = bac === 3 ? `${ai.en} ${dung.map(() => '___').join(' and ')}.` : cauDu;
     return {
       loai: 'u13-noodles',
       bac,
@@ -414,8 +442,8 @@ function raKhay(bac: Bac): CauKhay[] {
       dung,
       khay: tron(khay),
       de,
-      doc: en(de, bac),
-      en: de,
+      doc: en(cauDu, bac),
+      en: cauDu,
       goiY: dung.length > 1
         ? ['Câu có hai món, nối bằng chữ and. Con chạm đủ cả hai món nhé.', 'Bấm nút con rùa, nghe chậm tên từng món.']
         : ['Con nghe từ cuối câu là tên món ăn, rồi chạm món đó trên khay.', 'Bấm nút con rùa để nghe chậm nhé.'],
@@ -443,28 +471,26 @@ export const TEN14: Record<Do14, { vi: string; nhom: string }> = {
 const T14: Do14[] = ['teddy bear', 'top', 'tiger', 'turtle'];
 const ON14: Do14[] = ['bus', 'truck', 'monkey', 'mouse'];
 
-// Dễ: kệ 3 món, nhiều nhất 1 món chữ T khác đáp án. Vừa: kệ 6 món (đủ 4 món chữ T + 2 đồ chơi khác).
-// Khó: câu "Look! I can see a …", đáp án có cả đồ chơi ôn Unit 10–11 (bus, truck, monkey, mouse);
-// kệ luôn có món cùng âm đầu với đáp án (turtle–tiger–truck, bus–ball, monkey–mouse).
+// Dễ (bậc lùi về): kệ 6 món (đủ 4 món chữ T + 2 đồ chơi khác), Hổ đọc chậm.
+// Vừa: đáp án có cả đồ chơi ôn Unit 10–11 (bus, truck, monkey, mouse); kệ 6 món, có 1–2 món cùng âm đầu với đáp án.
+// Khó: câu "Look! I can see a …", kệ có tới 3 món cùng âm đầu (turtle–tiger–truck–top, bus–ball, monkey–mouse),
+//      bong bóng che tên đồ chơi ("Look! I can see a ___.") — bé phải nghe ra.
 function raCuaHang(bac: Bac): CauCuaHang[] {
-  return namCau((i) => {
+  return namCau(() => {
     let d: Do14;
     let ke: Do14[];
     if (bac === 1) {
-      d = i === 0 ? 'turtle' : mot(T14);
-      const T = tron(T14.filter((x) => x !== d)).slice(0, rand(0, 1));
-      ke = [d, ...T, ...tron<Do14>(['ball', 'car']).slice(0, 2 - T.length)];
-    } else if (bac === 2) {
-      d = i === 0 ? 'turtle' : mot(T14);
+      d = mot(T14);
       ke = [...T14, ...tron<Do14>(['ball', 'car', 'bus', 'truck']).slice(0, 2)];
     } else {
       const pool = [...T14, ...ON14, 'ball', 'car'] as Do14[];
       d = mot([...T14, ...ON14]);
-      const cung = tron(pool.filter((x) => x !== d && TEN14[x].nhom === TEN14[d].nhom)).slice(0, 3);
-      const con = tron(pool.filter((x) => x !== d && !cung.includes(x))).slice(0, 5 - cung.length);
+      const cung = tron(pool.filter((x) => x !== d && TEN14[x].nhom === TEN14[d].nhom)).slice(0, bac === 2 ? rand(1, 2) : 3);
+      const con = tron(pool.filter((x) => x !== d && !cung.includes(x) && TEN14[x].nhom !== TEN14[d].nhom)).slice(0, 5 - cung.length);
       ke = [d, ...cung, ...con];
     }
-    const de = bac === 3 ? `Look! I can see a ${d}.` : `I can see a ${d}.`;
+    const cauDu = bac === 3 ? `Look! I can see a ${d}.` : `I can see a ${d}.`;
+    const de = bac === 3 ? an(cauDu, d) : cauDu;
     return {
       loai: 'u14-turtle',
       bac,
@@ -472,11 +498,11 @@ function raCuaHang(bac: Bac): CauCuaHang[] {
       dung: d,
       ke: tron(ke),
       de,
-      doc: en(de, bac),
-      en: de,
-      goiY: bac === 3
-        ? ['Nhiều đồ chơi có tên bắt đầu giống nhau. Con nghe hết từ cuối câu nhé.', 'Bấm nút con rùa, nghe chậm từng tiếng.']
-        : ['Con nghe từ cuối câu, rồi tìm đồ chơi đó trên kệ.', 'Bấm nút con rùa để nghe chậm từng tiếng nhé.'],
+      doc: en(cauDu, bac),
+      en: cauDu,
+      goiY: bac === 1
+        ? ['Con nghe từ cuối câu, rồi tìm đồ chơi đó trên kệ.', 'Bấm nút con rùa để nghe chậm từng tiếng nhé.']
+        : ['Nhiều đồ chơi có tên bắt đầu giống nhau. Con nghe hết từ cuối câu nhé.', 'Bấm nút con rùa, nghe chậm từng tiếng.'],
       khen: `Con tìm thấy ${TEN14[d].vi} rồi: ${d}! Giỏi quá!`,
     };
   });
@@ -507,39 +533,36 @@ function toHop(k: number): Cham15[][] {
 }
 const CAP15 = toHop(2);
 const BA15 = toHop(3);
+const BON15 = toHop(4);
 
 function cauMot15(c: Cham15): string[] {
   const it = c === 'hair' || c === 'head' || c === 'face' ? `It’s my ${c}.` : `It’s a ${c}.`;
   return [c === 'football' ? 'Point to the football.' : `Point to your ${c}.`, it, c === 'football' ? 'Look at the football.' : `Look at my ${c}.`];
 }
 
-// Dễ: một lệnh, một chỗ ("Point to your hand." / "It's a foot." / "Look at my face."), Hổ đọc chậm.
-// Vừa: một câu có hai chỗ ("Point to your hand and your foot."). Khó: ba chỗ trong một câu dài, phải nhớ đủ.
+// Dễ (bậc lùi về): 4 câu hai chỗ ("Point to your hand and your foot.") + 1 câu một chỗ, Hổ đọc chậm.
+// Vừa: 2 câu hai chỗ, 3 câu ba chỗ trong một câu dài, phải nhớ đủ.
+// Khó: 3 câu ba chỗ, 2 câu bốn chỗ; bong bóng che tên các chỗ ("Point to ___, ___ and ___.") — bé phải nghe và nhớ.
+const SO15 = ['', 'một', 'hai', 'ba', 'bốn'];
 function raGau(bac: Bac): CauGau[] {
   return namCau((i) => {
-    let dung: Cham15[];
-    let de: string;
-    if (bac === 1) {
-      dung = [i === 0 ? 'hand' : mot(CHAM15)];
-      de = mot(cauMot15(dung[0]));
-    } else if (bac === 2) {
-      dung = tron(mot(CAP15));
-      de = `Point to ${cua(dung[0])} and ${cua(dung[1])}.`;
-    } else {
-      dung = tron(mot(BA15));
-      de = `Point to ${cua(dung[0])}, ${cua(dung[1])} and ${cua(dung[2])}.`;
-    }
+    const soCho = bac === 1 ? (i === 4 ? 1 : 2) : bac === 2 ? (i < 2 ? 2 : 3) : i < 3 ? 3 : 4;
+    const dung = soCho === 1 ? [mot(CHAM15)] : tron(mot(soCho === 2 ? CAP15 : soCho === 3 ? BA15 : BON15));
+    const cauDu = soCho === 1
+      ? mot(cauMot15(dung[0]))
+      : `Point to ${dung.slice(0, -1).map(cua).join(', ')} and ${cua(dung[dung.length - 1])}.`;
+    const de = bac === 3 ? `Point to ${dung.slice(0, -1).map(() => '___').join(', ')} and ___.` : cauDu;
     const vi = dung.map((c) => TEN15[c].vi);
     return {
       loai: 'u15-hand',
       bac,
-      maCau: bac === 1 ? `u15:1:${de}` : `u15:${bac}:${sx(dung)}`,
+      maCau: soCho === 1 ? `u15:${bac}:${cauDu}` : `u15:${bac}:${sx(dung)}`,
       dung,
       de,
-      doc: en(de, bac),
-      en: de,
+      doc: en(cauDu, bac),
+      en: cauDu,
       goiY: dung.length > 1
-        ? [`Câu có ${dung.length === 2 ? 'hai' : 'ba'} chỗ. Con nghe tên từng chỗ trong câu rồi chạm đủ nhé.`, 'Bấm nút con rùa nghe chậm. Con thử chỉ lên người mình trước.']
+        ? [`Câu có ${SO15[dung.length]} chỗ. Con nghe tên từng chỗ trong câu rồi chạm đủ nhé.`, 'Bấm nút con rùa nghe chậm. Con thử chỉ lên người mình trước.']
         : ['Con nghe từ cuối câu, rồi chạm đúng chỗ đó trên bạn gấu.', 'Con thử chỉ vào người mình trước, rồi chạm lên bạn gấu nhé.'],
       khen: dung.length > 1 ? `Đúng rồi! Con chạm đủ: ${vi.join(', ')}.` : `Đúng rồi! Đó là ${vi[0]}. ${dung[0] === 'football' ? 'Con giỏi quá!' : `Con chỉ vào ${vi[0]} của mình nữa nhé!`}`,
     };
@@ -558,21 +581,25 @@ export const TEN16: Record<Vat16, { nhieu: string; vi: string }> = {
 /** Đồ lẫn gần nghĩa nhất: pen lẫn pencil… */
 const LAN16: Record<Do16, Do16[]> = { pen: ['pencil', 'book'], pencil: ['pen', 'book'], book: ['pen', 'pencil'], clock: ['book', 'pen'] };
 
-// Dễ: đếm cửa sổ (six–ten), 2 thẻ số. Vừa: cửa sổ hoặc bút, sách, bút chì (Unit 16), 3 thẻ số liền nhau.
-// Khó: 4 thẻ số; bàn học lẫn đồ gần nghĩa (đếm pencils khi có cả pens) hoặc ôn clocks (Unit 9); chữ số gợi ý hiện muộn hơn.
+// Dễ (bậc lùi về): cửa sổ hoặc bút, sách, bút chì (Unit 16), đếm six–ten, 3 thẻ số liền nhau.
+// Vừa: thêm đồng hồ (ôn Unit 9), 4 thẻ số; bàn học lẫn 1–2 đồ gần nghĩa (đếm pencils khi có cả pens);
+//      chữ số nhỏ dưới thẻ chỉ hiện sau 2 lần sai.
+// Khó: 4 thẻ số; bàn học lẫn nhiều đồ (2–3 đồ gần nghĩa + 1–2 đồ khác); thẻ chỉ có chữ tiếng Anh (chữ số không hiện).
 function raNha(bac: Bac): CauNha[] {
-  return namCau((i) => {
+  return namCau(() => {
     const n = rand(6, 10);
-    const vat: Vat16 = bac === 1 || i === 0 ? 'window' : bac === 2 ? mot(['window', 'pen', 'pencil', 'book'] as const) : mot(['window', 'pen', 'pencil', 'book', 'clock'] as const);
-    const chon = bac === 1 ? [n, mot([6, 7, 8, 9, 10].filter((x) => x !== n))].sort((a, b) => a - b) : soGan(n, bac === 2 ? 3 : 4, 5, 10);
+    const vat: Vat16 = bac === 1
+      ? mot(['window', 'pen', 'pencil', 'book'] as const)
+      : bac === 2 ? mot(['window', 'pen', 'pencil', 'book', 'clock'] as const) : mot(['window', 'pen', 'pencil', 'pencil', 'book', 'clock'] as const);
+    const chon = soGan(n, bac === 1 ? 3 : 4, 5, 10);
     let luoi: Do16[] | undefined;
     let lan = '';
     if (vat !== 'window') {
       const ds: Do16[] = Array(n).fill(vat);
-      if (bac === 3) {
+      if (bac > 1) {
         const [a, b] = LAN16[vat];
-        const ka = rand(2, 3);
-        const kb = rand(0, 2);
+        const ka = bac === 2 ? rand(1, 2) : rand(2, 3);
+        const kb = bac === 2 ? rand(0, 1) : rand(1, 2);
         lan = `${a}${ka}${b}${kb}`;
         for (let j = 0; j < ka; j++) ds.push(a);
         for (let j = 0; j < kb; j++) ds.push(b);
@@ -593,7 +620,7 @@ function raNha(bac: Bac): CauNha[] {
       doc: en(de, bac),
       en: de,
       goiY: [
-        vat === 'window' ? 'Con chạm vào từng cửa sổ để đếm, cửa sổ nào đếm rồi sẽ sáng đèn.' : `Con chạm vào từng ${t.vi} để đếm${bac === 3 ? `, chỉ đếm ${t.vi} thôi` : ''}.`,
+        vat === 'window' ? 'Con chạm vào từng cửa sổ để đếm, cửa sổ nào đếm rồi sẽ sáng đèn.' : `Con chạm vào từng ${t.vi} để đếm${bac > 1 ? `, chỉ đếm ${t.vi} thôi` : ''}.`,
         bac === 3 ? 'Đếm xong, con chọn thẻ có đúng số đó. Six, seven, eight, nine, ten.' : 'Đếm xong, con chọn thẻ có đúng số đó. Số nhỏ dưới thẻ giúp con đọc.',
       ],
       khen: `Giỏi quá! Con đếm được ${SO_VI[n]} ${t.vi}: ${hoa(SO_EN[n])} ${t.nhieu}.`,
